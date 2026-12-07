@@ -42,17 +42,24 @@ def _chat(url, prompt, headers, model, system=None):
         return json.load(r)["choices"][0]["message"]["content"]
 
 
+_GESPERRT = {}
+
+
 def llm(prompt, versuche=7, system=None, model="auto"):
     """1. FreeLLMAPI (lokal, model=auto, Key FREELLMAPI_KEY)  2. Fallback Pollinations ohne Key."""
     k = env_key("FREELLMAPI_KEY")
     if k:
         kette = list(dict.fromkeys([model, "auto:smart", "auto"]))
+        kette = [m for m in kette if _GESPERRT.get(m, 0) < time.time()] or ["auto"]
         for m in kette:
             for i in range(2):
                 try:
                     return _chat(FREELLM_URL, prompt, {"Authorization": "Bearer " + k}, m, system)
                 except Exception as e:
                     print(f"  FreeLLMAPI {m} Fehler {i+1}/2: {e}")
+                    if "429" in str(e) and m != "auto":
+                        _GESPERRT[m] = time.time() + 300   # Limit erreicht: 5 Min. direkt das naechste Modell
+                        break
                     time.sleep(6 * (i + 1))
     else:
         print("  FREELLMAPI_KEY fehlt -> Fallback Pollinations")

@@ -3,7 +3,7 @@ Themen-Kritiker -> Rechercheur (Wikipedia) -> Autor (3 Varianten) -> 4 Kritiker 
 -> Faktenpruefer gegen die Quelle (bis 2 Korrekturrunden) -> Bild-Regie -> Bild-Kritiker -> Render v3.
 Protokoll jedes Schritts: team.json im Video-Ordner."""
 import json, asyncio, datetime, pathlib, random
-import auto, gehirn, bilder, medien, kritiker_video, stimmen
+import auto, gehirn, bilder, medien, kritiker_video, stimmen, remotion_echoes
 
 ROLLEN_LOG = []
 STARK = "gpt-oss-120b"      # bestes zuverlaessiges Modell in Nicos FreeLLMAPI (Test 07.12.)
@@ -13,9 +13,16 @@ CLIPS = []
 
 def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True):
     system = gehirn.system_prompt(nische, cfg) if mit_skills else None
-    txt = auto.llm(prompt, system=system, model=model)
-    ROLLEN_LOG.append({"rolle": rolle, "model": model, "antwort": txt[:4000]})
-    return gehirn._json(txt, key=key)
+    modelle = [model] + [m for m in ("auto:smart", "auto") if m != model]
+    for v, mod in enumerate(modelle):
+        txt = auto.llm(prompt if v == 0 else prompt + "\n\nIMPORTANT: answer with ONE compact JSON object only, no prose.",
+                       system=system, model=mod)
+        ROLLEN_LOG.append({"rolle": rolle, "model": mod, "antwort": (txt or "")[:4000]})
+        try:
+            return gehirn._json(txt or "", key=key)
+        except ValueError:
+            print(f"  {rolle}: kein JSON von {mod} -> neuer Versuch")
+    raise ValueError(f"{rolle}: kein JSON nach {len(modelle)} Versuchen")
 
 
 def themen_wahl(nische, cfg):
@@ -54,18 +61,40 @@ def themen_wahl(nische, cfg):
     return kand[w]
 
 
+def _passt(thema, q):
+    """Schutz gegen falsche Artikel: wichtige Woerter des Themas muessen im Artikel vorkommen."""
+    import re as _re
+    stop = {"when", "that", "with", "from", "their", "this", "after", "before", "about", "which", "what", "into",
+            "were", "have", "been", "they", "them", "than", "then", "there", "where", "who", "why", "how", "nine", "months"}
+    toks = {w for w in _re.findall(r"[a-z]{4,}", thema.lower()) if w not in stop}
+    text = (q[0] + " " + q[1][:5000]).lower()
+    treffer = sum(1 for w in toks if w in text)
+    generisch = {"great", "mystery", "mysterious", "strange", "incident", "event", "case", "story", "legend", "secret",
+                 "disaster", "affair", "war", "the"}
+    name = {w for w in _re.findall(r"[a-z]{4,}", thema.split(":")[0].lower()) if w not in stop | generisch}
+    kopf = (q[0] + " " + q[1][:1500]).lower()
+    name_ok = not name or any(w in kopf for w in name)
+    return name_ok and treffer >= min(4, max(2, len(toks) // 2))
+
+
 def recherche(thema, nische, cfg):
     if cfg.get("quelle") != "wikipedia":
         return None, ""
     such = thema.split(":")[0].strip()
-    q = medien.wikipedia(such)
-    if not q or len(q[1]) < 800:
-        vorschlag = ruf("Rechercheur", f"Give the exact English Wikipedia article title for this topic: {thema}\n"
-                        'Return ONLY JSON: {"titel": "..."}', nische, cfg, key="titel", mit_skills=False).get("titel", "")
-        q = medien.wikipedia(vorschlag) if vorschlag else None
-    if not q or len(q[1]) < 800:
+    vorschlag = ruf("Rechercheur", f"Give the exact English Wikipedia article title for this topic: {thema}\n"
+                    'Return ONLY JSON: {"titel": "..."}', nische, cfg, key="titel", mit_skills=False).get("titel", "")
+    q = None
+    for s in dict.fromkeys(x for x in (vorschlag, such) if x):
+        k = medien.wikipedia(s)
+        if k and len(k[1]) >= 800 and _passt(thema, k):
+            q = k; break
+        if k:
+            print(f"  Rechercheur: Artikel '{k[0]}' passt nicht zu '{such}' -> verworfen")
+    if not q:
         raise RuntimeError(f"keine belastbare Quelle fuer: {thema}")
     titel, text, url = q
+    global QUELL_TITEL
+    QUELL_TITEL = titel
     blatt = ruf("Rechercheur",
                 f"Source article '{titel}' (Wikipedia):\n{text}\n\nTopic: {thema}\n\nWrite a fact sheet for a 35-second video: "
                 "the 10 most gripping facts that are EXPLICITLY stated in the source (with year/place/number exactly as in the "
@@ -77,7 +106,7 @@ def recherche(thema, nische, cfg):
         + "\nUNKNOWN/DISPUTED:\n" + "\n".join("- " + f for f in blatt.get("offen", []))
 
 
-FORMAT = ("English. 7 to 11 spoken lines, 85 to 110 words in total (about 35-40 seconds). Line 1 is the hook (max 10 words). "
+FORMAT = ("English. 7 to 11 spoken lines, 75 to 95 words in total (about 30-35 seconds). Line 1 is the hook (max 10 words). "
           "Short, plain sentences, one idea per line, every line moves the story. No emojis, no hashtags. "
           "Last line invites comments with a concrete question.")
 
@@ -85,7 +114,7 @@ FORMAT = ("English. 7 to 11 spoken lines, 85 to 110 words in total (about 35-40 
 def gueltig(d):
     z = [str(x).strip() for x in d.get("zeilen", []) if str(x).strip()]
     wc = sum(len(x.split()) for x in z)
-    ok = 5 <= len(z) <= 14 and 60 <= wc <= 135 and d.get("titel")
+    ok = 5 <= len(z) <= 14 and 60 <= wc <= 110 and d.get("titel")
     if not ok:
         print(f"    Format verworfen: {len(z)} Zeilen, {wc} Woerter")
     return ok
@@ -178,23 +207,54 @@ def chefredakteur(variante, urteile, quelle, nische, cfg, probleme=None):
 
 
 def faktenpruefer(d, quelle, nische, cfg):
+    """Nur echte Fehler blockieren (erfunden, falsch, Theorie als Fakt). Ungenaue Wortwahl wird gemeldet, blockiert aber nicht."""
     if not quelle and not cfg.get("fakten_pflicht", True):
         return True, []
-    r = ruf("Faktenpruefer",
-            "You are the final fact-checker. Check EVERY claim in the script against the source. A claim that is not in the "
-            "source, exaggerated, or presented as fact while the source calls it a theory = fail.\n\n"
-            f"{quelle[:5500]}\n\nSCRIPT:\n" + "\n".join(d["zeilen"])
-            + '\nReturn ONLY JSON: {"ok": true/false, "probleme": ["exact claim + why"]}', nische, cfg,
-            model="auto:smart", key="ok", mit_skills=False)
-    if not r.get("ok") and not r.get("probleme"):
-        print("  Faktenpruefer ohne Begruendung -> neue Pruefung")
-        r = ruf("Faktenpruefer", "Fact-check this script strictly against the source. List every unsupported claim.\n\n"
-                f"{quelle[:5500]}\n\nSCRIPT:\n" + "\n".join(d["zeilen"])
-                + '\nAnswer with compact JSON only: {"ok": true/false, "probleme": [..]}', nische, cfg,
-                model="auto:smart", key="ok", mit_skills=False)
-        if not r.get("ok") and not r.get("probleme"):
-            r["probleme"] = ["Pruefer lieferte keine Begruendung - Skript enger an die Quelle anlehnen"]
-    return bool(r.get("ok")), r.get("probleme", [])
+    auftrag = ("You are the final fact-checker. Check every factual claim in the script against the source. Rate each problem:\n"
+               "- \"falsch\": invented (not in the source), contradicts the source, wrong number/year/place/name, or a theory "
+               "presented as proven fact.\n"
+               "- \"ungenau\": correct in substance but wording is a bit loose or dramatic.\n"
+               "Never flag questions to the viewer or the call-to-action at the end.\n\n"
+               f"{quelle[:5500]}\n\nSCRIPT:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"]))
+               + '\nReturn ONLY JSON: {"probleme": [{"zeile": <line number>, "art": "falsch|ungenau", "warum": "..."}]} '
+               '(empty list if everything is supported).')
+    r = ruf("Faktenpruefer", auftrag, nische, cfg, model="auto:smart", key="probleme", mit_skills=False)
+    probleme = r.get("probleme", []) if isinstance(r, dict) else []
+    harte = []
+    for p in probleme if isinstance(probleme, list) else []:
+        if isinstance(p, dict):
+            if str(p.get("art", "falsch")).lower().startswith("falsch"):
+                harte.append(p)
+        elif str(p).strip():
+            harte.append({"zeile": None, "art": "falsch", "warum": str(p)})
+    weich = len(probleme) - len(harte) if isinstance(probleme, list) else 0
+    if weich:
+        print(f"  Faktenpruefer: {weich} ungenaue Stelle(n), blockiert nicht")
+    return not harte, harte
+
+
+def korrektor(d, quelle, nische, cfg, probleme):
+    """Aendert NUR die beanstandeten Zeilen, minimal und eng an der Quelle. Keine neuen Behauptungen."""
+    r = ruf("Korrektor",
+            "Fix ONLY the flagged lines of this script. Rewrite each flagged line so it says only what the source states "
+            "(keep it short, punchy, spoken English). Do not add any new claim. Keep all other lines word for word.\n\n"
+            f"{quelle[:5000]}\n\nSCRIPT:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"]))
+            + f"\n\nFLAGGED: {json.dumps(probleme, ensure_ascii=False)}\n"
+            '\nReturn ONLY JSON: {"neu": {"<line number>": "new text", ...}}', nische, cfg, model=STARK, key="neu",
+            mit_skills=False)
+    neu = r.get("neu", {}) if isinstance(r, dict) else {}
+    zeilen = list(d["zeilen"])
+    for k, v in (neu.items() if isinstance(neu, dict) else []):
+        try:
+            i = int(k)
+        except ValueError:
+            continue
+        if 0 <= i < len(zeilen) and str(v).strip():
+            zeilen[i] = str(v).strip()
+    return dict(d, zeilen=zeilen)
+
+
+QUELL_TITEL = ""
 
 
 def bildregie(d, nische, cfg, ordner):
@@ -213,11 +273,16 @@ def bildregie(d, nische, cfg, ordner):
         regie.append({"suche": [], "ki": f"{cfg.get('bildstil')}, {d['zeilen'][len(regie)]}"})
     kandidaten = []
     if cfg.get("bildquelle") == "commons":
+        pool, gesehen = [], set()
+        for k in medien.artikel_bilder(QUELL_TITEL) + medien.commons(QUELL_TITEL, 12):
+            if k["url"] not in gesehen:
+                gesehen.add(k["url"]); pool.append(k)
+        print(f"  Themen-Pool: {len(pool)} freie Archivbilder zu '{QUELL_TITEL}'")
         for i, p in enumerate(regie):
             ks = []
             for s in p.get("suche", [])[:2]:
-                ks += medien.commons(s, 6)
-            kandidaten.append(ks[:8])
+                ks += [k for k in medien.commons(s, 6) if k["url"] not in gesehen]
+            kandidaten.append(ks[:5] + pool[:14])
         print(f"  Commons: {sum(len(k) for k in kandidaten)} freie Kandidaten fuer {len(kandidaten)} Zeilen")
         wahl = ruf("Bild-Kritiker",
                    "You are the picture editor. For each line pick up to 2 candidate images that REALLY show what the line says "
@@ -279,6 +344,26 @@ def bauen(nische, bisher):
         raise
 
 
+def notschnitt(d, probleme):
+    """Streicht die Zeilen, auf die sich die Beanstandungen beziehen (nie Hook und Schlusszeile)."""
+    import re as _re
+    tok = lambda s: set(_re.findall(r"[a-z0-9']+", s.lower()))
+    weg = set()
+    for p in probleme:
+        if isinstance(p, dict) and isinstance(p.get("zeile"), int):
+            if 0 < p["zeile"] < len(d["zeilen"]) - 1:
+                weg.add(p["zeile"])
+            continue
+        tp = tok(str(p))
+        i = max(range(len(d["zeilen"])), key=lambda i: len(tok(d["zeilen"][i]) & tp) / (len(tok(d["zeilen"][i])) or 1))
+        if 0 < i < len(d["zeilen"]) - 1:
+            weg.add(i)
+    if len(d["zeilen"]) - len(weg) >= 6:
+        print(f"  Notschnitt: streiche Zeilen {sorted(weg)}")
+        d = dict(d, zeilen=[z for i, z in enumerate(d["zeilen"]) if i not in weg])
+    return d
+
+
 def _bauen(nische, bisher):
     ROLLEN_LOG.clear()
     CLIPS.clear()
@@ -288,15 +373,18 @@ def _bauen(nische, bisher):
     varianten = autor(thema, quelle, nische, cfg)
     best, urteile = kritiker_runde(varianten, quelle, nische, cfg)
     d = chefredakteur(varianten[best], urteile, quelle, nische, cfg)
-    for runde in range(3):
+    for runde in range(5):
         ok, probleme = faktenpruefer(d, quelle, nische, cfg)
         if ok:
             print(f"  Faktenpruefer: bestanden (Runde {runde + 1})")
             break
         print(f"  Faktenpruefer: NICHT bestanden {probleme}")
-        if runde == 2:
-            raise RuntimeError("Fakten nach 3 Runden nicht sauber -> verworfen")
-        d = chefredakteur(d, urteile, quelle, nische, cfg, probleme)
+        if runde == 3:
+            d = notschnitt(d, probleme)   # letzte Rettung: beanstandete Zeilen streichen statt verwerfen
+            continue
+        if runde == 4:
+            raise RuntimeError("Fakten nach 5 Runden nicht sauber -> verworfen")
+        d = korrektor(d, quelle, nische, cfg, probleme)
     ordner = auto.OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{auto.slug(d['titel'])}"
     if ordner.exists():
         ordner = ordner.with_name(ordner.name + datetime.datetime.now().strftime("-%H%M"))
@@ -311,18 +399,24 @@ def _bauen(nische, bisher):
     starts[0] = 0.0
     grenzen = starts + [dauer]
     plan, echt, regie = bildregie(d, nische, cfg, ordner)
-    schnitte, saetze, prompt_je_schnitt = [], [], []
-    for i, bl in enumerate(plan):
-        s, e = grenzen[i], grenzen[i + 1]
-        if len(bl) >= 2 and e - s > 2.6:
-            m = (s + e) / 2
-            schnitte += [(bl[0], s, m), (bl[1], m, e)]
-            saetze += [d["zeilen"][i]] * 2
-            prompt_je_schnitt += [regie[i].get("ki", "")] * 2
-        else:
-            schnitte.append((bl[0], s, e)); saetze.append(d["zeilen"][i]); prompt_je_schnitt.append(regie[i].get("ki", ""))
     mus = medien.musik(cfg.get("musik", "geschichte"), auto.ROOT / "musik" / f"{nische}.wav", seed=len(nische))
-    medien.render_v3(ordner, schnitte, dauer, mus)
+    if cfg.get("render") == "remotion":
+        meta = remotion_echoes.vorbereiten(d, woerter, grenzen, plan, regie, cfg, nische, url, quelle, thema)
+        schnitte, saetze, prompt_je_schnitt = meta["schnitte"], meta["saetze"], meta["prompts"]
+        rendern = lambda sch: remotion_echoes.render(ordner, meta, sch, dauer, mus)
+    else:
+        schnitte, saetze, prompt_je_schnitt = [], [], []
+        for i, bl in enumerate(plan):
+            s, e = grenzen[i], grenzen[i + 1]
+            if len(bl) >= 2 and e - s > 2.6:
+                m = (s + e) / 2
+                schnitte += [(bl[0], s, m), (bl[1], m, e)]
+                saetze += [d["zeilen"][i]] * 2
+                prompt_je_schnitt += [regie[i].get("ki", "")] * 2
+            else:
+                schnitte.append((bl[0], s, e)); saetze.append(d["zeilen"][i]); prompt_je_schnitt.append(regie[i].get("ki", ""))
+        rendern = lambda sch: medien.render_v3(ordner, sch, dauer, mus)
+    rendern(schnitte)
     urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema)
     note_vorher = urteil.get("note") if urteil else None
     if urteil and urteil.get("schlecht"):
@@ -333,6 +427,8 @@ def _bauen(nische, bisher):
                 nr = int(nr); pfad, s, e = schnitte[nr]
             except (ValueError, IndexError, TypeError):
                 continue
+            if pfad is None:      # Grafik-Beat (Titel/Zahl/Karte): kein Bild zu ersetzen
+                continue
             p = neu_prompts.get(str(nr)) or prompt_je_schnitt[nr]
             p = f"{p}, {cfg.get('bildstil', '')}, accurate to era and place, no text"
             neu = bilder.bilder_laden([p], ordner, seed0=random.randint(1, 99999))[0]
@@ -340,7 +436,7 @@ def _bauen(nische, bisher):
             schnitte[nr] = (ziel, s, e); ersetzt += 1
         if ersetzt:
             print(f"  Video-Kritiker: Note {note_vorher}, {ersetzt} Schnitte ersetzt -> neu rendern")
-            medien.render_v3(ordner, schnitte, dauer, mus)
+            rendern(schnitte)
             urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema) or urteil
     note = urteil.get("note") if urteil else None
     print(f"  Video-Kritiker Endnote: {note}")

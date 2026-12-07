@@ -84,6 +84,7 @@
   "mindestnote": 6,
   "kokoro_stimme": "bm_george",
   "gemini_stimme": "Charon",
-  "sprechstil": "Narrate like a gripping documentary storyteller: calm, low, with tension and short pauses"
+  "sprechstil": "Narrate like a gripping documentary storyteller: calm, low, with tension and short pauses",
+  "render": "remotion"
  }
 }

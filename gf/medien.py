@@ -4,6 +4,7 @@ import json, re, subprocess, urllib.request, urllib.error, urllib.parse, pathlib
 import numpy as np
 
 UA = {"User-Agent": "auto-shorts/1.0 (Nico Ortmann; educational TikTok shorts)"}
+UNBRAUCHBAR = re.compile(r"plan|drawing|blueprint|elevation|profile|sheet|deck|diagram|signature|logo|coat.of.arms|flag|seal|icon|[.]svg|[.]pdf|page [0-9]|p[.] ?[0-9]", re.I)
 FREI = ("public domain", "pd", "cc0", "cc-zero", "no restrictions")
 
 
@@ -67,9 +68,35 @@ def commons(suche, n=8):
         ii = (p.get("imageinfo") or [{}])[0]
         meta = ii.get("extmetadata", {})
         lizenz = re.sub("<.*?>", "", meta.get("LicenseShortName", {}).get("value", "")).strip()
-        if not any(f in lizenz.lower() for f in FREI):
+        if not any(f in lizenz.lower() for f in FREI) or UNBRAUCHBAR.search(p.get("title", "")):
             continue
         if ii.get("width", 0) < 500:
+            continue
+        beschr = re.sub("<.*?>", "", meta.get("ImageDescription", {}).get("value", ""))[:200]
+        out.append({"titel": p["title"], "beschreibung": beschr, "url": ii.get("thumburl") or ii.get("url"), "lizenz": lizenz})
+    return out
+
+
+def artikel_bilder(titel, n=40):
+    """Alle freien Bilder, die im Wikipedia-Artikel selbst stecken (meist die echten Archivfotos)."""
+    if not titel:
+        return []
+    try:
+        q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": titel, "redirects": 1,
+                                    "generator": "images", "gimlimit": n, "prop": "imageinfo",
+                                    "iiprop": "url|size|extmetadata", "iiurlwidth": 1080})
+        seiten = _get("https://en.wikipedia.org/w/api.php?" + q).get("query", {}).get("pages", {})
+    except Exception as e:
+        print(f"  Artikelbilder-Fehler ({titel}): {e}")
+        return []
+    out = []
+    for p in seiten.values():
+        ii = (p.get("imageinfo") or [{}])[0]
+        if not re.search(r"\.(jpe?g|png|tiff?)$", p.get("title", ""), re.I) or ii.get("width", 0) < 400:
+            continue
+        meta = ii.get("extmetadata", {})
+        lizenz = re.sub("<.*?>", "", meta.get("LicenseShortName", {}).get("value", "")).strip()
+        if not any(f in lizenz.lower() for f in FREI) or UNBRAUCHBAR.search(p.get("title", "")):
             continue
         beschr = re.sub("<.*?>", "", meta.get("ImageDescription", {}).get("value", ""))[:200]
         out.append({"titel": p["title"], "beschreibung": beschr, "url": ii.get("thumburl") or ii.get("url"), "lizenz": lizenz})

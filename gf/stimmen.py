@@ -44,7 +44,7 @@ def kokoro_zeile(text, stimme, ziel, _cache={}):
     import numpy as np
     if "k" not in _cache:
         _cache["k"] = _kokoro()
-    samples, sr = _cache["k"].create(text, voice=stimme, speed=1.0, lang="en-us")
+    samples, sr = _cache["k"].create(text, voice=stimme, speed=1.12, lang="en-us")
     _wav_schreiben(ziel, (np.clip(samples, -1, 1) * 32767).astype("int16").tobytes(), sr)
 
 

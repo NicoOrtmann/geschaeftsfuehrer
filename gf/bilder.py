@@ -3,6 +3,7 @@ ElevenLabs-Stimme mit Wortzeiten (Budget-Waechter, Fallback Edge-TTS), Untertite
 import json, re, time, subprocess, urllib.request, urllib.parse, base64, pathlib
 
 _LETZTE = 0.0
+_POLL_LEER = False
 EL_RESERVE = 6000            # so viele Zeichen bleiben immer fuer Try-AI-Hauptfolgen uebrig
 EL_MODELL = "eleven_turbo_v2_5"
 
@@ -74,17 +75,49 @@ def bildprompts(d, cfg, llm, system):
     return [f"{stil}, {z}" for z in d["zeilen"]]
 
 
+def _nvidia(prompt, ziel, key):
+    """FLUX.1-schnell ueber NVIDIA NIM (kostenlos mit Developer-Key)."""
+    body = {"prompt": prompt[:900], "width": 768, "height": 1344, "steps": 4}
+    for v in range(5):
+        try:
+            r = json.load(urllib.request.urlopen(urllib.request.Request(
+                "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-schnell", json.dumps(body).encode(),
+                {"Authorization": "Bearer " + key, "Content-Type": "application/json", "Accept": "application/json"}), timeout=120))
+            a = (r.get("artifacts") or [{}])[0]
+            if a.get("finishReason") not in (None, "SUCCESS"):
+                print(f"  NVIDIA-Bild gefiltert: {a.get('finishReason')}")
+                if v >= 4:
+                    return False
+                if v < 2:
+                    continue   # Filter schlaegt zufaellig an: gleicher Prompt, neuer Wurf
+                weich = re.sub(r"\b(dead|death|corpses?|bod(y|ies)|blood\w*|kill\w*|murder\w*|gore|wounds?|victims?|"
+                               r"skulls?|skeletons?|graves?|exhum\w*)\b", "", prompt, flags=re.I)
+                body["prompt"] = ("historical documentary illustration, atmospheric, no people visible, " + weich)[:900]
+                continue
+            data = base64.b64decode(a.get("base64", ""))
+            if len(data) > 15000:
+                ziel.write_bytes(data); return True
+        except Exception as e:
+            print(f"  NVIDIA-Bild Versuch {v+1}: {e}")
+            time.sleep(8 * (v + 1))
+    return False
+
+
 def bilder_laden(prompts, ordner, seed0):
     from auto import env_key
     token = env_key("POLLINATIONS_TOKEN")
+    nv = env_key("NVIDIA_API_KEY")
     pfade = []
     for i, p in enumerate(prompts):
+        if nv and _nvidia(p, ordner / f"bild{i:02d}.jpg", nv):
+            pfade.append(ordner / f"bild{i:02d}.jpg"); continue
         global _LETZTE
         warte = (16 if not token else 2) - (time.time() - _LETZTE)
         if warte > 0:
             time.sleep(warte)   # globales Tempolimit (anonym: sonst HTTP 402)
         ziel = ordner / f"bild{i:02d}.jpg"
-        for v in range(4):
+        global _POLL_LEER
+        for v in range(0 if _POLL_LEER else 4):
             modell = "zimage" if v < 2 else "flux"
             if token:
                 url = (f"https://gen.pollinations.ai/image/{urllib.parse.quote(p)}?model={modell}"
@@ -101,6 +134,10 @@ def bilder_laden(prompts, ordner, seed0):
                 print(f"  Bild {i+1}: Antwort zu klein ({len(data)} B): {data[:120]!r}")
             except Exception as e:
                 print(f"  Bild {i+1} Versuch {v+1}: {e}")
+                if "402" in str(e):
+                    _POLL_LEER = True   # Guthaben leer: in diesem Lauf nicht mehr versuchen
+                    print("  Pollinations ohne Guthaben -> fuer diesen Lauf aus")
+                    break
             finally:
                 _LETZTE = time.time()
             time.sleep(20 * (v + 1))

@@ -9,3 +9,12 @@ gf/work/
 fonts/
 vault/
 *.bak*
+lokal*.log
+lokal*.err
+studio/node_modules/
+studio/public/jobs/
+studio/out/
+gf/.laeuft
+POSTEN_AUS
+gf/log/task_*.log
+_nv_*
