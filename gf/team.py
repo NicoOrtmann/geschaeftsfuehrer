@@ -218,6 +218,7 @@ def bildregie(d, nische, cfg, ordner):
             for s in p.get("suche", [])[:2]:
                 ks += medien.commons(s, 6)
             kandidaten.append(ks[:8])
+        print(f"  Commons: {sum(len(k) for k in kandidaten)} freie Kandidaten fuer {len(kandidaten)} Zeilen")
         wahl = ruf("Bild-Kritiker",
                    "You are the picture editor. For each line pick up to 2 candidate images that REALLY show what the line says "
                    "(right person, place, event, era). Reject anything off-topic, modern, or just loosely related. "
@@ -246,9 +247,21 @@ def bildregie(d, nische, cfg, ordner):
             clip = ordner / f"b{i:02d}_clip.mp4"
             if medien.clip(regie[i]["pexels"], clip):
                 bilder_i.append(clip); CLIPS.append(clip)
-        while len(bilder_i) < 2:
-            ziel = bilder.bilder_laden([regie[i].get("ki", "")], ordner, seed0=random.randint(1, 99999))[0]
-            neu = ordner / f"b{i:02d}_ki{len(bilder_i)}.jpg"; ziel.replace(neu); bilder_i.append(neu); ki += 1
+        prompt_i = (regie[i].get("ki") or "").strip() or f"{cfg.get('bildstil', 'cinematic, dramatic lighting')}, {d['zeilen'][i]}"
+        regie[i]["ki"] = prompt_i
+        versuche = 0
+        while len(bilder_i) < 2 and versuche < 3:
+            versuche += 1
+            try:
+                ziel = bilder.bilder_laden([prompt_i], ordner, seed0=random.randint(1, 99999))[0]
+                neu = ordner / f"b{i:02d}_ki{len(bilder_i)}.jpg"; ziel.replace(neu); bilder_i.append(neu); ki += 1
+            except Exception as e:
+                print(f"  Bild fuer Zeile {i} fehlgeschlagen: {e}")
+        if not bilder_i and plan:
+            bilder_i = [plan[-1][-1]]
+            print(f"  Zeile {i}: nehme vorheriges Bild")
+        if not bilder_i:
+            raise RuntimeError("kein einziges Bild ladbar")
         plan.append(bilder_i)
     print(f"  Bilder: {echt} echte (Commons), {ki} KI")
     return plan, echt, regie

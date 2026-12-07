@@ -98,6 +98,7 @@ def bilder_laden(prompts, ordner, seed0):
                 data = urllib.request.urlopen(urllib.request.Request(url, headers=kopf), timeout=150).read()
                 if len(data) > 15000:
                     ziel.write_bytes(data); break
+                print(f"  Bild {i+1}: Antwort zu klein ({len(data)} B): {data[:120]!r}")
             except Exception as e:
                 print(f"  Bild {i+1} Versuch {v+1}: {e}")
             finally:

@@ -82,7 +82,7 @@ def gemini_zeile(text, stimme, ziel, stil=""):
             if v == 3:
                 raise
             print(f"    Gemini-TTS Versuch {v+1}: {e}")
-            time.sleep(8 * (v + 1))
+            time.sleep(25 * (v + 1))   # Gratis-Kontingent: lieber laenger warten
 
 
 # ------------------------------------------------------------------ Edge (Fallback)
@@ -95,7 +95,43 @@ def edge_zeile(text, stimme, ziel):
 
 
 # ------------------------------------------------------------------ Zusammensetzen
+def gemini_ganz(zeilen, stimme, ordner, stil=""):
+    """Ein Aufruf, dann Zeilengrenzen ueber die laengsten Sprechpausen (silencedetect)."""
+    wav = ordner / "stimme_gemini_roh.wav"
+    gemini_zeile("\n".join(zeilen), stimme, wav, stil)
+    d = _dauer(wav)
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(wav), "-af", "silencedetect=n=-38dB:d=0.18", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    stille = [(float(a), float(b)) for a, b in zip(re.findall(r"silence_start: ([\d.]+)", r.stderr),
+                                                    re.findall(r"silence_end: ([\d.]+)", r.stderr))]
+    stille = [s for s in stille if 0.3 < s[0] < d - 0.3]
+    beste = sorted(sorted(stille, key=lambda s: s[1] - s[0], reverse=True)[:len(zeilen) - 1])
+    if len(beste) == len(zeilen) - 1:
+        grenzen = [0.0] + [(a + b) / 2 for a, b in beste] + [d]
+    else:   # Notfall: nach Zeichen verteilen
+        gesamt = sum(len(z) for z in zeilen)
+        grenzen, t = [0.0], 0.0
+        for z in zeilen:
+            t += len(z) / gesamt * d
+            grenzen.append(t)
+    woerter = []
+    for z, s, e in zip(zeilen, grenzen, grenzen[1:]):
+        ws = z.split()
+        gesamt = sum(len(w) + 1 for w in ws)
+        pos, spanne = s + 0.08, max(e - s - 0.2, 0.3)
+        for w in ws:
+            anteil = (len(w) + 1) / gesamt * spanne
+            woerter.append((pos, pos + anteil * 0.95, w))
+            pos += anteil
+    ziel = ordner / "stimme_gemini.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-ar", "44100", "-ac", "1", str(ziel)], check=True)
+    wav.unlink(missing_ok=True)
+    return ziel, woerter
+
+
 def sprechfassung(zeilen, motor, stimme, ordner, stil=""):
+    if motor == "gemini":
+        return gemini_ganz(zeilen, stimme, ordner, stil)
     """Spricht jede Zeile einzeln, setzt mit kurzen Pausen zusammen. Liefert (wav, woerter)."""
     teile, woerter, t = [], [], 0.0
     for i, z in enumerate(zeilen):
