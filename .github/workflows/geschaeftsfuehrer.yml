@@ -37,7 +37,7 @@ jobs:
       ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
       POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      GF_POSTEN: ${{ github.event.inputs.posten || '1' }}
+      GF_POSTEN: ${{ github.event.inputs.posten || vars.GF_POSTEN || '0' }}
       PYTHONUNBUFFERED: "1"
       HAS_VAULT: ${{ secrets.VAULT_TOKEN != '' }}
     steps:
