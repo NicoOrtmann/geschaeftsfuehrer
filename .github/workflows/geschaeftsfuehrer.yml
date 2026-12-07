@@ -1,0 +1,131 @@
+name: Geschaeftsfuehrer (FreeLLM)
+
+on:
+  schedule:
+    - cron: "17 5 * * *"     # 06:17 Berlin: Tagesplan + erste Produktion
+    - cron: "37 13 * * *"    # 14:37 Berlin: zweite Produktion
+    - cron: "47 19 * * *"    # 20:47 Berlin: Tagesbericht in den Vault
+    - cron: "7 18 * * 0"     # Sonntag 19:07: Lernen (Views -> Regeln)
+  workflow_dispatch:
+    inputs:
+      aufgabe:
+        description: "plan | produziere | bericht | lernen (mit + kombinierbar)"
+        default: plan+produziere
+      nischen:
+        description: "Abteilungen (Leerzeichen getrennt)"
+        default: "geschichte ai-tricks"
+      posten:
+        description: "1 = posten, 0 = nur bauen"
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geschaeftsfuehrer
+  cancel-in-progress: false
+
+jobs:
+  arbeit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SKILLS_DIR: ${{ github.workspace }}/skills
+      FONTS_DIR: ${{ github.workspace }}/fonts
+      SUB_FONT: Anton
+      VAULT_DIR: ${{ github.workspace }}/vault
+      ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+      POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GF_POSTEN: ${{ github.event.inputs.posten || '1' }}
+      PYTHONUNBUFFERED: "1"
+      HAS_VAULT: ${{ secrets.VAULT_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vault holen
+        if: env.HAS_VAULT == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: NicoOrtmann/vault
+          token: ${{ secrets.VAULT_TOKEN }}
+          path: vault
+
+      - name: Aufgabe bestimmen
+        id: auf
+        run: |
+          S="${{ github.event.schedule }}"
+          A="${{ github.event.inputs.aufgabe }}"
+          N="${{ github.event.inputs.nischen }}"
+          if [ -z "$A" ]; then
+            case "$S" in
+              "17 5 * * *") A="plan+produziere";;
+              "37 13 * * *") A="produziere";;
+              "47 19 * * *") A="bericht";;
+              "7 18 * * 0") A="lernen";;
+            esac
+          fi
+          echo "aufgabe=$A" >> $GITHUB_OUTPUT
+          echo "nischen=${N:-geschichte ai-tricks}" >> $GITHUB_OUTPUT
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Werkzeuge
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q -r requirements.txt
+          mkdir -p fonts && curl -fsSL -o fonts/Anton-Regular.ttf https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf
+
+      - uses: actions/cache@v4
+        with:
+          path: .modelle
+          key: kokoro-v1.0
+
+      - name: FreeLLMAPI starten
+        env:
+          FREEAPI_CONFIG_JSON: ${{ secrets.FREEAPI_CONFIG_JSON }}
+          FREELLMAPI_ENCRYPTION_KEY: ${{ secrets.FREELLMAPI_ENCRYPTION_KEY }}
+        run: python scripts/freellm_start.py
+
+      - name: Arbeiten
+        run: |
+          A="${{ steps.auf.outputs.aufgabe }}"
+          case "$A" in *plan*) python gf/gf.py plan || echo "::warning::Plan fehlgeschlagen, arbeite mit altem Plan";; esac
+          case "$A" in *produziere*)
+            for n in ${{ steps.auf.outputs.nischen }}; do python gf/gf.py produziere "$n" || echo "::warning::$n fehlgeschlagen"; done;;
+          esac
+          case "$A" in *bericht*) python gf/gf.py bericht;; esac
+          case "$A" in *lernen*) python gf/gf.py lernen;; esac
+
+      - name: Videos sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-${{ github.run_id }}
+          path: |
+            gf/out/**/video.mp4
+            gf/out/**/REVIEW.md
+            gf/out/**/script.json
+            gf/out/**/video_kritik.json
+            gf/out/**/team.json
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Zustand zurueckschreiben
+        if: always()
+        run: |
+          git config user.name "geschaeftsfuehrer-bot"
+          git config user.email "bot@users.noreply.github.com"
+          for p in gf/*.json gf/log gf/regeln; do [ -e "$p" ] && git add "$p"; done
+          git diff --cached --quiet || git commit -qm "GF: Zustand ${{ steps.auf.outputs.aufgabe }} $(date +%F_%H%M)"
+          git pull -q --rebase && git push -q || echo "::warning::Zustand nicht gepusht"
+          if [ -d vault/.git ]; then
+            cd vault
+            git config user.name "geschaeftsfuehrer-bot"; git config user.email "bot@users.noreply.github.com"
+            [ -d "02 Projekte/00 Aktiv/Geschaeftsfuehrer" ] && git add "02 Projekte/00 Aktiv/Geschaeftsfuehrer"
+            git diff --cached --quiet || git commit -qm "GF: Bericht $(date +%F)"
+            git pull -q --rebase && git push -q || echo "::warning::Vault nicht gepusht"
+          fi

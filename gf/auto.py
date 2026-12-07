@@ -1,0 +1,294 @@
+"""Auto-Shorts: freies LLM -> Skript -> Edge-TTS (Wortzeiten) -> ASS-Untertitel -> ffmpeg -> QC.
+Posten passiert NIE hier. Ausgabe: out/<nische>/<datum>_<slug>/ mit video.mp4, caption.txt, script.json, qc.json, REVIEW.md
+Aufruf: py -3.12 auto.py run [--je 3] [--nische ai-tricks]   |   py -3.12 auto.py qc <ordner>
+"""
+import asyncio, json, re, subprocess, sys, datetime, pathlib, urllib.request, time
+import edge_tts
+import gehirn
+import bilder
+import team
+
+sys.stdout.reconfigure(encoding="utf-8")
+ROOT = pathlib.Path(__file__).parent
+SUB_FONT = __import__('os').environ.get('SUB_FONT', 'Arial Black')
+OUT = ROOT / "out"
+STATE = ROOT / "state.json"
+NICHEN = json.loads((ROOT / "nischen.json").read_text(encoding="utf-8"))
+LLM_URL = "https://text.pollinations.ai/openai"   # frei, ohne Key (Stand 07.12.2026 getestet)
+
+
+import os
+FREELLM_URL = os.environ.get("FREELLM_URL", "http://127.0.0.1:31415/v1/chat/completions")   # FreeLLMAPI Desktop-App (lokal)
+
+
+def env_key(name):
+    import os
+    k = os.environ.get(name)
+    if not k and os.name == "nt":
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, "Environment") as h:
+                k = winreg.QueryValueEx(h, name)[0]
+        except OSError:
+            k = None
+    return k
+
+
+def _chat(url, prompt, headers, model, system=None):
+    msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
+    body = json.dumps({"model": model, "temperature": 0.9, "messages": msgs}).encode()
+    req = urllib.request.Request(url, body, {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0", **headers})
+    with urllib.request.urlopen(req, timeout=75) as r:
+        return json.load(r)["choices"][0]["message"]["content"]
+
+
+def llm(prompt, versuche=7, system=None, model="auto"):
+    """1. FreeLLMAPI (lokal, model=auto, Key FREELLMAPI_KEY)  2. Fallback Pollinations ohne Key."""
+    k = env_key("FREELLMAPI_KEY")
+    if k:
+        kette = list(dict.fromkeys([model, "auto:smart", "auto"]))
+        for m in kette:
+            for i in range(2):
+                try:
+                    return _chat(FREELLM_URL, prompt, {"Authorization": "Bearer " + k}, m, system)
+                except Exception as e:
+                    print(f"  FreeLLMAPI {m} Fehler {i+1}/2: {e}")
+                    time.sleep(6 * (i + 1))
+    else:
+        print("  FREELLMAPI_KEY fehlt -> Fallback Pollinations")
+    for i in range(versuche):
+        try:
+            return _chat(LLM_URL, prompt, {}, "openai", system)
+        except Exception as e:
+            print(f"  Pollinations-Fehler {i+1}/{versuche}: {e}")
+            time.sleep(20 * (i + 1))
+    raise RuntimeError("LLM nicht erreichbar")
+
+
+GEWINNER = ROOT / "gewinner.json"
+
+
+def gewinner_text(nische):
+    """Top-Videos nach echten Views (lernen.py) als Vorbild, schwache als Warnung."""
+    if not GEWINNER.exists():
+        return ""
+    g = json.loads(GEWINNER.read_text(encoding="utf-8")).get(nische, {})
+    teile = []
+    if g.get("top"):
+        teile.append("These hooks/titles performed BEST with real viewers, learn from their style: " + "; ".join(g["top"][:5]))
+    if g.get("flop"):
+        teile.append("These performed WORST, avoid their style: " + "; ".join(g["flop"][:5]))
+    return ("\n".join(teile) + "\n\n") if teile else ""
+
+
+def verbessern(d, cfg):
+    """Zweiter Durchgang: kritisch bewerten und verbessern. Faellt bei Fehlern auf den Entwurf zurueck."""
+    prompt = ("You are a strict TikTok editor. Rate this script 1-10 for: hook strength in line 1, clarity, "
+              "factual correctness, and whether viewers will watch to the end. Then rewrite it to score 10: "
+              "stronger first line (max 10 words, creates curiosity), no filler, same facts, 5-8 lines, 60-85 words, "
+              "last line invites comments. If anything is factually doubtful, remove it.\n"
+              f"Channel brief: {cfg['auftrag']}\n\nScript JSON:\n{json.dumps(d, ensure_ascii=False)}\n\n"
+              'Return ONLY valid JSON: {"score_vorher": n, "titel": "...", "zeilen": ["..."], "caption": "..."}')
+    try:
+        txt = llm(prompt, system=gehirn.system_prompt(cfg["_nische"], cfg))
+        n = json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
+        z = [str(x).strip() for x in n["zeilen"] if str(x).strip()]
+        wc = sum(len(x.split()) for x in z)
+        if 4 <= len(z) <= 9 and 45 <= wc <= 110 and n.get("titel"):
+            n["zeilen"] = z
+            n["entwurf"] = d["zeilen"]
+            n["titel"] = d["titel"]  # Titel bleibt der gepruefte (keine Doppelungen/Ueberschreiben)
+            print(f"  verbessert (Entwurf-Score {n.get('score_vorher')})")
+            return n
+    except Exception as e:
+        print(f"  Verbessern uebersprungen: {e}")
+    return d
+
+
+def skript(nische, bisher):
+    cfg = dict(NICHEN[nische], _nische=nische)
+    thema = gehirn.naechstes_thema(nische, cfg, llm)
+    print(f"  Thema: {thema}")
+    prompt = (cfg["auftrag"] + (f"\n\nTOPIC FOR THIS VIDEO: {thema}" if thema else "") + "\n\nRules: English. 5 to 8 spoken lines, 60 to 85 words in total (about 30 seconds). "
+              "Line 1 is a hook that makes people stay (max 10 words). Short, plain sentences. No emojis, no hashtags in the lines. "
+              "Last line is a question or call to comment. "
+              f"Already used titles, do NOT repeat or paraphrase: {bisher[-30:]}\n\n"
+              + gewinner_text(nische) +
+              'Return ONLY valid JSON: {"titel": "...", "zeilen": ["...", "..."], "caption": "max 120 chars, no hashtags"}')
+    for _ in range(3):
+        txt = llm(prompt, system=gehirn.system_prompt(nische, cfg))
+        m = re.search(r"\{.*\}", txt, re.S)
+        try:
+            d = json.loads(m.group(0))
+            z = [str(x).strip() for x in d["zeilen"] if str(x).strip()]
+            wc = sum(len(x.split()) for x in z)
+            if 4 <= len(z) <= 9 and 45 <= wc <= 110 and d.get("titel") and d["titel"] not in bisher:
+                d["zeilen"] = z
+                d = verbessern(d, cfg)
+                ok, probleme = gehirn.faktencheck(d, cfg, llm)
+                if ok:
+                    d["thema"] = thema
+                    return d
+                print(f"  Faktencheck NICHT bestanden: {probleme}")
+                continue
+            print(f"  Skript verworfen (Zeilen {len(z)}, Woerter {wc})")
+        except Exception as e:
+            print(f"  JSON nicht lesbar: {e}")
+    raise RuntimeError("kein brauchbares Skript")
+
+
+async def sprechen(text, voice, mp3):
+    com = edge_tts.Communicate(text, voice, rate="+4%", boundary="WordBoundary")
+    woerter = []
+    with open(mp3, "wb") as f:
+        async for ch in com.stream():
+            if ch["type"] == "audio":
+                f.write(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                woerter.append((ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7, ch["text"]))
+    return woerter
+
+
+def ts(t):
+    h, rest = divmod(max(t, 0), 3600)
+    m, s = divmod(rest, 60)
+    return f"{int(h)}:{int(m):02d}:{s:05.2f}"
+
+
+def ass(woerter, dauer, kanal, akzent, pfad):
+    kopf = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n"
+            "[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
+            "Style: Cap," + SUB_FONT + ",92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,8,2,5,70,70,0,1\n"
+            "Style: Tag," + SUB_FONT + ",50,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,6,0,1,4,0,8,60,60,170,1\n\n"
+            "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
+    ev = [f"Dialogue: 0,{ts(0)},{ts(dauer)},Tag,,0,0,0,,{kanal}"]
+    chunks, cur = [], []
+    for w in woerter:
+        cur.append(w)
+        if len(cur) >= 3 or sum(len(x[2]) for x in cur) >= 14 or re.search(r"[.?!,]$", w[2]):
+            chunks.append(cur); cur = []
+    if cur:
+        chunks.append(cur)
+    for ci, ch in enumerate(chunks):
+        ende_chunk = chunks[ci + 1][0][0] if ci + 1 < len(chunks) else dauer - 0.4
+        for i, w in enumerate(ch):
+            start = w[0]
+            ende = ch[i + 1][0] if i + 1 < len(ch) else ende_chunk
+            teile = [(f"{{\\c{akzent}}}{x[2].upper()}{{\\c&H00FFFFFF&}}" if j == i else x[2].upper()) for j, x in enumerate(ch)]
+            pop = "{\\fscx88\\fscy88\\t(0,110,\\fscx100\\fscy100)}" if i == 0 else ""
+            ev.append(f"Dialogue: 1,{ts(start)},{ts(ende)},Cap,,0,0,0,,{pop}{' '.join(teile)}")
+    pathlib.Path(pfad).write_text(kopf + "\n".join(ev) + "\n", encoding="utf-8")
+    return len(chunks)
+
+
+def ffjson(args):
+    r = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return r.stdout + r.stderr
+
+
+def qc(ordner):
+    ordner = pathlib.Path(ordner)
+    v = ordner / "video.mp4"
+    res = {"ordner": str(ordner), "ok": True, "fehler": []}
+    if not v.exists() or v.stat().st_size < 200_000:
+        res["ok"] = False; res["fehler"].append("video fehlt/zu klein"); return res
+    pj = json.loads(ffjson(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(v)]) or "{}")
+    streams = {s["codec_type"]: s for s in pj.get("streams", [])}
+    dauer = float(pj["format"]["duration"])
+    res["dauer_s"] = round(dauer, 1)
+    if "video" not in streams or "audio" not in streams:
+        res["fehler"].append("Video- oder Audiospur fehlt")
+    else:
+        if (streams["video"]["width"], streams["video"]["height"]) != (1080, 1920):
+            res["fehler"].append("Format nicht 1080x1920")
+    if not 18 <= dauer <= 50:
+        res["fehler"].append(f"Dauer {dauer:.0f}s ausserhalb 18-50s")
+    vd = ffjson(["ffmpeg", "-hide_banner", "-i", str(v), "-af", "volumedetect", "-vn", "-f", "null", os.devnull])
+    m = re.search(r"mean_volume: (-?[\d.]+) dB", vd)
+    res["mean_volume_db"] = float(m.group(1)) if m else None
+    if not m or float(m.group(1)) < -35:
+        res["fehler"].append("Ton zu leise/fehlt")
+    if (ordner / "sub.ass").read_text(encoding="utf-8").count("Dialogue") < 8:
+        res["fehler"].append("zu wenige Untertitel")
+    res["ok"] = not res["fehler"]
+    (ordner / "qc.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    return res
+
+
+def slug(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")[:40]
+
+
+def bauen(nische, bisher):
+    cfg = NICHEN[nische]
+    d = skript(nische, bisher)
+    ordner = OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{slug(d['titel'])}"
+    ordner.mkdir(parents=True, exist_ok=True)
+    text = " ".join(d["zeilen"])
+    woerter, stimme_art = bilder.stimme(text, cfg, ordner / "voice.mp3",
+                                       lambda: asyncio.run(sprechen(text, cfg["voice"], str(ordner / "voice.mp3"))))
+    if len(woerter) < 30:
+        raise RuntimeError(f"zu wenige Wortzeiten ({len(woerter)})")
+    dauer = woerter[-1][1] + 1.2
+    ass(woerter, dauer, cfg["kanal"], cfg["akzent"], ordner / "sub.ass")
+    system = gehirn.system_prompt(nische, dict(cfg, _nische=nische))
+    prompts = bilder.bildprompts(d, cfg, llm, system)
+    bilder_liste = bilder.bilder_laden(prompts, ordner, seed0=abs(hash(d["titel"])) % 100000)
+    bilder.rendern(ordner, bilder_liste, d["zeilen"], woerter, dauer)
+    d["bildprompts"], d["stimme"] = prompts, stimme_art
+    (ordner / "script.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
+    (ordner / "caption.txt").write_text(d["caption"] + "\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")
+    ergebnis = qc(ordner)
+    (ordner / "REVIEW.md").write_text(
+        f"# {d['titel']} ({nische})\n\nQC: {'OK' if ergebnis['ok'] else 'FEHLER ' + str(ergebnis['fehler'])} | {ergebnis.get('dauer_s')} s\n\n"
+        "**Vor dem Posten:** Text lesen, Fakten pruefen (freies LLM kann Fehler machen), KI-Kennzeichnung in TikTok setzen.\n\n"
+        + "\n".join(f"- {z}" for z in d["zeilen"]) + "\n\nFeedback hier eintragen -> LESSONS.md:\n", encoding="utf-8")
+    return d["titel"], ergebnis
+
+
+def run(je, nur):
+    state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    bericht = []
+    for n in ([nur] if nur else list(NICHEN)):
+        bisher = state.setdefault(n, [])
+        for i in range(je):
+            if i: time.sleep(25)
+            print(f"[{n}] Video {i+1}/{je} ...", flush=True)
+            try:
+                titel, q = (team.bauen if NICHEN[n].get('team') else bauen)(n, bisher)
+                bisher.append(titel)
+                STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
+                bericht.append((n, titel, q["ok"], q.get("dauer_s"), q["fehler"]))
+                print(f"   -> {titel} | QC {'OK' if q['ok'] else q['fehler']} | {q.get('dauer_s')} s", flush=True)
+            except Exception as e:
+                bericht.append((n, "-", False, None, [str(e)]))
+                print(f"   FEHLER: {e}", flush=True)
+    print("\nFERTIG:", sum(1 for b in bericht if b[2]), "von", len(bericht), "ok")
+
+
+def fill(ziel, max_neu=4):
+    konten = json.loads((ROOT / "konten.json").read_text(encoding="utf-8"))
+    posted = json.loads((ROOT / "posted.json").read_text(encoding="utf-8")) if (ROOT / "posted.json").exists() else {}
+    for name, k in konten.items():
+        if not k.get("aktiv"):
+            continue
+        for n in k["nischen"]:
+            offen = sum(1 for q in (OUT / n).glob("*/qc.json")
+                        if str(q.parent) not in posted and json.loads(q.read_text(encoding="utf-8")).get("ok"))
+            fehlt = min(max(ziel - offen, 0), max_neu)
+            print(f"[{name}/{n}] Queue {offen}, baue {fehlt}", flush=True)
+            if fehlt:
+                run(fehlt, n)
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a and a[0] == "fill":
+        fill(int(a[a.index("--ziel") + 1]) if "--ziel" in a else 6)
+        sys.exit()
+    if a and a[0] == "qc":
+        print(json.dumps(qc(a[1]), indent=1, ensure_ascii=False))
+    else:
+        je = int(a[a.index("--je") + 1]) if "--je" in a else 3
+        nur = a[a.index("--nische") + 1] if "--nische" in a else None
+        run(je, nur)

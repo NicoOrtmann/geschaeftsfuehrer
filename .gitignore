@@ -1,0 +1,11 @@
+gf/out/
+gf/musik/
+gf/__pycache__/
+gf/_*.py
+gf/*.log
+gf/*.err
+gf/work/
+.modelle/
+fonts/
+vault/
+*.bak*

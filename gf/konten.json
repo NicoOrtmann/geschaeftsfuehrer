@@ -1,0 +1,22 @@
+{
+ "tryai": {
+  "aktiv": true,
+  "accountId": "6b16db07cb99cc7cd3cf7e5b",
+  "nischen": [
+   "ai-tricks"
+  ],
+  "max_pro_tag": 3,
+  "privacy": "PUBLIC_TO_EVERYONE",
+  "name": "@tryai.nico"
+ },
+ "neu": {
+  "aktiv": true,
+  "accountId": "6b16dae57554bf5c8de12d87",
+  "nischen": [
+   "geschichte"
+  ],
+  "max_pro_tag": 3,
+  "privacy": "PUBLIC_TO_EVERYONE",
+  "name": "@EchoesOfThePast.AI"
+ }
+}

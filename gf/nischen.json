@@ -1,0 +1,89 @@
+{
+ "ai-tricks": {
+  "kanal": "AI TRICKS",
+  "voice": "en-US-AndrewNeural",
+  "farben": [
+   "0x0b1020",
+   "0x3a1c71"
+  ],
+  "akzent": "&H0000D7FF&",
+  "hashtags": [
+   "#ai",
+   "#chatgpt",
+   "#claude",
+   "#aitips",
+   "#productivity"
+  ],
+  "auftrag": "Write a TikTok script for an 'AI Tricks' channel: ONE practical, specific trick for using AI chatbots that a beginner can try in 60 seconds (a prompt pattern, a workflow, a way to check answers). No claims about specific model versions, prices or features that could be outdated. Include one short example prompt spoken naturally.",
+  "bildstil": "sleek modern tech illustration, dark background, neon purple and cyan glow, clean 3D render",
+  "team": true,
+  "bildquelle": "ai",
+  "musik": "tech",
+  "fakten_pflicht": false,
+  "mindestnote": 6,
+  "kokoro_stimme": "am_michael",
+  "gemini_stimme": "Puck",
+  "sprechstil": "Say this like an upbeat, friendly tech creator talking to a friend"
+ },
+ "raetsel": {
+  "kanal": "BRAIN TEASER",
+  "voice": "en-US-AriaNeural",
+  "farben": [
+   "0x1b0a2a",
+   "0xc2185b"
+  ],
+  "akzent": "&H0000D7FF&",
+  "hashtags": [
+   "#riddle",
+   "#braintease",
+   "#quiz",
+   "#thinkfast",
+   "#puzzle"
+  ],
+  "auftrag": "Write a TikTok script for a 'Brain Teaser' channel: ONE short riddle or logic puzzle with a clear, verifiable answer (no trick questions that depend on wording ambiguity). Read the riddle, then a countdown line like 'Three. Two. One.', then the answer with a one-sentence explanation. The final line asks viewers to comment their guess count or a similar riddle."
+ },
+ "mindset": {
+  "kanal": "ONE MINUTE MINDSET",
+  "voice": "en-GB-RyanNeural",
+  "farben": [
+   "0x07201a",
+   "0x0f766e"
+  ],
+  "akzent": "&H0000D7FF&",
+  "hashtags": [
+   "#mindset",
+   "#discipline",
+   "#selfimprovement",
+   "#motivation",
+   "#habits"
+  ],
+  "auftrag": "Write a TikTok script for a 'One Minute Mindset' channel: ONE original, concrete idea about discipline, focus or habits, ending with one tiny action the viewer can do today. Do NOT quote or name real people, do NOT cite statistics, studies or facts that could be wrong, no medical or financial advice."
+ },
+ "geschichte": {
+  "kanal": "ECHOES OF THE PAST",
+  "voice": "en-GB-RyanNeural",
+  "farben": [
+   "0x120c06",
+   "0x6b4a1e"
+  ],
+  "akzent": "&H0041B4E6&",
+  "hashtags": [
+   "#history",
+   "#historyfacts",
+   "#mystery",
+   "#unsolved",
+   "#didyouknow"
+  ],
+  "auftrag": "Write a TikTok script for 'Echoes of the Past', a history and unsolved-mysteries channel: ONE real, well-documented historical event, mystery or surprising fact. Use ONLY facts that are widely documented (names, places, years). If something is a legend or theory, say clearly that it is a legend or theory. Never invent quotes, numbers or sources. Tell it like a short story with tension, end with the open question or the twist, then ask viewers what they think happened.",
+  "bildstil": "cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere",
+  "team": true,
+  "quelle": "wikipedia",
+  "bildquelle": "commons",
+  "musik": "geschichte",
+  "fakten_pflicht": true,
+  "mindestnote": 6,
+  "kokoro_stimme": "bm_george",
+  "gemini_stimme": "Charon",
+  "sprechstil": "Narrate like a gripping documentary storyteller: calm, low, with tension and short pauses"
+ }
+}

@@ -1,0 +1,172 @@
+"""Stimmen-Abteilung: Kokoro (Open Source, lokal/Cloud) und Gemini TTS (Google-Key) erzeugen dieselbe Sprechfassung,
+ein Gemini-Hoer-Kritiker waehlt die natuerlichere. Fallback: Edge-TTS.
+Liefert Wortzeiten [(start, ende, wort)] fuer die Untertitel: jede Zeile wird einzeln gesprochen (exakte Zeilenzeiten),
+die Woerter innerhalb einer Zeile werden nach Zeichenlaenge verteilt."""
+import base64, io, json, os, pathlib, re, subprocess, time, urllib.request, wave
+
+ROOT = pathlib.Path(__file__).parent
+MODELLE = ROOT.parent / ".modelle"
+PAUSE = 0.22
+GOOGLE = "https://generativelanguage.googleapis.com/v1beta"
+
+
+def _env(n):
+    try:
+        from auto import env_key
+        return env_key(n)
+    except Exception:
+        return os.environ.get(n)
+
+
+def _wav_schreiben(pfad, samples_int16, sr):
+    with wave.open(str(pfad), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+        w.writeframes(samples_int16)
+
+
+def _dauer(pfad):
+    with wave.open(str(pfad)) as w:
+        return w.getnframes() / w.getframerate()
+
+
+# ------------------------------------------------------------------ Kokoro
+def _kokoro():
+    from kokoro_onnx import Kokoro
+    MODELLE.mkdir(exist_ok=True)
+    basis = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+    for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
+        if not (MODELLE / f).exists():
+            urllib.request.urlretrieve(basis + f, MODELLE / f)
+    return Kokoro(str(MODELLE / "kokoro-v1.0.onnx"), str(MODELLE / "voices-v1.0.bin"))
+
+
+def kokoro_zeile(text, stimme, ziel, _cache={}):
+    import numpy as np
+    if "k" not in _cache:
+        _cache["k"] = _kokoro()
+    samples, sr = _cache["k"].create(text, voice=stimme, speed=1.0, lang="en-us")
+    _wav_schreiben(ziel, (np.clip(samples, -1, 1) * 32767).astype("int16").tobytes(), sr)
+
+
+# ------------------------------------------------------------------ Gemini TTS
+def _google_modelle(_cache={}):
+    if "m" not in _cache:
+        key = _env("GEMINI_API_KEY")
+        d = json.load(urllib.request.urlopen(f"{GOOGLE}/models?key={key}&pageSize=200", timeout=30))
+        _cache["m"] = [m["name"].split("/")[-1] for m in d.get("models", [])]
+    return _cache["m"]
+
+
+def gemini_tts_modell():
+    tts = [m for m in _google_modelle() if "tts" in m]
+    return sorted(tts, key=lambda m: ("pro" in m, m), reverse=True)[0] if tts else None
+
+
+def gemini_zeile(text, stimme, ziel, stil=""):
+    key, modell = _env("GEMINI_API_KEY"), gemini_tts_modell()
+    if not key or not modell:
+        raise RuntimeError("kein Gemini-Key oder TTS-Modell")
+    body = {"contents": [{"parts": [{"text": (stil + ": " if stil else "") + text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": stimme}}}}}
+    for v in range(4):
+        try:
+            r = urllib.request.Request(f"{GOOGLE}/models/{modell}:generateContent?key={key}", json.dumps(body).encode(),
+                                       {"Content-Type": "application/json"})
+            j = json.load(urllib.request.urlopen(r, timeout=120))
+            teil = j["candidates"][0]["content"]["parts"][0]["inlineData"]
+            sr = int(re.search(r"rate=(\d+)", teil.get("mimeType", "rate=24000")).group(1))
+            _wav_schreiben(ziel, base64.b64decode(teil["data"]), sr)
+            return
+        except Exception as e:
+            if v == 3:
+                raise
+            print(f"    Gemini-TTS Versuch {v+1}: {e}")
+            time.sleep(8 * (v + 1))
+
+
+# ------------------------------------------------------------------ Edge (Fallback)
+def edge_zeile(text, stimme, ziel):
+    import asyncio, edge_tts
+    mp3 = pathlib.Path(str(ziel) + ".mp3")
+    asyncio.run(edge_tts.Communicate(text, stimme).save(str(mp3)))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-ac", "1", "-ar", "24000", str(ziel)], check=True)
+    mp3.unlink()
+
+
+# ------------------------------------------------------------------ Zusammensetzen
+def sprechfassung(zeilen, motor, stimme, ordner, stil=""):
+    """Spricht jede Zeile einzeln, setzt mit kurzen Pausen zusammen. Liefert (wav, woerter)."""
+    teile, woerter, t = [], [], 0.0
+    for i, z in enumerate(zeilen):
+        p = ordner / f"_{motor}_{i:02d}.wav"
+        {"kokoro": kokoro_zeile, "gemini": lambda a, b, c: gemini_zeile(a, b, c, stil), "edge": edge_zeile}[motor](z, stimme, p)
+        d = _dauer(p)
+        ws = z.split()
+        gesamt = sum(len(w) + 1 for w in ws)
+        pos = t + 0.05
+        for w in ws:
+            anteil = (len(w) + 1) / gesamt * (d - 0.1)
+            woerter.append((pos, pos + anteil * 0.95, w))
+            pos += anteil
+        teile.append(p)
+        t += d + PAUSE
+    liste = ordner / f"_{motor}_liste.txt"
+    stille = ordner / "_stille.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", str(PAUSE),
+                    str(stille)], check=True)
+    liste.write_text("".join(f"file '{p.name}'\nfile '{stille.name}'\n" for p in teile), encoding="utf-8")
+    ziel = ordner / f"stimme_{motor}.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", liste.name,
+                    "-ar", "44100", "-ac", "1", ziel.name], cwd=ordner, check=True)
+    for p in teile + [liste]:
+        p.unlink(missing_ok=True)
+    return ziel, woerter
+
+
+def hoer_kritiker(kandidaten, thema):
+    """Gemini hoert beide Fassungen und waehlt. kandidaten = {name: wav}. Liefert (name, begruendung)."""
+    key = _env("GEMINI_API_KEY")
+    modelle = [m for m in _google_modelle() if "flash" in m and not any(x in m for x in ("tts", "image", "live", "embedding"))]
+    if not key or not modelle or len(kandidaten) < 2:
+        return next(iter(kandidaten)), "kein Kritiker verfuegbar"
+    teile = [{"text": f"You are a voice director for a TikTok channel about: {thema}. Listen to each narration and pick the one "
+                      "that sounds most like a real, gripping human storyteller (natural rhythm, emotion, clear pronunciation, "
+                      'no robotic artifacts). Return ONLY JSON: {"wahl": "<name>", "noten": {"<name>": 1-10}, "grund": "..."}'}]
+    for name, wav in kandidaten.items():
+        mp3 = wav.with_suffix(".probe.mp3")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-t", "25", "-b:a", "64k", str(mp3)], check=True)
+        teile += [{"text": f"Narration '{name}':"}, {"inlineData": {"mimeType": "audio/mp3",
+                                                                    "data": base64.b64encode(mp3.read_bytes()).decode()}}]
+        mp3.unlink()
+    for m in sorted(modelle, reverse=True)[:4]:
+        try:
+            r = urllib.request.Request(f"{GOOGLE}/models/{m}:generateContent?key={key}",
+                                       json.dumps({"contents": [{"parts": teile}]}).encode(), {"Content-Type": "application/json"})
+            txt = json.load(urllib.request.urlopen(r, timeout=120))["candidates"][0]["content"]["parts"][0]["text"]
+            d = json.loads(re.search(r"\{.*\}", txt, re.S).group(0))
+            if d.get("wahl") in kandidaten:
+                return d["wahl"], f"{m}: {d.get('noten')} {d.get('grund', '')[:200]}"
+        except Exception as e:
+            print(f"    Hoer-Kritiker {m}: {e}")
+    return next(iter(kandidaten)), "Kritiker ausgefallen"
+
+
+def stimme(zeilen, cfg, ordner, thema):
+    """Erzeugt alle verfuegbaren Fassungen, Kritiker waehlt, schreibt voice.mp3. Liefert (woerter, art, kritik)."""
+    kandidaten, zeiten = {}, {}
+    for motor, sname in (("kokoro", cfg.get("kokoro_stimme", "bm_george")), ("gemini", cfg.get("gemini_stimme", "Charon"))):
+        try:
+            wav, w = sprechfassung(zeilen, motor, sname, ordner, cfg.get("sprechstil", ""))
+            kandidaten[motor], zeiten[motor] = wav, w
+            print(f"  Stimme {motor} ({sname}): ok")
+        except Exception as e:
+            print(f"  Stimme {motor} ausgefallen: {str(e)[:120]}")
+    if not kandidaten:
+        wav, w = sprechfassung(zeilen, "edge", cfg.get("voice", "en-GB-RyanNeural"), ordner)
+        kandidaten["edge"], zeiten["edge"] = wav, w
+    wahl, grund = hoer_kritiker(kandidaten, thema) if len(kandidaten) > 1 else (next(iter(kandidaten)), "nur eine Fassung")
+    print(f"  Hoer-Kritiker waehlt: {wahl} ({grund[:120]})")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(kandidaten[wahl]), "-b:a", "192k", "voice.mp3"],
+                   cwd=ordner, check=True)
+    return zeiten[wahl], wahl, grund

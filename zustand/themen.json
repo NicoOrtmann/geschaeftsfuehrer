@@ -1,0 +1,44 @@
+{
+ "geschichte": {
+  "offen": [
+   "The Somerton Man: A corpse found in 1948 carrying 'Tamara' in a code, whose identity remains sealed by law.",
+   "The Face on Mars: A 1976 NASA photo of a rock that looked like a giant human face, later debunked by higher resolution.",
+   "The Rongorongo Script: The only undeciphered writing system from the pre-Columbian Americas, found on Easter Island.",
+   "The Ballina Sea Serpent: A 1870s sighting of a 50-foot aquatic dragon recorded by multiple witnesses, unexplained for decades.",
+   "The Green Children of Woolpit: A 12th-century legend of green-skinned siblings who appeared in an English village speaking an unknown language.",
+   "The Hessdalen Lights: Mystic orbs floating over a Norwegian valley for 150 years, captured on thousands of photos but never touched."
+  ],
+  "erledigt": [
+   "The 1908 Tunguska Event: A 10-mile blast flattened 80 million trees, yet no crater was found.",
+   "The Antikythera Mechanism: A 2,000-year-old Greek gear computer found in a shipwreck, 1,500 years before similar tech.",
+   "The Mary Celeste: A ship discovered in 1872 completely intact and stocked, but with its entire crew missing.",
+   "The D.B. Cooper Heist: A man hijacked a plane in 1971, dropped $200,000 into the sky, and vanished without a trace.",
+   "The Toynbee Tiles: Strange messages embedded in asphalt across the US claiming 'More human minds than one.'",
+   "The Dyatlov Pass Incident: Nine hikers died in the Urals with frozen injuries and a missing tent flap.",
+   "The Voynich Manuscript: A 15th-century book written in an undeciphered script with impossible botanical drawings.",
+   "The London Beer Flood: In 1814, a giant vat burst, releasing 325,000 gallons of beer that killed four people.",
+   "The Bloop: A 1997 underwater sound 1,000 times louder than a whale, recorded by NASA, origin still debated."
+  ]
+ },
+ "ai-tricks": {
+  "offen": [
+   "Teach the AI your personal style by giving it one custom example",
+   "Use the 'explain like I'm 5' trick to simplify complex code errors",
+   "Ask the AI to generate a table comparing three options before you decide",
+   "Force the AI to stop and ask clarifying questions before it starts working",
+   "Use the 'reverse prompt' to find out what query generated a specific output",
+   "Make the AI simulate a difficult conversation partner for practice",
+   "Use the 'step-by-step coding' trick to fix bugs one line at a time",
+   "Ask the AI to rate your resume from the perspective of a hiring manager",
+   "Use the 'roleplay' trick to interview you for your dream job",
+   "Make the AI summarize a long PDF into exactly three bullet points",
+   "Use the 'debate mode' to test your arguments against a devil's advocate",
+   "Use the 'if I'm wrong' prompt to force the AI to list potential errors",
+   "Save your best prompts as reusable variables for instant customization"
+  ],
+  "erledigt": [
+   "Ask the AI to argue against its own previous answer to find blind spots",
+   "Make the AI act as a hostile critic of your business idea in 10 seconds"
+  ]
+ }
+}
