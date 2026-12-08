@@ -7,6 +7,7 @@ import auto, gehirn, bilder, medien, kritiker_video, stimmen, remotion_echoes
 
 ROLLEN_LOG = []
 NACHWEISE = []   # Urheber von CC-BY/BY-SA-Fotos -> Caption
+THEMEN_POOL = []
 STARK = "gpt-oss-120b"      # bestes zuverlaessiges Modell in Nicos FreeLLMAPI (Test 07.12.)
 PRUEFER = "auto:smart"     # anderes Modell als der Autor -> andere blinde Flecken
 CLIPS = []
@@ -286,6 +287,7 @@ def bildregie(d, nische, cfg, ordner):
             if k["url"] not in gesehen:
                 gesehen.add(k["url"]); pool.append(k)
         print(f"  Themen-Pool: {len(pool)} freie Archivbilder zu '{QUELL_TITEL}'")
+        THEMEN_POOL[:] = pool
         for i, p in enumerate(regie):
             ks = []
             for s in p.get("suche", [])[:2]:
@@ -326,7 +328,7 @@ def bildregie(d, nische, cfg, ordner):
         regie[i]["ki"] = prompt_i
         # Kritiker fand nichts: bester Suchtreffer der Zeile, dann der Themen-Pool (echte Fotos vor KI)
         if not bilder_i and cfg.get("bildquelle") == "commons":
-            for k in kandidaten[i] if i < len(kandidaten) else []:
+            for k in THEMEN_POOL:             # nur Fotos aus dem Artikel zum Thema (keine zufaelligen Suchtreffer)
                 if k["url"] in benutzt:
                     continue
                 ziel = ordner / f"b{i:02d}_{len(bilder_i)}.jpg"
@@ -334,7 +336,7 @@ def bildregie(d, nische, cfg, ordner):
                     benutzt.add(k["url"]); bilder_i.append(ziel); echt += 1
                     if k.get("art") == "nennung":
                         NACHWEISE.append(f"{k.get('autor', 'unknown')} ({k.get('lizenz')})")
-                    print(f"  Zeile {i}: bester Suchtreffer statt KI ({k['titel'][:50]})")
+                    print(f"  Zeile {i}: Themenfoto statt KI ({k['titel'][:50]})")
                     break
         versuche = 0
         while len(bilder_i) < 2 and versuche < (3 if not bilder_i else 1):

@@ -32,8 +32,19 @@ def regie(d, quelle, cfg, nische):
         f"{quelle[:3500]}\n\nLINES:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"])) +
         '\n\nReturn ONLY JSON: {"hook": "", "jahr": 0, "ort": "", "fall": "", "cta": {"frage": "", "a": "", "b": ""}, '
         '"beats": [{"art": "foto", "titel": "", "unter": "", "stempel": "", "zahl": "", "zahlKlein": "", "zitat": "", "quelle": "", "worte": [], "hl": []}]}')
-    r = gehirn._json(auto.llm(prompt, system=gehirn.system_prompt(nische, cfg), model=STARK), key="beats")
-    beats = r.get("beats") or []
+    r = {}
+    for modell in (STARK, "auto:smart", "auto"):
+        try:
+            r = gehirn._json(auto.llm(prompt, system=gehirn.system_prompt(nische, cfg), model=modell), key="beats")
+        except ValueError:
+            r = {}
+        if isinstance(r, list):          # manche Modelle liefern nur die Beat-Liste
+            r = {"beats": r}
+        if isinstance(r, dict) and isinstance(r.get("beats"), list) and r["beats"]:
+            break
+        print(f"  Echoes-Regie: unbrauchbare Antwort von {modell} -> neuer Versuch")
+    r = r if isinstance(r, dict) else {}
+    beats = [b if isinstance(b, dict) else {"art": "foto"} for b in (r.get("beats") or [])]
     while len(beats) < len(d["zeilen"]):
         beats.append({"art": "foto"})
     return r, beats[:len(d["zeilen"])]
@@ -56,7 +67,9 @@ def pruefen(r, beats, d, quelle_text, koord):
         if art == "titel" and not b.get("titel"):
             art = "foto"
         if art == "wort":
-            ws = [str(w).strip() for w in (b.get("worte") or []) if str(w).strip()][:4]
+            roh_w = b.get("worte") or []
+            roh_w = roh_w.split() if isinstance(roh_w, str) else roh_w
+            ws = [str(w).strip() for w in roh_w if len(str(w).strip()) >= 2][:4]
             if not (2 <= len(ws) <= 4) or not all(_norm(w) and _norm(w) in _norm(z) for w in ws) or vorher.count("wort") >= 2:
                 art = "foto"
             else:
