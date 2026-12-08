@@ -1,4 +1,4 @@
-gf/out/
+﻿gf/out/
 gf/musik/
 gf/__pycache__/
 gf/_*.py
@@ -6,7 +6,7 @@ gf/*.log
 gf/*.err
 gf/work/
 .modelle/
-fonts/
+/fonts/
 vault/
 *.bak*
 lokal*.log
