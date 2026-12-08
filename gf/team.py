@@ -417,6 +417,7 @@ def _bauen(nische, bisher):
         ordner = ordner.with_name(ordner.name + datetime.datetime.now().strftime("-%H%M"))
     ordner.mkdir(parents=True)
     text = " ".join(d["zeilen"])
+    plan, echt, regie = bildregie(d, nische, cfg, ordner)
     woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema)
     dauer = woerter[-1][1] + 1.0
     auto.ass(woerter, dauer, cfg["kanal"], cfg["akzent"], ordner / "sub.ass")
@@ -425,7 +426,6 @@ def _bauen(nische, bisher):
         starts.append(woerter[min(idx, len(woerter) - 1)][0]); idx += len(z.split())
     starts[0] = 0.0
     grenzen = starts + [dauer]
-    plan, echt, regie = bildregie(d, nische, cfg, ordner)
     mus = medien.musik(cfg.get("musik", "geschichte"), auto.ROOT / "musik" / f"{nische}.wav", seed=len(nische))
     if cfg.get("render") == "remotion":
         meta = remotion_echoes.vorbereiten(d, woerter, grenzen, plan, regie, cfg, nische, url, quelle, thema)
