@@ -164,6 +164,11 @@ def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle,
             benutzt_hier.add(p); zuletzt = p
             erste = k == 0 and b["art"] == "foto"
             roh.append(({**b, "art": "foto"} if erste else {"art": "foto", "titel": ""}, p, a_, e_))
+    # Loop wie die Vorbilder (Black Dahlia, Woolpit): das letzte Foto ist wieder das erste -> Video laeuft nahtlos von vorn
+    fotos = [i for i, (b, p, s, e) in enumerate(roh) if b.get("art") == "foto" and p]
+    if len(fotos) >= 4 and roh[fotos[0]][1] != roh[fotos[-1]][1]:
+        b, _, s, e = roh[fotos[-1]]
+        roh[fotos[-1]] = ({**b, "loop": True}, roh[fotos[0]][1], s, e)
     gestalten(roh, pool)
     for b, pfad, s, e in roh:
         schnitte.append((pfad, s, e))
@@ -197,7 +202,7 @@ def plan_flat(plan):
 
 
 VARIANTEN = ["voll", "polaroid", "voll", "lupe", "film", "voll", "split"]
-UEBERGAENGE = ["zoom", "whip", "flash", "drop"]
+UEBERGAENGE = ["zoom", "whip", "flash", "drop", "glitch"]
 
 
 def gestalten(roh, pool):
@@ -214,6 +219,8 @@ def gestalten(roh, pool):
                 if v == letzte_v or (v == "split" and len(pool) < 2) or (v == "lupe" and e - s < 1.8):
                     continue
                 break
+            if b.get("loop"):
+                v = "voll"
             b["variante"], letzte_v = v, v
             if v == "split":
                 andere = [p for p in pool if p != str(pfad)]

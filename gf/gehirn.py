@@ -56,6 +56,9 @@ def system_prompt(nische, cfg):
              "Rules about Nico posting himself, Try AI specifics or tools you do not have can be ignored; "
              "everything about hooks, structure, honesty and quality is binding.\n"]
     teile += [s for s in skills if s]
+    v = REGELN.parent / "vorbilder" / f"{nische}.md"
+    if v.exists():
+        teile.append("### WHAT WORKS FOR SUCCESSFUL CHANNELS IN THIS NICHE (studied breakout videos)\n" + v.read_text(encoding="utf-8").strip()[:1500])
     z = zahlen(nische)
     if z:
         teile.append("### YOUR CHANNEL'S REAL TIKTOK NUMBERS (updated daily, they decide what works)\n" + z)

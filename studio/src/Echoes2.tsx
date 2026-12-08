@@ -68,6 +68,11 @@ const Eingang: React.FC<{b: Beat; t: number; children: React.ReactNode}> = ({b, 
   if (b.trans === 'whip') {tf = `translateX(${(1 - k) * 1100}px) skewX(${(1 - k) * -14}deg)`; filt = `blur(${(1 - k) * 26}px)`;}
   else if (b.trans === 'zoom') {tf = `scale(${1 + (1 - k) * 0.7})`; filt = `blur(${(1 - k) * 20}px)`;}
   else if (b.trans === 'drop') {tf = `translateY(${(1 - k) * -900}px) rotate(${(1 - k) * -9}deg)`;}
+  else if (b.trans === 'glitch') {
+    const g = lt < 0.15 ? 1 - lt / 0.15 : 0, j = Math.sin(lt * 220) * 24 * g;
+    tf = `translateX(${j}px) scale(${1.04 - 0.04 * k})`;
+    filt = g > 0 ? `drop-shadow(${14 * g}px 0 0 rgba(255,0,60,0.8)) drop-shadow(${-14 * g}px 0 0 rgba(0,230,255,0.8)) contrast(${1 + 0.4 * g})` : '';
+  }
   else {tf = `scale(${1.1 - 0.1 * k})`;}
   return <AbsoluteFill style={{transform: tf, filter: filt || undefined, opacity: aus}}>{children}</AbsoluteFill>;
 };
@@ -448,6 +453,14 @@ const Uebergang: React.FC<{beats: Beat[]; t: number}> = ({beats, t}) => {
   if (n.trans === 'flash') return <AbsoluteFill style={{background: '#FFF6E0', opacity: interpolate(lt, [0, 0.16], [0.95, 0], clamp)}} />;
   if (n.trans === 'whip') return <AbsoluteFill style={{background: 'linear-gradient(90deg, transparent, rgba(255,240,210,0.5), transparent)', opacity: interpolate(lt, [0, 0.16], [0.9, 0], clamp),
     transform: `translateX(${interpolate(lt, [0, 0.16], [600, -600])}px)`}} />;
+  if (n.trans === 'glitch') return (
+    <AbsoluteFill style={{opacity: interpolate(lt, [0, 0.15], [1, 0], clamp), mixBlendMode: 'screen'}}>
+      {[0.12, 0.31, 0.47, 0.66, 0.83].map((y, i) => (
+        <div key={i} style={{position: 'absolute', left: 0, right: 0, top: `${(y + Math.sin(lt * 90 + i) * 0.03) * 100}%`, height: 10 + i * 7,
+          background: i % 2 ? 'rgba(0,230,255,0.55)' : 'rgba(255,0,60,0.55)', transform: `translateX(${Math.sin(lt * 140 + i * 2) * 80}px)`}} />
+      ))}
+    </AbsoluteFill>
+  );
   return <AbsoluteFill style={{background: '#000', opacity: interpolate(lt, [0, 0.1], [0.35, 0], clamp)}} />;
 };
 

@@ -15,6 +15,7 @@ export type TryProps = {
   hook: string[]; aufgabe: string; promptSchlecht: string; promptGut: string; antwortSchlecht: string; antwortGut: string; trick: string;
   cta?: {s: number; frage: string; a: string; b: string} | null;
   sprache?: string;
+  serie?: string;
   stil?: {palette?: string; hook?: string; uebergang?: string; chat?: string; muster?: string};
   sfx?: {t: number; f: string; v: number}[]; shakes?: number[];
 };
@@ -174,6 +175,17 @@ const Hook: React.FC<{worte: string[]; lt: number}> = ({worte, lt}) =>
   ST.hook === 'zoom' ? <HookZoom worte={worte} lt={lt} /> : ST.hook === 'split' ? <HookSplit worte={worte} lt={lt} /> :
   ST.hook === 'tippen' ? <HookTippen worte={worte} lt={lt} /> : <Knallwand worte={worte} lt={lt} top={330} />;
 
+// ---------------------------------------------------------------- Serien-Pille oben (Vorbild: 'Chat GPT Codes pt.5')
+const Serie: React.FC<{text: string; lt: number}> = ({text, lt}) => {
+  const k = interpolate(lt, [0.05, 0.3], [0, 1], {...clamp, easing: back});
+  return (
+    <div style={{position: 'absolute', top: 120, width: '100%', display: 'flex', justifyContent: 'center', transform: `scale(${k})`, opacity: k}}>
+      <div style={{background: '#fff', color: INK, fontFamily: FONT, fontWeight: 900, fontSize: 44, padding: '10px 30px', borderRadius: 40,
+        boxShadow: '8px 10px 0 rgba(20,8,31,0.55)'}}>{text}</div>
+    </div>
+  );
+};
+
 // ---------------------------------------------------------------- Chat-Karte: Prompt wird getippt, echte Antwort laeuft ein
 const Chat: React.FC<{b: TBeat; t: number; prompt: string; antwort: string}> = ({b, t, prompt, antwort}) => {
   const lt = t - b.s, d = b.e - b.s;
@@ -194,7 +206,7 @@ const Chat: React.FC<{b: TBeat; t: number; prompt: string; antwort: string}> = (
   const neig = ST.chat === 'hell' ? (gut ? 1.2 : -1.2) : 0;
   return (
     <div style={{position: 'absolute', left: 50, width: 860, top: 330, transform: `translateY(${(1 - ein) * 500}px) scale(${0.9 + 0.1 * ein}) rotate(${neig}deg)`, opacity: ein}}>
-      <div style={{background: kartenBg, borderRadius: term ? 14 : 34, padding: '26px 28px 30px', boxShadow: `0 0 0 6px ${gut ? GRUEN : '#5B5570'}, 14px 16px 0 rgba(20,8,31,0.55)`, minHeight: 620}}>
+      <div style={{background: kartenBg, borderRadius: term ? 14 : 34, padding: '26px 28px 30px', boxShadow: `0 0 0 6px ${gut ? GRUEN : ROT}, 14px 16px 0 rgba(20,8,31,0.55)`, minHeight: 620}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 22}}>
           {[ROT, GELB, GRUEN].map((c, i) => <div key={i} style={{width: 20, height: 20, borderRadius: 10, background: c}} />)}
           <span style={{marginLeft: 14, fontFamily: term ? MONO : FONT, fontSize: 26, color: kopfFarbe}}>{term ? 'ai@terminal:~$' : L.chat}</span>
@@ -444,7 +456,11 @@ export const TryTricks: React.FC<TryProps> = (p) => {
             : ST.uebergang === 'flip' ? `perspective(1600px) rotateY(${(reinK - 1) * 90}deg)` : ST.uebergang === 'pixel' ? `translateY(${(1 - reinK) * 400}px)`
             : `translateX(${(1 - reinK) * 1200}px) rotate(${(1 - reinK) * 8}deg)`,
             filter: vorher && reinK < 1 ? `blur(${(1 - reinK) * 12}px)` : undefined}}>
-            {inhalt(b)}
+            <AbsoluteFill style={{transform: `scale(${1 + 0.05 * Math.min(1, Math.max(0, (t - b.s) / Math.max(b.e - b.s, 0.5)))})`,
+              filter: t - b.s < 0.13 ? `drop-shadow(${9 - (t - b.s) * 60}px 0 0 rgba(255,0,90,0.75)) drop-shadow(${-9 + (t - b.s) * 60}px 0 0 rgba(0,235,255,0.75))` : undefined}}>
+              {inhalt(b)}
+            </AbsoluteFill>
+            {b.art === 'hook' && p.serie ? <Serie text={p.serie} lt={t - b.s} /> : null}
             {b.stempel ? <Stempel text={b.stempel} lt={t - b.s - Math.min(b.e - b.s - 0.6, 1.4)} gut={b.seite === 'gut'} /> : null}
           </AbsoluteFill>
         ) : null}
