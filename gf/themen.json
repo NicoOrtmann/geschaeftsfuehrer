@@ -1,9 +1,6 @@
 {
  "geschichte": {
   "offen": [
-   "The Zodiac Killer's Lake Herman Road Murders: Two couples killed in 1968 whose case inspired the famous unsolved serial killer.",
-   "The Somerton Man: An unidentified corpse found on an Australian beach in 1948 with a mysterious coded message called 'Tamam Shud.'",
-   "The Antikythera Mechanism: Ancient Greek computer-like device found in a shipwreck off Greece in 1901 that predicted celestial events.",
    "The James Earl Jones Phone Call: The mysterious 1990s phone call where a man claiming to be James Earl Jones warned of danger.",
    "The Tylenol Murders: Serial killings in 1982 Chicago where poisoned capsules killed seven people and changed product safety forever.",
    "The Chupacabra Legend: Reports of a creature draining livestock blood in Puerto Rico and Mexico beginning in 1995.",
@@ -15,7 +12,9 @@
    "The Wow! Signal: A 1977 radio signal detected by the Big Ear telescope that matched what scientists hoped to find from aliens.",
    "The Hvar Poisoner: A 16th-century serial killer who poisoned multiple victims in Split, Croatia using aconite.",
    "The Black Death Pouches: Medieval plague doctors used specific herbs and materials in theirProtective bags according to historical records.",
-   "The Roanoke Colony Mystery: The fate of the 117 settlers who vanished from North Carolina in 1590 remains unknown."
+   "The Roanoke Colony Mystery: The fate of the 117 settlers who vanished from North Carolina in 1590 remains unknown.",
+   "The Zodiac Killer's Lake Herman Road Murders: Two couples killed in 1968 whose case inspired the famous unsolved serial killer.",
+   "The Antikythera Mechanism: Ancient Greek computer-like device found in a shipwreck off Greece in 1901 that predicted celestial events."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -32,7 +31,8 @@
    "The 1561 Celestial Event over Nuremberg: Hundreds of citizens witnessing a bizarre, mass aerial battle of spheres and cylinders.",
    "The Dyatlov Pass Incident: Nine Soviet hikers died mysteriously in 1959 with bizarre injuries and contradictory evidence.",
    "The Taos Hum: A low-frequency humming noise reported by residents in Taos, New Mexico since the 1990s that only some can hear.",
-   "The Cadaver Synod Continued: The shocking aftermath of Pope Stephen VI's trial of his predecessor's corpse in 897 AD."
+   "The Cadaver Synod Continued: The shocking aftermath of Pope Stephen VI's trial of his predecessor's corpse in 897 AD.",
+   "The Somerton Man: An unidentified corpse found on an Australian beach in 1948 with a mysterious coded message called 'Tamam Shud.'"
   ]
  },
  "ai-tricks": {
