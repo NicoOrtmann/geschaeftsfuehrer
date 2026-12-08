@@ -18,3 +18,5 @@ gf/.laeuft
 POSTEN_AUS
 gf/log/task_*.log
 _nv_*
+
+gf/log/anstoss.log

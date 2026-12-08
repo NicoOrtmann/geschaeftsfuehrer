@@ -1,17 +1,7 @@
 name: Geschaeftsfuehrer (FreeLLM)
 
 on:
-  schedule:
-    - cron: "43 6 * * *"     # 07:43 Berlin: Tagesplan
-    - cron: "7 8 * * *"      # 09:07 Berlin: Echoes
-    - cron: "37 9 * * *"     # 10:37 Berlin: Try AI
-    - cron: "7 11 * * *"     # 12:07 Berlin: Echoes
-    - cron: "37 12 * * *"    # 13:37 Berlin: Try AI
-    - cron: "7 14 * * *"     # 15:07 Berlin: Echoes
-    - cron: "37 15 * * *"    # 16:37 Berlin: Try AI
-    - cron: "7 17 * * *"     # 18:07 Berlin: Echoes
-    - cron: "37 18 * * *"    # 19:37 Berlin: Try AI
-    - cron: "47 20 * * *"    # 21:47 Berlin: Tagesbericht + Lernen (Zahlen -> Lagebild/Regeln)
+  # Zeitplan kommt vom Workflow "Takt" (GitHub-Cron feuerte hier nie). Keine eigenen Crons -> keine Doppel-Laeufe.
   workflow_dispatch:
     inputs:
       aufgabe:

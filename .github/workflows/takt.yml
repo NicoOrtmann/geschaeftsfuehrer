@@ -1,0 +1,89 @@
+name: Takt
+
+# Taktgeber ohne PC: GitHubs Cron feuert in diesem Repo nicht zuverlaessig.
+# Ein Lauf wartet bis zum naechsten Slot, stoesst den Geschaeftsfuehrer an und startet sich selbst neu.
+# workflow_dispatch mit GITHUB_TOKEN ist von GitHub ausdruecklich erlaubt (erzeugt neue Laeufe).
+# Faellt die Kette aus, starten die Windows-Aufgaben "GF Anstoss" und der taegliche Waechter sie neu.
+
+on:
+  workflow_dispatch:
+    inputs:
+      nach:
+        description: "ISO-Zeit des zuletzt erledigten Slots (leer = ab jetzt)"
+        default: ""
+  schedule:
+    - cron: "17 */6 * * *"   # Selbstheilung, falls GitHubs Zeitplan doch feuert
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: takt
+  cancel-in-progress: true
+
+jobs:
+  takt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Warten und anstossen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NACH: ${{ github.event.inputs.nach }}
+        run: |
+          python3 - <<'PY'
+          import os, json, subprocess, time, datetime as dt
+          from zoneinfo import ZoneInfo
+          B = ZoneInfo("Europe/Berlin")
+          SLOTS = [("07:43", "plan", "geschichte ai-tricks"),
+                   ("09:07", "produziere", "geschichte"), ("10:37", "produziere", "ai-tricks"),
+                   ("12:07", "produziere", "geschichte"), ("13:37", "produziere", "ai-tricks"),
+                   ("15:07", "produziere", "geschichte"), ("16:37", "produziere", "ai-tricks"),
+                   ("18:07", "produziere", "geschichte"), ("19:37", "produziere", "ai-tricks"),
+                   ("21:47", "bericht+lernen", "geschichte ai-tricks")]
+          MAX_WARTEN = 5 * 3600
+
+          def gh(*a):
+              r = subprocess.run(["gh", *a], capture_output=True, text=True)
+              print("gh", " ".join(a), "->", r.returncode, (r.stdout + r.stderr).strip()[:300])
+              return r
+
+          jetzt = dt.datetime.now(B)
+          nach = os.environ.get("NACH", "").strip()
+          grenze = dt.datetime.fromisoformat(nach) if nach else jetzt - dt.timedelta(minutes=3)
+          kand = []
+          for tag in (0, 1, 2):
+              d = (jetzt + dt.timedelta(days=tag)).date()
+              for hm, a, n in SLOTS:
+                  h, m = map(int, hm.split(":"))
+                  t = dt.datetime(d.year, d.month, d.day, h, m, tzinfo=B)
+                  if t > grenze:
+                      kand.append((t, a, n))
+          t, a, n = kand[0]
+          warte = (t - jetzt).total_seconds()
+          print(f"jetzt {jetzt:%d.%m. %H:%M}, naechster Slot {t:%d.%m. %H:%M} ({a} {n}), warte {max(warte,0)/60:.0f} min")
+
+          if warte > MAX_WARTEN:
+              time.sleep(MAX_WARTEN)
+              gh("workflow", "run", "takt.yml", "-f", f"nach={nach}")
+              raise SystemExit(0)
+          if warte > 0:
+              time.sleep(warte)
+
+          r = gh("run", "list", "-w", "geschaeftsfuehrer.yml", "-L", "5", "--json", "createdAt")
+          frisch = False
+          try:
+              for x in json.loads(r.stdout or "[]"):
+                  c = dt.datetime.fromisoformat(x["createdAt"].replace("Z", "+00:00"))
+                  if (dt.datetime.now(dt.timezone.utc) - c).total_seconds() < 20 * 60:
+                      frisch = True
+          except Exception as e:
+              print("Laufliste unlesbar:", e)
+          if frisch:
+              print("Geschaeftsfuehrer-Lauf schon vorhanden -> nicht doppelt starten")
+          else:
+              gh("workflow", "run", "geschaeftsfuehrer.yml", "-f", f"aufgabe={a}", "-f", f"nischen={n}", "-f", "posten=1")
+          gh("workflow", "run", "takt.yml", "-f", f"nach={t.isoformat()}")
+          PY
