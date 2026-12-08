@@ -1,0 +1,383 @@
+// Try AI - "AI Tricks" (07.12.2026). Look nach Nicos Folgen 4 v9b / 5 v3: heller bunter Verlauf, Sticker-Titel mit Klebeband,
+// knallende Riesentypo, dunkle Karten, Roboter-Maskottchen (nur bei Reaktionen, kein Dauer-Icon: LESSONS #60/#67),
+// Untertitel weiss + gelbes Serif-Kursiv-Schluesselwort. Jeder Trick wird echt ausgefuehrt: Vorher/Nachher-Chat mit echten Antworten.
+import React from 'react';
+import {AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+
+export type TWort = {s: number; e: number; t: string; hl?: boolean};
+export type TBeat = {
+  s: number; e: number; art: 'hook' | 'chat' | 'prompt' | 'vergleich' | 'schritte' | 'wort' | 'zahl';
+  sticker?: string[]; seite?: 'schlecht' | 'gut'; worte?: string[]; schritte?: string[]; stempel?: string; zahl?: string; zahlKlein?: string;
+  robo?: 'froh' | 'meh' | 'wow';
+};
+export type TryProps = {
+  audio: string; musik?: string | null; dauer: number; woerter: TWort[]; beats: TBeat[];
+  hook: string[]; aufgabe: string; promptSchlecht: string; promptGut: string; antwortSchlecht: string; antwortGut: string; trick: string;
+  cta?: {s: number; frage: string; a: string; b: string} | null;
+  sfx?: {t: number; f: string; v: number}[]; shakes?: number[];
+};
+
+const FONT = '"Archivo Black", "Arial Black", sans-serif';
+const SERIF = '"Playfair Display", Georgia, serif';
+const MONO = '"JetBrains Mono", Consolas, monospace';
+// Schriften liegen im Projekt (gleiches Aussehen auf dem PC und in der Cloud)
+const Fonts: React.FC = () => (
+  <style>{`
+    @font-face{font-family:"Archivo Black";src:url(${staticFile('fonts/ArchivoBlack-Regular.ttf')})}
+    @font-face{font-family:"Playfair Display";src:url(${staticFile('fonts/PlayfairDisplay-VF.ttf')});font-weight:400 900}
+    @font-face{font-family:"Playfair Display";font-style:italic;src:url(${staticFile('fonts/PlayfairDisplay-Italic-VF.ttf')});font-weight:400 900}
+    @font-face{font-family:"JetBrains Mono";src:url(${staticFile('fonts/JetBrainsMono-VF.ttf')});font-weight:100 800}
+  `}</style>
+);
+const GELB = '#FFD60A', TUERKIS = '#5EEAD4', PINK = '#FF4FB8', ROT = '#FF4D5E', GRUEN = '#3DDC84', INK = '#14081F', LILA = '#7C3AED';
+const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+const outE = Easing.bezier(0.16, 1, 0.3, 1);
+const back = Easing.out(Easing.back(1.7));
+
+// ---------------------------------------------------------------- Hintergrund (hell, bewegt)
+const Bg: React.FC<{t: number; puls: number; phase: number}> = ({t, puls, phase}) => {
+  const blob = (cx: number, cy: number, r: number, c: string, sp: number, ph: number) => {
+    const x = cx + Math.sin(t * sp + ph) * 130, y = cy + Math.cos(t * sp * 0.8 + ph) * 170;
+    return <div style={{position: 'absolute', left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: '50%', background: c, filter: 'blur(90px)', opacity: 0.85}} />;
+  };
+  return (
+    <AbsoluteFill style={{background: 'linear-gradient(165deg, #6D28D9 0%, #C026D3 48%, #F97316 100%)', overflow: 'hidden',
+      filter: `hue-rotate(${phase}deg) brightness(${1 + puls * 0.25}) saturate(${1 + puls * 0.3})`, transform: `scale(${1.04 + puls * 0.04 + Math.sin(t * 0.25) * 0.02}) rotate(${Math.sin(t * 0.2) * 1.2}deg)`}}>
+      {blob(200, 300, 380, '#22D3EE', 0.35, 0)}
+      {blob(900, 950, 420, '#FDE047', 0.28, 2)}
+      {blob(300, 1650, 460, '#FB7185', 0.31, 4)}
+      <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(255,255,255,0.08) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,0.08) 2px, transparent 2px)',
+        backgroundSize: '60px 60px', backgroundPosition: `${(t * 12) % 60}px ${(t * 45) % 60}px`, opacity: 0.8 + puls * 0.6}} />
+      {puls > 0.02 ? <div style={{position: 'absolute', left: 540 - (1 - puls) * 900, top: 860 - (1 - puls) * 900, width: (1 - puls) * 1800, height: (1 - puls) * 1800,
+        borderRadius: '50%', border: `${10 + puls * 30}px solid rgba(255,255,255,${puls * 0.35})`}} /> : null}
+      {Array.from({length: 18}).map((_, i) => {
+        const x = (i * 263) % 1080, y = 1920 - ((t * (40 + (i % 5) * 18) + i * 157) % 2100);
+        return <div key={i} style={{position: 'absolute', left: x, top: y, width: 10 + (i % 3) * 6, height: 10 + (i % 3) * 6,
+          background: ['#fff', GELB, TUERKIS, PINK][i % 4], opacity: 0.55, transform: `rotate(${t * 40 + i * 20}deg)`}} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// ---------------------------------------------------------------- Roboter (eigene Figur des Kanals)
+const Robo: React.FC<{t: number; s: number; e: number; stimmung?: TBeat['robo']; spricht: boolean; x?: number; y?: number; gr?: number}> = ({t, s, e, stimmung = 'froh', spricht, x = 70, y = 1190, gr = 230}) => {
+  const lt = t - s;
+  const ein = interpolate(lt, [0, 0.3], [0, 1], {...clamp, easing: back});
+  const aus = interpolate(t, [e - 0.2, e], [1, 0], clamp);
+  if (lt < 0 || t > e) return null;
+  const schweb = Math.sin(t * 3) * 10;
+  const blinz = (Math.floor(t * 10) % 37) === 0 ? 0.15 : 1;
+  const mund = spricht ? 8 + Math.abs(Math.sin(t * 22)) * 26 : 8;
+  const augenY = stimmung === 'meh' ? 4 : 0;
+  return (
+    <div style={{position: 'absolute', left: x, top: y + schweb + (1 - ein) * 300, width: gr, height: gr * 1.1, opacity: aus, transform: `rotate(${Math.sin(t * 2) * 4}deg) scale(${ein})`}}>
+      <svg viewBox="0 0 200 220" width={gr} height={gr * 1.1}>
+        <line x1="100" y1="30" x2="100" y2="8" stroke={INK} strokeWidth="8" />
+        <circle cx="100" cy="10" r="12" fill={PINK} stroke={INK} strokeWidth="5" />
+        <rect x="10" y="30" width="180" height="150" rx="38" fill={TUERKIS} stroke={INK} strokeWidth="10" />
+        <rect x="34" y="54" width="132" height="100" rx="24" fill={INK} />
+        {stimmung === 'wow' ? <>
+          <text x="68" y="108" fontSize="44" textAnchor="middle" fill={GELB}>★</text><text x="132" y="108" fontSize="44" textAnchor="middle" fill={GELB}>★</text>
+        </> : <>
+          <rect x="56" y={84 + augenY} width="22" height={26 * blinz} rx="8" fill={TUERKIS} />
+          <rect x="122" y={84 + augenY} width="22" height={26 * blinz} rx="8" fill={TUERKIS} />
+        </>}
+        {stimmung === 'meh'
+          ? <rect x="78" y="128" width="44" height="8" rx="4" fill={TUERKIS} />
+          : <rect x={100 - 20} y={124} width="40" height={Math.min(mund, 24)} rx="10" fill={PINK} />}
+        <rect x="60" y="182" width="80" height="30" rx="10" fill={PINK} stroke={INK} strokeWidth="8" />
+      </svg>
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------- Sticker-Titel (Papier + gelbes Klebeband)
+const Sticker: React.FC<{zeilen: string[]; lt: number}> = ({zeilen, lt}) => {
+  const p = interpolate(lt, [0, 0.28], [0, 1], {...clamp, easing: back});
+  return (
+    <div style={{position: 'absolute', left: 50, width: 860, top: 110, transform: `translateY(${(1 - p) * -260}px) rotate(${-1.5 + (1 - p) * -6}deg)`}}>
+      <div style={{background: '#FFF8EC', padding: '18px 28px 16px', boxShadow: `8px 8px 0 ${INK}`, textAlign: 'center'}}>
+        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 64, color: INK, lineHeight: 1.02, textTransform: 'uppercase'}}>{zeilen[0]}</div>
+        {zeilen[1] ? <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 52, color: LILA, lineHeight: 1.05, textTransform: 'uppercase'}}>{zeilen[1]}</div> : null}
+      </div>
+      <div style={{position: 'absolute', left: -24, top: -16, width: 150, height: 44, background: 'rgba(253,224,71,0.9)', transform: 'rotate(-14deg)'}} />
+      <div style={{position: 'absolute', right: -20, top: -12, width: 150, height: 44, background: 'rgba(253,224,71,0.9)', transform: 'rotate(12deg)'}} />
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------- Knall-Woerter (Hook / Wortwand)
+const Knallwand: React.FC<{worte: string[]; lt: number; top?: number}> = ({worte, lt, top = 470}) => (
+  <div style={{position: 'absolute', left: 30, right: 30, top, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+    {worte.map((w, i) => {
+      const p = interpolate(lt, [i * 0.2, i * 0.2 + 0.14], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+      const farbe = i === worte.length - 1 ? GELB : i === 1 ? PINK : '#FFFFFF';
+      return <div key={i} style={{fontFamily: FONT, fontWeight: 900, fontSize: w.length > 10 ? 118 : 150, lineHeight: 1.02, textTransform: 'uppercase', color: farbe,
+        opacity: p, transform: `scale(${2.6 - 1.6 * p}) rotate(${(1 - p) * (i % 2 ? 10 : -10) + (i % 2 ? 1.5 : -1.5)}deg)`, filter: `blur(${(1 - p) * 8}px)`,
+        WebkitTextStroke: `18px ${INK}`, paintOrder: 'stroke fill', textAlign: 'center'}}>{w}</div>;
+    })}
+  </div>
+);
+
+// ---------------------------------------------------------------- Chat-Karte: Prompt wird getippt, echte Antwort laeuft ein
+const Chat: React.FC<{b: TBeat; t: number; prompt: string; antwort: string}> = ({b, t, prompt, antwort}) => {
+  const lt = t - b.s, d = b.e - b.s;
+  const ein = interpolate(lt, [0, 0.3], [0, 1], {...clamp, easing: back});
+  const tippEnde = Math.min(1.2, d * 0.4);
+  const n = Math.round(interpolate(lt, [0.25, tippEnde], [0, prompt.length], clamp));
+  const ws = antwort.split(' ');
+  const m = Math.round(interpolate(lt, [tippEnde + 0.25, Math.max(tippEnde + 0.6, d - 0.3)], [0, ws.length], clamp));
+  const gut = b.seite === 'gut';
+  const etikett = gut ? 'AFTER' : 'BEFORE';
+  return (
+    <div style={{position: 'absolute', left: 50, width: 860, top: 330, transform: `translateY(${(1 - ein) * 500}px) scale(${0.9 + 0.1 * ein})`, opacity: ein}}>
+      <div style={{background: INK, borderRadius: 34, padding: '26px 28px 30px', boxShadow: `0 0 0 6px ${gut ? GRUEN : '#5B5570'}, 14px 16px 0 rgba(20,8,31,0.55)`, minHeight: 620}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 22}}>
+          {[ROT, GELB, GRUEN].map((c, i) => <div key={i} style={{width: 20, height: 20, borderRadius: 10, background: c}} />)}
+          <span style={{marginLeft: 14, fontFamily: FONT, fontSize: 26, color: '#B9B3C9'}}>AI CHAT</span>
+          <span style={{marginLeft: 'auto', fontFamily: FONT, fontWeight: 900, fontSize: 28, color: INK, background: gut ? GRUEN : '#C9C3D8', padding: '4px 16px', borderRadius: 10}}>{etikett}</span>
+        </div>
+        <div style={{display: 'flex', justifyContent: 'flex-end'}}>
+          <div style={{maxWidth: 680, background: gut ? `linear-gradient(135deg, ${LILA}, ${PINK})` : '#4B4560', color: '#fff', fontFamily: FONT, fontSize: 42, lineHeight: 1.25,
+            padding: '18px 24px', borderRadius: '26px 26px 6px 26px'}}>{prompt.slice(0, n)}{n < prompt.length ? <span style={{opacity: Math.sin(lt * 14) > 0 ? 1 : 0}}>▌</span> : null}</div>
+        </div>
+        {m > 0 ? (
+          <div style={{display: 'flex', gap: 16, marginTop: 24}}>
+            <div style={{width: 64, height: 64, borderRadius: 20, background: TUERKIS, flexShrink: 0, border: `5px solid #0B0613`}} />
+            <div style={{background: gut ? '#FFFFFF' : '#E4E1EC', color: INK, fontFamily: SERIF, fontSize: 40, lineHeight: 1.32, padding: '20px 26px',
+              borderRadius: '6px 26px 26px 26px', maxWidth: 720}}>{ws.slice(0, m).join(' ')}</div>
+          </div>
+        ) : null}
+      </div>
+      <div style={{fontFamily: FONT, fontSize: 22, color: 'rgba(255,255,255,0.85)', marginTop: 12, textAlign: 'right'}}>real answer · free AI model</div>
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------- Prompt-Karte zum Abschreiben
+const PromptKarte: React.FC<{b: TBeat; t: number; prompt: string; trick: string}> = ({b, t, prompt, trick}) => {
+  const lt = t - b.s;
+  const ein = interpolate(lt, [0, 0.3], [0, 1], {...clamp, easing: back});
+  const i = trick ? prompt.toLowerCase().indexOf(trick.toLowerCase()) : -1;
+  const mark = interpolate(lt, [0.5, 1.1], [0, 100], clamp);
+  const teil = (x: string, k: number) => <span key={k}>{x}</span>;
+  return (
+    <div style={{position: 'absolute', left: 60, width: 840, top: 520, transform: `rotate(${-2 + (1 - ein) * 14}deg) scale(${0.6 + 0.4 * ein})`, opacity: ein}}>
+      <div style={{background: '#FFF8EC', padding: '34px 38px 40px', boxShadow: `12px 12px 0 ${INK}`}}>
+        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 48, color: LILA, marginBottom: 20}}>COPY THIS PROMPT ↓</div>
+        <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 50, color: INK, lineHeight: 1.38}}>
+          {i >= 0 ? [teil(prompt.slice(0, i), 0),
+            <span key={1} style={{backgroundImage: `linear-gradient(90deg, ${GELB} ${mark}%, transparent ${mark}%)`, padding: '0 4px'}}>{prompt.slice(i, i + trick.length)}</span>,
+            teil(prompt.slice(i + trick.length), 2)] : prompt}
+        </div>
+      </div>
+      <div style={{position: 'absolute', left: 300, top: -22, width: 220, height: 50, background: 'rgba(253,224,71,0.9)', transform: 'rotate(-3deg)'}} />
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------- Vorher/Nachher-Vergleich
+const Vergleich: React.FC<{b: TBeat; t: number; schlecht: string; gut: string}> = ({b, t, schlecht, gut}) => {
+  const lt = t - b.s;
+  const k1 = interpolate(lt, [0, 0.3], [0, 1], {...clamp, easing: back});
+  const k2 = interpolate(lt, [0.35, 0.65], [0, 1], {...clamp, easing: back});
+  const karte = (txt: string, ok: boolean, k: number, top: number) => (
+    <div style={{position: 'absolute', left: 60, width: 840, top, transform: `translateX(${(1 - k) * (ok ? 1000 : -1000)}px) rotate(${ok ? 1.5 : -1.5}deg)`,
+      background: ok ? '#fff' : '#D9D5E3', borderRadius: 26, padding: '24px 28px', boxShadow: `10px 10px 0 ${INK}`, border: `6px solid ${ok ? GRUEN : '#8E879F'}`}}>
+      <div style={{display: 'flex', alignItems: 'center', gap: 14, marginBottom: 10}}>
+        <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 56, color: ok ? GRUEN : ROT}}>{ok ? '✓' : '✗'}</span>
+        <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 36, color: INK}}>{ok ? 'WITH THE TRICK' : 'NORMAL PROMPT'}</span>
+      </div>
+      <div style={{fontFamily: SERIF, fontSize: 38, color: INK, lineHeight: 1.32, opacity: ok ? 1 : 0.75}}>{txt}</div>
+    </div>
+  );
+  const kurz = (s: string) => (s.length > 150 ? s.slice(0, 150).replace(/\s+\S*$/, '') + ' …' : s);
+  return <>{karte(kurz(schlecht), false, k1, 330)}{karte(kurz(gut), true, k2, 830)}</>;
+};
+
+const Schritte: React.FC<{b: TBeat; t: number}> = ({b, t}) => {
+  const lt = t - b.s;
+  return (
+    <div style={{position: 'absolute', left: 50, width: 860, top: 500, display: 'flex', flexDirection: 'column', gap: 40}}>
+      {(b.schritte || []).slice(0, 3).map((x, i) => {
+        const p = interpolate(lt, [0.1 + i * 0.35, 0.4 + i * 0.35], [0, 1], {...clamp, easing: back});
+        return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 26, background: '#FFF8EC', borderRadius: 24, padding: '22px 28px', boxShadow: `10px 10px 0 ${INK}`,
+          transform: `translateX(${(1 - p) * (i % 2 ? 900 : -900)}px) rotate(${i % 2 ? 1 : -1}deg)`}}>
+          <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 72, color: '#fff', background: [PINK, LILA, '#F97316'][i], width: 100, height: 100, borderRadius: 24,
+            display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>{i + 1}</span>
+          <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 56, color: INK, lineHeight: 1.1}}>{x}</span>
+        </div>;
+      })}
+    </div>
+  );
+};
+
+const Zahl: React.FC<{b: TBeat; t: number}> = ({b, t}) => {
+  const lt = t - b.s;
+  const k = interpolate(lt, [0.05, 0.8], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  const raw = b.zahl || '';
+  const mm = raw.match(/^(\D*)(\d[\d,.]*)(.*)$/);
+  const txt = mm ? mm[1] + String(Math.round(parseFloat(mm[2].replace(/,/g, '')) * k)) + mm[3] : raw;
+  const schlag = interpolate(lt, [0.8, 0.9, 1.1], [1, 1.2, 1], clamp);
+  return (
+    <div style={{position: 'absolute', left: 0, width: 1080, top: 540, textAlign: 'center', transform: `scale(${schlag})`}}>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 280, color: GELB, lineHeight: 1, WebkitTextStroke: `18px ${INK}`, paintOrder: 'stroke fill'}}>{txt}</div>
+      {b.zahlKlein ? <div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 900, fontSize: 80, color: '#fff', WebkitTextStroke: `10px ${INK}`, paintOrder: 'stroke fill'}}>{b.zahlKlein}</div> : null}
+    </div>
+  );
+};
+
+const Stempel: React.FC<{text: string; lt: number; gut: boolean}> = ({text, lt, gut}) => {
+  if (lt < 0) return null;
+  const p = interpolate(lt, [0, 0.12], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  return (
+    <div style={{position: 'absolute', right: 70, top: 1010, transform: `scale(${2.4 - 1.4 * p}) rotate(${gut ? -8 : 10}deg)`, opacity: p}}>
+      <div style={{background: gut ? GRUEN : ROT, color: '#fff', fontFamily: FONT, fontWeight: 900, fontSize: 70, padding: '6px 30px', borderRadius: 16,
+        border: `7px solid ${INK}`, boxShadow: `8px 8px 0 ${INK}`, textTransform: 'uppercase'}}>{text}</div>
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------- Untertitel (Try-AI-Stil)
+const bloecke = (w: TWort[]) => {
+  const out: TWort[][] = []; let cur: TWort[] = [];
+  for (const x of w) {
+    const len = cur.reduce((n, y) => n + y.t.length + 1, 0) + x.t.length;
+    if (cur.length && (cur.length >= 3 || len > 16 || x.s - cur[cur.length - 1].e > 0.35)) {out.push(cur); cur = [];}
+    cur.push(x);
+    if (/[.!?,:;]$/.test(x.t)) {out.push(cur); cur = [];}
+  }
+  if (cur.length) out.push(cur);
+  return out;
+};
+const Untertitel: React.FC<{woerter: TWort[]; t: number; top: number}> = ({woerter, t, top}) => {
+  const bl = React.useMemo(() => bloecke(woerter), [woerter]);
+  const i = bl.findIndex((b, k) => t >= b[0].s - 0.03 && t < Math.min(bl[k + 1]?.[0].s ?? 1e9, b[b.length - 1].e + 0.4));
+  if (i < 0) return null;
+  const b = bl[i];
+  const p = interpolate(t, [b[0].s - 0.03, b[0].s + 0.12], [0, 1], {...clamp, easing: back});
+  return (
+    <div style={{position: 'absolute', left: 40, width: 880, top, textAlign: 'center', transform: `scale(${0.85 + 0.15 * p})`, opacity: Math.min(1, p * 2)}}>
+      <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 76, lineHeight: 1.1, WebkitTextStroke: `16px ${INK}`, paintOrder: 'stroke fill'}}>
+        {b.map((w, k) => {
+          const an = t >= w.s - 0.02;
+          const pop = interpolate(t, [w.s - 0.02, w.s + 0.1], [0, 1], {...clamp, easing: back});
+          return <span key={k} style={{display: 'inline-block', color: w.hl ? GELB : '#fff', opacity: an ? 1 : 0.4, transform: `scale(${an ? 0.82 + 0.18 * pop : 0.92})`,
+            fontFamily: w.hl ? SERIF : FONT, fontStyle: w.hl ? 'italic' : 'normal', fontSize: w.hl ? 86 : 76, marginRight: k < b.length - 1 ? 16 : 0}}>{w.t.replace(/[*]/g, '')}</span>;
+        })}
+      </span>
+    </div>
+  );
+};
+
+const Abstimmung: React.FC<{c: NonNullable<TryProps['cta']>; t: number}> = ({c, t}) => {
+  const lt = t - c.s;
+  const p = (k: number) => interpolate(lt, [0.05 + k * 0.16, 0.35 + k * 0.16], [0, 1], {...clamp, easing: back});
+  const karte = (txt: string, bu: string, k: number, farbe: string) => (
+    <div style={{display: 'flex', alignItems: 'center', gap: 22, background: '#fff', borderRadius: 26, padding: '22px 28px', boxShadow: `10px 10px 0 ${INK}`,
+      transform: `translateX(${(1 - p(k)) * (k % 2 ? 1100 : -1100)}px) rotate(${k % 2 ? 1.5 : -1.5}deg)`, width: 840}}>
+      <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 80, color: '#fff', background: farbe, width: 110, height: 110, borderRadius: 26, display: 'flex',
+        alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>{bu}</span>
+      <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 46, color: INK, lineHeight: 1.1}}>{txt}</span>
+    </div>
+  );
+  return (
+    <div style={{position: 'absolute', left: 60, top: 330, display: 'flex', flexDirection: 'column', gap: 34}}>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 104, color: GELB, lineHeight: 1, transform: `scale(${p(0)})`, WebkitTextStroke: `16px ${INK}`, paintOrder: 'stroke fill',
+        textTransform: 'uppercase', width: 900}}>{c.frage}</div>
+      {karte(c.a, 'A', 1, PINK)}
+      {karte(c.b, 'B', 2, LILA)}
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 44, color: '#fff', opacity: p(3), WebkitTextStroke: `10px ${INK}`, paintOrder: 'stroke fill'}}>COMMENT A OR B 👇</div>
+    </div>
+  );
+};
+
+// ---------------------------------------------------------------- Wischer zwischen Beats (deckt den Schnitt, wirkt wie eine Kamerabewegung)
+const Wischer: React.FC<{beats: TBeat[]; t: number}> = ({beats, t}) => {
+  const n = beats.find((b, i) => i > 0 && Math.abs(t - b.s) < 0.2);
+  if (!n) return null;
+  const k = interpolate(t, [n.s - 0.2, n.s + 0.2], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const farben = [GELB, PINK, TUERKIS, '#fff'];
+  const i = beats.indexOf(n) % farben.length;
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none', overflow: 'hidden'}}>
+      {[0, 1].map((j) => (
+        <div key={j} style={{position: 'absolute', left: -600 + (k - j * 0.12) * 2600, top: -300, width: 260 - j * 120, height: 2600, background: j ? farben[(i + 1) % 4] : farben[i],
+          transform: 'rotate(18deg)', opacity: 0.95, boxShadow: `0 0 0 8px ${INK}`}} />
+      ))}
+    </AbsoluteFill>
+  );
+};
+
+// ---------------------------------------------------------------- Komposition
+export const TryTricks: React.FC<TryProps> = (p) => {
+  const f = useCurrentFrame(), {fps} = useVideoConfig();
+  const t = f / fps;
+  const idx = p.beats.findIndex((b) => t >= b.s && t < b.e);
+  const b = idx >= 0 ? p.beats[idx] : null;
+  const ctaAn = !!(p.cta && t >= p.cta.s);
+  const stoss = (p.shakes || []).reduce((a, s) => {const d = t - s; return d >= 0 && d < 0.28 ? Math.max(a, (1 - d / 0.28) * 20) : a;}, 0);
+  const spricht = React.useMemo(() => {
+    const n = Math.ceil(p.dauer * fps) + 2, a = new Array(n).fill(false);
+    for (const w of p.woerter) for (let k = Math.floor((w.s - 0.05) * fps); k <= Math.ceil((w.e + 0.1) * fps); k++) if (k >= 0 && k < n) a[k] = true;
+    return a;
+  }, [p.woerter, p.dauer, fps]);
+  // Sticker bleibt fuer seinen Abschnitt stehen (wechselt mit dem naechsten Sticker)
+  const stickerBeat = [...p.beats].reverse().find((x) => x.sticker && x.sticker.length && t >= x.s);
+  const musikVol = (fr: number) => {
+    const tt = fr / fps;
+    const basis = spricht[fr] ? 0.1 : 0.22;
+    const start = tt < 4 ? 0.6 : 1;
+    const stille = p.cta ? interpolate(tt, [p.cta.s - 0.6, p.cta.s - 0.3, p.cta.s, p.cta.s + 0.1], [1, 0, 0, 1.3], clamp) : 1;
+    const ende = interpolate(tt, [p.dauer - 1.2, p.dauer], [1, 0], clamp);
+    return Math.min(0.26, basis * start * stille * ende);
+  };
+  const hl = (lt: number) => interpolate(lt, [0, 0.22], [0, 1], {...clamp, easing: outE});
+  const puls = (p.shakes || []).reduce((m, s) => {const d = t - s; return d >= 0 && d < 0.4 ? Math.max(m, 1 - d / 0.4) : m;}, 0);
+  const phase = interpolate(t, p.beats.map((x) => x.s).concat([p.dauer]), p.beats.map((_, i) => (i % 4) * 22 - 20).concat([((p.beats.length) % 4) * 22 - 20]), clamp);
+  const vorher = idx > 0 && t - p.beats[idx].s < 0.3 ? p.beats[idx - 1] : null;
+  const rausK = vorher ? interpolate(t - p.beats[idx].s, [0, 0.3], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)}) : 1;
+  const reinK = b ? interpolate(t - b.s, [0, 0.3], [0, 1], {...clamp, easing: outE}) : 1;
+  const inhalt = (x: TBeat) => (
+    x.art === 'hook' ? <Knallwand worte={p.hook} lt={t - x.s} top={330} /> :
+    x.art === 'wort' ? <Knallwand worte={x.worte || []} lt={t - x.s} /> :
+    x.art === 'chat' ? <Chat b={x} t={t} prompt={x.seite === 'gut' ? p.promptGut : p.promptSchlecht} antwort={x.seite === 'gut' ? p.antwortGut : p.antwortSchlecht} /> :
+    x.art === 'prompt' ? <PromptKarte b={x} t={t} prompt={p.promptGut} trick={p.trick} /> :
+    x.art === 'vergleich' ? <Vergleich b={x} t={t} schlecht={p.antwortSchlecht} gut={p.antwortGut} /> :
+    x.art === 'schritte' ? <Schritte b={x} t={t} /> :
+    x.art === 'zahl' ? <Zahl b={x} t={t} /> : null);
+  const untenTop = 1345;
+  return (
+    <AbsoluteFill style={{background: LILA}}>
+      <Fonts />
+      <Bg t={t} puls={puls} phase={phase} />
+      <AbsoluteFill style={{transform: `translate(${stoss * Math.sin(t * 95)}px, ${stoss * Math.cos(t * 77) * 0.7}px)`}}>
+        {!ctaAn && stickerBeat && b && b.art !== 'hook' && b.art !== 'wort' ? <Sticker zeilen={stickerBeat.sticker!} lt={t - stickerBeat.s} /> : null}
+        {!ctaAn && vorher ? (
+          <AbsoluteFill style={{transform: `translateX(${-rausK * 1200}px) rotate(${-rausK * 8}deg) scale(${1 - rausK * 0.15})`, filter: `blur(${rausK * 14}px)`, opacity: 1 - rausK * 0.6}}>
+            {inhalt(vorher)}
+          </AbsoluteFill>
+        ) : null}
+        {!ctaAn && b ? (
+          <AbsoluteFill style={{opacity: hl(t - b.s) > 0 ? 1 : 0, transform: vorher ? `translateX(${(1 - reinK) * 1200}px) rotate(${(1 - reinK) * 8}deg)` : undefined,
+            filter: vorher && reinK < 1 ? `blur(${(1 - reinK) * 12}px)` : undefined}}>
+            {inhalt(b)}
+            {b.stempel ? <Stempel text={b.stempel} lt={t - b.s - Math.min(b.e - b.s - 0.6, 1.4)} gut={b.seite === 'gut'} /> : null}
+          </AbsoluteFill>
+        ) : null}
+        {!ctaAn && b && b.robo ? <Robo t={t} s={b.s} e={b.e} stimmung={b.robo} spricht={spricht[f]} x={b.art === 'hook' ? 400 : 50} y={b.art === 'hook' ? 1010 : 1150} gr={b.art === 'hook' ? 280 : 160} /> : null}
+        {ctaAn ? <Abstimmung c={p.cta!} t={t} /> : null}
+        {ctaAn ? <Robo t={t} s={p.cta!.s + 0.5} e={p.dauer} stimmung="froh" spricht={spricht[f]} x={760} y={1110} gr={200} /> : null}
+      </AbsoluteFill>
+      {!ctaAn ? <Wischer beats={p.beats} t={t} /> : null}
+      {b && b.art !== 'wort' && !(b.art === 'hook' && t - b.s < 1.2) ? <Untertitel woerter={p.woerter} t={t} top={untenTop} /> : null}
+      <Audio src={staticFile(p.audio)} />
+      {p.musik ? <Audio src={staticFile(p.musik)} loop volume={musikVol} /> : null}
+      {(p.sfx || []).map((s, i) => (
+        <Sequence key={i} from={Math.max(0, Math.round(s.t * fps))} durationInFrames={Math.round(2.5 * fps)}>
+          <Audio src={staticFile(s.f)} volume={s.v * 0.45} />
+        </Sequence>
+      ))}
+    </AbsoluteFill>
+  );
+};

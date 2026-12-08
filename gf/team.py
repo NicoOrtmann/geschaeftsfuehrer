@@ -6,6 +6,7 @@ import json, asyncio, datetime, pathlib, random
 import auto, gehirn, bilder, medien, kritiker_video, stimmen, remotion_echoes
 
 ROLLEN_LOG = []
+NACHWEISE = []   # Urheber von CC-BY/BY-SA-Fotos -> Caption
 STARK = "gpt-oss-120b"      # bestes zuverlaessiges Modell in Nicos FreeLLMAPI (Test 07.12.)
 PRUEFER = "auto:smart"     # anderes Modell als der Autor -> andere blinde Flecken
 CLIPS = []
@@ -193,13 +194,20 @@ def kritiker_runde(varianten, quelle, nische, cfg):
 
 def chefredakteur(variante, urteile, quelle, nische, cfg, probleme=None):
     kritik = "\n".join(f"{n}: {r.get('kritik')}" for n, r in urteile.items())
-    r = ruf("Chefredakteur",
+    hinweis = ""
+    for versuch in range(3):
+      r = ruf("Chefredakteur",
             "You are the editor-in-chief. Produce the FINAL script: take the chosen variant, apply every valid critique, "
             f"keep it {FORMAT}\n\n{quelle[:4000]}\n\nCHOSEN VARIANT:\n{json.dumps(variante, ensure_ascii=False)}\n\n"
             f"CRITIQUES:\n{kritik}\n"
             + (f"\nTHE FACT-CHECKER REJECTED THE LAST VERSION FOR: {probleme}\nFix exactly these points.\n" if probleme else "")
-            + '\nReturn ONLY JSON: {"titel": "...", "zeilen": ["..."], "caption": "max 120 chars, no hashtags"}',
+            + hinweis + '\nReturn ONLY JSON: {"titel": "...", "zeilen": ["..."], "caption": "max 120 chars, no hashtags"}',
             nische, cfg, model=STARK, key="zeilen")
+      if gueltig(r):
+          break
+      wc = sum(len(str(x).split()) for x in (r.get("zeilen") or []))
+      hinweis = f"\nYOUR LAST VERSION HAD {len(r.get('zeilen') or [])} LINES AND {wc} WORDS - THAT IS WRONG. Keep it {FORMAT}\n"
+      print(f"  Chefredakteur: Format falsch ({wc} Woerter) -> Versuch {versuch + 2}")
     if not gueltig(r):
         raise RuntimeError("Chefredakteur: ungueltiges Format")
     r["zeilen"] = [str(x).strip() for x in r["zeilen"] if str(x).strip()]
@@ -308,6 +316,8 @@ def bildregie(d, nische, cfg, ordner):
             ziel = ordner / f"b{i:02d}_{len(bilder_i)}.jpg"
             if medien.laden(k["url"], ziel):
                 benutzt.add(k["url"]); bilder_i.append(ziel); echt += 1
+                if k.get("art") == "nennung":
+                    NACHWEISE.append(f"{k.get('autor', 'unknown')} ({k.get('lizenz')})")
         if len(bilder_i) < 2 and regie[i].get("pexels") and cfg.get("pexels", True):
             clip = ordner / f"b{i:02d}_clip.mp4"
             if medien.clip(regie[i]["pexels"], clip):
@@ -366,9 +376,13 @@ def notschnitt(d, probleme):
 
 def _bauen(nische, bisher):
     ROLLEN_LOG.clear()
+    NACHWEISE.clear()
     CLIPS.clear()
     cfg = dict(auto.NICHEN[nische], _nische=nische)
     thema = themen_wahl(nische, cfg)
+    if cfg.get("render") == "tryai":
+        import tryai_tricks
+        return tryai_tricks.bauen(nische, cfg, thema)
     url, quelle = recherche(thema, nische, cfg)
     varianten = autor(thema, quelle, nische, cfg)
     best, urteile = kritiker_runde(varianten, quelle, nische, cfg)
@@ -417,7 +431,14 @@ def _bauen(nische, bisher):
                 schnitte.append((bl[0], s, e)); saetze.append(d["zeilen"][i]); prompt_je_schnitt.append(regie[i].get("ki", ""))
         rendern = lambda sch: medien.render_v3(ordner, sch, dauer, mus)
     rendern(schnitte)
-    urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema)
+    if cfg.get("render") == "remotion":
+        import tryai_tricks
+        urteil = tryai_tricks.video_kritik(ordner, thema, stil=(
+            "a history/mystery channel with an intentional vintage case-file look: newspaper headlines, rubber stamps "
+            "(UNSOLVED, TRUE STORY, CLASSIFIED ...), polaroids, a map, huge slammed words and an A/B vote card at the end are PART OF THE FORMAT "
+            "and are fine; judge image quality and fit, repetition of the same image, readability and pacing"))
+    else:
+        urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema)
     note_vorher = urteil.get("note") if urteil else None
     if urteil and urteil.get("schlecht"):
         neu_prompts = urteil.get("neue_prompts", {})
@@ -448,7 +469,7 @@ def _bauen(nische, bisher):
         pass
     cap = d.get("caption", "")
     if echt:
-        cap += " | Images: Wikimedia Commons (public domain)"
+        cap += " | Photos: Wikimedia Commons" + (": " + ", ".join(dict.fromkeys(NACHWEISE)) if NACHWEISE else " (public domain)")
     if CLIPS:
         cap += " | Video: Pixabay/Pexels"
     (ordner / "caption.txt").write_text(cap + "\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")

@@ -6,6 +6,22 @@ import numpy as np
 UA = {"User-Agent": "auto-shorts/1.0 (Nico Ortmann; educational TikTok shorts)"}
 UNBRAUCHBAR = re.compile(r"plan|drawing|blueprint|elevation|profile|sheet|deck|diagram|signature|logo|coat.of.arms|flag|seal|icon|[.]svg|[.]pdf|page [0-9]|p[.] ?[0-9]", re.I)
 FREI = ("public domain", "pd", "cc0", "cc-zero", "no restrictions")
+NENNUNG = re.compile(r"^cc[ -]by(-sa)?( \d\.\d)?$", re.I)   # erlaubt mit Urhebernennung (kein NC/ND)
+
+
+def _lizenz(meta):
+    """'frei' (gemeinfrei/CC0), 'nennung' (CC BY/BY-SA -> Urheber in die Caption) oder None."""
+    l = re.sub("<.*?>", "", meta.get("LicenseShortName", {}).get("value", "")).strip()
+    if any(f in l.lower() for f in FREI):
+        return "frei", l
+    if NENNUNG.match(l):
+        return "nennung", l
+    return None, l
+
+
+def _autor(meta):
+    a = re.sub("<.*?>", "", meta.get("Artist", {}).get("value", "")).strip()
+    return re.sub(r"\s+", " ", a)[:40] or "unknown"
 
 
 def _get(url, timeout=40):
@@ -58,7 +74,7 @@ def commons(suche, n=8):
     try:
         q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search",
                                     "gsrsearch": suche + " filetype:bitmap", "gsrnamespace": 6, "gsrlimit": n,
-                                    "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1080})
+                                    "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 2000})
         seiten = _get("https://commons.wikimedia.org/w/api.php?" + q).get("query", {}).get("pages", {})
     except Exception as e:
         print(f"  Commons-Fehler ({suche}): {e}")
@@ -67,13 +83,14 @@ def commons(suche, n=8):
     for p in seiten.values():
         ii = (p.get("imageinfo") or [{}])[0]
         meta = ii.get("extmetadata", {})
-        lizenz = re.sub("<.*?>", "", meta.get("LicenseShortName", {}).get("value", "")).strip()
-        if not any(f in lizenz.lower() for f in FREI) or UNBRAUCHBAR.search(p.get("title", "")):
+        art, lizenz = _lizenz(meta)
+        if not art or UNBRAUCHBAR.search(p.get("title", "")):
             continue
         if ii.get("width", 0) < 500:
             continue
         beschr = re.sub("<.*?>", "", meta.get("ImageDescription", {}).get("value", ""))[:200]
-        out.append({"titel": p["title"], "beschreibung": beschr, "url": ii.get("thumburl") or ii.get("url"), "lizenz": lizenz})
+        out.append({"titel": p["title"], "beschreibung": beschr, "url": ii.get("thumburl") or ii.get("url"), "lizenz": lizenz,
+                    "art": art, "autor": _autor(meta)})
     return out
 
 
@@ -84,7 +101,7 @@ def artikel_bilder(titel, n=40):
     try:
         q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": titel, "redirects": 1,
                                     "generator": "images", "gimlimit": n, "prop": "imageinfo",
-                                    "iiprop": "url|size|extmetadata", "iiurlwidth": 1080})
+                                    "iiprop": "url|size|extmetadata", "iiurlwidth": 2000})
         seiten = _get("https://en.wikipedia.org/w/api.php?" + q).get("query", {}).get("pages", {})
     except Exception as e:
         print(f"  Artikelbilder-Fehler ({titel}): {e}")
@@ -95,11 +112,12 @@ def artikel_bilder(titel, n=40):
         if not re.search(r"\.(jpe?g|png|tiff?)$", p.get("title", ""), re.I) or ii.get("width", 0) < 400:
             continue
         meta = ii.get("extmetadata", {})
-        lizenz = re.sub("<.*?>", "", meta.get("LicenseShortName", {}).get("value", "")).strip()
-        if not any(f in lizenz.lower() for f in FREI) or UNBRAUCHBAR.search(p.get("title", "")):
+        art, lizenz = _lizenz(meta)
+        if not art or UNBRAUCHBAR.search(p.get("title", "")):
             continue
         beschr = re.sub("<.*?>", "", meta.get("ImageDescription", {}).get("value", ""))[:200]
-        out.append({"titel": p["title"], "beschreibung": beschr, "url": ii.get("thumburl") or ii.get("url"), "lizenz": lizenz})
+        out.append({"titel": p["title"], "beschreibung": beschr, "url": ii.get("thumburl") or ii.get("url"), "lizenz": lizenz,
+                    "art": art, "autor": _autor(meta)})
     return out
 
 

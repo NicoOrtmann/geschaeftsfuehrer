@@ -2,3 +2,4 @@ edge-tts>=7
 numpy
 kokoro-onnx
 soundfile
+Pillow

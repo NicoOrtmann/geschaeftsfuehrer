@@ -189,7 +189,20 @@ def hoer_kritiker(kandidaten, thema):
 
 
 def stimme(zeilen, cfg, ordner, thema):
-    """Erzeugt alle verfuegbaren Fassungen, Kritiker waehlt, schreibt voice.mp3. Liefert (woerter, art, kritik)."""
+    """Erzeugt alle verfuegbaren Fassungen, Kritiker waehlt, schreibt voice.mp3. Liefert (woerter, art, kritik).
+    Mit cfg["elevenlabs"] spricht zuerst ElevenLabs (Nicos Abo, echte Wortzeiten); nur bei Fehler/Kontingent die anderen."""
+    if cfg.get("elevenlabs"):
+        try:
+            import elevenlabs
+            wav, w = elevenlabs.tts(zeilen, cfg["elevenlabs"], ordner)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+                            "-ar", "44100", "-b:a", "192k", "voice.mp3"], cwd=ordner, check=True)
+            print(f"  Stimme elevenlabs ({cfg['elevenlabs'].get('name', '')}): ok")
+            return w, "elevenlabs", "ElevenLabs " + cfg["elevenlabs"].get("name", "")
+        except Exception as e:
+            if cfg.get("nur_elevenlabs"):
+                raise RuntimeError(f"ElevenLabs nicht moeglich, kein Video mit Ersatzstimme: {str(e)[:160]}")
+            print(f"  ElevenLabs ausgefallen -> Kokoro/Gemini: {str(e)[:160]}")
     kandidaten, zeiten = {}, {}
     for motor, sname in (("kokoro", cfg.get("kokoro_stimme", "bm_george")), ("gemini", cfg.get("gemini_stimme", "Charon"))):
         try:

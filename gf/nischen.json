@@ -1,6 +1,6 @@
 {
  "ai-tricks": {
-  "kanal": "AI TRICKS",
+  "kanal": "TRY AI",
   "voice": "en-US-AndrewNeural",
   "farben": [
    "0x0b1020",
@@ -8,11 +8,11 @@
   ],
   "akzent": "&H0000D7FF&",
   "hashtags": [
+   "#tryai",
    "#ai",
-   "#chatgpt",
-   "#claude",
    "#aitips",
-   "#productivity"
+   "#chatgpt",
+   "#prompt"
   ],
   "auftrag": "Write a TikTok script for an 'AI Tricks' channel: ONE practical, specific trick for using AI chatbots that a beginner can try in 60 seconds (a prompt pattern, a workflow, a way to check answers). No claims about specific model versions, prices or features that could be outdated. Include one short example prompt spoken naturally.",
   "bildstil": "sleek modern tech illustration, dark background, neon purple and cyan glow, clean 3D render",
@@ -23,7 +23,18 @@
   "mindestnote": 6,
   "kokoro_stimme": "am_michael",
   "gemini_stimme": "Puck",
-  "sprechstil": "Say this like an upbeat, friendly tech creator talking to a friend"
+  "sprechstil": "Say this like an upbeat, friendly tech creator talking to a friend",
+  "elevenlabs": {
+   "name": "Noah",
+   "voice_id": "eZm9vdjYgL9PZKtf7XMM",
+   "modell": "eleven_v4",
+   "stability": 0.45,
+   "similarity": 0.8,
+   "style": 0.35,
+   "speed": 1.05
+  },
+  "render": "tryai",
+  "nur_elevenlabs": true
  },
  "raetsel": {
   "kanal": "BRAIN TEASER",
@@ -85,6 +96,16 @@
   "kokoro_stimme": "bm_george",
   "gemini_stimme": "Charon",
   "sprechstil": "Narrate like a gripping documentary storyteller: calm, low, with tension and short pauses",
-  "render": "remotion"
+  "render": "remotion",
+  "elevenlabs": {
+   "name": "David",
+   "voice_id": "cCYjmrGZaI86GUJ7F2Nn",
+   "modell": "eleven_v4",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "style": 0.45,
+   "speed": 1.05
+  },
+  "nur_elevenlabs": true
  }
 }

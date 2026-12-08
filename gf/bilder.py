@@ -4,6 +4,7 @@ import json, re, time, subprocess, urllib.request, urllib.parse, base64, pathlib
 
 _LETZTE = 0.0
 _POLL_LEER = False
+_NV_AUS = False
 EL_RESERVE = 6000            # so viele Zeichen bleiben immer fuer Try-AI-Hauptfolgen uebrig
 EL_MODELL = "eleven_turbo_v2_5"
 
@@ -99,6 +100,11 @@ def _nvidia(prompt, ziel, key):
                 ziel.write_bytes(data); return True
         except Exception as e:
             print(f"  NVIDIA-Bild Versuch {v+1}: {e}")
+            if "404" in str(e) or "403" in str(e):
+                global _NV_AUS
+                _NV_AUS = True
+                print("  NVIDIA-Bildmodell nicht verfuegbar -> fuer diesen Lauf aus")
+                return False
             time.sleep(8 * (v + 1))
     return False
 
@@ -109,7 +115,7 @@ def bilder_laden(prompts, ordner, seed0):
     nv = env_key("NVIDIA_API_KEY")
     pfade = []
     for i, p in enumerate(prompts):
-        if nv and _nvidia(p, ordner / f"bild{i:02d}.jpg", nv):
+        if nv and not _NV_AUS and _nvidia(p, ordner / f"bild{i:02d}.jpg", nv):
             pfade.append(ordner / f"bild{i:02d}.jpg"); continue
         global _LETZTE
         warte = (16 if not token else 2) - (time.time() - _LETZTE)

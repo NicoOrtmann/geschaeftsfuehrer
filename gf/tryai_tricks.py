@@ -1,0 +1,336 @@
+"""Try-AI-Abteilung (Nische ai-tricks): EIN praktischer KI-Trick, echt ausgefuehrt.
+Ideen-Chef -> beide Prompts laufen wirklich ueber FreeLLM -> Autor (sieht die echten Antworten) -> Kritiker (+1 Ueberarbeitung)
+-> Ehrlichkeits-Pruefer -> ElevenLabs (Noah) -> Remotion-Vorlage TryTricks -> Video-Kritiker auf Bildraster."""
+import datetime, json, pathlib, re, shutil, subprocess
+import auto, gehirn, kritiker_video, stimmen
+
+STUDIO = pathlib.Path(__file__).parent.parent / "studio"
+STARK = "gpt-oss-120b"
+ARTEN = ("hook", "chat_schlecht", "chat_gut", "prompt", "vergleich", "schritte", "wort", "zahl")
+HYPE = re.compile(r"\b(game[- ]?changer|unlock|revolutionar\w*|mind[- ]?blow\w*|insane|secret hack)\b", re.I)
+
+
+def _ruf(rolle, prompt, nische, cfg, key, model=STARK):
+    import team
+    return team.ruf(rolle, prompt, nische, cfg, model=model, key=key, mit_skills=True)
+
+
+def _kurz(txt, n):
+    txt = re.sub(r"[*#`>_]+", "", txt or "")
+    txt = re.sub(r"^\s*[-•]\s*", "", txt, flags=re.M)
+    txt = re.sub(r"\s+", " ", txt).strip()
+    if len(txt) <= n:
+        return txt
+    cut = txt[:n].rsplit(" ", 1)[0]
+    return cut.rstrip(",;:") + " …"
+
+
+def konzept(thema, nische, cfg):
+    for v in range(3):
+        r = _ruf("Ideen-Chef",
+                 "You run 'Try AI', a TikTok channel that shows ONE practical AI-chatbot trick per video that a beginner can copy today.\n"
+                 f"Topic idea: {thema}\n"
+                 "Design a small real experiment: an everyday task viewers relate to, the NORMAL lazy prompt people usually type, and the "
+                 "SAME task with the trick applied. The trick must work with any chatbot. No claims about model versions, prices or features.\n"
+                 "The task MUST be a pure TEXT task (writing, planning, learning, explaining, deciding, summarizing, practicing), because we run "
+                 "both prompts live in a text chatbot and show the real answers. NO image, video, audio, file or web-browsing tasks. "
+                 "The trick must visibly change the answer (more specific, more personal, better structured, more honest).\n"
+                 'Return ONLY JSON: {"titel": "max 50 chars", "prompt_schlecht": "max 90 chars", '
+                 '"prompt_gut": "max 170 chars, the same task WITH the trick", "trick": "the exact words of prompt_gut that ARE the trick", '
+                 '"schritte": ["3 steps, max 5 words each"], "hook": ["2-3 short lines, max 12 characters each, max 5 words total; the last line is the punch"]}',
+                 nische, cfg, key="prompt_gut")
+        ok = (r.get("prompt_gut") and r.get("prompt_schlecht") and r.get("trick")
+              and str(r["trick"]).lower() in str(r["prompt_gut"]).lower() and len(r["prompt_gut"]) <= 220
+              and isinstance(r.get("hook"), list) and 2 <= len(r["hook"]) <= 4)
+        if ok:
+            r["hook"] = [str(h).strip()[:14] for h in r["hook"]][:3]
+            r["schritte"] = [str(s).strip()[:34] for s in (r.get("schritte") or [])][:3]
+            return r
+        print(f"  Ideen-Chef: Konzept unbrauchbar (Versuch {v + 1})")
+    raise RuntimeError("kein brauchbares Trick-Konzept")
+
+
+def ausfuehren(k):
+    """Beide Prompts wirklich ausfuehren - das Video zeigt nur echte Antworten."""
+    a = auto.llm(k["prompt_schlecht"], model="auto")
+    b = auto.llm(k["prompt_gut"], model="auto")
+    print(f"  Experiment: normale Antwort {len(a)} Zeichen, Trick-Antwort {len(b)} Zeichen")
+    return a.strip(), b.strip()
+
+
+def _autor(k, a, b, nische, cfg, kritik=""):
+    return _ruf("Autor",
+                "Write the voiceover for a 25-35 second TikTok on 'Try AI'. Host: friendly, curious, honest, talks like a friend.\n"
+                f"NORMAL PROMPT: {k['prompt_schlecht']}\nITS REAL ANSWER: {_kurz(a, 900)}\n\n"
+                f"TRICK PROMPT: {k['prompt_gut']}\nITS REAL ANSWER: {_kurz(b, 900)}\n\nTHE TRICK: {k['trick']}\n\n"
+                "Rules: 7 to 10 spoken lines, 65 to 90 words in total. Line 1 = hook (a promise or conflict, no greeting, max 9 words). "
+                "Describe the two answers ONLY as they really are (you can read them above). Plain spoken English, no hype words. "
+                "The last line is a question viewers answer with A or B.\n"
+                "For EACH line pick the visual 'art': 'hook' (only line 1), 'chat_schlecht' (normal prompt is typed, real answer appears), "
+                "'chat_gut' (trick prompt + real answer), 'prompt' (the trick prompt to copy, trick highlighted), 'vergleich' (both answers), "
+                "'schritte' (the 3 steps), 'wort' (2-3 words copied exactly from that line slam on screen, max once, field 'worte'), "
+                "'zahl' (only if the line contains a number, field 'zahl' + 'zahlKlein').\n"
+                "Optional per line: 'sticker': [max 14 chars, max 18 chars] when a new section starts (like [\"BEFORE:\", \"NORMAL PROMPT\"]), "
+                "'stempel': max 2 words on max 2 lines (like 'MEH' or 'WAY BETTER'), 'robo': 'meh'|'froh'|'wow' on max 3 lines, "
+                "'hl': 1-2 key words copied from the line.\n"
+                + (f"\nFIX THIS FEEDBACK FROM THE CRITIC: {kritik}\n" if kritik else "")
+                + '\nReturn ONLY JSON: {"zeilen": ["..."], "beats": [{"art": "hook", "hl": []}], '
+                  '"cta": {"frage": "max 6 words", "a": "max 5 words", "b": "max 5 words"}, "caption": "max 120 chars, no hashtags"}',
+                nische, cfg, key="zeilen")
+
+
+def _gueltig(d):
+    z = d.get("zeilen") or []
+    wc = sum(len(x.split()) for x in z)
+    return 6 <= len(z) <= 11 and 50 <= wc <= 105 and isinstance(d.get("beats"), list)
+
+
+def skript(k, a, b, nische, cfg):
+    d = None
+    for v in range(3):
+        d = _autor(k, a, b, nische, cfg)
+        if _gueltig(d):
+            break
+    if not d or not _gueltig(d):
+        raise RuntimeError("Autor: ungueltiges Skript")
+    r = _ruf("Kritiker",
+             "You are a harsh TikTok editor. Score this script 1-10 for: hook strength in the first 2 seconds, clarity for a beginner, "
+             "and whether a viewer can copy the trick right away. List the 3 most important concrete fixes.\n\n"
+             + "\n".join(d["zeilen"]) + '\nReturn ONLY JSON: {"note": 1-10, "fixes": ["..."]}', nische, cfg, key="note", model="auto:smart")
+    try:
+        note = float(r.get("note", 0))
+    except (TypeError, ValueError):
+        note = 0
+    print(f"  Kritiker: Note {note}")
+    if note < 8:
+        neu = _autor(k, a, b, nische, cfg, kritik="; ".join(map(str, r.get("fixes", [])))[:600])
+        if _gueltig(neu):
+            d = neu
+    p = _ruf("Ehrlichkeits-Pruefer",
+             "Check this TikTok script against the two REAL answers. Flag any line that describes an answer wrongly, invents a result, "
+             "or claims something about AI models, prices or features that may be false.\n"
+             f"NORMAL ANSWER: {_kurz(a, 900)}\nTRICK ANSWER: {_kurz(b, 900)}\n\nSCRIPT:\n"
+             + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"]))
+             + '\nReturn ONLY JSON: {"probleme": [{"zeile": <nr>, "warum": "..."}]}', nische, cfg, key="probleme", model="auto:smart")
+    probleme = [x for x in (p.get("probleme") or []) if isinstance(x, dict)]
+    if probleme:
+        print(f"  Ehrlichkeits-Pruefer: {len(probleme)} Stelle(n) -> Korrektur")
+        neu = _autor(k, a, b, nische, cfg, kritik="These lines describe the answers wrongly, fix them: " + json.dumps(probleme)[:600])
+        if _gueltig(neu):
+            d = neu
+    d["zeilen"] = [HYPE.sub("", str(z)).replace("  ", " ").strip() for z in d["zeilen"] if str(z).strip()]
+    return d
+
+
+def beats_pruefen(d, k):
+    z = d["zeilen"]
+    roh = list(d.get("beats") or [])
+    while len(roh) < len(z):
+        roh.append({})
+    beats, n_wort, n_stempel, n_robo = [], 0, 0, 0
+    for i, (b, satz) in enumerate(zip(roh, z)):
+        b = b if isinstance(b, dict) else {}
+        art = str(b.get("art", "")).strip()
+        if i == 0:
+            art = "hook"
+        elif art not in ARTEN or art == "hook":
+            art = "chat_gut"
+        if art == "wort":
+            ws = [str(w).strip() for w in (b.get("worte") or []) if str(w).strip()][:3]
+            norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower())
+            if n_wort or len(ws) < 2 or not all(norm(w) in norm(satz) for w in ws):
+                art = "vergleich"
+            else:
+                b["worte"] = [w.upper() for w in ws]; n_wort += 1
+        if art == "zahl":
+            m = re.findall(r"\d[\d,]*", str(b.get("zahl", "")))
+            if not m or m[0].replace(",", "") not in satz.replace(",", ""):
+                art = "vergleich"
+        beat = {"art": art, "hl": [h for h in (b.get("hl") or []) if isinstance(h, str)][:2]}
+        if art.startswith("chat"):
+            beat["art"], beat["seite"] = "chat", "gut" if art == "chat_gut" else "schlecht"
+        if art == "wort":
+            beat["worte"] = b["worte"]
+        if art == "zahl":
+            beat["zahl"], beat["zahlKlein"] = str(b.get("zahl"))[:10], str(b.get("zahlKlein") or "")[:22]
+        if art == "schritte":
+            beat["schritte"] = k.get("schritte") or []
+        st = b.get("sticker")
+        if isinstance(st, list) and st and i > 0:
+            beat["sticker"] = [str(x)[:16] for x in st[:2]]
+        if b.get("stempel") and n_stempel < 2 and art.startswith("chat"):
+            beat["stempel"] = str(b["stempel"])[:14]; n_stempel += 1
+        if b.get("robo") in ("meh", "froh", "wow") and n_robo < 3 and art not in ("wort",):
+            beat["robo"] = b["robo"]; n_robo += 1
+        beats.append(beat)
+    beats[0]["robo"] = "froh"
+    # beide Seiten des Experiments muessen vorkommen, die schlechte zuerst
+    seiten = [b.get("seite") for b in beats]
+    if "schlecht" not in seiten and len(beats) > 2:
+        beats[1] = {"art": "chat", "seite": "schlecht", "sticker": ["BEFORE:", "NORMAL PROMPT"], "hl": beats[1].get("hl", [])}
+    if "gut" not in [b.get("seite") for b in beats] and len(beats) > 4:
+        beats[3] = {"art": "chat", "seite": "gut", "sticker": ["AFTER:", "WITH THE TRICK"], "hl": beats[3].get("hl", [])}
+    return beats
+
+
+def _job_dateien(ordner):
+    job = re.sub(r"[^a-z0-9-]", "", ordner.name.lower())[:60]
+    ziel = STUDIO / "public" / "jobs" / job
+    shutil.rmtree(ziel, ignore_errors=True); ziel.mkdir(parents=True)
+    shutil.copy(ordner / "voice.mp3", ziel / "voice.mp3")
+    return job, ziel
+
+
+def render(ordner, k, a, b, d, beats, woerter, grenzen, dauer):
+    job, ziel = _job_dateien(ordner)
+    S = "sfx_el/tryai/"
+    sfx, shakes = [], []
+    def ton(t, n, v):
+        if (STUDIO / "public" / S / f"{n}.mp3").exists():
+            sfx.append({"t": round(max(0, t), 3), "f": S + n + ".mp3", "v": v})
+    hl = {re.sub(r"[^a-z0-9]", "", h.lower()) for x in beats for h in x.get("hl", [])}
+    pw = [{"s": s, "e": e, "t": w, "hl": re.sub(r"[^a-z0-9]", "", w.lower()) in hl} for s, e, w in woerter]
+    out = []
+    cta = d.get("cta") if isinstance(d.get("cta"), dict) and all(d["cta"].get(x) for x in ("frage", "a", "b")) else None
+    roh = []
+    for i, x in enumerate(beats):
+        s, e = grenzen[i], grenzen[i + 1]
+        if cta and i == len(beats) - 1:
+            break
+        x = {**x, "s": round(s, 3), "e": round(e, 3)}
+        x.pop("hl", None)
+        v = roh[-1] if roh else None
+        # gleicher Beat zweimal hintereinander -> ein langer Beat (keine neu startende Animation)
+        if v and v["art"] == x["art"] and v.get("seite") == x.get("seite") and x["art"] in ("chat", "prompt", "vergleich", "schritte"):
+            v["e"] = x["e"]
+            for f in ("stempel", "robo"):
+                if x.get(f) and not v.get(f):
+                    v[f] = x[f]
+            continue
+        # Wortwand nur kurz, danach der Vergleich (nichts steht laenger als ~2,5 s still)
+        if x["art"] == "wort" and e - s > 2.8:
+            roh.append({**x, "e": round(s + 2.4, 3)})
+            roh.append({"art": "vergleich", "s": round(s + 2.4, 3), "e": round(e, 3)})
+            continue
+        roh.append(x)
+    for x in roh:
+        s, e = x["s"], x["e"]
+        out.append(x)
+        dd = e - s
+        if x["art"] == "hook":
+            for j in range(len(k["hook"])):
+                ton(j * 0.2, "boom" if j == 0 else "impact", 0.55 if j == 0 else 0.45); shakes.append(j * 0.2)
+        elif x["art"] == "wort":
+            for j in range(len(x.get("worte", []))):
+                ton(s + j * 0.2, "impact", 0.5); shakes.append(s + j * 0.2)
+        elif x["art"] == "chat":
+            tipp = min(1.2, dd * 0.4)
+            ton(s, "swoosh", 0.35); ton(s + 0.25, "typing", 0.28); ton(s + tipp + 0.25, "ding" if x["seite"] == "gut" else "pop", 0.4)
+            if x.get("stempel"):
+                ts = s + min(dd - 0.6, 1.4)
+                ton(ts, "success" if x["seite"] == "gut" else "wrong", 0.5); shakes.append(ts)
+        elif x["art"] == "prompt":
+            ton(s, "whoosh", 0.35); ton(s + 0.5, "pop", 0.35)
+        elif x["art"] == "vergleich":
+            ton(s, "whoosh", 0.35); ton(s + 0.35, "pop", 0.4)
+        elif x["art"] == "schritte":
+            for j in range(len(x.get("schritte", []))):
+                ton(s + 0.1 + j * 0.35, "pop", 0.4)
+        elif x["art"] == "zahl":
+            ton(s + 0.8, "impact", 0.5); shakes.append(s + 0.8)
+        if x.get("sticker") and x["art"] not in ("chat",):
+            ton(s, "swoosh", 0.3)
+    c = None
+    if cta:
+        cs = grenzen[len(beats) - 1]
+        c = {"s": round(cs, 3), "frage": str(cta["frage"])[:40], "a": str(cta["a"])[:34], "b": str(cta["b"])[:34]}
+        ton(cs - 1.8, "riser", 0.4); ton(cs, "boom", 0.55); shakes.append(cs)
+    musik = sorted((STUDIO / "public" / "musik_el").glob("tryai_*.mp3"))
+    props = {"audio": f"jobs/{job}/voice.mp3", "musik": f"musik_el/{musik[datetime.date.today().toordinal() % len(musik)].name}" if musik else None,
+             "dauer": round(dauer, 2), "woerter": pw, "beats": out, "hook": [h.upper() for h in k["hook"]],
+             "aufgabe": k.get("titel", ""), "promptSchlecht": _kurz(k["prompt_schlecht"], 110), "promptGut": _kurz(k["prompt_gut"], 190),
+             "antwortSchlecht": _kurz(a, 240), "antwortGut": _kurz(b, 240), "trick": k["trick"], "cta": c, "sfx": sfx,
+             "shakes": sorted(set(round(t, 3) for t in shakes))}
+    (ordner / "props.json").write_text(json.dumps(props, indent=1, ensure_ascii=False), encoding="utf-8")
+    npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
+    p = subprocess.run([npx, "remotion", "render", "src/index.ts", "TryTricks", str((ordner / "video.mp4").resolve()),
+                        f"--props={(ordner / 'props.json').resolve()}", "--log=error", "--concurrency=50%", "--crf=20"],
+                       cwd=STUDIO, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    shutil.rmtree(ziel, ignore_errors=True)
+    if p.returncode:
+        raise RuntimeError("Remotion: " + (p.stderr or p.stdout)[-800:])
+    print(f"  Remotion TryTricks: {len(out)} Beats, {len(sfx)} Toene")
+
+
+def video_kritik(ordner, thema, stil=None):
+    raster = ordner / "raster.jpg"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ordner / "video.mp4"), "-vf", "fps=1,scale=216:384,tile=8x5",
+                    "-frames:v", "1", str(raster)], check=True)
+    import base64
+    b64 = base64.b64encode(raster.read_bytes()).decode()
+    stil = stil or "a bright, playful AI-tips channel"
+    text = (f"You are a strict TikTok video critic for {stil}. The grid shows one frame per second, left to right, "
+            f"row by row. Topic: {thema}. Judge: is the first frame an instant hook, is all text readable and not overlapping, "
+            "does something new happen every 2-4 seconds, does it look professional (not like a template)? "
+            'Return ONLY JSON: {"note": 1-10, "probleme": ["..."]}')
+    for name, frag in (("Gemini", kritiker_video._gemini), ("FreeLLM", kritiker_video._freellm)):
+        try:
+            txt = frag(text, b64)
+            if txt:
+                u = gehirn._json(txt, key="note")
+                (ordner / "video_kritik.json").write_text(json.dumps(u, indent=1, ensure_ascii=False), encoding="utf-8")
+                print(f"  Video-Kritiker ({name}): Note {u.get('note')} {u.get('probleme', [])[:2]}")
+                return u
+        except Exception as e:
+            print(f"  Video-Kritiker {name} ausgefallen: {str(e)[:100]}")
+    return None
+
+
+IDEEN = ["ask the AI to ask you questions first", "give the AI a role and an audience", "ask for 3 options and a recommendation",
+         "make the AI critique its own answer", "set a word limit and a format", "paste an example of the style you want",
+         "ask it to explain like you are 12, then like an expert", "tell it what NOT to do", "ask for a step-by-step plan with times"]
+
+
+def bauen(nische, cfg, thema):
+    import random, team
+    if not thema or len(str(thema)) < 8:
+        thema = random.choice(IDEEN)
+        print(f"  Kein Thema aus der Planung -> Ersatzidee: {thema}")
+    k = konzept(thema, nische, cfg)
+    print(f"  Trick: {k['titel']} | {k['trick']}")
+    a, b = ausfuehren(k)
+    d = skript(k, a, b, nische, cfg)
+    beats = beats_pruefen(d, k)
+    ordner = auto.OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{auto.slug(k['titel'])}"
+    if ordner.exists():
+        ordner = ordner.with_name(ordner.name + datetime.datetime.now().strftime("-%H%M"))
+    ordner.mkdir(parents=True)
+    (ordner / "experiment.json").write_text(json.dumps({"konzept": k, "antwort_normal": a, "antwort_trick": b}, indent=1, ensure_ascii=False), encoding="utf-8")
+    woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema)
+    dauer = woerter[-1][1] + 1.2
+    auto.ass(woerter, dauer, cfg["kanal"], cfg["akzent"], ordner / "sub.ass")
+    starts, idx = [], 0
+    for z in d["zeilen"]:
+        starts.append(woerter[min(idx, len(woerter) - 1)][0]); idx += len(z.split())
+    starts[0] = 0.0
+    grenzen = starts + [dauer]
+    render(ordner, k, a, b, d, beats, woerter, grenzen, dauer)
+    urteil = video_kritik(ordner, thema)
+    note = urteil.get("note") if urteil else None
+    try:
+        if note is not None and float(note) < cfg.get("mindestnote", 6):
+            (ordner / "SPERREN").write_text(f"Video-Kritiker Note {note} < Mindestnote", encoding="utf-8")
+            print("  -> gesperrt, wird nicht gepostet")
+    except (TypeError, ValueError):
+        pass
+    cap = (d.get("caption") or k["titel"]).strip()
+    (ordner / "caption.txt").write_text(cap + " | Answers: real outputs of a free AI model\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")
+    d.update(titel=k["titel"], thema=thema, stimme=art, stimm_kritik=stimm_kritik, video_note=note, beats=beats)
+    (ordner / "script.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
+    (ordner / "team.json").write_text(json.dumps(team.ROLLEN_LOG, indent=1, ensure_ascii=False), encoding="utf-8")
+    q = auto.qc(ordner)
+    (ordner / "REVIEW.md").write_text(
+        f"# {k['titel']} ({nische})\n\nTrick: {k['trick']}\nNormal: {k['prompt_schlecht']}\nMit Trick: {k['prompt_gut']}\n"
+        f"Stimme: {art} | Video-Note: {note}\nQC: {'OK' if q['ok'] else q['fehler']}\n\n" + "\n".join(f"- {z}" for z in d["zeilen"]) + "\n",
+        encoding="utf-8")
+    return k["titel"], q
