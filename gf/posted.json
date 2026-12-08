@@ -51,5 +51,20 @@
    "_id": "6b1811e54633cc68612a7a59",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-08_der-3-fragen-trick": {
+  "konto": "tryai",
+  "zeit": "2026-12-08T15:53",
+  "titel": "Der 3-Fragen-Trick",
+  "hook": "Hör auf, ChatGPT so zu fragen!",
+  "stil": {
+   "format": "ampel_countdown",
+   "theme": "oled",
+   "tracker": "ampeln"
+  },
+  "antwort": {
+   "_id": "6b1828039e01c91614fc3fba",
+   "status": "publishing"
+  }
  }
 }

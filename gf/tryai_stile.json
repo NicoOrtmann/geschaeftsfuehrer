@@ -38,5 +38,13 @@
   "chat": "hell",
   "muster": "punkte",
   "erzaehlung": "mythos"
+ },
+ {
+  "palette": "neon",
+  "hook": "tippen",
+  "uebergang": "zoom",
+  "chat": "dunkel",
+  "muster": "kreise",
+  "erzaehlung": "klassisch"
  }
 ]
