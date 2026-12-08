@@ -14,5 +14,21 @@
   "uebergang": "zoom",
   "chat": "dunkel",
   "muster": "kreise"
+ },
+ {
+  "palette": "lime",
+  "hook": "zoom",
+  "uebergang": "pixel",
+  "chat": "hell",
+  "muster": "streifen",
+  "erzaehlung": "ergebnis_zuerst"
+ },
+ {
+  "erzaehlung": "ergebnis_zuerst",
+  "palette": "sunset",
+  "hook": "split",
+  "uebergang": "flip",
+  "chat": "terminal",
+  "muster": "gitter"
  }
 ]
