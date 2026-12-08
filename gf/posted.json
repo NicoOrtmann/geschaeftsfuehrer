@@ -6,5 +6,13 @@
    "_id": "6b17c006fe82f009c3709233",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-08_fix-vague-ai-plans-with-timestamps": {
+  "konto": "tryai",
+  "zeit": "2026-12-08T09:04",
+  "antwort": {
+   "_id": "6b17c80a6b377ffe4c7d817e",
+   "status": "publishing"
+  }
  }
 }

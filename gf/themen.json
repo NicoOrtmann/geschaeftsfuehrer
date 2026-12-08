@@ -1,9 +1,6 @@
 {
  "geschichte": {
   "offen": [
-   "The Taos Hum: A low-frequency humming noise reported by residents in Taos, New Mexico since the 1990s that only some can hear.",
-   "The Wow! Signal: A 1977 radio signal detected by the Big Ear telescope that matched what scientists hoped to find from aliens.",
-   "The Hvar Poisoner: A 16th-century serial killer who poisoned multiple victims in Split, Croatia using aconite.",
    "The Cadaver Synod Continued: The shocking aftermath of Pope Stephen VI's trial of his predecessor's corpse in 897 AD.",
    "The Black Death Pouches: Medieval plague doctors used specific herbs and materials in theirProtective bags according to historical records.",
    "The Roanoke Colony Mystery: The fate of the 117 settlers who vanished from North Carolina in 1590 remains unknown.",
@@ -17,7 +14,9 @@
    "The Devil's Footprints of 1855: Over 40 miles of unbroken, hoof-like marks that appeared overnight across Devon, England.",
    "The Oak Island Money Pit in 1795: A centuries-old booby-trapped shaft that floods with seawater whenever diggers reach a certain depth.",
    "The Mary Celeste in 1872: A merchant ship found drifting in the Atlantic untouched, fully stocked, with zero crew on board.",
-   "The Mary Celeste: An abandoned 19th-century ship found adrift with no crew and untouched supplies in 1872."
+   "The Mary Celeste: An abandoned 19th-century ship found adrift with no crew and untouched supplies in 1872.",
+   "The Wow! Signal: A 1977 radio signal detected by the Big Ear telescope that matched what scientists hoped to find from aliens.",
+   "The Hvar Poisoner: A 16th-century serial killer who poisoned multiple victims in Split, Croatia using aconite."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -32,28 +31,29 @@
    "The Erdington and Pype Hayes Murders: Two unsolved cases with identical details occurring exactly 140 years apart in the same town.",
    "The 1900 Flannan Isles Lighthouse Disappearance: Three keepers vanished from an isolated Scottish island without a trace.",
    "The 1561 Celestial Event over Nuremberg: Hundreds of citizens witnessing a bizarre, mass aerial battle of spheres and cylinders.",
-   "The Dyatlov Pass Incident: Nine Soviet hikers died mysteriously in 1959 with bizarre injuries and contradictory evidence."
+   "The Dyatlov Pass Incident: Nine Soviet hikers died mysteriously in 1959 with bizarre injuries and contradictory evidence.",
+   "The Taos Hum: A low-frequency humming noise reported by residents in Taos, New Mexico since the 1990s that only some can hear."
   ]
  },
  "ai-tricks": {
   "offen": [
-   "The 'Hallucination Check': Make AI cite its sources or admit it doesn't know",
-   "Use this prompt to generate 10 unique character names for your D&D campaign",
-   "The 'Role Reversal' trick: Ask AI to interview YOU to learn your writing style",
    "Stop writing long prompts - use this 5-word template for better summaries",
    "How to make AI write in your exact voice using a 3-sample reference trick",
    "The 'JSON Output' hack: Get structured data from AI for your spreadsheet",
    "Stop asking for 'perfect code' - ask for 'naive code' first, then let AI fix bugs",
    "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea",
    "The 'Chain of Thought' hack: Add 'Let's think step by step' to math prompts",
-   "Turn a simple list into a complex table with this one-sentence instruction"
+   "Turn a simple list into a complex table with this one-sentence instruction",
+   "The 'Hallucination Check': Make AI cite its sources or admit it doesn't know",
+   "Use this prompt to generate 10 unique character names for your D&D campaign"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
    "The 'Rubber Duck' debug method: Make AI explain your code errors aloud",
    "Use this prompt to turn a messy email into 3 professional tone options instantly",
    "The 'Brute Force' trick: Ask for 5 different outlines before you ask for the essay",
-   "Use AI to summarize a 50-page PDF into a 5-step action plan in 10 seconds"
+   "Use AI to summarize a 50-page PDF into a 5-step action plan in 10 seconds",
+   "The 'Role Reversal' trick: Ask AI to interview YOU to learn your writing style"
   ]
  }
 }
