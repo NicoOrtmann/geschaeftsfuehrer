@@ -341,16 +341,23 @@ def video_kritik(ordner, thema, stil=None, nische="ai-tricks"):
             "looks like a generic template -> max 6.\n"
             + (f"The channel's real numbers, use them to judge what matters most:\n{zahlen[:1200]}\n" if zahlen else "")
             + 'Return ONLY JSON: {"note": 1-10, "erster_frame": 1-10, "probleme": ["concrete, fixable"]}')
-    for name, frag in (("Gemini", kritiker_video._gemini), ("FreeLLM", kritiker_video._freellm)):
-        try:
-            txt = frag(text, b64)
-            if txt:
-                u = gehirn._json(txt, key="note")
-                (ordner / "video_kritik.json").write_text(json.dumps(u, indent=1, ensure_ascii=False), encoding="utf-8")
-                print(f"  Video-Kritiker ({name}): Note {u.get('note')} {u.get('probleme', [])[:2]}")
-                return u
-        except Exception as e:
-            print(f"  Video-Kritiker {name} ausgefallen: {str(e)[:100]}")
+    import time
+    for runde in range(4):      # Kritiker-Dienste fallen oft kurz aus (503/429/502) -> warten statt fertiges Video wegwerfen (08.12.)
+        for name, frag in (("Gemini", kritiker_video._gemini), ("FreeLLM", kritiker_video._freellm)):
+            try:
+                txt = frag(text, b64)
+                if txt:
+                    u = gehirn._json(txt, key="note")
+                    if u.get("note") is None:
+                        continue
+                    (ordner / "video_kritik.json").write_text(json.dumps(u, indent=1, ensure_ascii=False), encoding="utf-8")
+                    print(f"  Video-Kritiker ({name}): Note {u.get('note')} {u.get('probleme', [])[:2]}")
+                    return u
+            except Exception as e:
+                print(f"  Video-Kritiker {name} ausgefallen: {str(e)[:100]}")
+        if runde < 3:
+            print(f"  Video-Kritiker nicht erreichbar -> warte {60 * (runde + 1)} s")
+            time.sleep(60 * (runde + 1))
     return None
 
 
