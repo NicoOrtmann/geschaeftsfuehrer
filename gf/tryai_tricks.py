@@ -111,7 +111,9 @@ def _autor(k, a, b, nische, cfg, kritik="", erzaehlung="klassisch"):
                 "Write the voiceover for a 25-35 second TikTok on 'Try AI'. Host: friendly, curious, honest, talks like a friend.\n" + _de(cfg) +
                 f"NORMAL PROMPT: {k['prompt_schlecht']}\nITS REAL ANSWER: {_kurz(a, 900)}\n\n"
                 f"TRICK PROMPT: {k['prompt_gut']}\nITS REAL ANSWER: {_kurz(b, 900)}\n\nTHE TRICK: {k['trick']}\n\n"
-                "Rules: 7 to 10 spoken lines, 65 to 90 words in total. Line 1 = hook (a promise or conflict, no greeting, max 9 words). "
+                "Rules: 7 to 10 spoken lines, 65 to 90 words in total. Line 1 = hook, max 8 words, spoken in under 2.5 seconds: state the "
+                "surprising RESULT or a bold, concrete claim (good: 'One line makes ChatGPT ten times better.'). No greeting, no "
+                "'hold on', no 'wait for it', no vague teaser. "
                 "Describe the two answers ONLY as they really are (you can read them above). Plain spoken language, no hype words. "
                 "The last line is a question viewers answer with A or B.\n"
                 + ERZAEHLUNG.get(erzaehlung, "") + "\n"
@@ -124,7 +126,8 @@ def _autor(k, a, b, nische, cfg, kritik="", erzaehlung="klassisch"):
                 "'hl': 1-2 key words copied from the line.\n"
                 + (f"\nFIX THIS FEEDBACK FROM THE CRITIC: {kritik}\n" if kritik else "")
                 + '\nReturn ONLY JSON: {"zeilen": ["..."], "beats": [{"art": "hook", "hl": []}], '
-                  '"cta": {"frage": "max 6 words", "a": "max 5 words", "b": "max 5 words"}, "caption": "max 120 chars, no hashtags"}',
+                  '"hook_text": ["2-3 screen lines, max 14 characters each, the SAME message as spoken line 1, the punch word last"], '
+                  '"cta": {"frage": "max 6 words", "a": "max 3 words", "b": "max 3 words"}, "caption": "max 120 chars, no hashtags"}',
                 nische, cfg, key="zeilen")
 
 
@@ -301,7 +304,7 @@ def render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil=None, sprach
     props = {"audio": f"jobs/{job}/voice.mp3", "musik": f"musik_el/{__import__('random').choice(musik).name}" if musik else None,
              "dauer": round(dauer, 2), "woerter": pw, "beats": out, "hook": [h.upper() for h in k["hook"]],
              "aufgabe": k.get("titel", ""), "promptSchlecht": _kurz(k["prompt_schlecht"], 110), "promptGut": _kurz(k["prompt_gut"], 190),
-             "antwortSchlecht": _kurz(a, 240), "antwortGut": _kurz(b, 240), "trick": k["trick"], "cta": c, "sfx": sfx, "sprache": sprache, "stil": {x: y for x, y in (stil or {}).items() if x != "erzaehlung"},
+             "antwortSchlecht": _kurz(a, 170), "antwortGut": _kurz(b, 170), "trick": k["trick"], "cta": c, "sfx": sfx, "sprache": sprache, "stil": {x: y for x, y in (stil or {}).items() if x != "erzaehlung"},
              "shakes": sorted(set(round(t, 3) for t in shakes))}
     (ordner / "props.json").write_text(json.dumps(props, indent=1, ensure_ascii=False), encoding="utf-8")
     npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
@@ -384,6 +387,13 @@ def bauen(nische, cfg, thema):
         raise RuntimeError("kein Trick-Experiment mit klarem Gewinner")
     stil = stil_waehlen()
     d = skript(k, a, b, nische, cfg, erz=stil["erzaehlung"])
+    ht = [str(h).strip() for h in (d.get("hook_text") or []) if str(h).strip()]
+    if 2 <= len(ht) <= 3 and all(len(h) <= 18 for h in ht):     # Bildschirm-Hook = gesprochene Zeile 1 (Kritik 08.12.: "LEVEL 1: LEVEL 100: SCHOCK")
+        k["hook"] = ht
+    c = d.get("cta") if isinstance(d.get("cta"), dict) else None
+    if c and (len(str(c.get("frage", "")).split()) > 7 or len(str(c.get("a", ""))) > 22 or len(str(c.get("b", ""))) > 22):
+        d["cta"] = ({"frage": "Welche Antwort ist besser?", "a": "Normal", "b": "Mit Trick"} if cfg.get("sprache") == "de"
+                    else {"frage": "Which answer wins?", "a": "Normal", "b": "With the trick"})
     beats = beats_pruefen(d, k)
     ordner = auto.OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{auto.slug(k['titel'])}"
     if ordner.exists():

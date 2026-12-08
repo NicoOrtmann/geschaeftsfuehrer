@@ -45,8 +45,8 @@ const PALETTEN: Record<string, Pal> = {
 let P: Pal = PALETTEN.sunset;
 let ST = {hook: 'stapel', uebergang: 'wischer', chat: 'dunkel', muster: 'gitter'};
 const TEXTE = {
-  en: {before: 'BEFORE', after: 'AFTER', chat: 'AI CHAT', kopier: 'COPY THIS PROMPT ↓', mitTrick: 'WITH THE TRICK', normal: 'NORMAL PROMPT', kommentar: 'COMMENT A OR B 👇'},
-  de: {before: 'VORHER', after: 'NACHHER', chat: 'KI-CHAT', kopier: 'PROMPT KOPIEREN ↓', mitTrick: 'MIT DEM TRICK', normal: 'NORMALER PROMPT', kommentar: 'KOMMENTIER A ODER B 👇'},
+  en: {before: 'BEFORE', after: 'AFTER', chat: 'AI CHAT', kopier: 'COPY THIS PROMPT ↓', mitTrick: 'WITH THE TRICK', normal: 'NORMAL PROMPT', kommentar: 'COMMENT A OR B 👇', echt: 'real answer · free AI model'},
+  de: {before: 'VORHER', after: 'NACHHER', chat: 'KI-CHAT', kopier: 'PROMPT KOPIEREN ↓', mitTrick: 'MIT DEM TRICK', normal: 'NORMALER PROMPT', kommentar: 'KOMMENTIER A ODER B 👇', echt: 'echte Antwort · kostenloses KI-Modell'},
 };
 let L = TEXTE.en;
 const outE = Easing.bezier(0.16, 1, 0.3, 1);
@@ -207,12 +207,12 @@ const Chat: React.FC<{b: TBeat; t: number; prompt: string; antwort: string}> = (
         {m > 0 ? (
           <div style={{display: 'flex', gap: 16, marginTop: 24}}>
             {term ? null : <div style={{width: 64, height: 64, borderRadius: 20, background: P.a3, flexShrink: 0, border: `5px solid #0B0613`}} />}
-            <div style={{background: antwortBg, color: antwortFarbe, fontFamily: term ? MONO : SERIF, fontSize: term ? 34 : 40, lineHeight: 1.32, padding: term ? '4px 0' : '20px 26px',
+            <div style={{background: antwortBg, color: antwortFarbe, fontFamily: term ? MONO : SERIF, fontSize: term ? 40 : 46, lineHeight: 1.28, padding: term ? '4px 0' : '20px 26px',
               borderRadius: '6px 26px 26px 26px', maxWidth: 720}}>{ws.slice(0, m).join(' ')}</div>
           </div>
         ) : null}
       </div>
-      <div style={{fontFamily: FONT, fontSize: 22, color: 'rgba(255,255,255,0.85)', marginTop: 12, textAlign: 'right'}}>real answer · free AI model</div>
+      <div style={{fontFamily: FONT, fontSize: 22, color: 'rgba(255,255,255,0.85)', marginTop: 12, textAlign: 'right'}}>{L.echt}</div>
     </div>
   );
 };
