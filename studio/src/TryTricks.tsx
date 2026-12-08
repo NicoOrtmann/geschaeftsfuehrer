@@ -135,7 +135,7 @@ const Knallwand: React.FC<{worte: string[]; lt: number; top?: number}> = ({worte
     {worte.map((w, i) => {
       const p = interpolate(lt, [i * 0.2, i * 0.2 + 0.14], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
       const farbe = i === worte.length - 1 ? P.a1 : i === 1 ? P.a2 : '#FFFFFF';
-      return <div key={i} style={{fontFamily: FONT, fontWeight: 900, fontSize: fit(w, w.length > 10 ? 118 : 150, 940), lineHeight: 1.02, textTransform: 'uppercase', color: farbe,
+      return <div key={i} style={{fontFamily: FONT, fontWeight: 900, fontSize: fit(w, w.length > 10 ? 130 : 175, 940), lineHeight: 1.0, textTransform: 'uppercase', color: farbe,
         opacity: p, transform: `scale(${2.6 - 1.6 * p}) rotate(${(1 - p) * (i % 2 ? 10 : -10) + (i % 2 ? 1.5 : -1.5)}deg)`, filter: `blur(${(1 - p) * 8}px)`,
         WebkitTextStroke: `18px ${INK}`, paintOrder: 'stroke fill', textAlign: 'center'}}>{w}</div>;
     })}
@@ -241,8 +241,8 @@ const PromptKarte: React.FC<{b: TBeat; t: number; prompt: string; trick: string}
     <div style={{position: 'absolute', left: 60, width: 840, top: 520, transform: `rotate(${-2 + (1 - ein) * 14}deg) scale(${0.6 + 0.4 * ein})`, opacity: ein}}>
       <div style={{background: '#FFF8EC', padding: '34px 38px 40px', boxShadow: `12px 12px 0 ${INK}`}}>
         <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 48, color: LILA, marginBottom: 20}}>{L.kopier}</div>
-        <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 50, color: INK, lineHeight: 1.38}}>
-          {i >= 0 ? [teil(prompt.slice(0, i), 0),
+        <div style={{fontFamily: MONO, fontWeight: 700, fontSize: prompt.length > 130 ? 54 : 50, color: INK, lineHeight: 1.34}}>
+          {i >= 0 ? [teil(prompt.length > 130 && i > 50 ? prompt.slice(0, 48).replace(/\s+\S*$/, '') + ' … ' : prompt.slice(0, i), 0),
             <span key={1} style={{backgroundImage: `linear-gradient(90deg, ${P.a1 === '#FFFFFF' ? GELB : P.a1} ${mark}%, transparent ${mark}%)`, padding: '0 4px'}}>{prompt.slice(i, i + trick.length)}</span>,
             teil(prompt.slice(i + trick.length), 2)] : prompt}
         </div>
@@ -431,7 +431,7 @@ export const TryTricks: React.FC<TryProps> = (p) => {
   const rausK = vorher ? interpolate(t - p.beats[idx].s, [0, 0.3], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)}) : 1;
   const reinK = b ? interpolate(t - b.s, [0, 0.3], [0, 1], {...clamp, easing: outE}) : 1;
   const inhalt = (x: TBeat) => (
-    x.art === 'hook' ? <Hook worte={p.hook} lt={t - x.s + 0.15} /> :
+    x.art === 'hook' ? <><AbsoluteFill style={{background: 'radial-gradient(circle at 50% 30%, rgba(12,4,24,0.55), rgba(12,4,24,0.25) 70%)'}} /><Hook worte={p.hook} lt={t - x.s + 0.15} /></> :
     x.art === 'wort' ? <Knallwand worte={x.worte || []} lt={t - x.s} /> :
     x.art === 'chat' ? <Chat b={x} t={t} prompt={x.seite === 'gut' ? p.promptGut : p.promptSchlecht} antwort={x.seite === 'gut' ? p.antwortGut : p.antwortSchlecht} /> :
     x.art === 'prompt' ? <PromptKarte b={x} t={t} prompt={p.promptGut} trick={p.trick} /> :

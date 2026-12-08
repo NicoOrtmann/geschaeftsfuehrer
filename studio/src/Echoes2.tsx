@@ -15,7 +15,7 @@ export type Beat = {
 };
 export type Echoes2Props = {
   audio: string; musik?: string | null; dauer: number; woerter: Wort[]; beats: Beat[];
-  hook?: string; held?: string | null; jahr?: number | null; ort?: string; fall?: string;
+  hook?: string; held?: string | null; jahr?: number | null; ort?: string; fall?: string; sprache?: string;
   cta?: {s: number; frage: string; a: string; b: string} | null;
   sfx?: {t: number; f: string; v: number}[]; shakes?: number[];
 };
@@ -93,7 +93,7 @@ const Etikett: React.FC<{b: Beat; lt: number; oben?: number}> = ({b, lt, oben = 
   const a = interpolate(lt, [0.25, 0.45, 1.8, 2.1], [0, 1, 1, 0], clamp);
   return a > 0 ? (
     <div style={{position: 'absolute', right: 50, top: oben, opacity: a, fontFamily: MASCH, fontWeight: 700, fontSize: 24, color: PAPIER,
-      background: 'rgba(0,0,0,0.55)', padding: '6px 14px', letterSpacing: 2}}>{b.echt ? 'REAL PHOTO' : 'AI RECONSTRUCTION'}</div>
+      background: 'rgba(0,0,0,0.55)', padding: '6px 14px', letterSpacing: 2}}>{b.echt ? LX.echt : LX.ki}</div>
   ) : null;
 };
 
@@ -141,7 +141,7 @@ const Abzug: React.FC<{src: string; echt?: boolean; zoom: number; rot: number; x
     <div style={{width: '100%', height: '100%', overflow: 'hidden', background: '#111'}}>
       <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${zoom})`, filter: echt ? 'sepia(0.35) contrast(1.1)' : 'contrast(1.05)'}} />
     </div>
-    <div style={{position: 'absolute', left: 26, bottom: 22, fontFamily: MASCH, fontWeight: 700, color: '#5A4630', fontSize: 26}}>{echt ? 'REAL PHOTO' : 'AI RECONSTRUCTION'}</div>
+    <div style={{position: 'absolute', left: 26, bottom: 22, fontFamily: MASCH, fontWeight: 700, color: '#5A4630', fontSize: 26}}>{echt ? LX.echt : LX.ki}</div>
   </div>
 );
 
@@ -225,7 +225,7 @@ const Film: React.FC<{b: Beat; t: number; f: number}> = ({b, t, f}) => {
         <AbsoluteFill style={{background: `linear-gradient(${rnd(f) * 360}deg, rgba(255,255,255,${rnd(f + 1) * 0.06}) 0%, transparent 60%)`}} />
       </div>
       <div style={{position: 'absolute', left: 120, top: 220 + y, fontFamily: MASCH, fontWeight: 700, fontSize: 30, color: GOLD, letterSpacing: 6}}>
-        REEL {String(Math.floor(b.s) + 1).padStart(2, '0')} · {b.echt ? 'REAL PHOTO' : 'AI RECONSTRUCTION'}</div>
+        REEL {String(Math.floor(b.s) + 1).padStart(2, '0')} · {b.echt ? LX.echt : LX.ki}</div>
       {b.titel ? <Knall text={b.titel} lt={lt} top={1300} groesse={104} /> : null}
     </AbsoluteFill>
   );
@@ -260,7 +260,7 @@ const Zeitung: React.FC<{b: Beat; t: number}> = ({b, t}) => {
       <div style={{position: 'absolute', left: 70, width: 940, top: 380, transform: `rotate(${(1 - p) * 720 - 2}deg) scale(${(0.05 + 0.95 * p) * drift})`,
         background: PAPIER, padding: '40px 46px 50px', boxShadow: '20px 24px 0 rgba(0,0,0,0.55)'}}>
         <div style={{fontFamily: MASCH, fontWeight: 700, fontSize: 28, color: '#6B5437', borderBottom: `5px double ${TINTE}`, paddingBottom: 10, display: 'flex', justifyContent: 'space-between'}}>
-          <span>THE ECHO GAZETTE</span><span>EXTRA · EXTRA</span></div>
+          <span>{LX.zeitung}</span><span>EXTRA · EXTRA</span></div>
         <div style={{fontFamily: KOPF, fontSize: 140, lineHeight: 0.96, color: TINTE, marginTop: 20, textTransform: 'uppercase'}}>{b.titel}</div>
         {b.unter ? <div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 800, fontSize: 54, color: ROT, marginTop: 16}}>{b.unter}</div> : null}
         <div style={{display: 'flex', gap: 20, marginTop: 26}}>{[0, 1, 2].map((k) => <div key={k} style={{flex: 1, height: 150, backgroundImage:
@@ -273,6 +273,8 @@ const Zeitung: React.FC<{b: Beat; t: number}> = ({b, t}) => {
 const fmt = (raw: string, k: number) => {
   const m = raw.match(/^(\D*)(\d[\d,.]*)(.*)$/);
   if (!m) return raw;
+  // Dezimalzahlen ('99,9994', '3.5') und Jahreszahlen nicht hochzaehlen/umformatieren (Fehler 08.12.: '999,994')
+  if (/[,.]\d{1,2}$|[,.]\d{4,}/.test(m[2]) || /^(1[0-9]|20)\d\d$/.test(m[2])) return raw;
   const n = parseFloat(m[2].replace(/,/g, ''));
   const v = Math.round(n * k);
   return m[1] + (m[2].includes(',') || n >= 10000 ? v.toLocaleString('en-US') : String(v)) + m[3];
@@ -408,7 +410,7 @@ const Untertitel: React.FC<{woerter: Wort[]; t: number}> = ({woerter, t}) => {
   const b = bl[i];
   const p = interpolate(t, [b[0].s - 0.03, b[0].s + 0.12], [0, 1], {...clamp, easing: back});
   return (
-    <div style={{position: 'absolute', left: 40, width: 1000, top: 1420, textAlign: 'center', transform: `scale(${0.85 + 0.15 * p})`, opacity: Math.min(1, p * 2)}}>
+    <div style={{position: 'absolute', left: 40, width: 1000, top: 1300, textAlign: 'center', transform: `scale(${0.85 + 0.15 * p})`, opacity: Math.min(1, p * 2)}}>
       <span style={{fontFamily: KOPF, fontSize: 88, lineHeight: 1.08, WebkitTextStroke: `16px ${DUNKEL}`, paintOrder: 'stroke fill', textTransform: 'uppercase'}}>
         {b.map((w, k) => {
           const an = t >= w.s - 0.02;
@@ -440,7 +442,7 @@ const Abstimmung: React.FC<{c: NonNullable<Echoes2Props['cta']>; t: number}> = (
         <div style={{fontFamily: KOPF, fontSize: 116, color: GOLD, lineHeight: 1, transform: `scale(${p(0)})`, WebkitTextStroke: `12px ${DUNKEL}`, paintOrder: 'stroke fill', textTransform: 'uppercase', width: 940}}>{c.frage}</div>
         {karte(c.a, 'A', 1, ROT)}
         {karte(c.b, 'B', 2, '#2F5D8A')}
-        <div style={{fontFamily: MASCH, fontWeight: 700, fontSize: 44, color: PAPIER, opacity: p(3), marginTop: 6}}>COMMENT A OR B 👇</div>
+        <div style={{fontFamily: MASCH, fontWeight: 700, fontSize: 44, color: PAPIER, opacity: p(3), marginTop: 6}}>{LX.kommentar}</div>
       </div>
     </AbsoluteFill>
   );
@@ -465,8 +467,15 @@ const Uebergang: React.FC<{beats: Beat[]; t: number}> = ({beats, t}) => {
   return <AbsoluteFill style={{background: '#000', opacity: interpolate(lt, [0, 0.1], [0.35, 0], clamp)}} />;
 };
 
+const TEXTE_E = {
+  en: {echt: 'REAL PHOTO', ki: 'AI RECONSTRUCTION', zeitung: 'THE ECHO GAZETTE', kommentar: 'COMMENT A OR B 👇'},
+  de: {echt: 'ECHTES BILD', ki: 'KI-REKONSTRUKTION', zeitung: 'DAS ECHO-BLATT', kommentar: 'KOMMENTIER A ODER B 👇'},
+};
+let LX = TEXTE_E.en;
+
 // ---------------------------------------------------------------- Komposition
 export const Echoes2: React.FC<Echoes2Props> = (p) => {
+  LX = p.sprache === 'de' ? TEXTE_E.de : TEXTE_E.en;
   const f = useCurrentFrame(), {fps} = useVideoConfig();
   const t = f / fps;
   const land = useLand();

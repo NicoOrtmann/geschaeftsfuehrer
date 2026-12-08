@@ -5,7 +5,8 @@ import numpy as np
 import auto, gehirn, medien
 
 STUDIO = pathlib.Path(__file__).parent.parent / "studio"
-STEMPEL = ["UNSOLVED", "TRUE STORY", "LEGEND", "DEBUNKED", "CLASSIFIED", "CONFIRMED", "MYSTERY"]
+STEMPEL = ["UNSOLVED", "TRUE STORY", "LEGEND", "DEBUNKED", "CLASSIFIED", "CONFIRMED", "MYSTERY",
+           "UNGEKLÄRT", "WAHRE GESCHICHTE", "LEGENDE", "WIDERLEGT", "GEHEIM", "BESTÄTIGT", "RÄTSEL"]
 STARK = "gpt-oss-120b"
 
 
@@ -133,7 +134,7 @@ def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle,
     props_woerter = [{"s": round(s, 3), "e": round(e, 3), "t": w, "hl": _norm(w) in hl_woerter} for s, e, w in woerter]
     schnitte, saetze, prompts, roh = [], [], [], []
     MAX = 2.8
-    pool = [p for p in dict.fromkeys(str(x) for x in plan_flat(plan) if str(x).endswith(".jpg")) if "_ki" in pathlib.Path(p).name or brauchbar(p)]
+    pool = [p for p in dict.fromkeys(str(x) for x in plan_flat(plan) if str(x).endswith(".jpg")) if "_ki" in pathlib.Path(p).name or "_hand" in pathlib.Path(p).name or brauchbar(p)]
     zeiger = [0]
     def naechstes(bevorzugt, zuletzt):
         for p in bevorzugt:
@@ -333,7 +334,7 @@ def render(ordner, meta, schnitte, dauer, musik):
     props = {"audio": f"jobs/{job}/voice.mp3", "musik": musik_pfad, "dauer": round(dauer, 2), "woerter": meta["woerter"],
              "beats": beats, "hook": r.get("hook") or " ".join(str((meta.get("saetze") or [""])[0]).split()[:6]), "held": kopie(held) if held else None, "jahr": r.get("jahr"),
              "ort": r.get("ort", ""), "fall": str(r.get("fall") or "").upper()[:30], "cta": cta, "sfx": sfx,
-             "shakes": sorted(set(round(x, 3) for x in shakes))}
+             "shakes": sorted(set(round(x, 3) for x in shakes)), "sprache": meta.get("sprache", "en")}
     (ordner / "props.json").write_text(json.dumps(props, indent=1, ensure_ascii=False), encoding="utf-8")
     npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
     cmd = [npx, "remotion", "render", "src/index.ts", "Echoes2", str((ordner / "video.mp4").resolve()),

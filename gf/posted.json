@@ -22,5 +22,34 @@
    "_id": "6b17d141f12cda2e5edb8d0a",
    "status": "publishing"
   }
+ },
+ "out\\ai-tricks\\2026-12-08_hoer-auf-mit-zusammenfassungen": {
+  "konto": "tryai",
+  "zeit": "2026-12-08T15:17",
+  "titel": "Hör auf, dir Zusammenfassungen schreiben zu lassen",
+  "hook": "Sag das niemals zu ChatGPT, wenn du für eine Klausur lernst.",
+  "stil": {
+   "palette": "neon",
+   "hook": "stapel",
+   "uebergang": "zoom",
+   "chat": "dunkel",
+   "muster": "punkte",
+   "erzaehlung": "klassisch"
+  },
+  "antwort": {
+   "_id": "6b18118a4633cc68612a7934",
+   "status": "publishing"
+  }
+ },
+ "out\\geschichte\\2026-12-08_kaspar-hauser-de": {
+  "konto": "neu",
+  "zeit": "2026-12-08T15:19",
+  "titel": "Kaspar Hauser: Das Rätsel von Nürnberg",
+  "hook": "Dieser Junge kam aus dem Nichts und starb an einem Messerstich.",
+  "stil": null,
+  "antwort": {
+   "_id": "6b1811e54633cc68612a7a59",
+   "status": "publishing"
+  }
  }
 }
