@@ -49,7 +49,10 @@ def system_prompt(nische, cfg):
     skills = [skill_text(s) for s in cfg.get("skills", STANDARD_SKILLS)]
     teile = [f"You are the autonomous content worker for the TikTok channel '{cfg['kanal']}'. "
              "You plan, write and check short videos alone, nobody edits after you. "
-             "The owner's house rules from his knowledge base follow (written in German; apply them, but write all output in English). "
+             "The owner's house rules from his knowledge base follow (written in German; apply them). "
+             + ("LANGUAGE: everything viewers hear or read (voiceover, on-screen words, prompts, hooks, stickers, captions) is natural, "
+                "casual GERMAN, informal 'du', like a young German creator; JSON keys stay as given. "
+                if cfg.get("sprache") == "de" else "Write all output in English. ") +
              "Rules about Nico posting himself, Try AI specifics or tools you do not have can be ignored; "
              "everything about hooks, structure, honesty and quality is binding.\n"]
     teile += [s for s in skills if s]

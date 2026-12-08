@@ -1,7 +1,7 @@
 {
  "ai-tricks": {
   "kanal": "TRY AI",
-  "voice": "en-US-AndrewMultilingualNeural",
+  "voice": "de-DE-FlorianMultilingualNeural",
   "farben": [
    "0x0b1020",
    "0x3a1c71"
@@ -9,10 +9,10 @@
   "akzent": "&H0000D7FF&",
   "hashtags": [
    "#tryai",
-   "#ai",
-   "#aitips",
+   "#ki",
+   "#kitricks",
    "#chatgpt",
-   "#prompt"
+   "#lernenmittiktok"
   ],
   "auftrag": "Write a TikTok script for an 'AI Tricks' channel: ONE practical, specific trick for using AI chatbots that a beginner can try in 60 seconds (a prompt pattern, a workflow, a way to check answers). No claims about specific model versions, prices or features that could be outdated. Include one short example prompt spoken naturally.",
   "bildstil": "sleek modern tech illustration, dark background, neon purple and cyan glow, clean 3D render",
@@ -23,10 +23,10 @@
   "mindestnote": 7,
   "kokoro_stimme": "am_michael",
   "gemini_stimme": "Puck",
-  "sprechstil": "Say this like an upbeat, friendly tech creator talking to a friend",
+  "sprechstil": "Sag das wie ein lockerer, freundlicher deutscher Tech-Creator, der mit einem Freund redet",
   "elevenlabs": {
-   "name": "Noah",
-   "voice_id": "eZm9vdjYgL9PZKtf7XMM",
+   "name": "Ben",
+   "voice_id": "aTTiK3YzK3dXETpuDE2h",
    "modell": "eleven_v4",
    "stability": 0.45,
    "similarity": 0.8,
@@ -34,7 +34,8 @@
    "speed": 1.05
   },
   "render": "tryai",
-  "nur_elevenlabs": false
+  "nur_elevenlabs": false,
+  "sprache": "de"
  },
  "raetsel": {
   "kanal": "BRAIN TEASER",

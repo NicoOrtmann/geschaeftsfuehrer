@@ -14,6 +14,7 @@ export type TryProps = {
   audio: string; musik?: string | null; dauer: number; woerter: TWort[]; beats: TBeat[];
   hook: string[]; aufgabe: string; promptSchlecht: string; promptGut: string; antwortSchlecht: string; antwortGut: string; trick: string;
   cta?: {s: number; frage: string; a: string; b: string} | null;
+  sprache?: string;
   stil?: {palette?: string; hook?: string; uebergang?: string; chat?: string; muster?: string};
   sfx?: {t: number; f: string; v: number}[]; shakes?: number[];
 };
@@ -43,6 +44,11 @@ const PALETTEN: Record<string, Pal> = {
 };
 let P: Pal = PALETTEN.sunset;
 let ST = {hook: 'stapel', uebergang: 'wischer', chat: 'dunkel', muster: 'gitter'};
+const TEXTE = {
+  en: {before: 'BEFORE', after: 'AFTER', chat: 'AI CHAT', kopier: 'COPY THIS PROMPT ↓', mitTrick: 'WITH THE TRICK', normal: 'NORMAL PROMPT', kommentar: 'COMMENT A OR B 👇'},
+  de: {before: 'VORHER', after: 'NACHHER', chat: 'KI-CHAT', kopier: 'PROMPT KOPIEREN ↓', mitTrick: 'MIT DEM TRICK', normal: 'NORMALER PROMPT', kommentar: 'KOMMENTIER A ODER B 👇'},
+};
+let L = TEXTE.en;
 const outE = Easing.bezier(0.16, 1, 0.3, 1);
 const back = Easing.out(Easing.back(1.7));
 
@@ -177,7 +183,7 @@ const Chat: React.FC<{b: TBeat; t: number; prompt: string; antwort: string}> = (
   const ws = antwort.split(' ');
   const m = Math.round(interpolate(lt, [tippEnde + 0.25, Math.max(tippEnde + 0.6, d - 0.3)], [0, ws.length], clamp));
   const gut = b.seite === 'gut';
-  const etikett = gut ? 'AFTER' : 'BEFORE';
+  const etikett = gut ? L.after : L.before;
   const term = ST.chat === 'terminal', hell = ST.chat === 'hell';
   const kartenBg = term ? '#05080A' : hell ? '#FFFFFF' : INK;
   const kopfFarbe = term ? '#3DDC84' : hell ? '#6B6580' : '#B9B3C9';
@@ -191,7 +197,7 @@ const Chat: React.FC<{b: TBeat; t: number; prompt: string; antwort: string}> = (
       <div style={{background: kartenBg, borderRadius: term ? 14 : 34, padding: '26px 28px 30px', boxShadow: `0 0 0 6px ${gut ? GRUEN : '#5B5570'}, 14px 16px 0 rgba(20,8,31,0.55)`, minHeight: 620}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 22}}>
           {[ROT, GELB, GRUEN].map((c, i) => <div key={i} style={{width: 20, height: 20, borderRadius: 10, background: c}} />)}
-          <span style={{marginLeft: 14, fontFamily: term ? MONO : FONT, fontSize: 26, color: kopfFarbe}}>{term ? 'ai@terminal:~$' : 'AI CHAT'}</span>
+          <span style={{marginLeft: 14, fontFamily: term ? MONO : FONT, fontSize: 26, color: kopfFarbe}}>{term ? 'ai@terminal:~$' : L.chat}</span>
           <span style={{marginLeft: 'auto', fontFamily: FONT, fontWeight: 900, fontSize: 28, color: INK, background: gut ? GRUEN : '#C9C3D8', padding: '4px 16px', borderRadius: 10}}>{etikett}</span>
         </div>
         <div style={{display: 'flex', justifyContent: term ? 'flex-start' : 'flex-end'}}>
@@ -221,7 +227,7 @@ const PromptKarte: React.FC<{b: TBeat; t: number; prompt: string; trick: string}
   return (
     <div style={{position: 'absolute', left: 60, width: 840, top: 520, transform: `rotate(${-2 + (1 - ein) * 14}deg) scale(${0.6 + 0.4 * ein})`, opacity: ein}}>
       <div style={{background: '#FFF8EC', padding: '34px 38px 40px', boxShadow: `12px 12px 0 ${INK}`}}>
-        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 48, color: LILA, marginBottom: 20}}>COPY THIS PROMPT ↓</div>
+        <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 48, color: LILA, marginBottom: 20}}>{L.kopier}</div>
         <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 50, color: INK, lineHeight: 1.38}}>
           {i >= 0 ? [teil(prompt.slice(0, i), 0),
             <span key={1} style={{backgroundImage: `linear-gradient(90deg, ${P.a1 === '#FFFFFF' ? GELB : P.a1} ${mark}%, transparent ${mark}%)`, padding: '0 4px'}}>{prompt.slice(i, i + trick.length)}</span>,
@@ -243,7 +249,7 @@ const Vergleich: React.FC<{b: TBeat; t: number; schlecht: string; gut: string}> 
       background: ok ? '#fff' : '#D9D5E3', borderRadius: 26, padding: '24px 28px', boxShadow: `10px 10px 0 ${INK}`, border: `6px solid ${ok ? GRUEN : '#8E879F'}`}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 14, marginBottom: 10}}>
         <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 56, color: ok ? GRUEN : ROT}}>{ok ? '✓' : '✗'}</span>
-        <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 36, color: INK}}>{ok ? 'WITH THE TRICK' : 'NORMAL PROMPT'}</span>
+        <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 36, color: INK}}>{ok ? L.mitTrick : L.normal}</span>
       </div>
       <div style={{fontFamily: SERIF, fontSize: 38, color: INK, lineHeight: 1.32, opacity: ok ? 1 : 0.75}}>{txt}</div>
     </div>
@@ -344,7 +350,7 @@ const Abstimmung: React.FC<{c: NonNullable<TryProps['cta']>; t: number}> = ({c, 
         textTransform: 'uppercase', width: 900}}>{c.frage}</div>
       {karte(c.a, 'A', 1, PINK)}
       {karte(c.b, 'B', 2, LILA)}
-      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 44, color: '#fff', opacity: p(3), WebkitTextStroke: `10px ${INK}`, paintOrder: 'stroke fill'}}>COMMENT A OR B 👇</div>
+      <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 44, color: '#fff', opacity: p(3), WebkitTextStroke: `10px ${INK}`, paintOrder: 'stroke fill'}}>{L.kommentar}</div>
     </div>
   );
 };
@@ -382,6 +388,7 @@ const Wischer: React.FC<{beats: TBeat[]; t: number}> = ({beats, t}) => {
 // ---------------------------------------------------------------- Komposition
 export const TryTricks: React.FC<TryProps> = (p) => {
   P = PALETTEN[p.stil?.palette || 'sunset'] || PALETTEN.sunset;
+  L = p.sprache === 'de' ? TEXTE.de : TEXTE.en;
   ST = {hook: p.stil?.hook || 'stapel', uebergang: p.stil?.uebergang || 'wischer', chat: p.stil?.chat || 'dunkel', muster: p.stil?.muster || 'gitter'};
   const f = useCurrentFrame(), {fps} = useVideoConfig();
   const t = f / fps;
