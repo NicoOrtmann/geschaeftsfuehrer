@@ -345,7 +345,7 @@ export const TryStudio: React.FC<StudioProps> = (p) => {
       {p.serie && idx === 0 ? <div style={{position: 'absolute', top: 120, width: '100%', textAlign: 'center'}}>
         <span style={{fontFamily: MONO, fontWeight: 700, fontSize: 30, letterSpacing: 4, color: T.mute, border: `2px solid ${T.rand}`, padding: '10px 26px', borderRadius: 999}}>{p.serie}</span></div> : null}
       {!ctaAn ? <Tracker tr={p.tracker} szenen={p.szenen} t={t} tag={z?.tag} /> : null}
-      {!ctaAn && z ? <AbsoluteFill style={{opacity: ein, transform: `translateY(${(1 - ein) * 30}px) scale(${1 + 0.03 * Math.min(1, lt / Math.max(d, 0.5))})`}}>{inhalt(z)}</AbsoluteFill> : null}
+      {!ctaAn && z ? <AbsoluteFill style={{opacity: ein, transform: `translateY(${(1 - ein) * 30 + (z.art === 'dialog' ? 0 : 90)}px) scale(${1.05 + 0.03 * Math.min(1, lt / Math.max(d, 0.5))})`, transformOrigin: '50% 40%'}}>{inhalt(z)}</AbsoluteFill> : null}
       {ctaAn ? <Abstimmung c={p.cta!} t={t} sprache={p.sprache} /> : null}
       {!ctaAn && z && z.art !== 'dialog' ? <Untertitel woerter={p.woerter} t={t} /> : null}
       <Audio src={staticFile(p.audio)} />

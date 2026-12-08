@@ -52,7 +52,7 @@ def direktor(fmt, k, a, b, d, nische, cfg, kritik=None):
         "- liste: {ueber: max 24 chars, punkte: 2-5 items max 26 chars each}\n"
         "- slots: {ueber, punkte} (empty dashed slots fill one after another - great for steps or a recipe)\n"
         "- klick: {frage: max 34 chars, knopf: max 16 chars, ergebnis: max 30 chars} (a cursor clicks a button in a clean UI card)\n"
-        "- terminal: {zeilen: 2-5 short command-like lines max 34 chars} (only if it fits the topic)\n"
+        "- terminal: shows the REAL improved prompt being typed (filled in automatically, never invent commands)\n"
         "- dialog: {a: what the teacher robot says max 70 chars, b: what the confused learner robot answers max 70 chars}\n"
         "- wort: {worte: 2-3 words copied exactly from that line} (huge kinetic words, max once or twice)\n"
         "Every scene also gets 'tag' (breadcrumb, max 22 chars, uppercase topic of that moment) and 'schritt' (0 or the step number 1..5 for the progress tracker).\n"
@@ -77,6 +77,9 @@ def pruefen(r, fmt, k, a, b, d):
         if art == "chat":
             gut = str(z.get("seite", "")).lower().startswith("n")
             z.update(seite="nachher" if gut else "vorher", prompt=k["prompt_gut"] if gut else k["prompt_schlecht"], antwort=b if gut else a)
+        if art == "terminal":   # Lauf 08.12.: erfundene Befehle ("python exam_coach.py") -> nur der echte Prompt, in Zeilen umgebrochen
+            import textwrap
+            z["zeilen"] = textwrap.wrap(str(k.get("prompt_gut", "")), 34)[:5] or ["Prompt kopieren"]
         if art == "vorher_nachher":
             z.update(vorher=a, nachher=b)
         if art == "zahl":
@@ -111,6 +114,11 @@ def pruefen(r, fmt, k, a, b, d):
         except (TypeError, ValueError):
             z["schritt"] = 0
         szenen.append(z); vorher.append(art)
+    if szenen and szenen[0]["art"] != "titel":      # Lauf 08.12. 16:37: Frame 1 ohne fetten Hook -> Kritik 4/5. Szene 1 ist IMMER der Hook-Titel.
+        hook = " ".join(str(h) for h in (k.get("hook") or []) if str(h).strip()) or " ".join(d["zeilen"][0].split()[:6])
+        szenen[0] = {"art": "titel", "zeile1": hook[:32].rsplit(" ", 1)[0] if len(hook) > 32 else hook, "zeile2": "",
+                     "tag": szenen[0].get("tag", ""), "schritt": 0}
+        vorher[0] = "titel"
     theme = r.get("theme") if r.get("theme") in THEMES else random.choice(f["themes"])
     tr = r.get("tracker") if isinstance(r.get("tracker"), dict) else {}
     tracker = {"art": f["tracker"], "labels": [str(x)[:10] for x in (tr.get("labels") or [])][:5]}
