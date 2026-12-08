@@ -86,7 +86,7 @@
    "#unsolved",
    "#didyouknow"
   ],
-  "auftrag": "Write a TikTok script for 'Echoes of the Past', a history and unsolved-mysteries channel: ONE real, well-documented historical event, mystery or surprising fact. Use ONLY facts that are widely documented (names, places, years). If something is a legend or theory, say clearly that it is a legend or theory. Never invent quotes, numbers or sources. Tell it like a short story with tension, end with the open question or the twist, then ask viewers what they think happened.",
+  "auftrag": "Write a TikTok script in ENGLISH ONLY for 'Echoes of the Past' (history + unsolved mysteries). ONE real, well-documented event. Facts only: names, places, years and numbers must be in the source; legends/theories must be labeled as such; never invent quotes, numbers or sources.\nSTORY RULES (they decide the views):\n1. Line 1 = the hook, max 9 words: the single most shocking concrete fact, phrased as an open loop (e.g. 'In 1518, a whole town danced itself to death.'). Never start with a date-only intro, 'Did you know' or 'This is the story of'.\n2. 8-10 lines, 26-34 seconds spoken. Short sentences (max 14 words), present tense, talk to the viewer ('you') where natural.\n3. Arc: hook -> who/where in one line -> 2-3 escalating eerie details (each NEW and specific) -> 'But...' turn -> reveal or strongest evidence with one concrete detail -> open question.\n4. Every line must add new information. Never repeat a fact, number or phrase from an earlier line.\n5. Last line: a short question that makes people comment AND loops back to the hook.\n6. Prefer topics where the answer is still debated or the twist is surprising; avoid flat 'it was just X' endings unless the twist is told as a reveal.",
   "bildstil": "cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere",
   "team": true,
   "quelle": "wikipedia",
@@ -107,6 +107,7 @@
    "style": 0.45,
    "speed": 1.05
   },
-  "nur_elevenlabs": false
+  "nur_elevenlabs": false,
+  "sprache": "en"
  }
 }

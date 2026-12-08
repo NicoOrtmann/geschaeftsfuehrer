@@ -135,16 +135,20 @@ def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle,
     schnitte, saetze, prompts, roh = [], [], [], []
     MAX = 2.8
     pool = [p for p in dict.fromkeys(str(x) for x in plan_flat(plan) if str(x).endswith(".jpg")) if "_ki" in pathlib.Path(p).name or "_hand" in pathlib.Path(p).name or brauchbar(p)]
-    zeiger = [0]
+    nutzung = {}
     def naechstes(bevorzugt, zuletzt):
+        """Jedes Bild hoechstens 2x im Video (Nico 08.12.: Statue 4x, Hund 3x war schlecht). Reihenfolge:
+        eigene Bilder der Zeile -> frische Pool-Bilder -> eigene Bilder ein zweites Mal -> None (dann Grafik-Beat)."""
         for p in bevorzugt:
-            if p in pool and p != zuletzt and p not in benutzt_hier:
+            if p in pool and p != zuletzt and p not in benutzt_hier and nutzung.get(p, 0) == 0:
                 return p
-        for _ in range(len(pool)):
-            p = pool[zeiger[0] % len(pool)]; zeiger[0] += 1
-            if p != zuletzt:
+        for p in pool:
+            if p != zuletzt and nutzung.get(p, 0) == 0:
                 return p
-        return pool[0] if pool else None
+        for p in bevorzugt:
+            if p in pool and p != zuletzt and nutzung.get(p, 0) < 2:
+                return p
+        return None
     zuletzt = None
     for i, b in enumerate(beats):
         s, e = grenzen[i], grenzen[i + 1]
@@ -160,9 +164,10 @@ def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle,
         for k in range(n):
             a_, e_ = t0 + (e - t0) * k / n, t0 + (e - t0) * (k + 1) / n
             p = naechstes(eigene, zuletzt)
-            if not p:
-                roh.append(({"art": "titel", "titel": b.get("titel") or r.get("hook", "")[:30]}, None, a_, e_)); continue
-            benutzt_hier.add(p); zuletzt = p
+            if not p:   # kein frisches Bild mehr: starke Worte der Zeile statt Bild-Wiederholung
+                worte = [w for w in (b.get("hl") or []) if isinstance(w, str)][:3]
+                roh.append(({"art": "wort", "worte": worte} if worte else {"art": "titel", "titel": b.get("titel") or r.get("hook", "")[:30]}, None, a_, e_)); continue
+            benutzt_hier.add(p); zuletzt = p; nutzung[p] = nutzung.get(p, 0) + 1
             erste = k == 0 and b["art"] == "foto"
             roh.append(({**b, "art": "foto"} if erste else {"art": "foto", "titel": ""}, p, a_, e_))
     # Loop wie die Vorbilder (Black Dahlia, Woolpit): das letzte Foto ist wieder das erste -> Video laeuft nahtlos von vorn

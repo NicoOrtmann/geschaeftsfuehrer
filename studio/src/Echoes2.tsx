@@ -77,13 +77,18 @@ const Eingang: React.FC<{b: Beat; t: number; children: React.ReactNode}> = ({b, 
   return <AbsoluteFill style={{transform: tf, filter: filt || undefined, opacity: aus}}>{children}</AbsoluteFill>;
 };
 
-// ---------------------------------------------------------------- Bild mit unscharfem Vollbild-Hintergrund (bleibt scharf)
-const Scharf: React.FC<{src: string; bw?: number; bh?: number; zoom: number; dx: number; dy: number; grade: string}> = ({src, bw, bh, zoom, dx, dy, grade}) => {
+// ---------------------------------------------------------------- Bild füllt den ganzen Screen (Nico 08.12.: kein Streifen in der Mitte)
+// Querformat: Vollbild-Ausschnitt mit langsamer Kamerafahrt quer übers Bild (q = Fortschritt 0..1). Nur sehr kleine Bilder
+// bleiben eingepasst mit unscharfem Hintergrund, damit nichts verpixelt.
+const Scharf: React.FC<{src: string; bw?: number; bh?: number; zoom: number; dx: number; dy: number; grade: string; q?: number; links?: boolean}> = ({src, bw, bh, zoom, dx, dy, grade, q, links}) => {
   const hoch = bw && bh ? bh / bw >= 1.3 || (bw >= 1600 && bh >= 1600) : false;
+  const winzig = !!(bw && bh && bh < 620);
+  const fahrt = q === undefined ? 50 : links ? 22 + 56 * q : 78 - 56 * q;
   return (
     <AbsoluteFill style={{overflow: 'hidden', background: '#000'}}>
-      {!hoch ? <Img src={staticFile(src)} style={{position: 'absolute', inset: -80, width: 1240, height: 2080, objectFit: 'cover', filter: `blur(38px) brightness(0.55) ${grade}`}} /> : null}
-      <Img src={staticFile(src)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: hoch ? 'cover' : 'contain',
+      {winzig ? <Img src={staticFile(src)} style={{position: 'absolute', inset: -80, width: 1240, height: 2080, objectFit: 'cover', filter: `blur(38px) brightness(0.55) ${grade}`}} /> : null}
+      <Img src={staticFile(src)} style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: winzig ? 'contain' : 'cover',
+        objectPosition: hoch || winzig ? '50% 40%' : `${fahrt}% 45%`,
         transform: `scale(${zoom}) translate(${dx}px, ${dy}px)`, filter: grade}} />
     </AbsoluteFill>
   );
@@ -121,7 +126,7 @@ const Voll: React.FC<{b: Beat; t: number; i: number}> = ({b, t, i}) => {
   const zoom = rein ? 1.02 + 0.16 * q : 1.18 - 0.14 * q;
   return (
     <AbsoluteFill>
-      <Scharf src={b.bild!} bw={b.bw} bh={b.bh} zoom={zoom} dx={(i % 3 - 1) * 40 * q} dy={-20 * q}
+      <Scharf src={b.bild!} bw={b.bw} bh={b.bh} zoom={zoom} dx={(i % 3 - 1) * 40 * q} dy={-20 * q} q={q} links={i % 2 === 1}
         grade={b.echt ? 'sepia(0.3) contrast(1.15) saturate(0.85)' : 'contrast(1.08) saturate(0.95)'} />
       <AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, transparent 30%, transparent 62%, rgba(0,0,0,0.7) 100%)'}} />
       {b.titel ? <Knall text={b.titel} lt={lt} top={190} /> : null}

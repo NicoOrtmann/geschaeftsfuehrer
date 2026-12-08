@@ -2,7 +2,7 @@
 Themen-Kritiker -> Rechercheur (Wikipedia) -> Autor (3 Varianten) -> 4 Kritiker -> Chefredakteur
 -> Faktenpruefer gegen die Quelle (bis 2 Korrekturrunden) -> Bild-Regie -> Bild-Kritiker -> Render v3.
 Protokoll jedes Schritts: team.json im Video-Ordner."""
-import json, asyncio, datetime, pathlib, random
+import json, asyncio, datetime, pathlib, random, re
 import auto, gehirn, bilder, medien, kritiker_video, stimmen, remotion_echoes
 
 ROLLEN_LOG = []
@@ -336,8 +336,12 @@ def bildregie(d, nische, cfg, ordner):
         regie[i]["ki"] = prompt_i
         # Kritiker fand nichts: bester Suchtreffer der Zeile, dann der Themen-Pool (echte Fotos vor KI)
         if not bilder_i and cfg.get("bildquelle") == "commons":
-            for k in THEMEN_POOL:             # nur Fotos aus dem Artikel zum Thema (keine zufaelligen Suchtreffer)
+            schluessel = {w for w in re.findall(r"[a-zäöüß]{5,}", d["zeilen"][i].lower())}
+            for k in THEMEN_POOL:             # nur Fotos aus dem Artikel, die zur Zeile passen (Nico 08.12.: keine Statue bei 'Mexiko')
                 if k["url"] in benutzt:
+                    continue
+                text = (k.get("titel", "") + " " + k.get("beschreibung", "")).lower()
+                if not any(w in text for w in schluessel):
                     continue
                 ziel = ordner / f"b{i:02d}_{len(bilder_i)}.jpg"
                 if medien.laden(k["url"], ziel):
@@ -406,8 +410,16 @@ def _bauen(nische, bisher):
     if cfg.get("render") == "tryai":
         import tryai_tricks
         return tryai_tricks.bauen(nische, cfg, thema)
+    try:
+        schon = [x.lower() for x in json.loads(auto.STATE.read_text(encoding="utf-8")).get(f"{nische}_quellen", [])[-60:]]
+    except Exception:
+        schon = []
     for versuch in range(3):     # Kritik 08.12.: Tylenol-Video hatte nur 2 Bilder im Wechsel -> Themen mit zu wenig Archivbildern meiden
         url, quelle = recherche(thema, nische, cfg)
+        if QUELL_TITEL.lower() in schon and versuch < 2:   # Nico 08.12.: Chupacabra 2x an einem Tag -> gleiche Quelle nie doppelt
+            print(f"  '{QUELL_TITEL}' gab es schon -> anderes Thema")
+            thema = themen_wahl(nische, cfg)
+            continue
         if cfg.get("bildquelle") != "commons" or versuch == 2:
             break
         n = len({k["url"] for k in medien.artikel_bilder(QUELL_TITEL) + medien.commons(QUELL_TITEL, 12)})

@@ -91,6 +91,8 @@ def produziere(nische):
         traceback.print_exc()
         raise SystemExit(1)
     bisher.append(titel)
+    if getattr(team, 'QUELL_TITEL', None):
+        state.setdefault(f'{nische}_quellen', []).append(team.QUELL_TITEL)
     auto.STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
     ordner = max((auto.OUT / nische).glob("*/script.json"), key=lambda f: f.stat().st_mtime).parent
     d = json.loads((ordner / "script.json").read_text(encoding="utf-8"))
