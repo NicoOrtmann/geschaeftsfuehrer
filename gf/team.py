@@ -268,7 +268,8 @@ QUELL_TITEL = ""
 
 def bildregie(d, nische, cfg, ordner):
     """Bild-Regisseur plant pro Zeile Suchbegriffe + KI-Ersatz; Bild-Kritiker waehlt echte Bilder aus Commons."""
-    regie = ruf("Bild-Regisseur",
+    try:
+      regie = ruf("Bild-Regisseur",
                 "For each spoken line, plan the visual. Give 2 short Wikimedia Commons search queries that would find a REAL "
                 "historical photo, painting, map or document showing exactly this (names, places, years), 1 short Pexels stock-video "
                 "search (2-4 generic English words for atmospheric real footage that fits, e.g. 'stormy ocean waves', "
@@ -278,6 +279,9 @@ def bildregie(d, nische, cfg, ordner):
                 + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"]))
                 + '\nReturn ONLY JSON: {"plan": [{"suche": ["...", "..."], "pexels": "...", "ki": "..."}]} with one entry per line.',
                 nische, cfg, model=STARK, key="plan", mit_skills=False).get("plan", [])
+    except (RuntimeError, ValueError) as e:   # LLM weg: Zeilentext als Suche, KI-Stil als Fallback
+        print(f"  Bild-Regisseur ausgefallen ({e}) -> Zeilentext als Suche")
+        regie = [{"suche": [QUELL_TITEL], "ki": f"{cfg.get('bildstil')}, {z}"} for z in d["zeilen"]]
     while len(regie) < len(d["zeilen"]):
         regie.append({"suche": [], "ki": f"{cfg.get('bildstil')}, {d['zeilen'][len(regie)]}"})
     kandidaten = []
@@ -294,7 +298,8 @@ def bildregie(d, nische, cfg, ordner):
                 ks += [k for k in medien.commons(s, 6) if k["url"] not in gesehen]
             kandidaten.append(ks[:5] + pool[:14])
         print(f"  Commons: {sum(len(k) for k in kandidaten)} freie Kandidaten fuer {len(kandidaten)} Zeilen")
-        wahl = ruf("Bild-Kritiker",
+        try:
+            wahl = ruf("Bild-Kritiker",
                    "You are the picture editor. For each line pick up to 2 candidate images that REALLY show what the line says "
                    "(right person, place, event, era). Reject anything off-topic, modern, or just loosely related. "
                    "Do not use the same image twice in the video. If none fits, return an empty list for that line.\n\n"
@@ -303,6 +308,9 @@ def bildregie(d, nische, cfg, ordner):
                                for i, z in enumerate(d["zeilen"]))
                    + '\nReturn ONLY JSON: {"wahl": [[j, ...], ...]} one list per line (indices j of that line).',
                    nische, cfg, key="wahl", mit_skills=False).get("wahl", [])
+        except (RuntimeError, ValueError) as e:   # LLM weg: nicht abbrechen, erste Suchtreffer/Themen-Pool nehmen
+            print(f"  Bild-Kritiker ausgefallen ({e}) -> erste Suchtreffer je Zeile")
+            wahl = [[0, 1] for _ in d["zeilen"]]
     else:
         wahl = []
     plan, benutzt, echt, ki = [], set(), 0, 0
