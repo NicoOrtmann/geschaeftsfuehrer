@@ -35,6 +35,8 @@ def konzept(thema, nische, cfg):
                  "The task MUST be a pure TEXT task (writing, planning, learning, explaining, deciding, summarizing, practicing), because we run "
                  "both prompts live in a text chatbot and show the real answers. NO image, video, audio, file or web-browsing tasks. "
                  "The trick must visibly change the answer (more specific, more personal, better structured, more honest).\n"
+                 "The task must be SELF-CONTAINED: everything the AI needs is inside the prompt. Never refer to a file, PDF, document, "
+                 "photo, link, 'this text' or 'my notes' that is not pasted in the prompt.\n"
                  'Return ONLY JSON: {"titel": "max 50 chars", "prompt_schlecht": "max 90 chars", '
                  '"prompt_gut": "max 170 chars, the same task WITH the trick", "trick": "the exact words of prompt_gut that ARE the trick", '
                  '"schritte": ["3 steps, max 5 words each"], "hook": ["2-3 short lines, max 12 characters each, max 5 words total; the last line is the punch"]}',
@@ -136,7 +138,10 @@ def beats_pruefen(d, k):
         elif art not in ARTEN or art == "hook":
             art = "chat_gut"
         if art == "wort":
-            ws = [str(w).strip() for w in (b.get("worte") or []) if str(w).strip()][:3]
+            roh_w = b.get("worte") or []
+            if isinstance(roh_w, str):
+                roh_w = roh_w.split()
+            ws = [str(w).strip() for w in roh_w if len(str(w).strip()) >= 2][:3]
             norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower())
             if n_wort or len(ws) < 2 or not all(norm(w) in norm(satz) for w in ws):
                 art = "vergleich"
@@ -291,14 +296,38 @@ IDEEN = ["ask the AI to ask you questions first", "give the AI a role and an aud
          "ask it to explain like you are 12, then like an expert", "tell it what NOT to do", "ask for a step-by-step plan with times"]
 
 
+FREMD = re.compile(r"\b(pdf|attach\w*|upload\w*|this (file|document|text|photo)|my (notes|document|file))\b", re.I)
+
+
+def richter(k, a, b, nische, cfg):
+    """Gewinnt die Trick-Antwort wirklich? Nur dann lohnt sich das Video."""
+    r = _ruf("Experiment-Richter",
+             "Two answers to the same task. Answer B used a prompting trick. Judge strictly: did BOTH actually do the task "
+             "(no refusal, no 'please upload', no request for missing info), and is B clearly and visibly better for a normal person?\n"
+             f"TASK (normal prompt): {k['prompt_schlecht']}\nANSWER A: {_kurz(a, 1200)}\n\nTRICK PROMPT: {k['prompt_gut']}\nANSWER B: {_kurz(b, 1200)}\n"
+             'Return ONLY JSON: {"beide_erledigt": true/false, "b_klar_besser": true/false, "grund": "..."}',
+             nische, cfg, key="b_klar_besser", model="auto:smart")
+    ok = bool(r.get("beide_erledigt")) and bool(r.get("b_klar_besser"))
+    print(f"  Experiment-Richter: {'OK' if ok else 'verworfen'} - {str(r.get('grund', ''))[:120]}")
+    return ok
+
+
 def bauen(nische, cfg, thema):
     import random, team
     if not thema or len(str(thema)) < 8:
         thema = random.choice(IDEEN)
         print(f"  Kein Thema aus der Planung -> Ersatzidee: {thema}")
-    k = konzept(thema, nische, cfg)
-    print(f"  Trick: {k['titel']} | {k['trick']}")
-    a, b = ausfuehren(k)
+    for versuch in range(3):
+        k = konzept(thema, nische, cfg)
+        print(f"  Trick: {k['titel']} | {k['trick']}")
+        if FREMD.search(k["prompt_schlecht"] + " " + k["prompt_gut"]):
+            print("  Konzept braucht eine Datei/einen Anhang -> neues Konzept"); continue
+        a, b = ausfuehren(k)
+        if richter(k, a, b, nische, cfg):
+            break
+        thema = random.choice(IDEEN)
+    else:
+        raise RuntimeError("kein Trick-Experiment mit klarem Gewinner")
     d = skript(k, a, b, nische, cfg)
     beats = beats_pruefen(d, k)
     ordner = auto.OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{auto.slug(k['titel'])}"
