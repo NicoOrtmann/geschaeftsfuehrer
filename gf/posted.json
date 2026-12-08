@@ -84,5 +84,16 @@
    "_id": "6b1853331850be9a2a49bee1",
    "status": "publishing"
   }
+ },
+ "out/geschichte/2026-12-08_the-goat-sucker": {
+  "konto": "neu",
+  "zeit": "2026-12-08T19:52",
+  "titel": "The Goat Sucker",
+  "hook": "150 animals were reported killed.",
+  "stil": null,
+  "antwort": {
+   "_id": "6b186000d589bf71a35713b3",
+   "status": "publishing"
+  }
  }
 }
