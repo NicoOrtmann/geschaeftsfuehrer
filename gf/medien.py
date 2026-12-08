@@ -3,7 +3,7 @@ eigene Hintergrundmusik (selbst erzeugt, keine Lizenzfragen) und der Render v3."
 import json, re, subprocess, urllib.request, urllib.error, urllib.parse, pathlib, time, wave
 import numpy as np
 
-UA = {"User-Agent": "auto-shorts/1.0 (Nico Ortmann; educational TikTok shorts)"}
+UA = {"User-Agent": "auto-shorts/1.1 (https://github.com/NicoOrtmann/geschaeftsfuehrer; educational TikTok shorts) python-urllib"}
 UNBRAUCHBAR = re.compile(r"plan|drawing|blueprint|elevation|profile|sheet|deck|diagram|signature|logo|coat.of.arms|flag|seal|icon|[.]svg|[.]pdf|page [0-9]|p[.] ?[0-9]", re.I)
 FREI = ("public domain", "pd", "cc0", "cc-zero", "no restrictions")
 NENNUNG = re.compile(r"^cc[ -]by(-sa)?( \d\.\d)?$", re.I)   # erlaubt mit Urhebernennung (kein NC/ND)
@@ -74,7 +74,7 @@ def commons(suche, n=8):
     try:
         q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search",
                                     "gsrsearch": suche + " filetype:bitmap", "gsrnamespace": 6, "gsrlimit": n,
-                                    "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 2000})
+                                    "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1280})
         seiten = _get("https://commons.wikimedia.org/w/api.php?" + q).get("query", {}).get("pages", {})
     except Exception as e:
         print(f"  Commons-Fehler ({suche}): {e}")
@@ -101,7 +101,7 @@ def artikel_bilder(titel, n=40):
     try:
         q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": titel, "redirects": 1,
                                     "generator": "images", "gimlimit": n, "prop": "imageinfo",
-                                    "iiprop": "url|size|extmetadata", "iiurlwidth": 2000})
+                                    "iiprop": "url|size|extmetadata", "iiurlwidth": 1280})
         seiten = _get("https://en.wikipedia.org/w/api.php?" + q).get("query", {}).get("pages", {})
     except Exception as e:
         print(f"  Artikelbilder-Fehler ({titel}): {e}")
@@ -121,15 +121,25 @@ def artikel_bilder(titel, n=40):
     return out
 
 
+_LETZTER = [0.0]
+
+
 def laden(url, ziel):
-    for v in range(3):
+    for v in range(4):
+        warte = 1.5 - (time.time() - _LETZTER[0])      # hoeflich: max. ~1 Download pro 1,5 s (Wikimedia drosselt sonst mit 429)
+        if warte > 0:
+            time.sleep(warte)
         try:
+            _LETZTER[0] = time.time()
             data = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90).read()
             if len(data) > 15000:
                 pathlib.Path(ziel).write_bytes(data)
                 return True
         except Exception as e:
             print(f"  Download {v+1}: {e}")
+            if "429" in str(e) or "Too many" in str(e):
+                time.sleep(15 * (v + 1))
+                continue
         time.sleep(4 * (v + 1))
     return False
 

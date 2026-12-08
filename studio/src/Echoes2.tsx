@@ -375,7 +375,7 @@ const Einstieg: React.FC<{p: Echoes2Props; t: number}> = ({p, t}) => {
   if (t > 2.0) return null;
   const aus = interpolate(t, [1.75, 2.0], [1, 0], clamp);
   const k = interpolate(t, [0.1, 1.0], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
-  const jahr = p.jahr ? Math.round(2026 - (2026 - p.jahr) * k) : null;
+  const jahr = p.jahr || null;
   return (
     <AbsoluteFill style={{opacity: aus}}>
       {p.held ? <Scharf src={p.held} zoom={1.3 - 0.15 * t / 2} dx={0} dy={0} grade="sepia(0.35) contrast(1.2) brightness(0.75)" /> : <Grund t={t} />}
@@ -384,7 +384,7 @@ const Einstieg: React.FC<{p: Echoes2Props; t: number}> = ({p, t}) => {
         <span style={{fontFamily: KOPF, fontSize: 150, color: GOLD, WebkitTextStroke: `12px ${DUNKEL}`, paintOrder: 'stroke fill', letterSpacing: 6}}>{jahr}</span>
         {p.ort ? <div style={{fontFamily: SERIF, fontStyle: 'italic', fontWeight: 800, fontSize: 52, color: PAPIER, opacity: k, textShadow: `4px 4px 0 ${DUNKEL}`}}>{p.ort}</div> : null}
       </div> : null}
-      {p.hook ? <Knall text={p.hook} lt={t - 0.05} top={760} groesse={150} /> : null}
+      {p.hook ? <Knall text={p.hook} lt={t + 0.6} top={760} groesse={170} /> : null}
     </AbsoluteFill>
   );
 };

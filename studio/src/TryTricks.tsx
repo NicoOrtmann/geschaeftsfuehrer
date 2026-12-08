@@ -431,7 +431,7 @@ export const TryTricks: React.FC<TryProps> = (p) => {
   const rausK = vorher ? interpolate(t - p.beats[idx].s, [0, 0.3], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)}) : 1;
   const reinK = b ? interpolate(t - b.s, [0, 0.3], [0, 1], {...clamp, easing: outE}) : 1;
   const inhalt = (x: TBeat) => (
-    x.art === 'hook' ? <Hook worte={p.hook} lt={t - x.s} /> :
+    x.art === 'hook' ? <Hook worte={p.hook} lt={t - x.s + 0.15} /> :
     x.art === 'wort' ? <Knallwand worte={x.worte || []} lt={t - x.s} /> :
     x.art === 'chat' ? <Chat b={x} t={t} prompt={x.seite === 'gut' ? p.promptGut : p.promptSchlecht} antwort={x.seite === 'gut' ? p.antwortGut : p.antwortSchlecht} /> :
     x.art === 'prompt' ? <PromptKarte b={x} t={t} prompt={p.promptGut} trick={p.trick} /> :
