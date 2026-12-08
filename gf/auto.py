@@ -217,7 +217,11 @@ def qc(ordner):
         res["fehler"].append("Ton zu leise/fehlt")
     if (ordner / "sub.ass").read_text(encoding="utf-8").count("Dialogue") < 8:
         res["fehler"].append("zu wenige Untertitel")
-    res["ok"] = not res["fehler"]
+    # Nur echte Defekte sperren (kein Bild/Ton, falsches Format); Dauer/Untertitel sind nur Hinweise (Nico 08.12.: reparieren statt sperren)
+    hart = [f for f in res["fehler"] if not (f.startswith("Dauer") or f.startswith("zu wenige"))]
+    res["hinweise"] = [f for f in res["fehler"] if f not in hart]
+    res["fehler"] = hart
+    res["ok"] = not hart
     (ordner / "qc.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
     return res
 

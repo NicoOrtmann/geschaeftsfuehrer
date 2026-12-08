@@ -465,12 +465,16 @@ def _bauen(nische, bisher):
         try:
             if urteil and urteil.get("note") is not None and float(urteil["note"]) < cfg.get("mindestnote", 6):
                 print(f"  Note {urteil['note']} zu schwach -> zweiter Schnitt mit neuer Gestaltung")
+                import shutil
+                shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
                 meta = remotion_echoes.vorbereiten(d, woerter, grenzen, plan, regie, cfg, nische, url, quelle, thema)
                 schnitte = meta["schnitte"]
                 remotion_echoes.render(ordner, meta, schnitte, dauer, mus)
                 u2 = krit()
-                if u2 and u2.get("note") is not None:
+                if u2 and u2.get("note") is not None and float(u2["note"]) >= float(urteil["note"]):
                     urteil = u2
+                else:
+                    shutil.copy(ordner / "video_best.mp4", ordner / "video.mp4")   # erste Fassung war besser
         except Exception as e:
             print(f"  Zweiter Schnitt fehlgeschlagen: {str(e)[:120]}")
     else:
@@ -499,8 +503,7 @@ def _bauen(nische, bisher):
     print(f"  Video-Kritiker Endnote: {note}")
     try:
         if note is not None and float(note) < cfg.get("mindestnote", 6):
-            (ordner / "SPERREN").write_text(f"Video-Kritiker Note {note} < Mindestnote", encoding="utf-8")
-            print("  -> gesperrt, wird nicht gepostet")
+            print(f"  Beste Fassung Note {note} - wird trotzdem gepostet (reparieren statt sperren, Nico 08.12.)")
     except (TypeError, ValueError):
         pass
     cap = d.get("caption", "")

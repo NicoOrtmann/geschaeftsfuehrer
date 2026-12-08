@@ -1,0 +1,119 @@
+{
+ "editorial_karussell": {
+  "vorbild": "@artemnovitckii Karussell '10 Claude skills' (TikTok-Fotostrecke)",
+  "beschreibung": "Calm premium editorial look: warm cream background, one huge black headline with a yellow highlighter sweep, an icon tile, then clean white cards that show BEFORE (struck through in red) vs AFTER (green). Feels like a well-designed magazine page, not a meme.",
+  "regeln": [
+   "open with titel: icon + huge headline + highlighted promise",
+   "show the real normal answer in a chat card, then the trick answer",
+   "use vorher_nachher once as the payoff",
+   "end with a short liste of what to copy",
+   "tags read like small magazine kickers"
+  ],
+  "themes": [
+   "creme",
+   "papier"
+  ],
+  "tracker": "brotkrumen"
+ },
+ "tages_sprint": {
+  "vorbild": "@aiagentgeorg 'Claude lernen an 1 Tag' (Zeitleiste 09:00-17:00)",
+  "beschreibung": "The whole trick is framed as a tiny journey with a persistent timeline bar at the top (like 09:00 / 11:00 / 13:00 or Schritt 1-4). Each scene advances the timeline by one step; empty dashed slots fill as you progress.",
+  "regeln": [
+   "tracker zeitleiste with 3-5 labels (times or step names)",
+   "every main scene carries the next schritt number",
+   "use slots for the steps the viewer copies",
+   "one klick scene where the cursor triggers the trick",
+   "warm minimal palette, cards with soft shadows"
+  ],
+  "themes": [
+   "creme",
+   "papier"
+  ],
+  "tracker": "zeitleiste"
+ },
+ "ampel_countdown": {
+  "vorbild": "@promptifexappofficial 'Never use Claude Code until...' (F1-Startampeln 1/5-5/5)",
+  "beschreibung": "Dark technical stage with a row of red status lights at the top; every step flips one light to green. Feels like unlocking power-ups. Terminal and chat windows stay anchored while new panels fly in.",
+  "regeln": [
+   "tracker ampeln: each important scene gets the next schritt number",
+   "hook = warning ('Never ... until ...')",
+   "mix terminal or chat with balken or zahl as proof",
+   "binary red/green feedback everywhere",
+   "fast: something changes every 2 seconds"
+  ],
+  "themes": [
+   "slate",
+   "oled"
+  ],
+  "tracker": "ampeln"
+ },
+ "sokrates_dialog": {
+  "vorbild": "@baha.boa 'percent sign means cross out zeros' (zwei Roboter-Maskottchen)",
+  "beschreibung": "Two contrasting robot mascots talk: the teacher explains, the confused learner asks the question the viewer has. Between their exchanges the real chat answers appear as proof. Playful but clean on a dark slate background.",
+  "regeln": [
+   "use dialog 2-3 times: learner voices the doubt, teacher answers",
+   "between dialogs show the real chat answers",
+   "keep dialog lines short and funny",
+   "one zahl or balken as hard proof",
+   "end on a question the learner asks the viewer"
+  ],
+  "themes": [
+   "slate"
+  ],
+  "tracker": "keiner"
+ },
+ "kinetic_canvas": {
+  "vorbild": "@baha.boa 'square root of 87 in your head' (gestrichelte Felder + Zahlenstrahl)",
+  "beschreibung": "Problem-first: an easy question, then the hard one. The method is shown as a visual formula with dashed empty slots that light up step by step, then a speed-run of the trick and a verification badge.",
+  "regeln": [
+   "start with titel posing the problem as a question",
+   "slots for the method steps",
+   "balken or zahl as verification",
+   "numbered step badges",
+   "teal for solved, amber for steps on dark slate"
+  ],
+  "themes": [
+   "slate",
+   "oled"
+  ],
+  "tracker": "zeitleiste"
+ },
+ "glas_os": {
+  "vorbild": "@eight.aesthetics 'OBSIDIAN LARP' + @settigation 'Dashboard V63' (Glas-UI, Code unter UI)",
+  "beschreibung": "Cinematic futuristic OS: pitch black, glowing glass cards, a cursor that clicks, a terminal under the UI. Very fast cuts, one bold centered statement. Makes a simple chat trick feel like a secret power tool.",
+  "regeln": [
+   "hook = 2-3 huge words",
+   "klick scene with cursor",
+   "terminal scene showing the trick as a command",
+   "chat nachher as the reveal",
+   "never more than 3 seconds per scene"
+  ],
+  "themes": [
+   "oled"
+  ],
+  "tracker": "brotkrumen"
+ },
+ "split_explainer": {
+  "vorbild": "@titusharmann 'Anthropic verschenkt 250$' (helle Apple-Karten, Brotkrumen-Leiste)",
+  "beschreibung": "Light Apple-style explainer: off-white canvas, tactile cards with soft shadows, a small uppercase breadcrumb that updates per topic (GUTHABEN · FRIST), visual metaphors like progress bars, counters and a clicked button instead of text walls.",
+  "regeln": [
+   "every scene has a tag like a breadcrumb",
+   "translate the idea into balken, zahl or klick metaphors",
+   "one chat vorher and one chat nachher",
+   "short punchy lines",
+   "end with a clear copy step"
+  ],
+  "themes": [
+   "creme",
+   "papier"
+  ],
+  "tracker": "brotkrumen"
+ },
+ "neon_klassik": {
+  "vorbild": "eigene erste Vorlage (TryTricks, bunt/Neon)",
+  "beschreibung": "Old colourful neon template, used rarely for variety.",
+  "regeln": [],
+  "themes": [],
+  "tracker": "keiner"
+ }
+}
