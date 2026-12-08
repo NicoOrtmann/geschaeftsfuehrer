@@ -331,7 +331,7 @@ def render(ordner, meta, schnitte, dauer, musik):
     musik_el = sorted((STUDIO / "public" / "musik_el").glob("echoes_*.mp3"))
     musik_pfad = f"musik_el/{musik_el[datetime.date.today().toordinal() % len(musik_el)].name}" if musik_el else None
     props = {"audio": f"jobs/{job}/voice.mp3", "musik": musik_pfad, "dauer": round(dauer, 2), "woerter": meta["woerter"],
-             "beats": beats, "hook": r.get("hook", ""), "held": kopie(held) if held else None, "jahr": r.get("jahr"),
+             "beats": beats, "hook": r.get("hook") or " ".join(str((meta.get("saetze") or [""])[0]).split()[:6]), "held": kopie(held) if held else None, "jahr": r.get("jahr"),
              "ort": r.get("ort", ""), "fall": str(r.get("fall") or "").upper()[:30], "cta": cta, "sfx": sfx,
              "shakes": sorted(set(round(x, 3) for x in shakes))}
     (ordner / "props.json").write_text(json.dumps(props, indent=1, ensure_ascii=False), encoding="utf-8")

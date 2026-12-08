@@ -97,6 +97,7 @@ const Etikett: React.FC<{b: Beat; lt: number; oben?: number}> = ({b, lt, oben = 
   ) : null;
 };
 
+const fit = (s: string, max: number, breite = 960) => Math.min(max, Math.floor(breite / (Math.max(1, s.length) * 0.74)));
 // Schlagzeile: Woerter knallen einzeln rein
 const Knall: React.FC<{text: string; lt: number; top: number; groesse?: number; farbe?: string}> = ({text, lt, top, groesse = 128, farbe = PAPIER}) => {
   const w = text.split(/\s+/).filter(Boolean);
@@ -105,7 +106,7 @@ const Knall: React.FC<{text: string; lt: number; top: number; groesse?: number; 
       {w.map((x, i) => {
         const p = interpolate(lt, [0.1 + i * 0.09, 0.28 + i * 0.09], [0, 1], {...clamp, easing: back});
         const letzt = i === w.length - 1 && w.length > 1;
-        return <span key={i} style={{fontFamily: KOPF, fontSize: groesse, lineHeight: 1.02, textTransform: 'uppercase', color: letzt ? GOLD : farbe,
+        return <span key={i} style={{fontFamily: KOPF, fontSize: fit(x, groesse, 940), lineHeight: 1.02, textTransform: 'uppercase', color: letzt ? GOLD : farbe,
           opacity: p, display: 'inline-block', transform: `scale(${2.2 - 1.2 * p}) rotate(${(1 - p) * (i % 2 ? 8 : -8)}deg)`,
           WebkitTextStroke: `14px ${DUNKEL}`, paintOrder: 'stroke fill', textShadow: '0 10px 30px rgba(0,0,0,0.6)'}}>{x}</span>;
       })}
@@ -241,7 +242,7 @@ const Wortwand: React.FC<{b: Beat; t: number; held?: string | null}> = ({b, t, h
       <div style={{position: 'absolute', left: 40, right: 40, top: 420, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0}}>
         {w.map((x, i) => {
           const p = interpolate(lt, [i * 0.22, i * 0.22 + 0.14], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
-          return <div key={i} style={{fontFamily: KOPF, fontSize: x.length > 8 ? 190 : 250, lineHeight: 0.98, textTransform: 'uppercase',
+          return <div key={i} style={{fontFamily: KOPF, fontSize: fit(x, x.length > 8 ? 190 : 250, 960), lineHeight: 0.98, textTransform: 'uppercase',
             color: i === w.length - 1 ? GOLD : PAPIER, opacity: p, transform: `scale(${3 - 2 * p})`, filter: `blur(${(1 - p) * 10}px)`,
             WebkitTextStroke: `16px ${DUNKEL}`, paintOrder: 'stroke fill'}}>{x}</div>;
         })}

@@ -398,7 +398,16 @@ def _bauen(nische, bisher):
     if cfg.get("render") == "tryai":
         import tryai_tricks
         return tryai_tricks.bauen(nische, cfg, thema)
-    url, quelle = recherche(thema, nische, cfg)
+    for versuch in range(3):     # Kritik 08.12.: Tylenol-Video hatte nur 2 Bilder im Wechsel -> Themen mit zu wenig Archivbildern meiden
+        url, quelle = recherche(thema, nische, cfg)
+        if cfg.get("bildquelle") != "commons" or versuch == 2:
+            break
+        n = len({k["url"] for k in medien.artikel_bilder(QUELL_TITEL) + medien.commons(QUELL_TITEL, 12)})
+        if n >= 8:
+            break
+        print(f"  Nur {n} freie Bilder zu '{QUELL_TITEL}' -> anderes Thema")
+        BISHER.append(thema.lower())
+        thema = themen_wahl(nische, cfg)
     varianten = autor(thema, quelle, nische, cfg)
     best, urteile = kritiker_runde(varianten, quelle, nische, cfg)
     d = chefredakteur(varianten[best], urteile, quelle, nische, cfg)

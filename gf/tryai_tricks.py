@@ -113,7 +113,7 @@ def _autor(k, a, b, nische, cfg, kritik="", erzaehlung="klassisch"):
                 f"TRICK PROMPT: {k['prompt_gut']}\nITS REAL ANSWER: {_kurz(b, 900)}\n\nTHE TRICK: {k['trick']}\n\n"
                 "Rules: 7 to 10 spoken lines, 65 to 90 words in total. Line 1 = hook, max 8 words, spoken in under 2.5 seconds: state the "
                 "surprising RESULT, a bold concrete claim or a WARNING (proven patterns from breakout German AI TikToks: 'Sag das NIEMALS zu ChatGPT', "
-                "'Diese eine Zeile macht ChatGPT zehnmal besser', 'Hoer auf, so zu fragen'). No greeting, no "
+                "'Diese eine Zeile macht ChatGPT zehnmal besser', 'Hoer auf, so zu fragen'). Never open with a topic label like 'Der Unterschied zwischen...', 'Heute zeige ich', 'So nutzt du'. No greeting, no "
                 "'hold on', no 'wait for it', no vague teaser. "
                 "Describe the two answers ONLY as they really are (you can read them above). Plain spoken language, no hype words. "
                 "The last line is a question viewers answer with A or B.\n"
@@ -311,7 +311,7 @@ def render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil=None, sprach
     props = {"audio": f"jobs/{job}/voice.mp3", "musik": f"musik_el/{__import__('random').choice(musik).name}" if musik else None,
              "dauer": round(dauer, 2), "woerter": pw, "beats": out, "hook": [h.upper() for h in k["hook"]],
              "aufgabe": k.get("titel", ""), "promptSchlecht": _kurz(k["prompt_schlecht"], 110), "promptGut": _kurz(k["prompt_gut"], 190),
-             "antwortSchlecht": _kurz(a, 170), "antwortGut": _kurz(b, 170), "trick": k["trick"], "cta": c, "sfx": sfx, "sprache": sprache, "serie": _serie(sprache), "stil": {x: y for x, y in (stil or {}).items() if x != "erzaehlung"},
+             "antwortSchlecht": _kurz(a, 130), "antwortGut": _kurz(b, 130), "trick": k["trick"], "cta": c, "sfx": sfx, "sprache": sprache, "serie": _serie(sprache), "stil": {x: y for x, y in (stil or {}).items() if x != "erzaehlung"},
              "shakes": sorted(set(round(t, 3) for t in shakes))}
     (ordner / "props.json").write_text(json.dumps(props, indent=1, ensure_ascii=False), encoding="utf-8")
     npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"

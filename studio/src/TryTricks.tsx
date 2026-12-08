@@ -129,12 +129,13 @@ const Sticker: React.FC<{zeilen: string[]; lt: number}> = ({zeilen, lt}) => {
 };
 
 // ---------------------------------------------------------------- Knall-Woerter (Hook / Wortwand)
+const fit = (s: string, max: number, breite = 960) => Math.min(max, Math.floor(breite / (Math.max(1, s.length) * 0.74)));
 const Knallwand: React.FC<{worte: string[]; lt: number; top?: number}> = ({worte, lt, top = 470}) => (
   <div style={{position: 'absolute', left: 30, right: 30, top, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
     {worte.map((w, i) => {
       const p = interpolate(lt, [i * 0.2, i * 0.2 + 0.14], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
       const farbe = i === worte.length - 1 ? P.a1 : i === 1 ? P.a2 : '#FFFFFF';
-      return <div key={i} style={{fontFamily: FONT, fontWeight: 900, fontSize: w.length > 10 ? 118 : 150, lineHeight: 1.02, textTransform: 'uppercase', color: farbe,
+      return <div key={i} style={{fontFamily: FONT, fontWeight: 900, fontSize: fit(w, w.length > 10 ? 118 : 150, 940), lineHeight: 1.02, textTransform: 'uppercase', color: farbe,
         opacity: p, transform: `scale(${2.6 - 1.6 * p}) rotate(${(1 - p) * (i % 2 ? 10 : -10) + (i % 2 ? 1.5 : -1.5)}deg)`, filter: `blur(${(1 - p) * 8}px)`,
         WebkitTextStroke: `18px ${INK}`, paintOrder: 'stroke fill', textAlign: 'center'}}>{w}</div>;
     })}
@@ -148,7 +149,7 @@ const HookZoom: React.FC<{worte: string[]; lt: number}> = ({worte, lt}) => {
   if (ende) return <Knallwand worte={worte} lt={10} top={330} />;
   const k = interpolate(lt - i * proWort, [0, 0.16], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 640, textAlign: 'center', fontFamily: FONT, fontSize: alle[i].length > 7 ? 190 : 260, color: i === alle.length - 1 ? P.a1 : '#fff',
+    <div style={{position: 'absolute', left: 0, right: 0, top: 640, textAlign: 'center', fontFamily: FONT, fontSize: fit(alle[i], alle[i].length > 7 ? 190 : 260, 980), color: i === alle.length - 1 ? P.a1 : '#fff',
       transform: `scale(${2.2 - 1.2 * k}) rotate(${(i % 2 ? 4 : -4) * (1 - k)}deg)`, opacity: k, WebkitTextStroke: `20px ${INK}`, paintOrder: 'stroke fill', textTransform: 'uppercase'}}>{alle[i]}</div>
   );
 };
@@ -156,7 +157,7 @@ const HookSplit: React.FC<{worte: string[]; lt: number}> = ({worte, lt}) => (
   <div style={{position: 'absolute', left: 0, right: 0, top: 360, display: 'flex', flexDirection: 'column', gap: 10}}>
     {worte.map((w, i) => {
       const k = interpolate(lt, [i * 0.18, i * 0.18 + 0.22], [0, 1], {...clamp, easing: outE});
-      return <div key={i} style={{alignSelf: 'center', background: i === worte.length - 1 ? P.a1 : i % 2 ? P.a2 : '#fff', color: INK, fontFamily: FONT, fontSize: 120,
+      return <div key={i} style={{alignSelf: 'center', background: i === worte.length - 1 ? P.a1 : i % 2 ? P.a2 : '#fff', color: INK, fontFamily: FONT, fontSize: fit(w, 120, 880),
         padding: '6px 34px', borderRadius: 18, boxShadow: `10px 10px 0 ${INK}`, textTransform: 'uppercase', transform: `translateX(${(1 - k) * (i % 2 ? 1300 : -1300)}px) rotate(${i % 2 ? 2 : -2}deg)`}}>{w}</div>;
     })}
   </div>
@@ -180,7 +181,7 @@ const Serie: React.FC<{text: string; lt: number}> = ({text, lt}) => {
   const k = interpolate(lt, [0.05, 0.3], [0, 1], {...clamp, easing: back});
   return (
     <div style={{position: 'absolute', top: 120, width: '100%', display: 'flex', justifyContent: 'center', transform: `scale(${k})`, opacity: k}}>
-      <div style={{background: '#fff', color: INK, fontFamily: FONT, fontWeight: 900, fontSize: 44, padding: '10px 30px', borderRadius: 40,
+      <div style={{background: '#fff', color: INK, fontFamily: FONT, fontWeight: 900, fontSize: 58, padding: '12px 36px', borderRadius: 44,
         boxShadow: '8px 10px 0 rgba(20,8,31,0.55)'}}>{text}</div>
     </div>
   );
