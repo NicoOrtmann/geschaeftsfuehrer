@@ -1,0 +1,22 @@
+{
+ "geschichte": {
+  "lage": "",
+  "top": [],
+  "flop": [],
+  "median_views": 23,
+  "anzahl": 1,
+  "stil": {}
+ },
+ "ai-tricks": {
+  "lage": "REAL NUMBERS of your last 5 videos (median): 503 views, like rate 1.0%, viewers still watching after 1 s: 56%, after 3 s: 19%, average watch time 2.6 s of 61 s. 70% of viewers are from Germany. Biggest problems right now: most viewers swipe away in the FIRST SECOND: frame 1 must already show a bold, readable, surprising statement or image - no intro, no logo, no slow fade-in, the voice starts at 0.0 s with the hook; the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
+  "top": [
+   "Behind the scenes: Claude plans, Codex builds, testers check. And ever | hook: Behind the scenes: Claude plans, Codex builds, testers check. And every mistake  | 503 views, kept after 3 s: 12%",
+   "I asked Claude to play my game like a total stranger. It did not hold  | hook: I asked Claude to play my game like a total stranger. It did not hold back 💀 Whi | 206 views, kept after 3 s: 19%",
+   "I let AI build my whole game. Then I raced it... and came dead last 😅  | hook: I let AI build my whole game. Then I raced it... and came dead last 😅 Pixel Gara | 200 views, kept after 3 s: 20%"
+  ],
+  "flop": [],
+  "median_views": 503,
+  "anzahl": 5,
+  "stil": {}
+ }
+}

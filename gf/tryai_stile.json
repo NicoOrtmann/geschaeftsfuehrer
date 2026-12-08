@@ -1,0 +1,18 @@
+[
+ {
+  "palette": "ocean",
+  "hook": "stapel",
+  "uebergang": "wischer",
+  "chat": "terminal",
+  "muster": "punkte",
+  "erzaehlung": "klassisch"
+ },
+ {
+  "erzaehlung": "klassisch",
+  "palette": "candy",
+  "hook": "tippen",
+  "uebergang": "zoom",
+  "chat": "dunkel",
+  "muster": "kreise"
+ }
+]

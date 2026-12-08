@@ -1,9 +1,6 @@
 {
  "geschichte": {
   "offen": [
-   "The James Earl Jones Phone Call: The mysterious 1990s phone call where a man claiming to be James Earl Jones warned of danger.",
-   "The Tylenol Murders: Serial killings in 1982 Chicago where poisoned capsules killed seven people and changed product safety forever.",
-   "The Chupacabra Legend: Reports of a creature draining livestock blood in Puerto Rico and Mexico beginning in 1995.",
    "The disappearance of Isdal Woman: An unidentified foreign woman found dead in Norway in 1970 with coded notes and multiple passports.",
    "The Devil's Footprints of 1855: Over 40 miles of unbroken, hoof-like marks that appeared overnight across Devon, England.",
    "The Oak Island Money Pit in 1795: A centuries-old booby-trapped shaft that floods with seawater whenever diggers reach a certain depth.",
@@ -14,7 +11,9 @@
    "The Black Death Pouches: Medieval plague doctors used specific herbs and materials in theirProtective bags according to historical records.",
    "The Roanoke Colony Mystery: The fate of the 117 settlers who vanished from North Carolina in 1590 remains unknown.",
    "The Zodiac Killer's Lake Herman Road Murders: Two couples killed in 1968 whose case inspired the famous unsolved serial killer.",
-   "The Antikythera Mechanism: Ancient Greek computer-like device found in a shipwreck off Greece in 1901 that predicted celestial events."
+   "The Antikythera Mechanism: Ancient Greek computer-like device found in a shipwreck off Greece in 1901 that predicted celestial events.",
+   "The James Earl Jones Phone Call: The mysterious 1990s phone call where a man claiming to be James Earl Jones warned of danger.",
+   "The Chupacabra Legend: Reports of a creature draining livestock blood in Puerto Rico and Mexico beginning in 1995."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -32,20 +31,20 @@
    "The Dyatlov Pass Incident: Nine Soviet hikers died mysteriously in 1959 with bizarre injuries and contradictory evidence.",
    "The Taos Hum: A low-frequency humming noise reported by residents in Taos, New Mexico since the 1990s that only some can hear.",
    "The Cadaver Synod Continued: The shocking aftermath of Pope Stephen VI's trial of his predecessor's corpse in 897 AD.",
-   "The Somerton Man: An unidentified corpse found on an Australian beach in 1948 with a mysterious coded message called 'Tamam Shud.'"
+   "The Somerton Man: An unidentified corpse found on an Australian beach in 1948 with a mysterious coded message called 'Tamam Shud.'",
+   "The Tylenol Murders: Serial killings in 1982 Chicago where poisoned capsules killed seven people and changed product safety forever."
   ]
  },
  "ai-tricks": {
   "offen": [
-   "Stop writing long prompts - use this 5-word template for better summaries",
-   "How to make AI write in your exact voice using a 3-sample reference trick",
-   "The 'JSON Output' hack: Get structured data from AI for your spreadsheet",
    "Stop asking for 'perfect code' - ask for 'naive code' first, then let AI fix bugs",
    "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea",
    "The 'Chain of Thought' hack: Add 'Let's think step by step' to math prompts",
    "Turn a simple list into a complex table with this one-sentence instruction",
    "The 'Hallucination Check': Make AI cite its sources or admit it doesn't know",
-   "Use this prompt to generate 10 unique character names for your D&D campaign"
+   "Use this prompt to generate 10 unique character names for your D&D campaign",
+   "Stop writing long prompts - use this 5-word template for better summaries",
+   "The 'JSON Output' hack: Get structured data from AI for your spreadsheet"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -53,7 +52,8 @@
    "Use this prompt to turn a messy email into 3 professional tone options instantly",
    "The 'Brute Force' trick: Ask for 5 different outlines before you ask for the essay",
    "Use AI to summarize a 50-page PDF into a 5-step action plan in 10 seconds",
-   "The 'Role Reversal' trick: Ask AI to interview YOU to learn your writing style"
+   "The 'Role Reversal' trick: Ask AI to interview YOU to learn your writing style",
+   "How to make AI write in your exact voice using a 3-sample reference trick"
   ]
  }
 }
