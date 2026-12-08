@@ -107,7 +107,7 @@ def recherche(thema, nische, cfg):
         + "\nUNKNOWN/DISPUTED:\n" + "\n".join("- " + f for f in blatt.get("offen", []))
 
 
-FORMAT = ("English. 7 to 11 spoken lines, 75 to 95 words in total (about 30-35 seconds). Line 1 is the hook (max 10 words). "
+FORMAT = ("English. 7 to 11 spoken lines, 65 to 85 words in total (about 28-32 seconds). Line 1 is the hook (max 10 words). "
           "Short, plain sentences, one idea per line, every line moves the story. No emojis, no hashtags. "
           "Last line invites comments with a concrete question.")
 

@@ -3,8 +3,10 @@ name: Geschaeftsfuehrer (FreeLLM)
 on:
   schedule:
     - cron: "43 6 * * *"     # 07:43 Berlin: Tagesplan
-    - cron: "37 11 * * *"    # 12:37 Berlin: Try AI (1 Video)
-    - cron: "17 17 * * *"    # 18:17 Berlin: Echoes (1 Video)
+    - cron: "37 10 * * *"    # 11:37 Berlin: Try AI
+    - cron: "7 14 * * *"     # 15:07 Berlin: Echoes
+    - cron: "37 16 * * *"    # 17:37 Berlin: Try AI
+    - cron: "17 18 * * *"    # 19:17 Berlin: Echoes
     - cron: "47 20 * * *"    # 21:47 Berlin: Tagesbericht in den Vault
     - cron: "7 18 * * 0"     # Sonntag 19:07: Lernen (Views -> Regeln)
   workflow_dispatch:
@@ -63,8 +65,8 @@ jobs:
           if [ -z "$A" ]; then
             case "$S" in
               "43 6 * * *") A="plan";;
-              "37 11 * * *") A="produziere"; N="ai-tricks";;
-              "17 17 * * *") A="produziere"; N="geschichte";;
+              "37 10 * * *"|"37 16 * * *") A="produziere"; N="ai-tricks";;
+              "7 14 * * *"|"17 18 * * *") A="produziere"; N="geschichte";;
               "47 20 * * *") A="bericht";;
               "7 18 * * 0") A="lernen";;
             esac

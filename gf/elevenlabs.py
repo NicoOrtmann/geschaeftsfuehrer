@@ -42,7 +42,7 @@ def tagesbudget(frei, sub):
     v = json.loads(VERBRAUCH.read_text(encoding="utf-8")) if VERBRAUCH.exists() else {}
     reset = sub.get("next_character_count_reset_unix") or 0
     tage = max(1.0, (reset - time.time()) / 86400) if reset else 30.0
-    budget = int((frei - RESERVE + v.get(heute, 0)) / tage)
+    budget = int((frei - RESERVE + v.get(heute, 0)) / tage * 1.3)   # Nico 08.12.: "ganz viel posten" -> 4 Videos/Tag
     return v.get(heute, 0), budget
 
 
