@@ -324,20 +324,33 @@ def bildregie(d, nische, cfg, ordner):
                 bilder_i.append(clip); CLIPS.append(clip)
         prompt_i = (regie[i].get("ki") or "").strip() or f"{cfg.get('bildstil', 'cinematic, dramatic lighting')}, {d['zeilen'][i]}"
         regie[i]["ki"] = prompt_i
+        # Kritiker fand nichts: bester Suchtreffer der Zeile, dann der Themen-Pool (echte Fotos vor KI)
+        if not bilder_i and cfg.get("bildquelle") == "commons":
+            for k in kandidaten[i] if i < len(kandidaten) else []:
+                if k["url"] in benutzt:
+                    continue
+                ziel = ordner / f"b{i:02d}_{len(bilder_i)}.jpg"
+                if medien.laden(k["url"], ziel):
+                    benutzt.add(k["url"]); bilder_i.append(ziel); echt += 1
+                    if k.get("art") == "nennung":
+                        NACHWEISE.append(f"{k.get('autor', 'unknown')} ({k.get('lizenz')})")
+                    print(f"  Zeile {i}: bester Suchtreffer statt KI ({k['titel'][:50]})")
+                    break
         versuche = 0
-        while len(bilder_i) < 2 and versuche < 3:
+        while len(bilder_i) < 2 and versuche < (3 if not bilder_i else 1):
             versuche += 1
             try:
                 ziel = bilder.bilder_laden([prompt_i], ordner, seed0=random.randint(1, 99999))[0]
                 neu = ordner / f"b{i:02d}_ki{len(bilder_i)}.jpg"; ziel.replace(neu); bilder_i.append(neu); ki += 1
             except Exception as e:
                 print(f"  Bild fuer Zeile {i} fehlgeschlagen: {e}")
-        if not bilder_i and plan:
-            bilder_i = [plan[-1][-1]]
+        frueher = [x for bl in plan for x in bl]
+        if not bilder_i and frueher:
+            bilder_i = [frueher[-1]]
             print(f"  Zeile {i}: nehme vorheriges Bild")
-        if not bilder_i:
-            raise RuntimeError("kein einziges Bild ladbar")
-        plan.append(bilder_i)
+        plan.append(bilder_i)   # leere Zeile -> Remotion nimmt Pool-Bild oder Grafik-Beat
+    if not any(plan):
+        raise RuntimeError("kein einziges Bild ladbar")
     print(f"  Bilder: {echt} echte (Commons), {ki} KI")
     return plan, echt, regie
 
