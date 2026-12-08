@@ -448,10 +448,22 @@ def _bauen(nische, bisher):
     rendern(schnitte)
     if cfg.get("render") == "remotion":
         import tryai_tricks
-        urteil = tryai_tricks.video_kritik(ordner, thema, stil=(
+        krit = lambda: tryai_tricks.video_kritik(ordner, thema, stil=(
             "a history/mystery channel with an intentional vintage case-file look: newspaper headlines, rubber stamps "
             "(UNSOLVED, TRUE STORY, CLASSIFIED ...), polaroids, a map, huge slammed words and an A/B vote card at the end are PART OF THE FORMAT "
-            "and are fine; judge image quality and fit, repetition of the same image, readability and pacing"))
+            "and are fine; judge image quality and fit, repetition of the same image, readability and pacing"), nische=nische)
+        urteil = krit()
+        try:
+            if urteil and urteil.get("note") is not None and float(urteil["note"]) < cfg.get("mindestnote", 6):
+                print(f"  Note {urteil['note']} zu schwach -> zweiter Schnitt mit neuer Gestaltung")
+                meta = remotion_echoes.vorbereiten(d, woerter, grenzen, plan, regie, cfg, nische, url, quelle, thema)
+                schnitte = meta["schnitte"]
+                remotion_echoes.render(ordner, meta, schnitte, dauer, mus)
+                u2 = krit()
+                if u2 and u2.get("note") is not None:
+                    urteil = u2
+        except Exception as e:
+            print(f"  Zweiter Schnitt fehlgeschlagen: {str(e)[:120]}")
     else:
         urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema)
     note_vorher = urteil.get("note") if urteil else None

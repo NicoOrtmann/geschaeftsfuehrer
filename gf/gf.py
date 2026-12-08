@@ -4,7 +4,7 @@ plant den Tag, laesst die Abteilungen produzieren, postet, schreibt Berichte zur
   python gf/gf.py plan                 Tagesplan (morgens)
   python gf/gf.py produziere <nische>  ein Video bauen, pruefen, posten
   python gf/gf.py bericht              Tagesbericht in den Vault
-  python gf/gf.py lernen               Statistik -> eigene Regeln (woechentlich)
+  python gf/gf.py lernen               echte Zahlen -> Lagebild + eigene Regeln (taeglich abends, Zahlen zusaetzlich vor jedem Video)
 """
 import datetime, json, os, pathlib, sys, traceback
 
@@ -38,20 +38,17 @@ def ziele():
 
 
 def statistik_kurz():
-    posted = json.loads((ROOT / "posted.json").read_text(encoding="utf-8")) if (ROOT / "posted.json").exists() else {}
-    zeilen = []
-    for ordner, info in list(posted.items())[-40:]:
-        pid = (info.get("antwort") or {}).get("_id")
-        views = None
-        if pid:
-            st, d = post.api("GET", f"/posts/{pid}")
-            if st == 200:
-                for q in (d, d.get("post") or {}, (d.get("post") or {}).get("analytics") or {}, d.get("analytics") or {}):
-                    for k in ("views", "viewCount", "plays"):
-                        if isinstance(q, dict) and isinstance(q.get(k), (int, float)):
-                            views = q[k]
-        zeilen.append(f"{info['zeit'][:10]} {info['konto']} {pathlib.Path(ordner).name} views={views}")
-    return "\n".join(zeilen) or "(noch keine Posts)"
+    """Echte Zahlen aus lernen.py (zahlen.json): je Video Views, Likes, Halte-Quote nach 3 s."""
+    f = ROOT / "zahlen.json"
+    if not f.exists():
+        return "(noch keine Zahlen)"
+    z = json.loads(f.read_text(encoding="utf-8"))
+    zeilen = [f"{v['datum']} {v['konto']} views={v['views']} likes={v['likes']} "
+              f"gehalten_3s={round((v['halt_3s'] or 0) * 100)}% sehdauer={v['sehdauer_s']}s/{v['dauer_s']}s | {v['titel'][:60]}"
+              for v in z.get("videos", [])[:30]]
+    lagen = [f"[{n}] {gehirn.zahlen(n)}" for n in json.loads((ROOT / "gewinner.json").read_text(encoding="utf-8"))] \
+        if (ROOT / "gewinner.json").exists() else []
+    return f"Stand {z.get('stand')}\n" + "\n".join(lagen + zeilen)
 
 
 # ------------------------------------------------------------------ Planen
@@ -76,6 +73,11 @@ def plan():
 # ------------------------------------------------------------------ Produzieren
 def produziere(nische):
     import team
+    try:                      # Zahlen vor jedem Video frisch holen -> alle Rollen sehen den aktuellen Stand (Nico 08.12.)
+        import lernen
+        lernen.main()
+    except Exception as e:
+        print(f"Zahlen nicht aktualisiert: {str(e)[:150]}")
     p = json.loads(PLAN.read_text(encoding="utf-8")) if PLAN.exists() else {}
     auftrag = (p.get("abteilungen") or {}).get(nische, {})
     auto.NICHEN[nische]["experiment"] = auftrag.get("experiment", "")
@@ -127,7 +129,9 @@ def poste(nische, ordner):
         "publishNow": True})
     if st not in (200, 201, 202):
         return f"Fehler {st}: {str(d)[:200]}"
+    s = json.loads((ordner / "script.json").read_text(encoding="utf-8")) if (ordner / "script.json").exists() else {}
     posted[str(ordner.relative_to(ROOT))] = {"konto": name, "zeit": datetime.datetime.now().isoformat(timespec="minutes"),
+                                             "titel": s.get("titel"), "hook": (s.get("zeilen") or [""])[0], "stil": s.get("stil"),
                                              "antwort": {k: v for k, v in {**d, **(d.get("post") or {})}.items()
                                                          if k in ("_id", "id", "status")}}
     post.POSTED.write_text(json.dumps(posted, indent=1, ensure_ascii=False), encoding="utf-8")

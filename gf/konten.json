@@ -5,7 +5,7 @@
   "nischen": [
    "ai-tricks"
   ],
-  "max_pro_tag": 4,
+  "max_pro_tag": 8,
   "privacy": "PUBLIC_TO_EVERYONE",
   "name": "@tryai.nico"
  },
@@ -15,7 +15,7 @@
   "nischen": [
    "geschichte"
   ],
-  "max_pro_tag": 4,
+  "max_pro_tag": 8,
   "privacy": "PUBLIC_TO_EVERYONE",
   "name": "@EchoesOfThePast.AI"
  }

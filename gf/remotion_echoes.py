@@ -202,9 +202,11 @@ UEBERGAENGE = ["zoom", "whip", "flash", "drop"]
 
 def gestalten(roh, pool):
     """Kein Bild-Look und kein Uebergang zweimal hintereinander (Nico 07.12.: 'mehr Variation')."""
-    vi, letzte_v, vorher_bild = 0, None, None
+    import random
+    vi, letzte_v, vorher_bild = random.randrange(len(VARIANTEN)), None, None   # jedes Video anders, auch der 2. Schnitt
+    t0 = random.randrange(len(UEBERGAENGE))
     for k, (b, pfad, s, e) in enumerate(roh):
-        b["trans"] = UEBERGAENGE[k % len(UEBERGAENGE)]
+        b["trans"] = UEBERGAENGE[(k + t0) % len(UEBERGAENGE)]
         if b.get("art") == "foto" and pfad:
             v = "voll"
             for _ in range(len(VARIANTEN)):

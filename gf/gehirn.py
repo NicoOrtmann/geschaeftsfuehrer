@@ -28,6 +28,23 @@ def regeln(nische):
     return f.read_text(encoding="utf-8").strip() if f.exists() else ""
 
 
+def zahlen(nische):
+    """Lagebild aus lernen.py (echte Views, Halte-Quoten, Likes) + beste/schwaechste Hooks."""
+    f = ROOT / "gewinner.json"
+    if not f.exists():
+        return ""
+    try:
+        g = json.loads(f.read_text(encoding="utf-8")).get(nische) or {}
+    except ValueError:
+        return ""
+    t = g.get("lage") or ""
+    if g.get("top"):
+        t += "\nBest videos so far (learn from their opening): " + " || ".join(g["top"])
+    if g.get("flop"):
+        t += "\nWeakest videos (avoid their opening): " + " || ".join(g["flop"])
+    return t.strip()
+
+
 def system_prompt(nische, cfg):
     skills = [skill_text(s) for s in cfg.get("skills", STANDARD_SKILLS)]
     teile = [f"You are the autonomous content worker for the TikTok channel '{cfg['kanal']}'. "
@@ -36,6 +53,9 @@ def system_prompt(nische, cfg):
              "Rules about Nico posting himself, Try AI specifics or tools you do not have can be ignored; "
              "everything about hooks, structure, honesty and quality is binding.\n"]
     teile += [s for s in skills if s]
+    z = zahlen(nische)
+    if z:
+        teile.append("### YOUR CHANNEL'S REAL TIKTOK NUMBERS (updated daily, they decide what works)\n" + z)
     r = regeln(nische)
     if r:
         teile.append("### YOUR OWN LEARNED RULES (from real view data, highest priority)\n" + r)

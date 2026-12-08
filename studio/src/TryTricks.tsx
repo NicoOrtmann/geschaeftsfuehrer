@@ -14,6 +14,7 @@ export type TryProps = {
   audio: string; musik?: string | null; dauer: number; woerter: TWort[]; beats: TBeat[];
   hook: string[]; aufgabe: string; promptSchlecht: string; promptGut: string; antwortSchlecht: string; antwortGut: string; trick: string;
   cta?: {s: number; frage: string; a: string; b: string} | null;
+  stil?: {palette?: string; hook?: string; uebergang?: string; chat?: string; muster?: string};
   sfx?: {t: number; f: string; v: number}[]; shakes?: number[];
 };
 
@@ -31,6 +32,17 @@ const Fonts: React.FC = () => (
 );
 const GELB = '#FFD60A', TUERKIS = '#5EEAD4', PINK = '#FF4FB8', ROT = '#FF4D5E', GRUEN = '#3DDC84', INK = '#14081F', LILA = '#7C3AED';
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+// Jedes Video anders (Nico 08.12.): Farbwelt, Hook, Uebergang, Chat-Optik, Muster werden pro Video gewuerfelt
+type Pal = {bg: string; blobs: string[]; a1: string; a2: string; a3: string};
+const PALETTEN: Record<string, Pal> = {
+  sunset: {bg: 'linear-gradient(165deg, #6D28D9 0%, #C026D3 48%, #F97316 100%)', blobs: ['#22D3EE', '#FDE047', '#FB7185'], a1: '#FFD60A', a2: '#FF4FB8', a3: '#5EEAD4'},
+  ocean: {bg: 'linear-gradient(160deg, #0EA5E9 0%, #6366F1 50%, #A855F7 100%)', blobs: ['#34D399', '#F0ABFC', '#FDE047'], a1: '#FDE047', a2: '#F472B6', a3: '#34D399'},
+  lime: {bg: 'linear-gradient(165deg, #059669 0%, #65A30D 50%, #EAB308 100%)', blobs: ['#22D3EE', '#F472B6', '#FEF08A'], a1: '#FFFFFF', a2: '#F472B6', a3: '#22D3EE'},
+  neon: {bg: 'linear-gradient(170deg, #1E0B3A 0%, #3B0764 50%, #0F172A 100%)', blobs: ['#F0F', '#0FF', '#FF3D7F'], a1: '#39FF14', a2: '#FF2BD6', a3: '#00F0FF'},
+  candy: {bg: 'linear-gradient(160deg, #EC4899 0%, #FB923C 52%, #FACC15 100%)', blobs: ['#A78BFA', '#38BDF8', '#F87171'], a1: '#FFFFFF', a2: '#7C3AED', a3: '#38BDF8'},
+};
+let P: Pal = PALETTEN.sunset;
+let ST = {hook: 'stapel', uebergang: 'wischer', chat: 'dunkel', muster: 'gitter'};
 const outE = Easing.bezier(0.16, 1, 0.3, 1);
 const back = Easing.out(Easing.back(1.7));
 
@@ -41,19 +53,22 @@ const Bg: React.FC<{t: number; puls: number; phase: number}> = ({t, puls, phase}
     return <div style={{position: 'absolute', left: x - r, top: y - r, width: 2 * r, height: 2 * r, borderRadius: '50%', background: c, filter: 'blur(90px)', opacity: 0.85}} />;
   };
   return (
-    <AbsoluteFill style={{background: 'linear-gradient(165deg, #6D28D9 0%, #C026D3 48%, #F97316 100%)', overflow: 'hidden',
+    <AbsoluteFill style={{background: P.bg, overflow: 'hidden',
       filter: `hue-rotate(${phase}deg) brightness(${1 + puls * 0.25}) saturate(${1 + puls * 0.3})`, transform: `scale(${1.04 + puls * 0.04 + Math.sin(t * 0.25) * 0.02}) rotate(${Math.sin(t * 0.2) * 1.2}deg)`}}>
-      {blob(200, 300, 380, '#22D3EE', 0.35, 0)}
-      {blob(900, 950, 420, '#FDE047', 0.28, 2)}
-      {blob(300, 1650, 460, '#FB7185', 0.31, 4)}
-      <AbsoluteFill style={{backgroundImage: 'linear-gradient(rgba(255,255,255,0.08) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,0.08) 2px, transparent 2px)',
+      {blob(200, 300, 380, P.blobs[0], 0.35, 0)}
+      {blob(900, 950, 420, P.blobs[1], 0.28, 2)}
+      {blob(300, 1650, 460, P.blobs[2], 0.31, 4)}
+      <AbsoluteFill style={{backgroundImage: ST.muster === 'punkte' ? 'radial-gradient(rgba(255,255,255,0.18) 3px, transparent 4px)'
+        : ST.muster === 'streifen' ? 'repeating-linear-gradient(45deg, rgba(255,255,255,0.07) 0 22px, transparent 22px 60px)'
+        : ST.muster === 'kreise' ? 'repeating-radial-gradient(circle at 50% 45%, rgba(255,255,255,0.07) 0 3px, transparent 3px 70px)'
+        : 'linear-gradient(rgba(255,255,255,0.08) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,0.08) 2px, transparent 2px)',
         backgroundSize: '60px 60px', backgroundPosition: `${(t * 12) % 60}px ${(t * 45) % 60}px`, opacity: 0.8 + puls * 0.6}} />
       {puls > 0.02 ? <div style={{position: 'absolute', left: 540 - (1 - puls) * 900, top: 860 - (1 - puls) * 900, width: (1 - puls) * 1800, height: (1 - puls) * 1800,
         borderRadius: '50%', border: `${10 + puls * 30}px solid rgba(255,255,255,${puls * 0.35})`}} /> : null}
       {Array.from({length: 18}).map((_, i) => {
         const x = (i * 263) % 1080, y = 1920 - ((t * (40 + (i % 5) * 18) + i * 157) % 2100);
         return <div key={i} style={{position: 'absolute', left: x, top: y, width: 10 + (i % 3) * 6, height: 10 + (i % 3) * 6,
-          background: ['#fff', GELB, TUERKIS, PINK][i % 4], opacity: 0.55, transform: `rotate(${t * 40 + i * 20}deg)`}} />;
+          background: ['#fff', P.a1, P.a3, P.a2][i % 4], opacity: 0.55, transform: `rotate(${t * 40 + i * 20}deg)`}} />;
       })}
     </AbsoluteFill>
   );
@@ -111,13 +126,47 @@ const Knallwand: React.FC<{worte: string[]; lt: number; top?: number}> = ({worte
   <div style={{position: 'absolute', left: 30, right: 30, top, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
     {worte.map((w, i) => {
       const p = interpolate(lt, [i * 0.2, i * 0.2 + 0.14], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
-      const farbe = i === worte.length - 1 ? GELB : i === 1 ? PINK : '#FFFFFF';
+      const farbe = i === worte.length - 1 ? P.a1 : i === 1 ? P.a2 : '#FFFFFF';
       return <div key={i} style={{fontFamily: FONT, fontWeight: 900, fontSize: w.length > 10 ? 118 : 150, lineHeight: 1.02, textTransform: 'uppercase', color: farbe,
         opacity: p, transform: `scale(${2.6 - 1.6 * p}) rotate(${(1 - p) * (i % 2 ? 10 : -10) + (i % 2 ? 1.5 : -1.5)}deg)`, filter: `blur(${(1 - p) * 8}px)`,
         WebkitTextStroke: `18px ${INK}`, paintOrder: 'stroke fill', textAlign: 'center'}}>{w}</div>;
     })}
   </div>
 );
+
+// Hook-Varianten: Stapel (Knallwand), Zoom (ein Wort nach dem anderen riesig), Split (Zeilen von links/rechts), Tippen (riesige Chat-Blase)
+const HookZoom: React.FC<{worte: string[]; lt: number}> = ({worte, lt}) => {
+  const alle = worte.join(' ').split(/\s+/).filter(Boolean);
+  const proWort = 0.32, i = Math.min(alle.length - 1, Math.floor(lt / proWort)), ende = lt > alle.length * proWort;
+  if (ende) return <Knallwand worte={worte} lt={10} top={330} />;
+  const k = interpolate(lt - i * proWort, [0, 0.16], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: 640, textAlign: 'center', fontFamily: FONT, fontSize: alle[i].length > 7 ? 190 : 260, color: i === alle.length - 1 ? P.a1 : '#fff',
+      transform: `scale(${2.2 - 1.2 * k}) rotate(${(i % 2 ? 4 : -4) * (1 - k)}deg)`, opacity: k, WebkitTextStroke: `20px ${INK}`, paintOrder: 'stroke fill', textTransform: 'uppercase'}}>{alle[i]}</div>
+  );
+};
+const HookSplit: React.FC<{worte: string[]; lt: number}> = ({worte, lt}) => (
+  <div style={{position: 'absolute', left: 0, right: 0, top: 360, display: 'flex', flexDirection: 'column', gap: 10}}>
+    {worte.map((w, i) => {
+      const k = interpolate(lt, [i * 0.18, i * 0.18 + 0.22], [0, 1], {...clamp, easing: outE});
+      return <div key={i} style={{alignSelf: 'center', background: i === worte.length - 1 ? P.a1 : i % 2 ? P.a2 : '#fff', color: INK, fontFamily: FONT, fontSize: 120,
+        padding: '6px 34px', borderRadius: 18, boxShadow: `10px 10px 0 ${INK}`, textTransform: 'uppercase', transform: `translateX(${(1 - k) * (i % 2 ? 1300 : -1300)}px) rotate(${i % 2 ? 2 : -2}deg)`}}>{w}</div>;
+    })}
+  </div>
+);
+const HookTippen: React.FC<{worte: string[]; lt: number}> = ({worte, lt}) => {
+  const txt = worte.join(' '), n = Math.round(interpolate(lt, [0.05, 0.9], [0, txt.length], clamp));
+  const k = interpolate(lt, [0, 0.25], [0, 1], {...clamp, easing: back});
+  return (
+    <div style={{position: 'absolute', left: 70, right: 70, top: 420, transform: `scale(${k})`}}>
+      <div style={{background: '#fff', color: INK, fontFamily: FONT, fontSize: 104, lineHeight: 1.05, padding: '34px 40px', borderRadius: '48px 48px 48px 10px',
+        boxShadow: `14px 14px 0 ${INK}`, textTransform: 'uppercase'}}>{txt.slice(0, n)}<span style={{color: P.a2, opacity: Math.sin(lt * 14) > 0 ? 1 : 0}}>▌</span></div>
+    </div>
+  );
+};
+const Hook: React.FC<{worte: string[]; lt: number}> = ({worte, lt}) =>
+  ST.hook === 'zoom' ? <HookZoom worte={worte} lt={lt} /> : ST.hook === 'split' ? <HookSplit worte={worte} lt={lt} /> :
+  ST.hook === 'tippen' ? <HookTippen worte={worte} lt={lt} /> : <Knallwand worte={worte} lt={lt} top={330} />;
 
 // ---------------------------------------------------------------- Chat-Karte: Prompt wird getippt, echte Antwort laeuft ein
 const Chat: React.FC<{b: TBeat; t: number; prompt: string; antwort: string}> = ({b, t, prompt, antwort}) => {
@@ -129,22 +178,30 @@ const Chat: React.FC<{b: TBeat; t: number; prompt: string; antwort: string}> = (
   const m = Math.round(interpolate(lt, [tippEnde + 0.25, Math.max(tippEnde + 0.6, d - 0.3)], [0, ws.length], clamp));
   const gut = b.seite === 'gut';
   const etikett = gut ? 'AFTER' : 'BEFORE';
+  const term = ST.chat === 'terminal', hell = ST.chat === 'hell';
+  const kartenBg = term ? '#05080A' : hell ? '#FFFFFF' : INK;
+  const kopfFarbe = term ? '#3DDC84' : hell ? '#6B6580' : '#B9B3C9';
+  const frageBg = term ? 'transparent' : gut ? `linear-gradient(135deg, ${LILA}, ${P.a2})` : hell ? '#EDEAF4' : '#4B4560';
+  const frageFarbe = term ? '#3DDC84' : hell && !gut ? INK : '#fff';
+  const antwortBg = term ? 'transparent' : gut ? (hell ? '#F2FFF6' : '#FFFFFF') : hell ? '#F4F2F8' : '#E4E1EC';
+  const antwortFarbe = term ? '#E6FFE9' : INK;
+  const neig = ST.chat === 'hell' ? (gut ? 1.2 : -1.2) : 0;
   return (
-    <div style={{position: 'absolute', left: 50, width: 860, top: 330, transform: `translateY(${(1 - ein) * 500}px) scale(${0.9 + 0.1 * ein})`, opacity: ein}}>
-      <div style={{background: INK, borderRadius: 34, padding: '26px 28px 30px', boxShadow: `0 0 0 6px ${gut ? GRUEN : '#5B5570'}, 14px 16px 0 rgba(20,8,31,0.55)`, minHeight: 620}}>
+    <div style={{position: 'absolute', left: 50, width: 860, top: 330, transform: `translateY(${(1 - ein) * 500}px) scale(${0.9 + 0.1 * ein}) rotate(${neig}deg)`, opacity: ein}}>
+      <div style={{background: kartenBg, borderRadius: term ? 14 : 34, padding: '26px 28px 30px', boxShadow: `0 0 0 6px ${gut ? GRUEN : '#5B5570'}, 14px 16px 0 rgba(20,8,31,0.55)`, minHeight: 620}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 22}}>
           {[ROT, GELB, GRUEN].map((c, i) => <div key={i} style={{width: 20, height: 20, borderRadius: 10, background: c}} />)}
-          <span style={{marginLeft: 14, fontFamily: FONT, fontSize: 26, color: '#B9B3C9'}}>AI CHAT</span>
+          <span style={{marginLeft: 14, fontFamily: term ? MONO : FONT, fontSize: 26, color: kopfFarbe}}>{term ? 'ai@terminal:~$' : 'AI CHAT'}</span>
           <span style={{marginLeft: 'auto', fontFamily: FONT, fontWeight: 900, fontSize: 28, color: INK, background: gut ? GRUEN : '#C9C3D8', padding: '4px 16px', borderRadius: 10}}>{etikett}</span>
         </div>
-        <div style={{display: 'flex', justifyContent: 'flex-end'}}>
-          <div style={{maxWidth: 680, background: gut ? `linear-gradient(135deg, ${LILA}, ${PINK})` : '#4B4560', color: '#fff', fontFamily: FONT, fontSize: 42, lineHeight: 1.25,
-            padding: '18px 24px', borderRadius: '26px 26px 6px 26px'}}>{prompt.slice(0, n)}{n < prompt.length ? <span style={{opacity: Math.sin(lt * 14) > 0 ? 1 : 0}}>▌</span> : null}</div>
+        <div style={{display: 'flex', justifyContent: term ? 'flex-start' : 'flex-end'}}>
+          <div style={{maxWidth: term ? 800 : 680, background: frageBg, color: frageFarbe, fontFamily: term ? MONO : FONT, fontSize: term ? 38 : 42, lineHeight: 1.25,
+            padding: term ? '4px 0' : '18px 24px', borderRadius: '26px 26px 6px 26px'}}>{term ? '> ' : ''}{prompt.slice(0, n)}{n < prompt.length ? <span style={{opacity: Math.sin(lt * 14) > 0 ? 1 : 0}}>▌</span> : null}</div>
         </div>
         {m > 0 ? (
           <div style={{display: 'flex', gap: 16, marginTop: 24}}>
-            <div style={{width: 64, height: 64, borderRadius: 20, background: TUERKIS, flexShrink: 0, border: `5px solid #0B0613`}} />
-            <div style={{background: gut ? '#FFFFFF' : '#E4E1EC', color: INK, fontFamily: SERIF, fontSize: 40, lineHeight: 1.32, padding: '20px 26px',
+            {term ? null : <div style={{width: 64, height: 64, borderRadius: 20, background: P.a3, flexShrink: 0, border: `5px solid #0B0613`}} />}
+            <div style={{background: antwortBg, color: antwortFarbe, fontFamily: term ? MONO : SERIF, fontSize: term ? 34 : 40, lineHeight: 1.32, padding: term ? '4px 0' : '20px 26px',
               borderRadius: '6px 26px 26px 26px', maxWidth: 720}}>{ws.slice(0, m).join(' ')}</div>
           </div>
         ) : null}
@@ -167,7 +224,7 @@ const PromptKarte: React.FC<{b: TBeat; t: number; prompt: string; trick: string}
         <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 48, color: LILA, marginBottom: 20}}>COPY THIS PROMPT ↓</div>
         <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 50, color: INK, lineHeight: 1.38}}>
           {i >= 0 ? [teil(prompt.slice(0, i), 0),
-            <span key={1} style={{backgroundImage: `linear-gradient(90deg, ${GELB} ${mark}%, transparent ${mark}%)`, padding: '0 4px'}}>{prompt.slice(i, i + trick.length)}</span>,
+            <span key={1} style={{backgroundImage: `linear-gradient(90deg, ${P.a1 === '#FFFFFF' ? GELB : P.a1} ${mark}%, transparent ${mark}%)`, padding: '0 4px'}}>{prompt.slice(i, i + trick.length)}</span>,
             teil(prompt.slice(i + trick.length), 2)] : prompt}
         </div>
       </div>
@@ -203,7 +260,7 @@ const Schritte: React.FC<{b: TBeat; t: number}> = ({b, t}) => {
         const p = interpolate(lt, [0.1 + i * 0.35, 0.4 + i * 0.35], [0, 1], {...clamp, easing: back});
         return <div key={i} style={{display: 'flex', alignItems: 'center', gap: 26, background: '#FFF8EC', borderRadius: 24, padding: '22px 28px', boxShadow: `10px 10px 0 ${INK}`,
           transform: `translateX(${(1 - p) * (i % 2 ? 900 : -900)}px) rotate(${i % 2 ? 1 : -1}deg)`}}>
-          <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 72, color: '#fff', background: [PINK, LILA, '#F97316'][i], width: 100, height: 100, borderRadius: 24,
+          <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 72, color: '#fff', background: [P.a2, LILA, '#F97316'][i], width: 100, height: 100, borderRadius: 24,
             display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0}}>{i + 1}</span>
           <span style={{fontFamily: FONT, fontWeight: 900, fontSize: 56, color: INK, lineHeight: 1.1}}>{x}</span>
         </div>;
@@ -297,8 +354,21 @@ const Wischer: React.FC<{beats: TBeat[]; t: number}> = ({beats, t}) => {
   const n = beats.find((b, i) => i > 0 && Math.abs(t - b.s) < 0.2);
   if (!n) return null;
   const k = interpolate(t, [n.s - 0.2, n.s + 0.2], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
-  const farben = [GELB, PINK, TUERKIS, '#fff'];
+  const farben = [P.a1, P.a2, P.a3, '#fff'];
   const i = beats.indexOf(n) % farben.length;
+  if (ST.uebergang === 'zoom') return <AbsoluteFill style={{background: '#fff', opacity: interpolate(Math.abs(t - n.s), [0, 0.12], [0.55, 0], clamp), pointerEvents: 'none'}} />;
+  if (ST.uebergang === 'flip') return null;
+  if (ST.uebergang === 'pixel') {
+    const kk = 1 - Math.abs(t - n.s) / 0.2;
+    return (
+      <AbsoluteFill style={{pointerEvents: 'none'}}>
+        {Array.from({length: 8 * 14}).map((_, j) => {
+          const x = j % 8, y = Math.floor(j / 8), an = ((x * 7 + y * 13) % 10) / 10 < kk;
+          return an ? <div key={j} style={{position: 'absolute', left: x * 135, top: y * 137, width: 136, height: 138, background: farben[(x + y) % 4]}} /> : null;
+        })}
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{pointerEvents: 'none', overflow: 'hidden'}}>
       {[0, 1].map((j) => (
@@ -311,6 +381,8 @@ const Wischer: React.FC<{beats: TBeat[]; t: number}> = ({beats, t}) => {
 
 // ---------------------------------------------------------------- Komposition
 export const TryTricks: React.FC<TryProps> = (p) => {
+  P = PALETTEN[p.stil?.palette || 'sunset'] || PALETTEN.sunset;
+  ST = {hook: p.stil?.hook || 'stapel', uebergang: p.stil?.uebergang || 'wischer', chat: p.stil?.chat || 'dunkel', muster: p.stil?.muster || 'gitter'};
   const f = useCurrentFrame(), {fps} = useVideoConfig();
   const t = f / fps;
   const idx = p.beats.findIndex((b) => t >= b.s && t < b.e);
@@ -334,12 +406,12 @@ export const TryTricks: React.FC<TryProps> = (p) => {
   };
   const hl = (lt: number) => interpolate(lt, [0, 0.22], [0, 1], {...clamp, easing: outE});
   const puls = (p.shakes || []).reduce((m, s) => {const d = t - s; return d >= 0 && d < 0.4 ? Math.max(m, 1 - d / 0.4) : m;}, 0);
-  const phase = interpolate(t, p.beats.map((x) => x.s).concat([p.dauer]), p.beats.map((_, i) => (i % 4) * 22 - 20).concat([((p.beats.length) % 4) * 22 - 20]), clamp);
+  const phase = interpolate(t, p.beats.map((x) => x.s).concat([Math.max(p.dauer, p.beats[p.beats.length - 1].s + 0.01)]), p.beats.map((_, i) => (i % 4) * 22 - 20).concat([((p.beats.length) % 4) * 22 - 20]), clamp);
   const vorher = idx > 0 && t - p.beats[idx].s < 0.3 ? p.beats[idx - 1] : null;
   const rausK = vorher ? interpolate(t - p.beats[idx].s, [0, 0.3], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)}) : 1;
   const reinK = b ? interpolate(t - b.s, [0, 0.3], [0, 1], {...clamp, easing: outE}) : 1;
   const inhalt = (x: TBeat) => (
-    x.art === 'hook' ? <Knallwand worte={p.hook} lt={t - x.s} top={330} /> :
+    x.art === 'hook' ? <Hook worte={p.hook} lt={t - x.s} /> :
     x.art === 'wort' ? <Knallwand worte={x.worte || []} lt={t - x.s} /> :
     x.art === 'chat' ? <Chat b={x} t={t} prompt={x.seite === 'gut' ? p.promptGut : p.promptSchlecht} antwort={x.seite === 'gut' ? p.antwortGut : p.antwortSchlecht} /> :
     x.art === 'prompt' ? <PromptKarte b={x} t={t} prompt={p.promptGut} trick={p.trick} /> :
@@ -354,12 +426,16 @@ export const TryTricks: React.FC<TryProps> = (p) => {
       <AbsoluteFill style={{transform: `translate(${stoss * Math.sin(t * 95)}px, ${stoss * Math.cos(t * 77) * 0.7}px)`}}>
         {!ctaAn && stickerBeat && b && b.art !== 'hook' && b.art !== 'wort' ? <Sticker zeilen={stickerBeat.sticker!} lt={t - stickerBeat.s} /> : null}
         {!ctaAn && vorher ? (
-          <AbsoluteFill style={{transform: `translateX(${-rausK * 1200}px) rotate(${-rausK * 8}deg) scale(${1 - rausK * 0.15})`, filter: `blur(${rausK * 14}px)`, opacity: 1 - rausK * 0.6}}>
+          <AbsoluteFill style={{transform: ST.uebergang === 'zoom' ? `scale(${1 + rausK * 0.8})` : ST.uebergang === 'flip' ? `perspective(1600px) rotateY(${rausK * 90}deg)`
+            : ST.uebergang === 'pixel' ? `translateY(${-rausK * 400}px)` : `translateX(${-rausK * 1200}px) rotate(${-rausK * 8}deg) scale(${1 - rausK * 0.15})`,
+            filter: `blur(${rausK * 14}px)`, opacity: 1 - rausK * (ST.uebergang === 'flip' ? 1 : 0.6)}}>
             {inhalt(vorher)}
           </AbsoluteFill>
         ) : null}
         {!ctaAn && b ? (
-          <AbsoluteFill style={{opacity: hl(t - b.s) > 0 ? 1 : 0, transform: vorher ? `translateX(${(1 - reinK) * 1200}px) rotate(${(1 - reinK) * 8}deg)` : undefined,
+          <AbsoluteFill style={{opacity: hl(t - b.s) > 0 ? 1 : 0, transform: !vorher ? undefined : ST.uebergang === 'zoom' ? `scale(${0.6 + 0.4 * reinK})`
+            : ST.uebergang === 'flip' ? `perspective(1600px) rotateY(${(reinK - 1) * 90}deg)` : ST.uebergang === 'pixel' ? `translateY(${(1 - reinK) * 400}px)`
+            : `translateX(${(1 - reinK) * 1200}px) rotate(${(1 - reinK) * 8}deg)`,
             filter: vorher && reinK < 1 ? `blur(${(1 - reinK) * 12}px)` : undefined}}>
             {inhalt(b)}
             {b.stempel ? <Stempel text={b.stempel} lt={t - b.s - Math.min(b.e - b.s - 0.6, 1.4)} gut={b.seite === 'gut'} /> : null}

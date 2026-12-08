@@ -10,6 +10,44 @@ ARTEN = ("hook", "chat_schlecht", "chat_gut", "prompt", "vergleich", "schritte",
 HYPE = re.compile(r"\b(game[- ]?changer|unlock|revolutionar\w*|mind[- ]?blow\w*|insane|secret hack)\b", re.I)
 
 
+STILE = {"palette": ["sunset", "ocean", "lime", "neon", "candy"], "hook": ["stapel", "zoom", "split", "tippen"],
+         "uebergang": ["wischer", "zoom", "flip", "pixel"], "chat": ["dunkel", "hell", "terminal"], "muster": ["gitter", "punkte", "streifen", "kreise"],
+         "erzaehlung": ["klassisch", "ergebnis_zuerst", "mythos"]}
+STIL_VERLAUF = pathlib.Path(__file__).parent / "tryai_stile.json"
+ERZAEHLUNG = {
+    "klassisch": "Order: hook -> the normal prompt and its weak answer -> the trick -> the better answer -> how to copy it -> question.",
+    "ergebnis_zuerst": "Order: open with the impressive RESULT of the trick (show chat_gut early), then reveal how bad the normal prompt was, "
+                       "then the exact trick to copy, then the question.",
+    "mythos": "Order: start with what most people wrongly believe about prompting this task (a myth), prove it with the normal answer, "
+              "then bust the myth with the trick and its answer, then the question.",
+}
+
+
+def stil_waehlen(behalten=None):
+    """Jedes Video anders: pro Merkmal nichts, was in den letzten 3 Videos schon dran war (Nico 08.12.).
+    Unter den freien Werten gewinnen die mit besseren echten Zahlen (lernen.py -> gewinner.json) oefter."""
+    import random
+    verlauf = json.loads(STIL_VERLAUF.read_text(encoding="utf-8")) if STIL_VERLAUF.exists() else []
+    try:
+        wertung = json.loads((pathlib.Path(__file__).parent / "gewinner.json").read_text(encoding="utf-8"))["ai-tricks"]["stil"]
+    except Exception:
+        wertung = {}
+    stil = dict(behalten or {})
+    for k, werte in STILE.items():
+        if k in stil:
+            continue
+        zuletzt = [v.get(k) for v in verlauf[-3:]]
+        frei = [w for w in werte if w not in zuletzt] or werte
+        bek = wertung.get(k) or {}
+        mittel = (sum(bek.values()) / len(bek)) if bek else 1.0
+        gewicht = [max(bek.get(w, mittel), 0.01) ** 2 for w in frei]
+        stil[k] = random.choices(frei, weights=gewicht)[0]
+    verlauf = (verlauf + [stil])[-20:]
+    STIL_VERLAUF.write_text(json.dumps(verlauf, indent=1), encoding="utf-8")
+    print(f"  Stil: {stil}")
+    return stil
+
+
 def _ruf(rolle, prompt, nische, cfg, key, model=STARK):
     import team
     return team.ruf(rolle, prompt, nische, cfg, model=model, key=key, mit_skills=True)
@@ -60,7 +98,7 @@ def ausfuehren(k):
     return a.strip(), b.strip()
 
 
-def _autor(k, a, b, nische, cfg, kritik=""):
+def _autor(k, a, b, nische, cfg, kritik="", erzaehlung="klassisch"):
     return _ruf("Autor",
                 "Write the voiceover for a 25-35 second TikTok on 'Try AI'. Host: friendly, curious, honest, talks like a friend.\n"
                 f"NORMAL PROMPT: {k['prompt_schlecht']}\nITS REAL ANSWER: {_kurz(a, 900)}\n\n"
@@ -68,6 +106,7 @@ def _autor(k, a, b, nische, cfg, kritik=""):
                 "Rules: 7 to 10 spoken lines, 65 to 90 words in total. Line 1 = hook (a promise or conflict, no greeting, max 9 words). "
                 "Describe the two answers ONLY as they really are (you can read them above). Plain spoken English, no hype words. "
                 "The last line is a question viewers answer with A or B.\n"
+                + ERZAEHLUNG.get(erzaehlung, "") + "\n"
                 "For EACH line pick the visual 'art': 'hook' (only line 1), 'chat_schlecht' (normal prompt is typed, real answer appears), "
                 "'chat_gut' (trick prompt + real answer), 'prompt' (the trick prompt to copy, trick highlighted), 'vergleich' (both answers), "
                 "'schritte' (the 3 steps), 'wort' (2-3 words copied exactly from that line slam on screen, max once, field 'worte'), "
@@ -87,10 +126,10 @@ def _gueltig(d):
     return 6 <= len(z) <= 11 and 50 <= wc <= 105 and isinstance(d.get("beats"), list)
 
 
-def skript(k, a, b, nische, cfg):
+def skript(k, a, b, nische, cfg, erz="klassisch"):
     d = None
     for v in range(3):
-        d = _autor(k, a, b, nische, cfg)
+        d = _autor(k, a, b, nische, cfg, erzaehlung=erz)
         if _gueltig(d):
             break
     if not d or not _gueltig(d):
@@ -105,7 +144,7 @@ def skript(k, a, b, nische, cfg):
         note = 0
     print(f"  Kritiker: Note {note}")
     if note < 8:
-        neu = _autor(k, a, b, nische, cfg, kritik="; ".join(map(str, r.get("fixes", [])))[:600])
+        neu = _autor(k, a, b, nische, cfg, kritik="; ".join(map(str, r.get("fixes", [])))[:600], erzaehlung=erz)
         if _gueltig(neu):
             d = neu
     p = _ruf("Ehrlichkeits-Pruefer",
@@ -117,7 +156,7 @@ def skript(k, a, b, nische, cfg):
     probleme = [x for x in (p.get("probleme") or []) if isinstance(x, dict)]
     if probleme:
         print(f"  Ehrlichkeits-Pruefer: {len(probleme)} Stelle(n) -> Korrektur")
-        neu = _autor(k, a, b, nische, cfg, kritik="These lines describe the answers wrongly, fix them: " + json.dumps(probleme)[:600])
+        neu = _autor(k, a, b, nische, cfg, kritik="These lines describe the answers wrongly, fix them: " + json.dumps(probleme)[:600], erzaehlung=erz)
         if _gueltig(neu):
             d = neu
     d["zeilen"] = [HYPE.sub("", str(z)).replace("  ", " ").strip() for z in d["zeilen"] if str(z).strip()]
@@ -186,7 +225,7 @@ def _job_dateien(ordner):
     return job, ziel
 
 
-def render(ordner, k, a, b, d, beats, woerter, grenzen, dauer):
+def render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil=None):
     job, ziel = _job_dateien(ordner)
     S = "sfx_el/tryai/"
     sfx, shakes = [], []
@@ -251,10 +290,10 @@ def render(ordner, k, a, b, d, beats, woerter, grenzen, dauer):
         c = {"s": round(cs, 3), "frage": str(cta["frage"])[:40], "a": str(cta["a"])[:34], "b": str(cta["b"])[:34]}
         ton(cs - 1.8, "riser", 0.4); ton(cs, "boom", 0.55); shakes.append(cs)
     musik = sorted((STUDIO / "public" / "musik_el").glob("tryai_*.mp3"))
-    props = {"audio": f"jobs/{job}/voice.mp3", "musik": f"musik_el/{musik[datetime.date.today().toordinal() % len(musik)].name}" if musik else None,
+    props = {"audio": f"jobs/{job}/voice.mp3", "musik": f"musik_el/{__import__('random').choice(musik).name}" if musik else None,
              "dauer": round(dauer, 2), "woerter": pw, "beats": out, "hook": [h.upper() for h in k["hook"]],
              "aufgabe": k.get("titel", ""), "promptSchlecht": _kurz(k["prompt_schlecht"], 110), "promptGut": _kurz(k["prompt_gut"], 190),
-             "antwortSchlecht": _kurz(a, 240), "antwortGut": _kurz(b, 240), "trick": k["trick"], "cta": c, "sfx": sfx,
+             "antwortSchlecht": _kurz(a, 240), "antwortGut": _kurz(b, 240), "trick": k["trick"], "cta": c, "sfx": sfx, "stil": {x: y for x, y in (stil or {}).items() if x != "erzaehlung"},
              "shakes": sorted(set(round(t, 3) for t in shakes))}
     (ordner / "props.json").write_text(json.dumps(props, indent=1, ensure_ascii=False), encoding="utf-8")
     npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
@@ -267,17 +306,23 @@ def render(ordner, k, a, b, d, beats, woerter, grenzen, dauer):
     print(f"  Remotion TryTricks: {len(out)} Beats, {len(sfx)} Toene")
 
 
-def video_kritik(ordner, thema, stil=None):
+def video_kritik(ordner, thema, stil=None, nische="ai-tricks"):
     raster = ordner / "raster.jpg"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ordner / "video.mp4"), "-vf", "fps=1,scale=216:384,tile=8x5",
                     "-frames:v", "1", str(raster)], check=True)
     import base64
     b64 = base64.b64encode(raster.read_bytes()).decode()
     stil = stil or "a bright, playful AI-tips channel"
-    text = (f"You are a strict TikTok video critic for {stil}. The grid shows one frame per second, left to right, "
-            f"row by row. Topic: {thema}. Judge: is the first frame an instant hook, is all text readable and not overlapping, "
-            "does something new happen every 2-4 seconds, does it look professional (not like a template)? "
-            'Return ONLY JSON: {"note": 1-10, "probleme": ["..."]}')
+    zahlen = gehirn.zahlen(nische)
+    text = (f"You are a BRUTAL TikTok critic for {stil}. The grid shows one frame per second, left to right, row by row. "
+            f"Topic: {thema}. Viewers decide in under ONE second whether to swipe. Judge like a bored viewer scrolling late at night.\n"
+            "Scale: 10 = would go viral, 8 = clearly better than most creators in this niche, 7 = good, you would watch to the end, "
+            "5 = generic template, 3 = broken. Most videos deserve 5-6; do not be polite.\n"
+            "HARD CAPS: frame 1 has no big, instantly readable hook (bold text or a striking image) -> max 5; any text cut off, "
+            "overlapping or too small for a phone -> max 5; the same layout or image for more than 4 seconds -> max 6; "
+            "looks like a generic template -> max 6.\n"
+            + (f"The channel's real numbers, use them to judge what matters most:\n{zahlen[:1200]}\n" if zahlen else "")
+            + 'Return ONLY JSON: {"note": 1-10, "erster_frame": 1-10, "probleme": ["concrete, fixable"]}')
     for name, frag in (("Gemini", kritiker_video._gemini), ("FreeLLM", kritiker_video._freellm)):
         try:
             txt = frag(text, b64)
@@ -328,7 +373,8 @@ def bauen(nische, cfg, thema):
         thema = random.choice(IDEEN)
     else:
         raise RuntimeError("kein Trick-Experiment mit klarem Gewinner")
-    d = skript(k, a, b, nische, cfg)
+    stil = stil_waehlen()
+    d = skript(k, a, b, nische, cfg, erz=stil["erzaehlung"])
     beats = beats_pruefen(d, k)
     ordner = auto.OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{auto.slug(k['titel'])}"
     if ordner.exists():
@@ -343,9 +389,19 @@ def bauen(nische, cfg, thema):
         starts.append(woerter[min(idx, len(woerter) - 1)][0]); idx += len(z.split())
     starts[0] = 0.0
     grenzen = starts + [dauer]
-    render(ordner, k, a, b, d, beats, woerter, grenzen, dauer)
+    render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil)
     urteil = video_kritik(ordner, thema)
     note = urteil.get("note") if urteil else None
+    try:
+        if note is not None and float(note) < cfg.get("mindestnote", 6):
+            print(f"  Note {note} zu schwach -> zweiter Schnitt mit anderem Look")
+            stil = stil_waehlen(behalten={"erzaehlung": stil["erzaehlung"]})
+            render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil)
+            urteil2 = video_kritik(ordner, thema)
+            if urteil2 and urteil2.get("note") is not None:
+                urteil, note = urteil2, urteil2.get("note")
+    except (TypeError, ValueError):
+        pass
     try:
         if note is not None and float(note) < cfg.get("mindestnote", 6):
             (ordner / "SPERREN").write_text(f"Video-Kritiker Note {note} < Mindestnote", encoding="utf-8")
@@ -354,7 +410,7 @@ def bauen(nische, cfg, thema):
         pass
     cap = (d.get("caption") or k["titel"]).strip()
     (ordner / "caption.txt").write_text(cap + " | Answers: real outputs of a free AI model\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")
-    d.update(titel=k["titel"], thema=thema, stimme=art, stimm_kritik=stimm_kritik, video_note=note, beats=beats)
+    d.update(stil=stil, titel=k["titel"], thema=thema, stimme=art, stimm_kritik=stimm_kritik, video_note=note, beats=beats)
     (ordner / "script.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
     (ordner / "team.json").write_text(json.dumps(team.ROLLEN_LOG, indent=1, ensure_ascii=False), encoding="utf-8")
     q = auto.qc(ordner)
