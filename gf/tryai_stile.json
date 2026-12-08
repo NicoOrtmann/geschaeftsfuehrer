@@ -46,5 +46,29 @@
   "chat": "dunkel",
   "muster": "kreise",
   "erzaehlung": "klassisch"
+ },
+ {
+  "palette": "lime",
+  "hook": "zoom",
+  "uebergang": "pixel",
+  "chat": "hell",
+  "muster": "streifen",
+  "erzaehlung": "ergebnis_zuerst"
+ },
+ {
+  "erzaehlung": "ergebnis_zuerst",
+  "palette": "sunset",
+  "hook": "split",
+  "uebergang": "flip",
+  "chat": "terminal",
+  "muster": "gitter"
+ },
+ {
+  "erzaehlung": "ergebnis_zuerst",
+  "palette": "ocean",
+  "hook": "stapel",
+  "uebergang": "wischer",
+  "chat": "hell",
+  "muster": "punkte"
  }
 ]

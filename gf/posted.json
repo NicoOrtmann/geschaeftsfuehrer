@@ -66,5 +66,23 @@
    "_id": "6b1828039e01c91614fc3fba",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-08_halluzinationen-stoppen-quellen-pr-fen": {
+  "konto": "tryai",
+  "zeit": "2026-12-08T18:57",
+  "titel": "Halluzinationen stoppen – Quellen prüfen",
+  "hook": "So zwingst du ChatGPT zu echten Quellen!",
+  "stil": {
+   "palette": "lime",
+   "hook": "zoom",
+   "uebergang": "pixel",
+   "chat": "hell",
+   "muster": "streifen",
+   "erzaehlung": "ergebnis_zuerst"
+  },
+  "antwort": {
+   "_id": "6b1853331850be9a2a49bee1",
+   "status": "publishing"
+  }
  }
 }

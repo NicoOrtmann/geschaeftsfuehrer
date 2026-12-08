@@ -37,11 +37,10 @@
  },
  "ai-tricks": {
   "offen": [
-   "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea",
-   "The 'Hallucination Check': Make AI cite its sources or admit it doesn't know",
-   "Use this prompt to generate 10 unique character names for your D&D campaign",
    "Stop writing long prompts - use this 5-word template for better summaries",
-   "Stop asking for 'perfect code' - ask for 'naive code' first, then let AI fix bugs"
+   "Stop asking for 'perfect code' - ask for 'naive code' first, then let AI fix bugs",
+   "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea",
+   "Use this prompt to generate 10 unique character names for your D&D campaign"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -53,7 +52,8 @@
    "How to make AI write in your exact voice using a 3-sample reference trick",
    "The 'Chain of Thought' hack: Add 'Let's think step by step' to math prompts",
    "Turn a simple list into a complex table with this one-sentence instruction",
-   "The 'JSON Output' hack: Get structured data from AI for your spreadsheet"
+   "The 'JSON Output' hack: Get structured data from AI for your spreadsheet",
+   "The 'Hallucination Check': Make AI cite its sources or admit it doesn't know"
   ]
  }
 }
