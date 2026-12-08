@@ -1,9 +1,6 @@
 {
  "geschichte": {
   "offen": [
-   "The Hvar Poisoner: A 16th-century serial killer who poisoned multiple victims in Split, Croatia using aconite.",
-   "The Black Death Pouches: Medieval plague doctors used specific herbs and materials in theirProtective bags according to historical records.",
-   "The Roanoke Colony Mystery: The fate of the 117 settlers who vanished from North Carolina in 1590 remains unknown.",
    "The Zodiac Killer's Lake Herman Road Murders: Two couples killed in 1968 whose case inspired the famous unsolved serial killer.",
    "The Antikythera Mechanism: Ancient Greek computer-like device found in a shipwreck off Greece in 1901 that predicted celestial events.",
    "The James Earl Jones Phone Call: The mysterious 1990s phone call where a man claiming to be James Earl Jones warned of danger.",
@@ -11,7 +8,9 @@
    "The Devil's Footprints of 1855: Over 40 miles of unbroken, hoof-like marks that appeared overnight across Devon, England.",
    "The Oak Island Money Pit in 1795: A centuries-old booby-trapped shaft that floods with seawater whenever diggers reach a certain depth.",
    "The Mary Celeste in 1872: A merchant ship found drifting in the Atlantic untouched, fully stocked, with zero crew on board.",
-   "The Mary Celeste: An abandoned 19th-century ship found adrift with no crew and untouched supplies in 1872."
+   "The Mary Celeste: An abandoned 19th-century ship found adrift with no crew and untouched supplies in 1872.",
+   "The Hvar Poisoner: A 16th-century serial killer who poisoned multiple victims in Split, Croatia using aconite.",
+   "The Black Death Pouches: Medieval plague doctors used specific herbs and materials in theirProtective bags according to historical records."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -32,7 +31,8 @@
    "The Somerton Man: An unidentified corpse found on an Australian beach in 1948 with a mysterious coded message called 'Tamam Shud.'",
    "The Tylenol Murders: Serial killings in 1982 Chicago where poisoned capsules killed seven people and changed product safety forever.",
    "The disappearance of Isdal Woman: An unidentified foreign woman found dead in Norway in 1970 with coded notes and multiple passports.",
-   "The Wow! Signal: A 1977 radio signal detected by the Big Ear telescope that matched what scientists hoped to find from aliens."
+   "The Wow! Signal: A 1977 radio signal detected by the Big Ear telescope that matched what scientists hoped to find from aliens.",
+   "The Roanoke Colony Mystery: The fate of the 117 settlers who vanished from North Carolina in 1590 remains unknown."
   ]
  },
  "ai-tricks": {
