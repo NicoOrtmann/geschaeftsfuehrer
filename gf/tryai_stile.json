@@ -30,5 +30,13 @@
   "uebergang": "flip",
   "chat": "terminal",
   "muster": "gitter"
+ },
+ {
+  "palette": "ocean",
+  "hook": "stapel",
+  "uebergang": "wischer",
+  "chat": "hell",
+  "muster": "punkte",
+  "erzaehlung": "mythos"
  }
 ]
