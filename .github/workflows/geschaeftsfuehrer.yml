@@ -3,10 +3,14 @@ name: Geschaeftsfuehrer (FreeLLM)
 on:
   schedule:
     - cron: "43 6 * * *"     # 07:43 Berlin: Tagesplan
-    - cron: "37 10 * * *"    # 11:37 Berlin: Try AI
+    - cron: "7 8 * * *"      # 09:07 Berlin: Echoes
+    - cron: "37 9 * * *"     # 10:37 Berlin: Try AI
+    - cron: "7 11 * * *"     # 12:07 Berlin: Echoes
+    - cron: "37 12 * * *"    # 13:37 Berlin: Try AI
     - cron: "7 14 * * *"     # 15:07 Berlin: Echoes
-    - cron: "37 16 * * *"    # 17:37 Berlin: Try AI
-    - cron: "17 18 * * *"    # 19:17 Berlin: Echoes
+    - cron: "37 15 * * *"    # 16:37 Berlin: Try AI
+    - cron: "7 17 * * *"     # 18:07 Berlin: Echoes
+    - cron: "37 18 * * *"    # 19:37 Berlin: Try AI
     - cron: "47 20 * * *"    # 21:47 Berlin: Tagesbericht in den Vault
     - cron: "7 18 * * 0"     # Sonntag 19:07: Lernen (Views -> Regeln)
   workflow_dispatch:
@@ -65,8 +69,8 @@ jobs:
           if [ -z "$A" ]; then
             case "$S" in
               "43 6 * * *") A="plan";;
-              "37 10 * * *"|"37 16 * * *") A="produziere"; N="ai-tricks";;
-              "7 14 * * *"|"17 18 * * *") A="produziere"; N="geschichte";;
+              "37 9 * * *"|"37 12 * * *"|"37 15 * * *"|"37 18 * * *") A="produziere"; N="ai-tricks";;
+              "7 8 * * *"|"7 11 * * *"|"7 14 * * *"|"7 17 * * *") A="produziere"; N="geschichte";;
               "47 20 * * *") A="bericht";;
               "7 18 * * 0") A="lernen";;
             esac

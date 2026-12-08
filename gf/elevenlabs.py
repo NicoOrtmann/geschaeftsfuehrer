@@ -75,9 +75,7 @@ def tts(zeilen, stimme, ordner):
         frei, sub = kontingent()
         if frei - len(text) < RESERVE:
             raise RuntimeError(f"ElevenLabs-Kontingent knapp ({frei} frei) -> Reserve bleibt")
-        heute_verbraucht, budget = tagesbudget(frei, sub)
-        if heute_verbraucht + len(text) > budget:
-            raise RuntimeError(f"ElevenLabs-Tagesbudget erreicht ({heute_verbraucht}/{budget} Zeichen heute)")
+        # Nico 08.12.: ElevenLabs aufbrauchen, danach automatisch Ersatzstimme (kein Tagesbudget mehr, nur die Reserve)
         j = _req(f"/v1/text-to-speech/{stimme['voice_id']}/with-timestamps?output_format=mp3_44100_128", body)
         c.write_text(json.dumps(j), encoding="utf-8")
         buchen(len(text))

@@ -1,7 +1,7 @@
 {
  "ai-tricks": {
   "kanal": "TRY AI",
-  "voice": "en-US-AndrewNeural",
+  "voice": "en-US-AndrewMultilingualNeural",
   "farben": [
    "0x0b1020",
    "0x3a1c71"
@@ -34,7 +34,7 @@
    "speed": 1.05
   },
   "render": "tryai",
-  "nur_elevenlabs": true
+  "nur_elevenlabs": false
  },
  "raetsel": {
   "kanal": "BRAIN TEASER",
@@ -72,7 +72,7 @@
  },
  "geschichte": {
   "kanal": "ECHOES OF THE PAST",
-  "voice": "en-GB-RyanNeural",
+  "voice": "en-US-BrianMultilingualNeural",
   "farben": [
    "0x120c06",
    "0x6b4a1e"
@@ -106,6 +106,6 @@
    "style": 0.45,
    "speed": 1.05
   },
-  "nur_elevenlabs": true
+  "nur_elevenlabs": false
  }
 }

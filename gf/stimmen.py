@@ -205,6 +205,8 @@ def stimme(zeilen, cfg, ordner, thema):
             print(f"  ElevenLabs ausgefallen -> Kokoro/Gemini: {str(e)[:160]}")
     kandidaten, zeiten = {}, {}
     for motor, sname in (("kokoro", cfg.get("kokoro_stimme", "bm_george")), ("gemini", cfg.get("gemini_stimme", "Charon"))):
+        if motor == "kokoro" and not cfg.get("kokoro_erlaubt"):
+            continue   # Nico: Kokoro-Stimme geht nicht
         try:
             wav, w = sprechfassung(zeilen, motor, sname, ordner, cfg.get("sprechstil", ""))
             kandidaten[motor], zeiten[motor] = wav, w
