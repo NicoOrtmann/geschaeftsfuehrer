@@ -1,28 +1,28 @@
 {
- "ai-tricks": {
-  "lage": "REAL NUMBERS of your last 9 videos (median): 373 views, like rate 1.0%, viewers still watching after 1 s: 61%, after 3 s: 20%, average watch time 2.8 s of 45 s. 70% of viewers are from Germany. Biggest problems right now: the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
-  "top": [
-   "Lass dich von der KI abfragen, statt Zusammenfassungen zu lesen. Promp | hook: Lass dich von der KI abfragen, statt Zusammenfassungen zu lesen. Prompt kopieren | 373 views, kept after 3 s: 43%",
-   "Behind the scenes: Claude plans, Codex builds, testers check. And ever | hook: Behind the scenes: Claude plans, Codex builds, testers check. And every mistake  | 509 views, kept after 3 s: 12%",
-   "Nie wieder Textwüsten ohne Check – der eine Zusatz ändert alles. | Ant | hook: Nie wieder Textwüsten ohne Check – der eine Zusatz ändert alles. | Antworten: ec | 268 views, kept after 3 s: 45%"
-  ],
-  "flop": [
-   "I let AI build my whole game. Then I raced it... and came dead last 😅  | hook: I let AI build my whole game. Then I raced it... and came dead last 😅 Pixel Gara | 200 views, kept after 3 s: 20%",
-   "Ep 4: My AI roasted my game. So it had to fix it 🔧 Real code, real tes | hook: Ep 4: My AI roasted my game. So it had to fix it 🔧 Real code, real tests, still  | 641 views, kept after 3 s: 19%",
-   "Ep 5: I left for McDonald's. My AI team kept building my game. Price t | hook: Ep 5: I left for McDonald's. My AI team kept building my game. Price ticker, rec | 615 views, kept after 3 s: 16%"
-  ],
-  "median_views": 373,
-  "anzahl": 9,
-  "stil": {}
- },
  "geschichte": {
   "lage": "REAL NUMBERS of your last 1 videos (median): 66 views, like rate 1.5%, viewers still watching after 1 s: 76%, after 3 s: 22%, average watch time 2.9 s of 30 s. Biggest problems right now: the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
   "top": [
    "A torn Persian page links to a cold case. Who do you think he was? | P | hook: A torn Persian page links to a cold case. Who do you think he was? | Photos: Wik | 66 views, kept after 3 s: 22%"
   ],
   "flop": [],
-  "median_views": 46.5,
-  "anzahl": 2,
+  "median_views": 21.0,
+  "anzahl": 4,
+  "stil": {}
+ },
+ "ai-tricks": {
+  "lage": "REAL NUMBERS of your last 10 videos (median): 465 views, like rate 1.6%, viewers still watching after 1 s: 62%, after 3 s: 24%, average watch time 3.3 s of 40 s. 70% of viewers are from Germany. Biggest problems right now: the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
+  "top": [
+   "Lass dich von der KI abfragen, statt Zusammenfassungen zu lesen. Promp | hook: Lass dich von der KI abfragen, statt Zusammenfassungen zu lesen. Prompt kopieren | 484 views, kept after 3 s: 44%",
+   "Behind the scenes: Claude plans, Codex builds, testers check. And ever | hook: Behind the scenes: Claude plans, Codex builds, testers check. And every mistake  | 509 views, kept after 3 s: 12%",
+   "Nie wieder Textwüsten ohne Check – der eine Zusatz ändert alles. | Ant | hook: Nie wieder Textwüsten ohne Check – der eine Zusatz ändert alles. | Antworten: ec | 446 views, kept after 3 s: 47%"
+  ],
+  "flop": [
+   "I let AI build my whole game. Then I raced it... and came dead last 😅  | hook: I let AI build my whole game. Then I raced it... and came dead last 😅 Pixel Gara | 200 views, kept after 3 s: 20%",
+   "Ep 4: My AI roasted my game. So it had to fix it 🔧 Real code, real tes | hook: Ep 4: My AI roasted my game. So it had to fix it 🔧 Real code, real tests, still  | 641 views, kept after 3 s: 19%",
+   "Ep 5: I left for McDonald's. My AI team kept building my game. Price t | hook: Ep 5: I left for McDonald's. My AI team kept building my game. Price ticker, rec | 615 views, kept after 3 s: 16%"
+  ],
+  "median_views": 465.0,
+  "anzahl": 10,
   "stil": {}
  }
 }
