@@ -95,5 +95,16 @@
    "_id": "6b186000d589bf71a35713b3",
    "status": "publishing"
   }
+ },
+ "out/geschichte/2026-12-09_plague-mask-myth-busted": {
+  "konto": "neu",
+  "zeit": "2026-12-09T08:24",
+  "titel": "Plague Mask Myth Busted",
+  "hook": "The iconic plague mask never existed during the Black Death.",
+  "stil": null,
+  "antwort": {
+   "_id": "6b19104b0a19d5dbbe5f1cee",
+   "status": "publishing"
+  }
  }
 }
