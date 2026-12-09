@@ -121,5 +121,16 @@
    "_id": "6b1924f54dbad4c1b134c1d0",
    "status": "publishing"
   }
+ },
+ "out/geschichte/2026-12-09_devon-s-40-mile-hoofprint-mystery": {
+  "konto": "neu",
+  "zeit": "2026-12-09T11:22",
+  "titel": "Devon's 40‑Mile Hoofprint Mystery",
+  "hook": "The tracks led up to and out of drain pipes just four inches wide.",
+  "stil": null,
+  "antwort": {
+   "_id": "6b1939fff1a9b80f3e4c8b3f",
+   "status": "publishing"
+  }
  }
 }

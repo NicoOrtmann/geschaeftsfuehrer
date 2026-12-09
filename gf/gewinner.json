@@ -1,10 +1,22 @@
 {
+ "geschichte": {
+  "lage": "REAL NUMBERS of your last 4 videos (median): 65 views, like rate 5.3%, viewers still watching after 1 s: 70%, after 3 s: 42%, average watch time 6.1 s of 37 s. Biggest problems right now: videos are far longer than people watch: shorter scripts, faster pacing.",
+  "top": [
+   "150 animals drained of blood. Is the Chupacabra a real monster or just | hook: 150 animals drained of blood. Is the Chupacabra a real monster or just a sick do | 63 views, kept after 3 s: 48%",
+   "Three puncture wounds. Eight sheep reportedly drained of blood. Monste | hook: Three puncture wounds. Eight sheep reportedly drained of blood. Monster or sick  | 68 views, kept after 3 s: 49%",
+   "Er kam aus dem Nichts, sagte, er sei im Dunkeln aufgewachsen - und sta | hook: Er kam aus dem Nichts, sagte, er sei im Dunkeln aufgewachsen - und starb an eine | 64 views, kept after 3 s: 37%"
+  ],
+  "flop": [],
+  "median_views": 64,
+  "anzahl": 5,
+  "stil": {}
+ },
  "ai-tricks": {
   "lage": "REAL NUMBERS of your last 11 videos (median): 601 views, like rate 1.5%, viewers still watching after 1 s: 61%, after 3 s: 27%, average watch time 3.9 s of 35 s. 70% of viewers are from Germany. Biggest problems right now: the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
   "top": [
    "Behind the scenes: Claude plans, Codex builds, testers check. And ever | hook: Behind the scenes: Claude plans, Codex builds, testers check. And every mistake  | 509 views, kept after 3 s: 12%",
    "Lass dich von der KI abfragen, statt Zusammenfassungen zu lesen. Promp | hook: Lass dich von der KI abfragen, statt Zusammenfassungen zu lesen. Prompt kopieren | 664 views, kept after 3 s: 45%",
-   "Nie wieder Textwüsten ohne Check – der eine Zusatz ändert alles. | Ant | hook: Nie wieder Textwüsten ohne Check – der eine Zusatz ändert alles. | Antworten: ec | 677 views, kept after 3 s: 46%"
+   "Dieser einfache Trick spart dir Stunden bei der Recherche! Nutzt du ih | hook: Dieser einfache Trick spart dir Stunden bei der Recherche! Nutzt du ihn schon? | | 647 views, kept after 3 s: 45%"
   ],
   "flop": [
    "I let AI build my whole game. Then I raced it... and came dead last 😅  | hook: I let AI build my whole game. Then I raced it... and came dead last 😅 Pixel Gara | 200 views, kept after 3 s: 20%",
@@ -13,18 +25,6 @@
   ],
   "median_views": 601,
   "anzahl": 11,
-  "stil": {}
- },
- "geschichte": {
-  "lage": "REAL NUMBERS of your last 4 videos (median): 64 views, like rate 5.3%, viewers still watching after 1 s: 70%, after 3 s: 43%, average watch time 6.2 s of 37 s. Biggest problems right now: videos are far longer than people watch: shorter scripts, faster pacing.",
-  "top": [
-   "150 animals drained of blood. Is the Chupacabra a real monster or just | hook: 150 animals drained of blood. Is the Chupacabra a real monster or just a sick do | 63 views, kept after 3 s: 49%",
-   "Three puncture wounds. Eight sheep reportedly drained of blood. Monste | hook: Three puncture wounds. Eight sheep reportedly drained of blood. Monster or sick  | 68 views, kept after 3 s: 50%",
-   "Er kam aus dem Nichts, sagte, er sei im Dunkeln aufgewachsen - und sta | hook: Er kam aus dem Nichts, sagte, er sei im Dunkeln aufgewachsen - und starb an eine | 63 views, kept after 3 s: 37%"
-  ],
-  "flop": [],
-  "median_views": 64.5,
-  "anzahl": 4,
   "stil": {}
  }
 }
