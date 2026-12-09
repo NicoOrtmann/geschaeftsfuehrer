@@ -147,5 +147,16 @@
    "_id": "6b194f44886106d256540110",
    "status": "publishing"
   }
+ },
+ "out/geschichte/2026-12-09_the-1924-disappearance": {
+  "konto": "neu",
+  "zeit": "2026-12-09T17:33",
+  "titel": "The 1924 Disappearance",
+  "hook": "George Mallory and Andrew 'Sandy' Irvine vanished on their third summit attempt in 1924.",
+  "stil": null,
+  "antwort": {
+   "_id": "6b1990d43fe56ca348da3aa9",
+   "status": "publishing"
+  }
  }
 }
