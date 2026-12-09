@@ -2,11 +2,36 @@
  {
   "rolle": "Themen-Kritiker",
   "model": "auto",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Aligns perfectly with the 'medieval medicine' brief. The 'Queen of Poisons' (aconite) provides a visceral, factual hook that is less over-saturated than Zodiac, offering a higher chance of originality and shock value to improve the current low 3-second retention rates.\"\n}"
+  "antwort": "```json\n{\"wahl\": 0, \"begruendung\": \"Thema 0 (Excel/CSV-Automatisierung) hat das höchste virale Potenzial, da es ein massives, konkretes Problem (Excel-Daten-Chaos) anspricht und einen sofort sichtbaren, messbaren Nutzen bietet (Zeitersparnis). Es lässt sich perfekt mit der 'Ergebnis zuerst'-Regel umsetzen: Ein Screenshot von einer unordentlichen Tabelle und dann der fertige CSV-Import. Die anderen Optionen sind etwas zu abstrakt für die kritische erste Sekunde des TikTok-Feeds.\"}\n```"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "auto",
-  "antwort": "\n\n{\"titel\": \"Hvar poisoner\"}"
+  "rolle": "Ideen-Chef",
+  "model": "gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"CSV sofort, kein Text – Trick\",\n  \"prompt_schlecht\": \"Analysiere diese Tabelle als CSV: Name Alter Stadt\\nAnna 23 Berlin\\nBen 30 Hamburg\",\n  \"prompt_gut\": \"Analysiere diese Tabelle als CSV und gib nur die CSV aus, ohne Erklärung, in einem Code‑Block: Name,Alter,Stadt\\nAnna,23,Berlin\\nBen,30,Hamburg\",\n  \"trick\": \"gib nur die CSV aus, ohne Erklärung, in einem Code‑Block\",\n  \"schritte\": [\n    \"Tabelle einfügen\",\n    \"Prompt anpassen\",\n    \"Ergebnis kopieren\"\n  ],\n  \"hook\": [\n    \"Nur CSV\",\n    \"Kein Text\",\n    \"Boom!\"\n  ]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "auto:smart",
+  "antwort": "{\n\"beide_erledigt\": true,\n\"b_klar_besser\": false,\n\"grund\": \"Antwort A liefert eine echte Analyse (Struktur, Typen, Statistik, Formatierung), während Antwort B nur die rohen Daten zurückgibt. Für eine normale Person ist A deutlich hilfreicher und informativer, da B den eigentlichen Analyse-Auftrag fälschlicherweise als reine Datenwiedergabe interpretiert hat.\"\n}"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Lernplan in Minuten\",\n  \"prompt_schlecht\": \"Erstelle einen Lernplan für meine Matheklausur\",\n  \"prompt_gut\": \"Erstelle einen detaillierten Lernplan für meine Matheklausur, inklusive genauer Zeitangaben pro Schritt (z. B. 30 Minuten Theorie, 15 Minuten Aufgaben, 10 Minuten Pause)\",\n  \"trick\": \"inklusive genauer Zeitangaben pro Schritt\",\n  \"schritte\": [\n    \"Prompt formulieren\",\n    \"Trick einbauen\",\n    \"Ergebnis prüfen\"\n  ],\n  \"hook\": [\n    \"Mehr Zeit?\",\n    \"Jetzt starten!\"\n  ]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "auto:smart",
+  "antwort": "{\"beide_erledigt\": false, \"b_klar_besser\": true, \"grund\": \"Answer A verlangt Informationen vom Nutzer und hat die Aufgabe nicht erledigt (Refusal durch Nachfragen). Answer B hat die Aufgabe trotz fehlender Details erledigt, indem er einen konkreten Lernplan mit detaillierten Zeitangaben lieferte - das entspricht dem Trick-Prompt. B ist klar besser, da es sofort eine nutzbare Lösung liefert statt zu scheitern.\"}"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"KI kritisiert sich selbst – Lernplan\",\n  \"prompt_schlecht\": \"Erstelle einen kurzen Lernplan für Mathe.\",\n  \"prompt_gut\": \"Erstelle einen kurzen Lernplan für Mathe und bitte die KI, ihre eigene Antwort zu bewerten und Verbesserungsvorschläge zu geben.\",\n  \"trick\": \"und bitte die KI, ihre eigene Antwort zu bewerten und Verbesserungsvorschläge zu geben\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"KI antworten lassen\",\n    \"Selbstkritik anfordern\"\n  ],\n  \"hook\": [\n    \"KI kritisiert\",\n    \"deine Antwort\",\n    \"besser!\"\n  ]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "auto:smart",
+  "antwort": "{\n\"beide_erledigt\": true,\n\"b_klar_besser\": false,\n\"grund\": \"Antwort A ist kryptisch (8 Wochen für 'kurz', generische Themen ohne Fokus), aber Antwort B scheitert an der konkreten Evaluierung: Die 'Selbstreflexion' fehlt komplett oder ist als Platzhalter abgeschnitten. Zudem bleibt B sehr generisch (Typischer Plan Tag 1-4) und liefert keine spezifischen Inhalte wie A. Für einen normalen Nutzer ist die konkrete Stoffliste in A trotz schlechter Struktur oft nützlicher als der unvollständige Prozess in B.\"\n}"
  }
 ]
