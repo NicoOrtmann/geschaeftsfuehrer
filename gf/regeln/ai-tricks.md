@@ -1,10 +1,10 @@
-* **Direkter Nutzen vor Storytelling:** Der Zuschauer muss sofort sehen, was er davon hat (z. B. Zeitersparnis, besseres Ergebnis), statt eine Hintergrundgeschichte zu hören.
-* **Maximale Länge 30 Sekunden:** Videos über 40 Sekunden verlieren massiv an Aufmerksamkeit; halte dich kurz und knackig.
-* **Keine Intros oder "Episoden-Labels":** Namen wie "Ep 4" oder "Behind the scenes" bremsen den Einstieg und interessieren den Nutzer (noch) nicht.
-* **Problem-Lösung-Schema:** Öffne den Hook mit einem konkreten Schmerzpunkt oder einem Ziel und liefere die Lösung sofort im Anschluss.
-* **Aktion statt Abwarten:** Zeige das Ergebnis oder den "Trick" innerhalb der ersten 3 Sekunden, nicht erst nach einer langen Erklärung.
-* **Lesbare Text-Overlays:** Das Text-Banner im Video muss den Hook exakt wiedergeben, damit die Botschaft stumm sofort verstanden wird.
-* **Konkrete Aufforderung:** Fordere den Nutzer zu einer klaren, einfachen Handlung auf, die mit dem Inhalt verknüpft ist (z. B. "Prompt kopieren").
-* **Tempo erhöhen:** Jeder Schnitt muss nach spätestens 2-3 Sekunden erfolgen, um die Aufmerksamkeit hochzuhalten.
-* **Kein Vage-Gerede:** Verzichte auf allgemeine Aussagen; nenne den konkreten "Zusatz" oder "Trick" sofort, ohne um den heißen Brei zu reden.
-* **Ehrlichkeit bei Ergebnissen:** Verkaufe keine Spielereien oder "AI-Team-Experimente" als ultimative Produktivitäts-Hacks, wenn der Nutzwert fehlt.
+* **Fokus auf konkrete Prompt-Tipps statt Storytelling:** Lass Game-Dev- oder "Behind-the-Scenes"-Geschichten weg; zeige ausschließlich direkt kopierbare Prompts und KI-Tricks für den Alltag.
+* **Maximale Länge von 35 Sekunden:** Halte Videos strikt zwischen 25 und 35 Sekunden. Videos über 40 Sekunden stürzen in der Watchtime komplett ab.
+* **Deutsch als Primärsprache:** Erstelle Videos auf Deutsch – die deutschen Prompt-Hacks erzielen mit über 45 % die beste 3-Sekunden-Retention.
+* **Keine Episoden-Nummern oder Intros:** Starte bei Sekunde 0.0 direkt mit dem Thema. Verbanne Labels wie "Ep 4" oder "Teil 1" aus dem Hook und dem Video.
+* **Schmerzpunkt oder Nutzen in Sekunde 1:** Benenne das Problem ("Nie wieder...") oder den Nutzen ("Dieser einfache Trick spart dir...") sofort im ersten Satz.
+* **Text-Overlay spiegelt den Hook exakt:** Der stumme Zuschauer muss in der ersten Sekunde durch ein großes, klares Textbanner genau verstehen, worum es geht.
+* **Sofortiges Ergebnis zeigen:** Blende das fertige Ergebnis oder den Trick innerhalb der ersten 3 Sekunden ein, anstatt den Prozess langatmig zu erklären.
+* **Schnittgewitter im 2-Sekunden-Takt:** Mache alle 2 Sekunden einen harten Schnitt oder zeige ein neues visuelles Element, um die Aufmerksamkeit hochzuhalten.
+* **Action-CTA am Ende:** Beende das Video mit einer klaren Aufforderung wie "Prompt in den Kommentaren kopieren" für mehr Interaktion.
+* **Fokus auf Alltags-Hacks:** Nutze Themen, die jeder sofort nachmachen kann (Recherche, Lernen, Sortieren), statt hochspezialisierter Nischen-Anwendungen.

@@ -1,0 +1,10 @@
+- Lead Frame 0 and line 1 with a visceral, shocking physical detail (e.g., blood, wounds, body counts) rather than dates or locations.
+- Never start a video with an audience prompt or question (e.g., "Share your theory", "Who do you think...").
+- Include exact, concrete numbers in the first 3 seconds (e.g., "150 animals drained", "Three puncture wounds").
+- Strip all historical setup (e.g., "1855", "in 1924", "Devon") out of the first spoken sentence.
+- Keep total video length strictly between 25 and 35 seconds to protect completion rates.
+- Focus topics on visceral or threat-based mysteries (monsters, strange deaths, plague) over academic historical puzzles.
+- Frame the hook around a stark contrast (e.g., "real monster vs. sick dog") rather than open-ended trivia.
+- Place call-to-actions and audience questions exclusively in the last 30% of the script.
+- Ensure Frame 0 visual banner and the first spoken sentence deliver the exact same statement simultaneously.
+- Cut every warm-up word so the most disturbing core fact lands within the first 1.5 seconds.
