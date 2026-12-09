@@ -2,36 +2,11 @@
  {
   "rolle": "Themen-Kritiker",
   "model": "auto",
-  "antwort": "```json\n{\n  \"wahl\": 0,\n  \"begruendung\": \"Option 0 geht direkt auf ein tägliches Problem ein und bricht mit dem Glauben, dass man für gute Zusammenfassungen riesige Prompts braucht. Der Hook 'Hör auf, lange Prompts zu schreiben' hat extremen Scroll-Stopping-Wert, weil er kontraintuitiv ist. Es ist super faktensicher, lässt sich in unter 30 Sekunden mit einem Vorher-Nachher-Vergleich zeigen und liefert sofort kopierbaren Mehrwert.\"\n}\n```"
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Aligns perfectly with the 'medieval medicine' brief. The 'Queen of Poisons' (aconite) provides a visceral, factual hook that is less over-saturated than Zodiac, offering a higher chance of originality and shock value to improve the current low 3-second retention rates.\"\n}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"5-Wort Trick für bessere Zusammenfassungen\",\n  \"prompt_schlecht\": \"Bitte den Text lesen und eine lange, klare Zusammenfassung schreiben.\",\n  \"prompt_gut\": \"Fasse zusammen in 3 Sätzen: Wie man das perfekte Frühstück für die Uni vorbereitet, inklusive Zutaten und Zeitplan.\",\n  \"trick\": \"Fasse zusammen in 3 Sätzen\",\n  \"schritte\": [\"Trick merken\", \"Prompt bauen\", \"Antwort nutzen\"],\n  \"hook\": [\"Lange Prompts?\", \"5 Worte reicht!\"]\n}"
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "auto:smart",
-  "antwort": "{\n  \"beide_erledigt\": false,\n  \"b_klar_besser\": true,\n  \"grund\": \"Antwort A scheitert an der Aufgabe, da das 'vorliegende Dokument' im Kontext nicht vorhanden ist und die Antwort auf Basis einer Annahme spekuliert (was als Fehler/Refusal wertet wird). Antwort B erhält die Aufgabe direkt im Prompt ('Trick Prompt') und erledigt sie vollständig und hochwertig.\"\n}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"KI fragt dich zuerst – Lernplan hack\",\n  \"prompt_schlecht\": \"Erstelle mir einen Lernplan für Mathe für die nächsten 4 Wochen.\",\n  \"prompt_gut\": \"Frag mich zuerst nach meinen Mathe‑Zielen und verfügbaren Zeiten, dann erstelle mir einen Lernplan für die nächsten 4 Wochen.\",\n  \"trick\": \"Frag mich zuerst nach meinen Mathe‑Zielen und verfügbaren Zeiten\",\n  \"schritte\": [\n    \"Ziel & Zeit angeben\",\n    \"KI fragt dich\",\n    \"Erhalte personalen Plan\"\n  ],\n  \"hook\": [\n    \"KI fragt zuerst\",\n    \"Besserer Plan\",\n    \"Probier's aus!\"\n  ]\n}"
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "auto:smart",
-  "antwort": "{\n\"beide_erledigt\": true,\n\"b_klar_besser\": false,\n\"grund\": \"Antwort A liefert sofort einen konkreten, nutzbaren 4-Wochen-Rahmen, obwohl sie zunächst nach Details fragt. Damit ist sie für einen normalen Nutzer sofort hilfreich, während Antwort B nur Fragen stellt und das eigentliche Ergebnis (den Plan) ausstehen lässt, was den Aufwand für den Nutzer erhöht und den Effekt des Tricks schwächt.\"\n}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Lernplan: KI fragt zuerst!\",\n  \"prompt_schlecht\": \"Erstelle einen Lernplan für meine Matheprüfung nächste Woche.\",\n  \"prompt_gut\": \"Stelle mir zuerst drei Fragen zu meinem aktuellen Wissensstand und meinem Zeitplan, dann erstelle einen Lernplan für meine Matheprüfung nächste Woche.\",\n  \"trick\": \"Stelle mir zuerst drei Fragen zu meinem aktuellen Wissensstand und meinem Zeitplan\",\n  \"schritte\": [\"Fragen beantworten\", \"Infos geben\", \"Plan erhalten\"],\n  \"hook\": [\"KI fragt dich\", \"besserer Plan\"]\n}"
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "auto:smart",
-  "antwort": "```json\n{\n  \"beide_erledigt\": false,\n  \"b_klar_besser\": false,\n  \"grund\": \"Antwort B hat den eigentlichen Lernplan noch gar nicht erstellt, sondern nur Fragen zur Informationsbeschaffung gestellt. Damit hat B die Aufgabe (Erstellung des Plans) noch nicht abgeschlossen.\"\n}\n```"
+  "rolle": "Rechercheur",
+  "model": "auto",
+  "antwort": "\n\n{\"titel\": \"Hvar poisoner\"}"
  }
 ]

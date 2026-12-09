@@ -1,30 +1,34 @@
 {
  "geschichte": {
-  "lage": "REAL NUMBERS of your last 4 videos (median): 65 views, like rate 5.3%, viewers still watching after 1 s: 70%, after 3 s: 42%, average watch time 6.1 s of 37 s. Biggest problems right now: videos are far longer than people watch: shorter scripts, faster pacing.",
+  "lage": "REAL NUMBERS of your last 6 videos (median): 67 views, like rate 5.3%, viewers still watching after 1 s: 70%, after 3 s: 36%, average watch time 6.0 s of 35 s. Biggest problems right now: videos are far longer than people watch: shorter scripts, faster pacing.",
   "top": [
    "150 animals drained of blood. Is the Chupacabra a real monster or just | hook: 150 animals drained of blood. Is the Chupacabra a real monster or just a sick do | 63 views, kept after 3 s: 48%",
    "Three puncture wounds. Eight sheep reportedly drained of blood. Monste | hook: Three puncture wounds. Eight sheep reportedly drained of blood. Monster or sick  | 68 views, kept after 3 s: 49%",
-   "Er kam aus dem Nichts, sagte, er sei im Dunkeln aufgewachsen - und sta | hook: Er kam aus dem Nichts, sagte, er sei im Dunkeln aufgewachsen - und starb an eine | 64 views, kept after 3 s: 37%"
+   "The plague mask myth busted – what would you have done with herbal per | hook: The plague mask myth busted – what would you have done with herbal perfume? | Ph | 73 views, kept after 3 s: 35%"
   ],
-  "flop": [],
-  "median_views": 64,
-  "anzahl": 5,
+  "flop": [
+   "Er kam aus dem Nichts, sagte, er sei im Dunkeln aufgewachsen - und sta | hook: Er kam aus dem Nichts, sagte, er sei im Dunkeln aufgewachsen - und starb an eine | 64 views, kept after 3 s: 36%",
+   "A torn Persian page links to a cold case. Who do you think he was? | P | hook: A torn Persian page links to a cold case. Who do you think he was? | Photos: Wik | 66 views, kept after 3 s: 21%",
+   "A 4‑inch hoofprint was found inside a 4‑inch drain pipe—Devon's 1855 m | hook: A 4‑inch hoofprint was found inside a 4‑inch drain pipe—Devon's 1855 mystery. |  | 93 views, kept after 3 s: 28%"
+  ],
+  "median_views": 67.0,
+  "anzahl": 6,
   "stil": {}
  },
  "ai-tricks": {
-  "lage": "REAL NUMBERS of your last 11 videos (median): 601 views, like rate 1.5%, viewers still watching after 1 s: 61%, after 3 s: 27%, average watch time 3.9 s of 35 s. 70% of viewers are from Germany. Biggest problems right now: the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
+  "lage": "REAL NUMBERS of your last 12 videos (median): 608 views, like rate 1.3%, viewers still watching after 1 s: 60%, after 3 s: 24%, average watch time 3.3 s of 34 s. 70% of viewers are from Germany. Biggest problems right now: most viewers swipe away in the FIRST SECOND: frame 1 must already show a bold, readable, surprising statement or image - no intro, no logo, no slow fade-in, the voice starts at 0.0 s with the hook; the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
   "top": [
    "Behind the scenes: Claude plans, Codex builds, testers check. And ever | hook: Behind the scenes: Claude plans, Codex builds, testers check. And every mistake  | 509 views, kept after 3 s: 12%",
    "Lass dich von der KI abfragen, statt Zusammenfassungen zu lesen. Promp | hook: Lass dich von der KI abfragen, statt Zusammenfassungen zu lesen. Prompt kopieren | 664 views, kept after 3 s: 45%",
-   "Dieser einfache Trick spart dir Stunden bei der Recherche! Nutzt du ih | hook: Dieser einfache Trick spart dir Stunden bei der Recherche! Nutzt du ihn schon? | | 647 views, kept after 3 s: 45%"
+   "Dieser einfache Trick spart dir Stunden bei der Recherche! Nutzt du ih | hook: Dieser einfache Trick spart dir Stunden bei der Recherche! Nutzt du ihn schon? | | 664 views, kept after 3 s: 45%"
   ],
   "flop": [
-   "I let AI build my whole game. Then I raced it... and came dead last 😅  | hook: I let AI build my whole game. Then I raced it... and came dead last 😅 Pixel Gara | 200 views, kept after 3 s: 20%",
    "Ep 4: My AI roasted my game. So it had to fix it 🔧 Real code, real tes | hook: Ep 4: My AI roasted my game. So it had to fix it 🔧 Real code, real tests, still  | 641 views, kept after 3 s: 19%",
+   "Der schnelle Trick für den perfekten Praktikums‑Lebenslauf – probier’s | hook: Der schnelle Trick für den perfekten Praktikums‑Lebenslauf – probier’s aus und s | 223 views, kept after 3 s: 16%",
    "Ep 5: I left for McDonald's. My AI team kept building my game. Price t | hook: Ep 5: I left for McDonald's. My AI team kept building my game. Price ticker, rec | 615 views, kept after 3 s: 16%"
   ],
-  "median_views": 601,
-  "anzahl": 11,
+  "median_views": 608.0,
+  "anzahl": 12,
   "stil": {}
  }
 }
