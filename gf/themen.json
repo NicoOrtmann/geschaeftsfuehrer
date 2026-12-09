@@ -37,10 +37,10 @@
  },
  "ai-tricks": {
   "offen": [
-   "Stop writing long prompts - use this 5-word template for better summaries",
+   "Use this prompt to generate 10 unique character names for your D&D campaign",
+   "error",
    "Stop asking for 'perfect code' - ask for 'naive code' first, then let AI fix bugs",
-   "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea",
-   "Use this prompt to generate 10 unique character names for your D&D campaign"
+   "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -53,7 +53,8 @@
    "The 'Chain of Thought' hack: Add 'Let's think step by step' to math prompts",
    "Turn a simple list into a complex table with this one-sentence instruction",
    "The 'JSON Output' hack: Get structured data from AI for your spreadsheet",
-   "The 'Hallucination Check': Make AI cite its sources or admit it doesn't know"
+   "The 'Hallucination Check': Make AI cite its sources or admit it doesn't know",
+   "Stop writing long prompts - use this 5-word template for better summaries"
   ]
  }
 }
