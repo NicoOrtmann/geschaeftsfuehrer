@@ -78,5 +78,13 @@
   "chat": "dunkel",
   "muster": "kreise",
   "erzaehlung": "klassisch"
+ },
+ {
+  "palette": "lime",
+  "hook": "zoom",
+  "uebergang": "pixel",
+  "chat": "hell",
+  "muster": "streifen",
+  "erzaehlung": "mythos"
  }
 ]

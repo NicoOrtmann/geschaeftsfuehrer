@@ -37,9 +37,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea",
-   "Sag 'Erkläre es mir als wäre ich 5', bevor du komplexe Themen fragst",
-   "Verwende 'Widersprich mir', um blinde Flecken in deinem Text zu finden",
    "Befehl 'Analysiere diese Tabelle als CSV', um Excel-Importe zu automatisieren",
    "Nutze 'Gib mir 3 Gegenbeispiele', um echte Schwachstellen in deiner Idee zu sehen",
    "Sag 'Kürze auf 1 Satz', um die Kernbotschaft sofort zu erkennen",
@@ -54,7 +51,9 @@
    "Sag 'Wiederhole meine Frage anders', um sicherzugehen, dass die KI dich verstanden hat",
    "Automatisiere E-Mails mit 'Entwickle eine Antwort, die diese 3 Punkte enthält'",
    "Use this prompt to generate 10 unique character names for your D&D campaign",
-   "error"
+   "error",
+   "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea",
+   "Verwende 'Widersprich mir', um blinde Flecken in deinem Text zu finden"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -69,7 +68,8 @@
    "The 'JSON Output' hack: Get structured data from AI for your spreadsheet",
    "The 'Hallucination Check': Make AI cite its sources or admit it doesn't know",
    "Stop writing long prompts - use this 5-word template for better summaries",
-   "Stop asking for 'perfect code' - ask for 'naive code' first, then let AI fix bugs"
+   "Stop asking for 'perfect code' - ask for 'naive code' first, then let AI fix bugs",
+   "Sag 'Erkläre es mir als wäre ich 5', bevor du komplexe Themen fragst"
   ]
  }
 }

@@ -132,5 +132,20 @@
    "_id": "6b1939fff1a9b80f3e4c8b3f",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-09_vegane-einkaufsliste-perfekt-sortiert": {
+  "konto": "tryai",
+  "zeit": "2026-12-09T12:53",
+  "titel": "Vegane Einkaufsliste: perfekt sortiert",
+  "hook": "Hör auf, ChatGPT so nach Einkaufslisten zu fragen.",
+  "stil": {
+   "format": "kinetic_canvas",
+   "theme": "slate",
+   "tracker": "zeitleiste"
+  },
+  "antwort": {
+   "_id": "6b194f44886106d256540110",
+   "status": "publishing"
+  }
  }
 }
