@@ -86,5 +86,29 @@
   "chat": "hell",
   "muster": "streifen",
   "erzaehlung": "mythos"
+ },
+ {
+  "palette": "candy",
+  "hook": "split",
+  "uebergang": "flip",
+  "chat": "terminal",
+  "muster": "gitter",
+  "erzaehlung": "mythos"
+ },
+ {
+  "erzaehlung": "mythos",
+  "palette": "sunset",
+  "hook": "stapel",
+  "uebergang": "wischer",
+  "chat": "dunkel",
+  "muster": "punkte"
+ },
+ {
+  "erzaehlung": "mythos",
+  "palette": "ocean",
+  "hook": "tippen",
+  "uebergang": "zoom",
+  "chat": "terminal",
+  "muster": "kreise"
  }
 ]

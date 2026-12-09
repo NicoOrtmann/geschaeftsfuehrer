@@ -158,5 +158,23 @@
    "_id": "6b1990d43fe56ca348da3aa9",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-09_chatgpt-sag-was-es-nicht-tun-soll": {
+  "konto": "tryai",
+  "zeit": "2026-12-09T19:01",
+  "titel": "ChatGPT: Sag, was es NICHT tun soll",
+  "hook": "Dieser Prompt halbiert deinen Englisch‑Lernplan.",
+  "stil": {
+   "erzaehlung": "mythos",
+   "palette": "sunset",
+   "hook": "stapel",
+   "uebergang": "wischer",
+   "chat": "dunkel",
+   "muster": "punkte"
+  },
+  "antwort": {
+   "_id": "6b19a57b5626cea56d43422d",
+   "status": "publishing"
+  }
  }
 }
