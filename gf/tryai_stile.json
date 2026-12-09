@@ -70,5 +70,13 @@
   "uebergang": "wischer",
   "chat": "hell",
   "muster": "punkte"
+ },
+ {
+  "palette": "neon",
+  "hook": "tippen",
+  "uebergang": "zoom",
+  "chat": "dunkel",
+  "muster": "kreise",
+  "erzaehlung": "klassisch"
  }
 ]

@@ -106,5 +106,20 @@
    "_id": "6b19104b0a19d5dbbe5f1cee",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-09_lebenslauf-naiver-entwurf-dann-fixen": {
+  "konto": "tryai",
+  "zeit": "2026-12-09T09:52",
+  "titel": "Lebenslauf: Naiver Entwurf, dann fixen",
+  "hook": "Dieser Trick spart dir Stunden beim Lebenslauf",
+  "stil": {
+   "format": "split_explainer",
+   "theme": "creme",
+   "tracker": "brotkrumen"
+  },
+  "antwort": {
+   "_id": "6b1924f54dbad4c1b134c1d0",
+   "status": "publishing"
+  }
  }
 }

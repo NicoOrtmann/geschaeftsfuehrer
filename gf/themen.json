@@ -37,10 +37,24 @@
  },
  "ai-tricks": {
   "offen": [
+   "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea",
+   "Sag 'Erkläre es mir als wäre ich 5', bevor du komplexe Themen fragst",
+   "Verwende 'Widersprich mir', um blinde Flecken in deinem Text zu finden",
+   "Befehl 'Analysiere diese Tabelle als CSV', um Excel-Importe zu automatisieren",
+   "Nutze 'Gib mir 3 Gegenbeispiele', um echte Schwachstellen in deiner Idee zu sehen",
+   "Sag 'Kürze auf 1 Satz', um die Kernbotschaft sofort zu erkennen",
+   "Wechsle die Perspektive mit 'Du bist mein kritischster Kunde'",
+   "Erstelle eine Checkliste mit 'Worauf sollte ich achten, wenn ich...'",
+   "Verzweige deine Antwort mit 'Wenn...' und 'Sonst...', für klare Entscheidungswege",
+   "Vermeide Halluzinationen: 'Nenne nur Fakten, die du mit 100% Sicherheit weißt'",
+   "Sag 'Formatiere das als Markdown-Liste', um sauberere Notizen zu bekommen",
+   "Nutze 'Erkläre die Logik hinter Schritt 2', um Fehler im Prozess zu finden",
+   "Erstelle eine FAQ-Liste mit 'Welche 5 Fragen haben User zu diesem Produkt?'",
+   "Verwende 'Gib mir ein konkretes Beispiel für...', statt abstrakte Theorien",
+   "Sag 'Wiederhole meine Frage anders', um sicherzugehen, dass die KI dich verstanden hat",
+   "Automatisiere E-Mails mit 'Entwickle eine Antwort, die diese 3 Punkte enthält'",
    "Use this prompt to generate 10 unique character names for your D&D campaign",
-   "error",
-   "Stop asking for 'perfect code' - ask for 'naive code' first, then let AI fix bugs",
-   "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea"
+   "error"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -54,7 +68,8 @@
    "Turn a simple list into a complex table with this one-sentence instruction",
    "The 'JSON Output' hack: Get structured data from AI for your spreadsheet",
    "The 'Hallucination Check': Make AI cite its sources or admit it doesn't know",
-   "Stop writing long prompts - use this 5-word template for better summaries"
+   "Stop writing long prompts - use this 5-word template for better summaries",
+   "Stop asking for 'perfect code' - ask for 'naive code' first, then let AI fix bugs"
   ]
  }
 }
