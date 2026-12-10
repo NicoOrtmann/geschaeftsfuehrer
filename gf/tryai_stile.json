@@ -126,5 +126,13 @@
   "chat": "dunkel",
   "muster": "gitter",
   "erzaehlung": "ergebnis_zuerst"
+ },
+ {
+  "palette": "neon",
+  "hook": "stapel",
+  "uebergang": "wischer",
+  "chat": "dunkel",
+  "muster": "punkte",
+  "erzaehlung": "mythos"
  }
 ]

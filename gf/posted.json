@@ -228,5 +228,20 @@
    "_id": "6b1acafe2831d76316247714",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-10_besserer-lernplan-wortlimit-tabelle": {
+  "konto": "tryai",
+  "zeit": "2026-12-10T18:51",
+  "titel": "Besserer Lernplan: Wortlimit & Tabelle",
+  "hook": "Hör auf, ChatGPT so zu fragen!",
+  "stil": {
+   "format": "tages_sprint",
+   "theme": "creme",
+   "tracker": "zeitleiste"
+  },
+  "antwort": {
+   "_id": "6b1af499d342d478e199f3ce",
+   "status": "publishing"
+  }
  }
 }
