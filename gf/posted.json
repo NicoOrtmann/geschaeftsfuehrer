@@ -187,5 +187,20 @@
    "_id": "6b1a6164126622c50288cc34",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-10_keine-halluzinationen-berlin-plan": {
+  "konto": "tryai",
+  "zeit": "2026-12-10T09:50",
+  "titel": "Keine Halluzinationen: Berlin‑Plan",
+  "hook": "KI lügt dich beim Berlin-Trip an",
+  "stil": {
+   "format": "ampel_countdown",
+   "theme": "oled",
+   "tracker": "ampeln"
+  },
+  "antwort": {
+   "_id": "6b1a75e0a2abac3edc240760",
+   "status": "publishing"
+  }
  }
 }

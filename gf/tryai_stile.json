@@ -110,5 +110,13 @@
   "uebergang": "zoom",
   "chat": "terminal",
   "muster": "kreise"
+ },
+ {
+  "palette": "lime",
+  "hook": "zoom",
+  "uebergang": "pixel",
+  "chat": "hell",
+  "muster": "streifen",
+  "erzaehlung": "klassisch"
  }
 ]
