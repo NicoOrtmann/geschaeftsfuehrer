@@ -202,5 +202,16 @@
    "_id": "6b1a75e0a2abac3edc240760",
    "status": "publishing"
   }
+ },
+ "out/geschichte/2026-12-10_glowing-paint-dismantled-a-woman-s-skull": {
+  "konto": "neu",
+  "zeit": "2026-12-10T11:48",
+  "titel": "Glowing Paint Dismantled a Woman's Skull",
+  "hook": "In 1923, the first dial painter died after her jaw fell away from her skull.",
+  "stil": null,
+  "antwort": {
+   "_id": "6b1a91741ca551c91cbc3c80",
+   "status": "publishing"
+  }
  }
 }
