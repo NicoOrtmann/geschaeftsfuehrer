@@ -1,9 +1,6 @@
 {
  "geschichte": {
   "offen": [
-   "The 1947 Roswell Debris: An object crashed in New Mexico, sparking decades of debate over what the military actually recovered.",
-   "The 1809 Stockholm Disappearance: An entire ship, the 'SS Waratah', vanished without a distress signal during a voyage from Australia.",
-   "The 1935 Loch Ness Investigation: The first organized search for the creature captured sonar readings that remain unexplained by scientists.",
    "The 17th-century Bell Witch: A Tennessee family was haunted for years by a poltergeist that physically attacked them nightly.",
    "The 1974 disappearance of Lord Lucan: A British aristocrat vanished after a failed murder attempt, never to be seen again.",
    "The 1937 Amelia Earhart Flight: The plane vanished over the Pacific, yet radio signals were allegedly heard days afterward.",
@@ -17,7 +14,9 @@
    "The Oak Island Money Pit in 1795: A centuries-old booby-trapped shaft that floods with seawater whenever diggers reach a certain depth.",
    "The Zodiac Killer's Lake Herman Road Murders: Two couples killed in 1968 whose case inspired the famous unsolved serial killer.",
    "The James Earl Jones Phone Call: The mysterious 1990s phone call where a man claiming to be James Earl Jones warned of danger.",
-   "The 1954 Man from Taured: A traveler arrived at a Japanese airport with a passport from a country that does not exist."
+   "The 1954 Man from Taured: A traveler arrived at a Japanese airport with a passport from a country that does not exist.",
+   "The 1809 Stockholm Disappearance: An entire ship, the 'SS Waratah', vanished without a distress signal during a voyage from Australia.",
+   "The 1935 Loch Ness Investigation: The first organized search for the creature captured sonar readings that remain unexplained by scientists."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -47,7 +46,8 @@
    "The Devil's Footprints of 1855: Over 40 miles of unbroken, hoof-like marks that appeared overnight across Devon, England.",
    "The Hvar Poisoner: A 16th-century serial killer who poisoned multiple victims in Split, Croatia using aconite.",
    "The Mary Celeste: An abandoned 19th-century ship found adrift with no crew and untouched supplies in 1872.",
-   "The 1924 'Lost' Expedition: George Mallory and Andrew Irvine vanished just 800 feet from the summit of Mount Everest."
+   "The 1924 'Lost' Expedition: George Mallory and Andrew Irvine vanished just 800 feet from the summit of Mount Everest.",
+   "The 1947 Roswell Debris: An object crashed in New Mexico, sparking decades of debate over what the military actually recovered."
   ]
  },
  "ai-tricks": {

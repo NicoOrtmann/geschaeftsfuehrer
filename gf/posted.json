@@ -176,5 +176,16 @@
    "_id": "6b19a57b5626cea56d43422d",
    "status": "publishing"
   }
+ },
+ "out/geschichte/2026-12-10_the-17-mile-crash": {
+  "konto": "neu",
+  "zeit": "2026-12-10T08:23",
+  "titel": "The 17-Mile Crash",
+  "hook": "Within 17 miles of the ranch the balloon train vanished, and Brazel later found tinfoil, rubber, tape and thin wooden beams.",
+  "stil": null,
+  "antwort": {
+   "_id": "6b1a6164126622c50288cc34",
+   "status": "publishing"
+  }
  }
 }
