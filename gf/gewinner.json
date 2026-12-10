@@ -1,13 +1,13 @@
 {
  "ai-tricks": {
-  "lage": "REAL NUMBERS of your last 15 videos (median): 641 views, like rate 1.2%, viewers still watching after 1 s: 60%, after 3 s: 30%, average watch time 4.5 s of 34 s. 72% of viewers are from Germany. Biggest problems right now: the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
+  "lage": "REAL NUMBERS of your last 16 videos (median): 628 views, like rate 1.1%, viewers still watching after 1 s: 59%, after 3 s: 29%, average watch time 4.2 s of 33 s. 72% of viewers are from Germany. Biggest problems right now: most viewers swipe away in the FIRST SECOND: frame 1 must already show a bold, readable, surprising statement or image - no intro, no logo, no slow fade-in, the voice starts at 0.0 s with the hook; the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
   "top": [
    "Behind the scenes: Claude plans, Codex builds, testers check. And ever | hook: Behind the scenes: Claude plans, Codex builds, testers check. And every mistake  | 509 views, kept after 3 s: 12%",
    "Lass dich von der KI abfragen, statt Zusammenfassungen zu lesen. Promp | hook: Lass dich von der KI abfragen, statt Zusammenfassungen zu lesen. Prompt kopieren | 665 views, kept after 3 s: 45%",
    "Nie wieder Textwüsten ohne Check – der eine Zusatz ändert alles. | Ant | hook: Nie wieder Textwüsten ohne Check – der eine Zusatz ändert alles. | Antworten: ec | 754 views, kept after 3 s: 46%"
   ],
   "flop": [
-   "Ep 4: My AI roasted my game. So it had to fix it 🔧 Real code, real tes | hook: Ep 4: My AI roasted my game. So it had to fix it 🔧 Real code, real tests, still  | 641 views, kept after 3 s: 19%",
+   "Schluss mit nutzlosen KI-Antworten. So schreibst du Prompts, die dir s | hook: Schluss mit nutzlosen KI-Antworten. So schreibst du Prompts, die dir sofort eine | 274 views, kept after 3 s: 20%",
    "Der schnelle Trick für den perfekten Praktikums‑Lebenslauf – probier’s | hook: Der schnelle Trick für den perfekten Praktikums‑Lebenslauf – probier’s aus und s | 645 views, kept after 3 s: 17%",
    "Ep 5: I left for McDonald's. My AI team kept building my game. Price t | hook: Ep 5: I left for McDonald's. My AI team kept building my game. Price ticker, rec | 615 views, kept after 3 s: 16%"
   ],
@@ -16,7 +16,7 @@
   "stil": {}
  },
  "geschichte": {
-  "lage": "REAL NUMBERS of your last 9 videos (median): 70 views, like rate 1.5%, viewers still watching after 1 s: 73%, after 3 s: 30%, average watch time 5.1 s of 37 s. Biggest problems right now: the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
+  "lage": "REAL NUMBERS of your last 9 videos (median): 72 views, like rate 2.8%, viewers still watching after 1 s: 71%, after 3 s: 33%, average watch time 4.8 s of 37 s. Biggest problems right now: the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
   "top": [
    "150 animals drained of blood. Is the Chupacabra a real monster or just | hook: 150 animals drained of blood. Is the Chupacabra a real monster or just a sick do | 64 views, kept after 3 s: 47%",
    "Three puncture wounds. Eight sheep reportedly drained of blood. Monste | hook: Three puncture wounds. Eight sheep reportedly drained of blood. Monster or sick  | 68 views, kept after 3 s: 49%",
@@ -27,7 +27,7 @@
    "A torn Persian page links to a cold case. Who do you think he was? | P | hook: A torn Persian page links to a cold case. Who do you think he was? | Photos: Wik | 66 views, kept after 3 s: 21%",
    "Did Mallory and Irvine reach Everest’s summit in 1924? Share your theo | hook: Did Mallory and Irvine reach Everest’s summit in 1924? Share your theory. | Phot | 265 views, kept after 3 s: 23%"
   ],
-  "median_views": 70,
+  "median_views": 72,
   "anzahl": 9,
   "stil": {}
  }

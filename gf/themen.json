@@ -52,9 +52,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "Erstelle eine FAQ-Liste mit 'Welche 5 Fragen haben User zu diesem Produkt?'",
-   "Verwende 'Gib mir ein konkretes Beispiel für...', statt abstrakte Theorien",
-   "Sag 'Wiederhole meine Frage anders', um sicherzugehen, dass die KI dich verstanden hat",
    "Automatisiere E-Mails mit 'Entwickle eine Antwort, die diese 3 Punkte enthält'",
    "Use this prompt to generate 10 unique character names for your D&D campaign",
    "error",
@@ -65,7 +62,9 @@
    "Erstelle eine Checkliste mit 'Worauf sollte ich achten, wenn ich...'",
    "Verzweige deine Antwort mit 'Wenn...' und 'Sonst...', für klare Entscheidungswege",
    "Sag 'Formatiere das als Markdown-Liste', um sauberere Notizen zu bekommen",
-   "Nutze 'Erkläre die Logik hinter Schritt 2', um Fehler im Prozess zu finden"
+   "Nutze 'Erkläre die Logik hinter Schritt 2', um Fehler im Prozess zu finden",
+   "Erstelle eine FAQ-Liste mit 'Welche 5 Fragen haben User zu diesem Produkt?'",
+   "Sag 'Wiederhole meine Frage anders', um sicherzugehen, dass die KI dich verstanden hat"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -84,7 +83,8 @@
    "Sag 'Erkläre es mir als wäre ich 5', bevor du komplexe Themen fragst",
    "Befehl 'Analysiere diese Tabelle als CSV', um Excel-Importe zu automatisieren",
    "Wechsle die Perspektive mit 'Du bist mein kritischster Kunde'",
-   "Vermeide Halluzinationen: 'Nenne nur Fakten, die du mit 100% Sicherheit weißt'"
+   "Vermeide Halluzinationen: 'Nenne nur Fakten, die du mit 100% Sicherheit weißt'",
+   "Verwende 'Gib mir ein konkretes Beispiel für...', statt abstrakte Theorien"
   ]
  }
 }

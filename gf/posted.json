@@ -213,5 +213,20 @@
    "_id": "6b1a91741ca551c91cbc3c80",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-10_lernplan-konkret-statt-vage": {
+  "konto": "tryai",
+  "zeit": "2026-12-10T15:53",
+  "titel": "Lernplan: konkret statt vage",
+  "hook": "Dieser Prompt liefert dir sofort einen 4‑Wochen‑Lernplan",
+  "stil": {
+   "format": "kinetic_canvas",
+   "theme": "slate",
+   "tracker": "zeitleiste"
+  },
+  "antwort": {
+   "_id": "6b1acafe2831d76316247714",
+   "status": "publishing"
+  }
  }
 }

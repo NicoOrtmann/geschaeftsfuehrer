@@ -118,5 +118,13 @@
   "chat": "hell",
   "muster": "streifen",
   "erzaehlung": "klassisch"
+ },
+ {
+  "palette": "candy",
+  "hook": "split",
+  "uebergang": "flip",
+  "chat": "dunkel",
+  "muster": "gitter",
+  "erzaehlung": "ergebnis_zuerst"
  }
 ]
