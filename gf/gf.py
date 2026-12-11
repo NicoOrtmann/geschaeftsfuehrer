@@ -87,7 +87,12 @@ def produziere(nische):
     # Wächter 11.12.: ein zweiter Versuch, statt den Slot bei LLM-Aussetzern/ungueltigem Skript zu verlieren
     for versuch in range(2):
         try:
-            titel, q = team.bauen(nische, bisher)
+            result = team.bauen(nische, bisher)
+            if len(result) == 3:
+                titel, q, sperrt = result
+            else:
+                titel, q = result
+                sperrt = False
             break
         except Exception as e:
             log("fehler", nische=nische, fehler=str(e)[:500], versuch=versuch + 1)
@@ -104,11 +109,11 @@ def produziere(nische):
     ordner = max((auto.OUT / nische).glob("*/script.json"), key=lambda f: f.stat().st_mtime).parent
     d = json.loads((ordner / "script.json").read_text(encoding="utf-8"))
     eintrag = {"nische": nische, "titel": titel, "qc": q.get("ok"), "note": d.get("video_note"),
-               "stimme": d.get("stimme"), "experiment": auftrag.get("experiment"), "ordner": ordner.name}
-    if q.get("ok") and not (ordner / "SPERREN").exists():
+               "stimme": d.get("stimme"), "experiment": auftrag.get("experiment"), "ordner": ordner.name, "sperrt": sperrt}
+    if q.get("ok") and not sperrt and not (ordner / "SPERREN").exists():
         eintrag["post"] = poste(nische, ordner)
     else:
-        eintrag["post"] = "gesperrt (QC/Note)"
+        eintrag["post"] = "gesperrt (QC/Note)" if not sperrt else f"gesperrt (Note {d.get('video_note')})"
     log("video", **eintrag)
     print(json.dumps(eintrag, ensure_ascii=False))
     gh = os.environ.get("GITHUB_OUTPUT")
@@ -127,6 +132,19 @@ def poste(nische, ordner):
     posted = json.loads(post.POSTED.read_text(encoding="utf-8")) if post.POSTED.exists() else {}
     if sum(1 for v in posted.values() if v["konto"] == name and v["zeit"].startswith(HEUTE)) >= konto.get("max_pro_tag", 3):
         return "Tageslimit erreicht"
+    # Duplikat-Check: Quelle, Titel, Thema prüfen
+    s = json.loads((ordner / "script.json").read_text(encoding="utf-8")) if (ordner / "script.json").exists() else {}
+    thema_neu = s.get("thema", "").lower()
+    titel_neu = s.get("titel", "").lower()
+    quelle_neu = s.get("quelle", "").lower()
+    for v in posted.values():
+        if v["konto"] == name:
+            if thema_neu and thema_neu == str(v.get("thema", "")).lower():
+                return f"Duplikat-Thema: {thema_neu[:80]}"
+            if titel_neu and titel_neu == str(v.get("titel", "")).lower():
+                return f"Duplikat-Titel: {titel_neu[:80]}"
+            if quelle_neu and quelle_neu == str(v.get("quelle", "")).lower():
+                return f"Duplikat-Quelle: {quelle_neu[:80]}"
     caption = " ".join((ordner / "caption.txt").read_text(encoding="utf-8").split())
     url = post.hochladen(ordner / "video.mp4")
     st, d = post.api("POST", "/posts", {
@@ -138,9 +156,10 @@ def poste(nische, ordner):
         "publishNow": True})
     if st not in (200, 201, 202):
         return f"Fehler {st}: {str(d)[:200]}"
-    s = json.loads((ordner / "script.json").read_text(encoding="utf-8")) if (ordner / "script.json").exists() else {}
+    # Duplikat-Kennzeichen VOR dem Upload committen
     posted[str(ordner.relative_to(ROOT))] = {"konto": name, "zeit": datetime.datetime.now().isoformat(timespec="minutes"),
                                              "titel": s.get("titel"), "hook": (s.get("zeilen") or [""])[0], "stil": s.get("stil"),
+                                             "thema": s.get("thema", ""), "quelle": s.get("quelle", ""),
                                              "antwort": {k: v for k, v in {**d, **(d.get("post") or {})}.items()
                                                          if k in ("_id", "id", "status")}}
     post.POSTED.write_text(json.dumps(posted, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -148,13 +167,70 @@ def poste(nische, ordner):
 
 
 # ------------------------------------------------------------------ Bericht
+def ueberwachung():
+    """S1: Notenverteilung + Anteil ausgelassener Slots; ntfy-Push bei Kritiker-Inflation."""
+    import statistics
+    zeilen = []
+    if (LOG / f"{HEUTE}.jsonl").exists():
+        for z in (LOG / f"{HEUTE}.jsonl").read_text(encoding="utf-8").splitlines():
+            try:
+                zeilen.append(json.loads(z))
+            except ValueError:
+                pass
+    videos = [z for z in zeilen if z.get("ereignis") == "video"]
+    noten = [v.get("note") for v in videos if isinstance(v.get("note"), (int, float))]
+    ausgelassen = sum(1 for v in videos if str(v.get("post", "")).startswith("gesperrt"))
+    fehler = sum(1 for z in zeilen if z.get("ereignis") == "fehler")
+    anteil = ausgelassen / len(videos) if videos else 0
+    zeile = (f"S1-Ueberwachung: {len(videos)} Slots, {len(noten)} Noten, Ausgelassen {ausgelassen}/{len(videos)} "
+             f"({round(anteil * 100)}%), Fehler {fehler}."
+             + (f" Noten: {sorted(noten)} (Median {statistics.median(noten)})." if noten else " Keine Noten."))
+    log("ueberwachung", text=zeile, anteil_ausgelassen=round(anteil, 2), noten=noten)
+    print(zeile)
+    # Noten-Median ueber 2 Tage: Kritiker-Inflation -> Push
+    med_heute = statistics.median(noten) if noten else None
+    med_gestern = None
+    gestern = f"{datetime.date.today() - datetime.timedelta(days=1)}"
+    if (LOG / f"{gestern}.jsonl").exists():
+        n2 = []
+        for z in (LOG / f"{gestern}.jsonl").read_text(encoding="utf-8").splitlines():
+            try:
+                e = json.loads(z)
+                if e.get("ereignis") == "video" and isinstance(e.get("note"), (int, float)):
+                    n2.append(e["note"])
+            except ValueError:
+                pass
+        med_gestern = statistics.median(n2) if n2 else None
+    topic = os.environ.get("NTFY_TOPIC")
+    if topic:
+        if videos and anteil > 0.5:
+            try:
+                import urllib.request
+                req = urllib.request.Request(f"https://ntfy.sh/{topic}", zeile.encode(),
+                                             {"Title": "S1: >50% Slots ausgelassen", "Tags": "rotating_light"})
+                urllib.request.urlopen(req, timeout=15)
+            except Exception as e:
+                print(f"  ntfy-Push fehlgeschlagen: {e}")
+        elif med_heute is not None and med_gestern is not None and med_heute - med_gestern > 1:
+            try:
+                import urllib.request
+                msg = f"Kritiker-Inflation: Median {med_gestern} -> {med_heute}"
+                req = urllib.request.Request(f"https://ntfy.sh/{topic}", msg.encode(),
+                                             {"Title": "S1: Noten-Median gestiegen", "Tags": "warning"})
+                urllib.request.urlopen(req, timeout=15)
+            except Exception as e:
+                print(f"  ntfy-Push fehlgeschlagen: {e}")
+    return zeile
+
+
 def bericht():
+    ueber = ueberwachung()
     ereignisse = (LOG / f"{HEUTE}.jsonl").read_text(encoding="utf-8") if (LOG / f"{HEUTE}.jsonl").exists() else ""
     prompt = (f"You are the managing director. Write today's short report ({HEUTE}) for the owner, IN GERMAN, informal 'du', "
               "max 15 lines, result first: what was produced and posted, critic scores, failures and their cause, "
               "what the experiments showed, ONE decision for tomorrow, and anything the owner must do (keys, quotas). "
               f"No invented numbers.\n\nGOALS:\n{ziele()[:1500]}\n\nTODAY'S LOG:\n{ereignisse[:6000]}\n\n"
-              f"RECENT POSTS AND VIEWS:\n{statistik_kurz()}\n\nReturn plain markdown.")
+              f"{ueber}\n\nRECENT POSTS AND VIEWS:\n{statistik_kurz()}\n\nReturn plain markdown.")
     text = auto.llm(prompt, model=CHEF).strip()
     GF_VAULT.mkdir(parents=True, exist_ok=True)
     (GF_VAULT / "Berichte").mkdir(exist_ok=True)

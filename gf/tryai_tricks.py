@@ -55,12 +55,12 @@ def _ruf(rolle, prompt, nische, cfg, key, model=STARK):
 
 def _kurz(txt, n):
     txt = re.sub(r"[*#`>_]+", "", txt or "")
-    txt = re.sub(r"^\s*[-•]\s*", "", txt, flags=re.M)
+    txt = re.sub(r"^\s*[-â€¢]\s*", "", txt, flags=re.M)
     txt = re.sub(r"\s+", " ", txt).strip()
     if len(txt) <= n:
         return txt
     cut = txt[:n].rsplit(" ", 1)[0]
-    return cut.rstrip(",;:") + " …"
+    return cut.rstrip(",;:") + " â€¦"
 
 
 DE = ("\nLANGUAGE: write every text field in natural, casual GERMAN (informal 'du'). The prompts are German prompts a German "
@@ -155,11 +155,13 @@ def skript(k, a, b, nische, cfg, erz="klassisch"):
     except (TypeError, ValueError):
         note = 0
     print(f"  Kritiker: Note {note}")
+    d["_skript_note"] = note
     if note < 8:
         try:   # Ueberarbeitung ist optional - bei LLM-Ausfall gilt die erste gueltige Fassung (Waechter 11.12.)
             neu = _autor(k, a, b, nische, cfg, kritik="; ".join(map(str, r.get("fixes", [])))[:600], erzaehlung=erz)
             if _gueltig(neu):
                 d = neu
+                d["_skript_note"] = note   # Budget gilt weiter (S1: keine zweite Chance auf ElevenLabs)
         except Exception as e:
             print(f"  Ueberarbeitung uebersprungen: {str(e)[:120]}")
     p = _ruf("Ehrlichkeits-Pruefer",
@@ -327,7 +329,7 @@ def render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil=None, sprach
     print(f"  Remotion TryTricks: {len(out)} Beats, {len(sfx)} Toene")
 
 
-def video_kritik(ordner, thema, stil=None, nische="ai-tricks"):
+def video_kritik(ordner, thema, stil=None, nische="ai-tricks", autor_modell=None):
     raster = ordner / "raster.jpg"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ordner / "video.mp4"), "-vf", "fps=1,scale=216:384,tile=8x5",
                     "-frames:v", "1", str(raster)], check=True)
@@ -352,6 +354,9 @@ def video_kritik(ordner, thema, stil=None, nische="ai-tricks"):
                 if txt:
                     u = gehirn._json(txt, key="note")
                     if u.get("note") is None:
+                        continue
+                    if autor_modell and name.lower() == autor_modell.lower():
+                        print(f"  Kritiker ({name}) = Autor-Modell -> nicht verwenden")
                         continue
                     (ordner / "video_kritik.json").write_text(json.dumps(u, indent=1, ensure_ascii=False), encoding="utf-8")
                     print(f"  Video-Kritiker ({name}): Note {u.get('note')} {u.get('probleme', [])[:2]}")
@@ -422,7 +427,7 @@ def bauen(nische, cfg, thema):
         ordner = ordner.with_name(ordner.name + datetime.datetime.now().strftime("-%H%M"))
     ordner.mkdir(parents=True)
     (ordner / "experiment.json").write_text(json.dumps({"konzept": k, "antwort_normal": a, "antwort_trick": b}, indent=1, ensure_ascii=False), encoding="utf-8")
-    woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema)
+    woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema, skript_note=d.get("_skript_note"))
     dauer = woerter[-1][1] + 1.2
     auto.ass(woerter, dauer, cfg["kanal"], cfg["akzent"], ordner / "sub.ass")
     starts, idx = [], 0
@@ -449,8 +454,16 @@ def bauen(nische, cfg, thema):
             beste = (float(n2), dict(stil)); shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
             urteil, note = u2, n2
     shutil.copy(ordner / "video_best.mp4", ordner / "video.mp4"); stil = beste[1]
-    if note is not None and float(note) < cfg.get("mindestnote", 6):
-        print(f"  Beste Fassung Note {note} - wird trotzdem gepostet (kein Sperren mehr)")
+    # SPERREN >= 8: Note < mindestnote (default 7) -> Video sperren
+    mindestnote = cfg.get("mindestnote", 7)
+    sperrt = False
+    try:
+        if note is not None and float(note) < mindestnote:
+            print(f"  SPERREN: Note {note} < {mindestnote} -> Video wird nicht gepostet")
+            (ordner / "SPERREN").write_text(f"Note {note} von {mindestnote} nicht erreicht\n", encoding="utf-8")
+            sperrt = True
+    except (TypeError, ValueError):
+        pass
     cap = (d.get("caption") or k["titel"]).strip()
     hinweis = " | Antworten: echte Ausgaben eines kostenlosen KI-Modells" if cfg.get("sprache") == "de" else " | Answers: real outputs of a free AI model"
     (ordner / "caption.txt").write_text(cap + hinweis + "\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")
@@ -462,7 +475,7 @@ def bauen(nische, cfg, thema):
         f"# {k['titel']} ({nische})\n\nTrick: {k['trick']}\nNormal: {k['prompt_schlecht']}\nMit Trick: {k['prompt_gut']}\n"
         f"Stimme: {art} | Video-Note: {note}\nQC: {'OK' if q['ok'] else q['fehler']}\n\n" + "\n".join(f"- {z}" for z in d["zeilen"]) + "\n",
         encoding="utf-8")
-    return k["titel"], q
+    return k["titel"], q, sperrt
 
 
 def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
@@ -474,7 +487,7 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
         ordner = ordner.with_name(ordner.name + datetime.datetime.now().strftime("-%H%M"))
     ordner.mkdir(parents=True)
     (ordner / "experiment.json").write_text(json.dumps({"konzept": k, "antwort_normal": a, "antwort_trick": b}, indent=1, ensure_ascii=False), encoding="utf-8")
-    woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema)
+    woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema, skript_note=d.get("_skript_note"))
     dauer = woerter[-1][1] + 1.2
     auto.ass(woerter, dauer, cfg["kanal"], cfg["akzent"], ordner / "sub.ass")
     starts, idx = [], 0
@@ -506,6 +519,16 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
             beste = (float(n2), plan2); shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
             urteil, note = u2, n2
     shutil.copy(ordner / "video_best.mp4", ordner / "video.mp4"); plan = beste[1]
+    # SPERREN >= 8: Note < mindestnote (default 7) -> Video sperren
+    mindestnote = cfg.get("mindestnote", 7)
+    sperrt = False
+    try:
+        if note is not None and float(note) < mindestnote:
+            print(f"  SPERREN: Note {note} < {mindestnote} -> Video wird nicht gepostet")
+            (ordner / "SPERREN").write_text(f"Note {note} von {mindestnote} nicht erreicht\n", encoding="utf-8")
+            sperrt = True
+    except (TypeError, ValueError):
+        pass
     cap = (d.get("caption") or k["titel"]).strip()
     hinweis = " | Antworten: echte Ausgaben eines kostenlosen KI-Modells" if sprache == "de" else " | Answers: real outputs of a free AI model"
     (ordner / "caption.txt").write_text(cap + hinweis + "\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")
@@ -516,4 +539,5 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
     q = auto.qc(ordner)
     (ordner / "REVIEW.md").write_text(f"# {k['titel']} ({nische}, Format {fmt})\n\nTrick: {k['trick']}\nVideo-Note: {note}\n\n"
                                       + "\n".join(f"- {z}" for z in d["zeilen"]) + "\n", encoding="utf-8")
-    return k["titel"], q
+    return k["titel"], q, sperrt
+

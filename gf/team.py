@@ -475,6 +475,8 @@ def _bauen(nische, bisher):
                 schnitte.append((bl[0], s, e)); saetze.append(d["zeilen"][i]); prompt_je_schnitt.append(regie[i].get("ki", ""))
         rendern = lambda sch: medien.render_v3(ordner, sch, dauer, mus)
     rendern(schnitte)
+    import shutil, time
+    zielnote = float(cfg.get("mindestnote", 7))   # S1: Note >= 8-Ziel -> mindestnote in nischen.json auf 8
     if cfg.get("render") == "remotion":
         import tryai_tricks
         krit = lambda: tryai_tricks.video_kritik(ordner, thema, stil=(
@@ -482,23 +484,39 @@ def _bauen(nische, bisher):
             "(UNSOLVED, TRUE STORY, CLASSIFIED ...), polaroids, a map, huge slammed words and an A/B vote card at the end are PART OF THE FORMAT "
             "and are fine; judge image quality and fit, repetition of the same image, readability and pacing"), nische=nische)
         urteil = krit()
-        try:
-            if urteil and urteil.get("note") is not None and float(urteil["note"]) < cfg.get("mindestnote", 6):
-                print(f"  Note {urteil['note']} zu schwach -> zweiter Schnitt mit neuer Gestaltung")
-                import shutil
+        if urteil is None:
+            # S1: Kritik fehlt -> Slot als Fehler melden, nicht still auslassen
+            raise RuntimeError("Video-Kritiker nicht erreichbar (Note fehlt) -> Slot-Fehler")
+        note_vorher = urteil.get("note")
+        # S1: Umbau-Schleife Autor <-> Kritiker bis Note >= zielnote, max. 4 Runden oder 45 Min.
+        start = time.time()
+        for runde in range(4):
+            note = urteil.get("note") if urteil else None
+            if note is not None and float(note) >= zielnote:
+                break
+            if time.time() - start > 45 * 60:
+                print(f"  Umbau-Schleife: 45 Min. erreicht bei Note {note}")
+                break
+            probleme = "; ".join((urteil or {}).get("probleme", [])[:4]) or "make it more varied and readable"
+            print(f"  Note {note} < {zielnote} -> Umbau Runde {runde + 1}/4: {probleme[:120]}")
+            try:
                 shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
                 meta = remotion_echoes.vorbereiten(d, woerter, grenzen, plan, regie, cfg, nische, url, quelle, thema)
                 schnitte = meta["schnitte"]
                 remotion_echoes.render(ordner, meta, schnitte, dauer, mus)
                 u2 = krit()
-                if u2 and u2.get("note") is not None and float(u2["note"]) >= float(urteil["note"]):
+                n2 = u2.get("note") if u2 else None
+                if n2 is not None and float(n2) > float(note or 0):
                     urteil = u2
                 else:
                     shutil.copy(ordner / "video_best.mp4", ordner / "video.mp4")   # erste Fassung war besser
-        except Exception as e:
-            print(f"  Zweiter Schnitt fehlgeschlagen: {str(e)[:120]}")
+            except Exception as e:
+                print(f"  Umbau Runde {runde + 1} fehlgeschlagen: {str(e)[:120]}")
+                break
     else:
         urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema)
+        if urteil is None:
+            raise RuntimeError("Video-Kritiker nicht erreichbar (Note fehlt) -> Slot-Fehler")
     note_vorher = urteil.get("note") if urteil else None
     if urteil and urteil.get("schlecht"):
         neu_prompts = urteil.get("neue_prompts", {})
@@ -521,9 +539,14 @@ def _bauen(nische, bisher):
             urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema) or urteil
     note = urteil.get("note") if urteil else None
     print(f"  Video-Kritiker Endnote: {note}")
+    # SPERREN >= 8: Note < mindestnote (default 7) -> Video sperren
+    mindestnote = cfg.get("mindestnote", 7)
+    sperrt = False
     try:
-        if note is not None and float(note) < cfg.get("mindestnote", 6):
-            print(f"  Beste Fassung Note {note} - wird trotzdem gepostet (reparieren statt sperren, Nico 08.12.)")
+        if note is not None and float(note) < mindestnote:
+            print(f"  SPERREN: Note {note} < {mindestnote} -> Video wird nicht gepostet")
+            (ordner / "SPERREN").write_text(f"Note {note} von {mindestnote} nicht erreicht\n", encoding="utf-8")
+            sperrt = True
     except (TypeError, ValueError):
         pass
     cap = d.get("caption", "")
@@ -539,5 +562,5 @@ def _bauen(nische, bisher):
     q = auto.qc(ordner)
     (ordner / "REVIEW.md").write_text(
         f"# {d['titel']} ({nische})\n\nThema: {thema}\nQuelle: {url}\nStimme: {art} | Schnitte: {len(schnitte)} | echte Bilder: {echt}\n"
-        f"QC: {'OK' if q['ok'] else q['fehler']}\n\n" + "\n".join(f"- {z}" for z in d["zeilen"]) + "\n", encoding="utf-8")
-    return d["titel"], q
+        f"QC: {'OK' if q['ok'] else q['fehler']}\nVideo-Note: {note}\n\n" + "\n".join(f"- {z}" for z in d["zeilen"]) + "\n", encoding="utf-8")
+    return d["titel"], q, sperrt

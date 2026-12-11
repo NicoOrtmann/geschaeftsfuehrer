@@ -98,15 +98,21 @@ jobs:
         run: python scripts/freellm_start.py
 
       - name: Arbeiten
+        timeout-minutes: 90
         run: |
           push() { [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: $1" -H "Tags: robot" -H "Click: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" -d "$2" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true; }
           A="${{ steps.auf.outputs.aufgabe }}"
+          SONNTAG=$(date +%u)
           case "$A" in *plan*) python gf/gf.py plan || echo "::warning::Plan fehlgeschlagen, arbeite mit altem Plan";; esac
           case "$A" in *produziere*)
             for n in ${{ steps.auf.outputs.nischen }}; do python gf/gf.py produziere "$n" || { echo "::warning::$n fehlgeschlagen"; push "Video fehlgeschlagen" "$n konnte nicht produziert werden."; }; done;;
           esac
           case "$A" in *bericht*) python gf/gf.py bericht && push "Tagesbericht fertig" "Auto-Shorts: Bericht und Lern-Schleife gelaufen.";; esac
           case "$A" in *lernen*) python gf/gf.py lernen;; esac
+          # S1: Kritiker-Kalibrierung woechentlich (Sonntag) im Berichtslauf
+          if [ "$A" = "bericht+lernen" ] && [ "$SONNTAG" = "7" ]; then
+            python gf/kalibrieren.py || echo "::warning::Kalibrierung fehlgeschlagen"
+          fi
 
       - name: Videos sichern
         if: always()

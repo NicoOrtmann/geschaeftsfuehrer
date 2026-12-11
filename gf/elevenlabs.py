@@ -36,13 +36,14 @@ VERBRAUCH = ROOT / "el_verbrauch.json"   # wird in der Cloud mit dem Zustand zur
 
 
 def tagesbudget(frei, sub):
-    """Verteilt die freien Zeichen gleichmaessig bis zum Reset, damit das Abo nie mitten im Monat leer ist."""
+    """S1 Stimmen-Budget: Tageslimit Zeichen = Restzeichen / Tage bis Reset (ohne Reserve).
+    Darueber -> Ausweichstimme. Damit das Abo nie mitten im Monat leer ist."""
     import datetime
     heute = datetime.date.today().isoformat()
     v = json.loads(VERBRAUCH.read_text(encoding="utf-8")) if VERBRAUCH.exists() else {}
     reset = sub.get("next_character_count_reset_unix") or 0
     tage = max(1.0, (reset - time.time()) / 86400) if reset else 30.0
-    budget = int((frei - RESERVE + v.get(heute, 0)) / tage * 1.3)   # Nico 08.12.: "ganz viel posten" -> 4 Videos/Tag
+    budget = int((frei - RESERVE) / tage)   # S1: Restzeichen / Tage bis Reset, kein Faktor mehr
     return v.get(heute, 0), budget
 
 
@@ -73,13 +74,15 @@ def tts(zeilen, stimme, ordner):
         print("  ElevenLabs: Cache-Treffer, keine Credits")
     else:
         frei, sub = kontingent()
+        heute, budget = tagesbudget(frei, sub)
         if frei - len(text) < RESERVE:
             raise RuntimeError(f"ElevenLabs-Kontingent knapp ({frei} frei) -> Reserve bleibt")
-        # Nico 08.12.: ElevenLabs aufbrauchen, danach automatisch Ersatzstimme (kein Tagesbudget mehr, nur die Reserve)
+        if heute + len(text) > budget:
+            raise RuntimeError(f"S1 Tageslimit erreicht ({heute}/{budget} Zeichen, Reset-Quote {int((frei - RESERVE) / max((sub.get('next_character_count_reset_unix') or 0) / 86400 - time.time() / 86400, 1))}/Tag) -> Ausweichstimme")
         j = _req(f"/v1/text-to-speech/{stimme['voice_id']}/with-timestamps?output_format=mp3_44100_128", body)
         c.write_text(json.dumps(j), encoding="utf-8")
         buchen(len(text))
-        print(f"  ElevenLabs: {len(text)} Zeichen ({frei - len(text)} frei)")
+        print(f"  ElevenLabs: {len(text)} Zeichen ({heute + len(text)}/{budget} Tagesbudget, {frei - len(text)} frei)")
     al = j.get("alignment") or j.get("normalized_alignment")
     woerter, cur = [], None
     for ch, s, e in zip(al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]):
