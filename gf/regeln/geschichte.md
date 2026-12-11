@@ -1,10 +1,10 @@
-- Lead the opening with a visceral, shocking physical detail (e.g., blood, wounds, body counts) rather than dates, locations, or academic context.
-- Never start the video with an audience prompt, question, or call-to-action.
-- Include exact, concrete numbers in the first 3 seconds (e.g., "150 animals," "Three puncture wounds").
-- Strip all historical setup (e.g., specific years, town names) out of the first spoken sentence.
-- Keep total video length strictly between 25 and 35 seconds to maximize completion rates.
-- Focus topics on visceral or threat-based mysteries (monsters, strange deaths, plague) over academic or geographical puzzles.
-- Frame the hook around a stark contrast (e.g., "real monster vs. sick dog") rather than open-ended trivia.
-- Place call-to-actions and audience questions exclusively in the last 30% of the script.
-- Ensure Frame 0 visual banner and the first spoken sentence deliver the exact same statement simultaneously.
-- Cut every warm-up word so the most disturbing core fact lands within the first 1.5 seconds.
+*   Open the video with a concrete, visceral physical detail or body count (e.g., "150 animals," "Three puncture wounds") within the first 1.5 seconds.
+*   Never start with dates, locations, academic context, historical setup, or audience questions ("Did you know?", "What would you do?").
+*   Frame the hook as a stark binary contrast (e.g., "Real monster vs. sick dog," "Myth vs. reality") rather than an open-ended prompt or trivia question.
+*   Keep the total video length between 25 and 30 seconds; data shows that longer videos (35-43s) have lower retention rates (29% vs. 47-49%).
+*   Ensure the Frame 0 visual and the first spoken sentence deliver the exact same shocking statement simultaneously.
+*   Place all call-to-actions and audience questions exclusively in the final 5-8 seconds of the script.
+*   Cut every warm-up word to ensure the most disturbing core fact lands immediately without any introductory filler.
+*   Focus topics on visceral, threat-based mysteries (monsters, strange deaths, physical injuries) rather than geographical or academic puzzles.
+*   Prioritize hooks that state a shocking fact over hooks that ask for viewer opinions, as fact-based hooks retain 47-49% of viewers at 3 seconds compared to 21-29% for question-based hooks.
+*   Avoid starting with specific historical years or proper nouns (e.g., "Devon's 1855," "Everest's 1924"), as these correlate with the lowest 3-second retention rates in recent data.

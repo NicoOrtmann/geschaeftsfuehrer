@@ -1,10 +1,10 @@
-*   **Nur deutsche Alltags-Hacks:** Produziere ausschließlich deutschsprachige Videos mit konkreten, sofort kopierbaren Prompts für Alltagsthemen (Recherche, Lernen, E-Mails); Storytelling, Game-Dev-Projekte und englischsprachige Inhalte sind verboten.
-*   **Hook = Schmerzpunkt + Direktes Versprechen:** Der erste Satz muss einen konkreten Schmerz benennen (z. B. "Nie wieder Textwüsten") oder einen Nutzen versprechen, ohne lange Einleitungen oder generische Eröffnungen.
-*   **Konkrete Beispiele statt abstrakter Tipps:** Stelle spezifische Anwendungsbeispiele voran (z. B. "Englisch-Lernplan", "Reiseplanung"), abstrakte oder generische Tutorials ("Halluzinationen stoppen") werden vermieden.
-*   **Länge strikt unter 35 Sekunden:** Halte die Videolänge zwischen 25 und 35 Sekunden; Videos über 35 Sekunden zeigen im Median deutlich niedrigere Watchtimes und Retention.
-*   **Keine Episoden-Nummern oder Intros:** Starte bei Sekunde 0 ohne Labels wie "Ep 4" oder "Teil 1"; direkte Themenansprache erzeugt höhere 3-Sekunden-Retention als Serien-Elemente.
-*   **Stummes Overlay spiegelt den Hook:** Das Text-Overlay in der ersten Sekunde muss den gesprochenen Hook exakt wiedergeben, um auch stumme Zuschauer sofort abzuholen.
-*   **Zeige das Ergebnis sofort:** Das fertige KI-Ergebnis oder der konkrete Trick muss innerhalb der ersten 3 Sekunden sichtbar sein; keine langen Erklärungen oder Prozess-Demos am Anfang.
-*   **Hoher Schnitt-Takt:** Mache alle 2 Sekunden einen harten Schnitt oder zeige ein neues visuelles Element, um die Aufmerksamkeit zu halten und Abbrüche zu minimieren.
-*   **Klares Action-CTA am Ende:** Beende das Video mit einer direkten Aufforderung zur Interaktion (z. B. "Prompt in den Kommentaren kopieren"), anstatt allgemeiner Like-Aufforderungen.
-*   **Fokus auf digitale Produktivität:** Priorisiere Themen rund um Textverarbeitung, Planung und Recherche; physikalische Aktionen oder Nischen-Anwendungen unterperformen deutlich.
+* **Deutsch Only:** Storytelling, Game-Dev-Projekte und Englisch killen die Retention (3s-Rate oft unter 20%). Bleib bei deutschen Alltags-Hacks.
+* **Stoppe bei 30 Sekunden:** Die erfolgreichsten Videos sind 25–30s lang. Alles über 35s führt zu einem massiven Einbruch der Watchtime (oft nur 2-3s Gesamtschauzeit).
+* **Hook = Maximal konkret:** Nutze Wörter wie „Stunden sparen“, „Textwüsten“ oder „Lernplan“. Vage Begriffe wie „Output aufräumen“ oder „schneller Trick“ funktionieren deutlich schlechter.
+* **Keine Serien-Elemente:** Lass „Episode X“ oder „Teil X“ komplett weg. Ein direkter Einstieg ins Thema sichert bis zu 45 % Retention nach 3 Sekunden.
+* **Pain Point in Sekunde 0:** Benenne das Problem sofort („Schluss mit nutzlosen Antworten“, „Nie wieder Textwüsten“), um die 1s-Retention über 65 % zu halten.
+* **Sofortiger Nutzen-Ersatz:** Präsentiere eine bessere Alternative statt nur eine Anleitung (z. B. „Lass dich abfragen statt Zusammenfassungen zu lesen“).
+* **Sichtbarer Beweis:** Der fertige Prompt oder das Ergebnis muss innerhalb der ersten 3 Sekunden groß im Bild erscheinen, nicht erst am Ende.
+* **Stumme Lesbarkeit:** Der Text-Overlay im ersten Frame muss exakt das gesprochene Versprechen spiegeln, damit Zuschauer ohne Ton sofort hängen bleiben.
+* **Fokus auf Kern-Produktivität:** Recherche, Lernen und Planung sind die Gewinner. Spezielle Nischen wie „Praktikums-Lebenslauf“ ziehen deutlich weniger Masse.
+* **Klarer Prompt-CTA:** Beende jedes Video mit dem Hinweis „Prompt in den Kommentaren kopieren“ – das ist der stärkste Hebel für Interaktion bei Top-Videos.
