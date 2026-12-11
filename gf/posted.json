@@ -254,5 +254,16 @@
    "_id": "6b1be59f9fa3c55f9749c43f",
    "status": "publishing"
   }
+ },
+ "out/geschichte/2026-12-11_129-men-vanished-in-arctic-ice": {
+  "konto": "neu",
+  "zeit": "2026-12-11T14:35",
+  "titel": "129 Men Vanished in Arctic Ice",
+  "hook": "129 men frozen in Arctic ice, bodies with cut marks.",
+  "stil": null,
+  "antwort": {
+   "_id": "6b1c0a22b4162a2ac8fd1fd5",
+   "status": "publishing"
+  }
  }
 }
