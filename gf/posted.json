@@ -280,5 +280,16 @@
    "_id": "6b1c1c4fae45edde6fa2abfe",
    "status": "publishing"
   }
+ },
+ "out/geschichte/2026-12-11_last-horse-back-bank-robbery-in-washingt": {
+  "konto": "neu",
+  "zeit": "2026-12-11T17:53",
+  "titel": "Last Horse‑Back Bank Robbery in Washington",
+  "hook": "They say the last horseback bank robbery in Washington happened here.",
+  "stil": null,
+  "antwort": {
+   "_id": "6b1c38ac463dd53dd36c1580",
+   "status": "publishing"
+  }
  }
 }

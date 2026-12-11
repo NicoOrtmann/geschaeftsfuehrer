@@ -1,15 +1,14 @@
 {
  "geschichte": {
   "offen": [
-   "The 1994 Oakville Blobs: Strange, gelatinous substances rained from the sky in Washington, causing illness in humans and animals.",
-   "The 1957 Levelland UFO sightings: Dozens of drivers reported their engines dying simultaneously as a glowing object hovered over the road.",
-   "The Oak Island Money Pit in 1795: A centuries-old booby-trapped shaft that floods with seawater whenever diggers reach a certain depth.",
    "The James Earl Jones Phone Call: The mysterious 1990s phone call where a man claiming to be James Earl Jones warned of danger.",
    "The 1954 Man from Taured: A traveler arrived at a Japanese airport with a passport from a country that does not exist.",
    "The 17th-century Bell Witch: A Tennessee family was haunted for years by a poltergeist that physically attacked them nightly.",
    "The 1937 Amelia Earhart Flight: The plane vanished over the Pacific, yet radio signals were allegedly heard days afterward.",
    "The 1967 disappearance of Harold Holt: The Australian Prime Minister went for a swim in the ocean and simply never returned.",
-   "The 1864 'Mary Celeste' sister ship 'Amazon': The vessel that inspired mystery tales was itself cursed by a series of fatal accidents."
+   "The 1864 'Mary Celeste' sister ship 'Amazon': The vessel that inspired mystery tales was itself cursed by a series of fatal accidents.",
+   "The 1957 Levelland UFO sightings: Dozens of drivers reported their engines dying simultaneously as a glowing object hovered over the road.",
+   "The Oak Island Money Pit in 1795: A centuries-old booby-trapped shaft that floods with seawater whenever diggers reach a certain depth."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -47,7 +46,8 @@
    "The Zodiac Killer's Lake Herman Road Murders: Two couples killed in 1968 whose case inspired the famous unsolved serial killer.",
    "The 1809 Stockholm Disappearance: An entire ship, the 'SS Waratah', vanished without a distress signal during a voyage from Australia.",
    "The 1935 Loch Ness Investigation: The first organized search for the creature captured sonar readings that remain unexplained by scientists.",
-   "The 1845 Franklin Expedition: Two ships vanished in the Arctic, leaving behind a trail of abandoned relics and cannibalism rumors."
+   "The 1845 Franklin Expedition: Two ships vanished in the Arctic, leaving behind a trail of abandoned relics and cannibalism rumors.",
+   "The 1994 Oakville Blobs: Strange, gelatinous substances rained from the sky in Washington, causing illness in humans and animals."
   ]
  },
  "ai-tricks": {
