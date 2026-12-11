@@ -104,6 +104,8 @@ def main():
                 vorher = sorted((x for x in videos if x["konto"] == konto and x["datum"] < v["datum"]), key=lambda x: x["datum"])[-8:]
                 frueher = [{"hook": x.get("hook"), "thema": x.get("titel"), "titel": x.get("titel")} for x in vorher]
                 note, info = bewerten(v, datei, frueher) if datei else (None, quelle)
+                import time
+                time.sleep(10)   # Gemini-Gratis-Minutenlimit: 2 Bild-Anfragen je Video, sonst 429 (12.12.)
                 if note is not None:
                     noten[gruppe].append(note)
                 tabelle.append(f"| {konto} | {gruppe} | {start + i} | {v['views']} | {v.get('sehdauer_s')} | "

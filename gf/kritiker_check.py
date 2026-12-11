@@ -175,13 +175,24 @@ def pruefen(ordner, thema, hook, nische, stil=None, frueher=None, referenz_ausse
             "left to right, row by row (subtitles are burned in).\n"
             "Answer each check strictly with true/false and one short reason. Do not give an overall score.\n"
             + "".join(f"{k}: {v}\n" for k, v in PUNKTE.items() if k in ("P6", "P7", "P8", "P9", "P10"))
-            + 'Return ONLY JSON: {"P6": {"ok": true, "warum": "..."}, "P7": {...}, "P8": {...}, "P9": {...}, "P10": {...}}')
+            + "For P6 and P10 also copy the EXACT visible on-screen text into 'text' (frame 0 hook text / call to action text in the "
+              "last frames); write \"\" if there is none. Do not paraphrase.\n"
+            + 'Return ONLY JSON: {"P6": {"ok": true, "text": "...", "warum": "..."}, "P7": {...}, "P8": {...}, "P9": {...}, '
+              '"P10": {"ok": false, "text": "...", "warum": "..."}}')
     u, modell = _vision(text, _bild_check(video, ordner), warten)
     if not u:
         return None
     for k in ("P6", "P7", "P8", "P9", "P10"):
         e = u.get(k) if isinstance(u.get(k), dict) else {}
         punkte[k] = {"ok": bool(e.get("ok")) and str(e.get("ok")).lower() != "false", "warum": str(e.get("warum", "keine Antwort"))[:160]}
+    # Kalibrierung 12.12.: Das Bildmodell sagte fast immer "ja" (Echoes Top 9,2 / Flop 8,75). P6/P10 deshalb nur mit woertlichem
+    # Zitat, das der Code prueft: P6 = 1-10 Woerter Hook-Text in Frame 0, P10 = "Kommentiere/Comment ... WORT" in Grossbuchstaben.
+    t6 = str((u.get("P6") or {}).get("text", "") if isinstance(u.get("P6"), dict) else "")
+    t10 = str((u.get("P10") or {}).get("text", "") if isinstance(u.get("P10"), dict) else "")
+    punkte["P6"]["ok"] = punkte["P6"]["ok"] and 1 <= len(t6.split()) <= 10
+    punkte["P6"]["warum"] = f"Frame-0-Text: '{t6[:60]}' | " + punkte["P6"]["warum"]
+    punkte["P10"]["ok"] = bool(re.search(r"(?i:kommentier|comment|schreib|type)\w*\W+(\w+\W+){0,3}[\"'„“]?[A-ZÄÖÜ]{3,}\b", t10))
+    punkte["P10"]["warum"] = f"CTA-Text: '{t10[:60]}' | " + punkte["P10"]["warum"]
     vergleich, ref_info = None, None
     ref, ref_info = referenz(nische, referenz_ausser)
     if ref:
