@@ -2,16 +2,11 @@
  {
   "rolle": "Themen-Kritiker",
   "model": "auto",
-  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Option 2 scores highest for scroll-stopping power (9/10) and fact safety (10/10). Following our 'Learned Rules,' it focuses on a visceral, threat-based mystery (serial killer) rather than an academic puzzle like Oak Island (7/10) or a tech-heavy UFO case (6/10). It allows us to lead with a shocking physical detail and concrete numbers ('Two couples') to mirror the success of our top-performing '150 animals' video, while avoiding the low-engagement 'historical puzzle' trap.\"\n}"
+  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"The SS Waratah disappearance is a well‑documented maritime mystery with solid primary sources (contemporary newspaper reports, official inquiries, and survivor testimonies). It offers a dramatic, visceral hook (a whole passenger liner vanishing without a distress signal) that aligns with TikTok’s love for ship‑loss mysteries, giving high scroll‑stopping power while remaining fact‑safe. The other two options (the James Earl Jones phone call and the Taured passport story) are largely unverified urban legends, making them risky for factual integrity.\"\n}"
  },
  {
   "rolle": "Rechercheur",
   "model": "auto",
-  "antwort": "```json\n{\"titel\": \"Zodiac Killer\"}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "auto:smart",
-  "antwort": "{\n  \"fakten\": [\n    \"Betty Lou Jensen (16) and David Arthur Faraday (17) were shot and killed on December 20, 1968, on Lake Herman Road in Benicia.\",\n    \"Faraday was a student at Vallejo High School, while Jensen was a student at Hogan High School.\",\n    \"Between 10:15 and 10:30 p.m., a passing motorist noticed the couple parked near a water pumping station in Benicia.\",\n    \"The assailant parked his vehicle about ten feet alongside the passenger side of Faraday's car.\",\n    \"The killer shot Faraday in the head with a .22-caliber pistol as he was exiting the vehicle.\",\n    \"The assailant chased Jensen as she fled, firing six shots at her back, of which only one missed.\",\n    \"Police theorized the whole attack took two to three minutes.\",\n    \"At 11:10 p.m., a motorist spotted the couple's bodies and alerted police.\",\n    \"Jensen was dead at the scene, while Faraday was still breathing and died at the hospital.\",\n    \"There were no witnesses and no usable tire or foot prints at the crime scene.\"\n  ],\n  \"offen\": [\n    \"The only motive police could deduce was a \"madman\" wanting to kill.\",\n    \"Despite an intense investigation in the following months, no viable suspects emerged.\",\n    \"The source states the Zodiac Killer is an 'unidentified serial killer' whose identity remains unsolved.\"\n  ]\n}"
+  "antwort": "{\"titel\": \"SS Waratah\"}"
  }
 ]
