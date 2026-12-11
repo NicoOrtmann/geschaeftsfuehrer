@@ -243,5 +243,16 @@
    "_id": "6b1af499d342d478e199f3ce",
    "status": "publishing"
   }
+ },
+ "out/geschichte/2026-12-11_nessie-565-beast-vs-modern-legend": {
+  "konto": "neu",
+  "zeit": "2026-12-11T11:59",
+  "titel": "Nessie: 565 Beast vs Modern Legend",
+  "hook": "In 565, a water beast dragged a man underwater.",
+  "stil": null,
+  "antwort": {
+   "_id": "6b1be59f9fa3c55f9749c43f",
+   "status": "publishing"
+  }
  }
 }
