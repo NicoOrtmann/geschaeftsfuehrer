@@ -156,9 +156,12 @@ def skript(k, a, b, nische, cfg, erz="klassisch"):
         note = 0
     print(f"  Kritiker: Note {note}")
     if note < 8:
-        neu = _autor(k, a, b, nische, cfg, kritik="; ".join(map(str, r.get("fixes", [])))[:600], erzaehlung=erz)
-        if _gueltig(neu):
-            d = neu
+        try:   # Ueberarbeitung ist optional - bei LLM-Ausfall gilt die erste gueltige Fassung (Waechter 11.12.)
+            neu = _autor(k, a, b, nische, cfg, kritik="; ".join(map(str, r.get("fixes", [])))[:600], erzaehlung=erz)
+            if _gueltig(neu):
+                d = neu
+        except Exception as e:
+            print(f"  Ueberarbeitung uebersprungen: {str(e)[:120]}")
     p = _ruf("Ehrlichkeits-Pruefer",
              "Check this TikTok script against the two REAL answers. Flag any line that describes an answer wrongly, invents a result, "
              "or claims something about AI models, prices or features that may be false.\n"

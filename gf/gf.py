@@ -84,12 +84,19 @@ def produziere(nische):
     auto.NICHEN[nische]["themen_hinweis"] = auftrag.get("themen", "")
     state = json.loads(auto.STATE.read_text(encoding="utf-8")) if auto.STATE.exists() else {}
     bisher = state.setdefault(nische, [])
-    try:
-        titel, q = team.bauen(nische, bisher)
-    except Exception as e:
-        log("fehler", nische=nische, fehler=str(e)[:500])
-        traceback.print_exc()
-        raise SystemExit(1)
+    # Wächter 11.12.: ein zweiter Versuch, statt den Slot bei LLM-Aussetzern/ungueltigem Skript zu verlieren
+    for versuch in range(2):
+        try:
+            titel, q = team.bauen(nische, bisher)
+            break
+        except Exception as e:
+            log("fehler", nische=nische, fehler=str(e)[:500], versuch=versuch + 1)
+            traceback.print_exc()
+            if versuch == 1:
+                raise SystemExit(1)
+            print(f"  Bauen fehlgeschlagen ({str(e)[:120]}) -> zweiter Versuch in 60 s")
+            import time
+            time.sleep(60)
     bisher.append(titel)
     if getattr(team, 'QUELL_TITEL', None):
         state.setdefault(f'{nische}_quellen', []).append(team.QUELL_TITEL)
