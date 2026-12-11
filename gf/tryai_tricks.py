@@ -147,6 +147,10 @@ def _skript_note(d, autor_modell, nische, cfg):
                  "and whether a viewer can copy the trick right away. List the 3 most important concrete fixes.\n\n"
                  + "\n".join(d["zeilen"]) + '\nReturn ONLY JSON: {"note": 1-10, "fixes": ["..."]}', nische, cfg, key="note", model=modell)
         krit_modell = team.ROLLEN_LOG[-1]["model"] if team.ROLLEN_LOG else None
+        if isinstance(r, list):   # manche Modelle liefern [ {...} ] statt {...} (Trockenlauf 12.12.: AttributeError)
+            r = next((x for x in r if isinstance(x, dict)), {})
+        if not isinstance(r, dict):
+            r = {}
         if autor_modell and krit_modell == autor_modell:
             print(f"  Skript-Kritiker = Autor-Modell ({krit_modell}) -> Note zaehlt nicht, anderes Modell")
             continue
