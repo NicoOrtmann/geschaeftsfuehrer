@@ -213,8 +213,12 @@ def stimme(zeilen, cfg, ordner, thema, skript_note=None):
         except Exception as e:
             if cfg.get("nur_elevenlabs"):
                 raise RuntimeError(f"ElevenLabs nicht moeglich, kein Video mit Ersatzstimme: {str(e)[:160]}")
-            LETZTE_INFO["ausweichstimme"] = str(e)[:160]
-            print(f"  AUSWEICHSTIMME statt ElevenLabs: {str(e)[:160]}")
+            grund = str(e)
+            # nur ein Kuerzel speichern (landet in script.json und im oeffentlichen gf/log), keine Kontozahlen
+            LETZTE_INFO["ausweichstimme"] = ("skript_note_unter_8" if "Skript-Note" in grund else "tageslimit" if "Tageslimit" in grund
+                                             else "reserve" if "knapp" in grund else "elevenlabs_fehler")
+            print(f"  AUSWEICHSTIMME statt ElevenLabs: {LETZTE_INFO['ausweichstimme']}"
+                  + (f" ({grund[:160]})" if os.environ.get("GITHUB_ACTIONS") != "true" else ""))
     kandidaten, zeiten = {}, {}
     for motor, sname in (("kokoro", cfg.get("kokoro_stimme", "bm_george")), ("gemini", cfg.get("gemini_stimme", "Charon"))):
         if motor == "kokoro" and not cfg.get("kokoro_erlaubt"):

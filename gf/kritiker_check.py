@@ -9,7 +9,7 @@ import auto, gehirn, kritiker_video
 
 ROOT = pathlib.Path(__file__).parent
 REFERENZ = ROOT / "referenz"          # Raster echter Top-Videos je Kanal (eigene, oeffentlich gepostete Videos)
-HASH_GRENZE = 24                      # von 256 Bit; gemessen 12.12.: verschiedene echte Videos >= 28 (Try AI) / >= 62 (Echoes)
+HASH_GRENZE = 16                      # von 256 Bit; gemessen 12.12.: verschiedene echte Videos >= 28 (Try AI) / >= 62 (Echoes) -> Abstand zur Grenze
 JACCARD_GRENZE = 0.5
 
 PUNKTE = {
@@ -56,6 +56,17 @@ def messen(video):
             "abstand": round(dauer / (len(schnitte) + 1), 2), "stand_max": round(stand, 1)}
 
 
+def cta_ok(text):
+    """P10 per Code: Kommentar-Aufruf mit einem konkreten Wort (in Anfuehrungszeichen, GROSS oder direkt nach 'Kommentiere'),
+    oder eine A/B-Abstimmung zum Kommentieren. Eine allgemeine Frage ('What do you think?') zaehlt nicht."""
+    t = str(text or "")
+    if not re.search(r"(?i)kommentier|comment|schreib\w* .{0,20}kommentar|type", t):
+        return bool(re.search(r"(?i)\bA\b.{0,30}\bB\b", t) and re.search(r"(?i)vote|abstimm|comment|kommentar|which|welche", t))
+    return bool(re.search(r"[\"'„“»«][^\"'„“»«]{1,25}[\"'„“»«]", t) or re.search(r"\b[A-ZÄÖÜ0-9]{2,}\b", t)
+                or re.search(r"(?i)(kommentiere|comment)\s+[\"'„“]?\w+[\"'“]?\s*$", t)
+                or re.search(r"(?i)\bA\b.{0,30}\bB\b", t))
+
+
 def frame0_hash(video, n=16):
     """dHash (n*n Bit) von Frame 0 als Hex-String. Nur Pillow, kein neues Paket."""
     from PIL import Image
@@ -84,17 +95,23 @@ def letzte_posts(konto, n=8, vor=None):
     return sorted(liste, key=lambda v: str(v.get("zeit", "")))[-n:]
 
 
+def aehnlich(hook, thema, frueher):
+    """Hook/Thema-Teil der harten Sperren - billig, laeuft schon VOR dem Rendern (Review 12.12.: spart Budget und Kontingent)."""
+    for v in frueher:
+        for feld, neu in (("hook", hook), ("thema", thema)):
+            j = jaccard(neu, v.get(feld))
+            if j >= JACCARD_GRENZE:
+                return f"{feld.capitalize()} zu aehnlich zu '{str(v.get('titel'))[:50]}' (Jaccard {j:.2f})"
+    return None
+
+
 def harte_sperren(video, hook, thema, frueher):
     """S1b: Code-Tore vor dem Upload. Liefert (Grund oder None, frame0_hash)."""
     h = frame0_hash(video)
     for v in frueher:
         if v.get("frame0_hash") and hash_abstand(h, v["frame0_hash"]) <= HASH_GRENZE:
             return f"Frame 0 fast gleich wie '{str(v.get('titel'))[:50]}' ({hash_abstand(h, v['frame0_hash'])}/256 Bit)", h
-        for feld, neu in (("hook", hook), ("thema", thema)):
-            j = jaccard(neu, v.get(feld))
-            if j >= JACCARD_GRENZE:
-                return f"{feld.capitalize()} zu aehnlich zu '{str(v.get('titel'))[:50]}' (Jaccard {j:.2f})", h
-    return None, h
+    return aehnlich(hook, thema, frueher), h
 
 
 # ------------------------------------------------------------------ Bilder fuers Modell
@@ -184,14 +201,14 @@ def pruefen(ordner, thema, hook, nische, stil=None, frueher=None, referenz_ausse
         return None
     for k in ("P6", "P7", "P8", "P9", "P10"):
         e = u.get(k) if isinstance(u.get(k), dict) else {}
-        punkte[k] = {"ok": bool(e.get("ok")) and str(e.get("ok")).lower() != "false", "warum": str(e.get("warum", "keine Antwort"))[:160]}
+        punkte[k] = {"ok": e.get("ok") is True or str(e.get("ok")).lower() in ("true", "ja", "yes"), "warum": str(e.get("warum", "keine Antwort"))[:160]}
     # Kalibrierung 12.12.: Das Bildmodell sagte fast immer "ja" (Echoes Top 9,2 / Flop 8,75). P6/P10 deshalb nur mit woertlichem
     # Zitat, das der Code prueft: P6 = 1-10 Woerter Hook-Text in Frame 0, P10 = "Kommentiere/Comment ... WORT" in Grossbuchstaben.
     t6 = str((u.get("P6") or {}).get("text", "") if isinstance(u.get("P6"), dict) else "")
     t10 = str((u.get("P10") or {}).get("text", "") if isinstance(u.get("P10"), dict) else "")
     punkte["P6"]["ok"] = punkte["P6"]["ok"] and 1 <= len(t6.split()) <= 10
     punkte["P6"]["warum"] = f"Frame-0-Text: '{t6[:60]}' | " + punkte["P6"]["warum"]
-    punkte["P10"]["ok"] = bool(re.search(r"(?i:kommentier|comment|schreib|type)\w*\W+(\w+\W+){0,3}[\"'„“]?[A-ZÄÖÜ]{3,}\b", t10))
+    punkte["P10"]["ok"] = cta_ok(t10)
     punkte["P10"]["warum"] = f"CTA-Text: '{t10[:60]}' | " + punkte["P10"]["warum"]
     vergleich, ref_info = None, None
     ref, ref_info = referenz(nische, referenz_ausser)
@@ -213,5 +230,7 @@ def pruefen(ordner, thema, hook, nische, stil=None, frueher=None, referenz_ausse
     u = {"note": note, "bestanden": bestanden, "punkte": punkte, "vergleich": vergleich, "messung": m, "probleme": probleme,
          "kritiker": modell}
     (ordner / "video_kritik.json").write_text(json.dumps(u, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(f"  Pruef-Kritiker ({modell}): {bestanden}/10 Punkte, Vergleich {(vergleich or {}).get('urteil')} -> Note {note}")
+    import os
+    if os.environ.get("GITHUB_ACTIONS") != "true":   # oeffentliche Logs: keine Noten
+        print(f"  Pruef-Kritiker ({modell}): {bestanden}/10 Punkte, Vergleich {(vergleich or {}).get('urteil')} -> Note {note}")
     return u

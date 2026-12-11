@@ -158,7 +158,8 @@ def _skript_note(d, autor_modell, nische, cfg):
             note = float(r.get("note"))
         except (TypeError, ValueError):
             note = None
-        print(f"  Skript-Kritiker ({krit_modell}): Note {note}")
+        import os
+        print(f"  Skript-Kritiker ({krit_modell}): Note {note}" if os.environ.get("GITHUB_ACTIONS") != "true" else "  Skript-Kritiker: ok")
         return note, r
     return None, {}
 
@@ -399,6 +400,10 @@ def bauen(nische, cfg, thema):
         raise RuntimeError("kein Trick-Experiment mit klarem Gewinner")
     stil = stil_waehlen()
     d = skript(k, a, b, nische, cfg, erz=stil["erzaehlung"])
+    import kritiker_check   # S1b: Hook/Thema-Sperre schon vor dem Rendern (spart Laufbudget und Kritiker-Kontingent)
+    grund = kritiker_check.aehnlich(d["zeilen"][0], thema, kritiker_check.letzte_posts(kritiker_check.konto_von(nische)))
+    if grund:
+        raise RuntimeError(f"Harte Sperre vor dem Rendern: {grund}")
     ht = [str(h).strip() for h in (d.get("hook_text") or []) if str(h).strip()]
     if 2 <= len(ht) <= 3 and all(len(h) <= 18 for h in ht):     # Bildschirm-Hook = gesprochene Zeile 1 (Kritik 08.12.: "LEVEL 1: LEVEL 100: SCHOCK")
         k["hook"] = ht

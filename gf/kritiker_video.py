@@ -119,6 +119,8 @@ def umbau_schleife(ordner, krit, neu_bauen, zielnote, runden=4, minuten=45):
     protokoll = [{"runde": 1, "note": note, "kritiker": LETZTES_MODELL[0], "sek": round(time.time() - start)}]
     bestes, beste_runde = urteil, 1
     shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
+    sichern = lambda: (ordner / "video_kritik.json").exists() and shutil.copy(ordner / "video_kritik.json", ordner / "video_kritik_best.json")
+    sichern()
     for runde in range(2, runden + 1):
         if float(bestes["note"]) >= zielnote:
             break
@@ -135,20 +137,29 @@ def umbau_schleife(ordner, krit, neu_bauen, zielnote, runden=4, minuten=45):
             print(f"  Umbau Runde {runde} fehlgeschlagen: {str(e)[:150]}")
             protokoll.append({"runde": runde, "note": None, "fehler": str(e)[:150], "sek": round(time.time() - start)})
             continue
-        u2 = krit()
+        try:
+            u2 = krit()
+        except Exception as e:   # Review 12.12.: ffmpeg/ffprobe-Fehler duerfen die beste Fassung nicht verlieren
+            print(f"  Kritiker Runde {runde} fehlgeschlagen: {str(e)[:120]}")
+            u2 = None
         n2 = u2.get("note") if u2 else None
         protokoll.append({"runde": runde, "note": float(n2) if n2 is not None else None, "kritiker": LETZTES_MODELL[0],
                           "sek": round(time.time() - start)})
         if n2 is not None and float(n2) > float(bestes["note"]):
             bestes, beste_runde = u2, runde
             shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
+            sichern()
         elif n2 is None:
             print("  Kritiker im Umbau nicht erreichbar -> beste bewertete Fassung bleibt, Schleife endet")
             break
     shutil.copy(ordner / "video_best.mp4", ordner / "video.mp4")
+    if (ordner / "video_kritik_best.json").exists():   # Kritik-Datei passt zur gewaehlten Fassung
+        shutil.copy(ordner / "video_kritik_best.json", ordner / "video_kritik.json")
     for r in protokoll:
         r["beste"] = r["runde"] == beste_runde
-    print(f"  Umbau-Schleife: Noten je Runde {[r.get('note') for r in protokoll]}, {round(time.time() - start)} s")
+    import os
+    if os.environ.get("GITHUB_ACTIONS") != "true":   # oeffentliche Logs: keine Noten
+        print(f"  Umbau-Schleife: Noten je Runde {[r.get('note') for r in protokoll]}, {round(time.time() - start)} s")
     return bestes, protokoll
 
 

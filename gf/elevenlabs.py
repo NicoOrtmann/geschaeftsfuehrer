@@ -86,7 +86,9 @@ def tts(zeilen, stimme, ordner):
         c.write_text(json.dumps(j), encoding="utf-8")
         buchen(len(text))
         LETZTE_ZEICHEN[0] = len(text)
-        print(f"  ElevenLabs: {len(text)} Zeichen ({heute + len(text)}/{budget} Tagesbudget, {frei - len(text)} frei)")
+        import os
+        print(f"  ElevenLabs: {len(text)} Zeichen ({heute + len(text)}/{budget} Tagesbudget, {frei - len(text)} frei)"
+              if os.environ.get("GITHUB_ACTIONS") != "true" else "  ElevenLabs: ok")   # oeffentliche Logs: keine Kontozahlen
     al = j.get("alignment") or j.get("normalized_alignment")
     woerter, cur = [], None
     for ch, s, e in zip(al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]):

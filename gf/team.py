@@ -205,7 +205,9 @@ def kritiker_runde(varianten, quelle, nische, cfg):
     skript_note = round(summen[best] / len(urteile), 1) if urteile else None
     if not urteile:
         print("  WARNUNG: kein gueltiger Skript-Kritiker (ausgefallen oder = Autor-Modell) -> Skript-Note fehlt, keine ElevenLabs-Stimme")
-    print(f"  Kritiker ({len(urteile)}): Punkte {summen} -> Variante {best}, Skript-Note {skript_note}")
+    import os
+    print(f"  Kritiker ({len(urteile)}): Punkte {summen} -> Variante {best}, Skript-Note {skript_note}"
+          if os.environ.get("GITHUB_ACTIONS") != "true" else f"  Kritiker ({len(urteile)}): Variante {best}")
     return best, urteile, skript_note
 
 
@@ -460,6 +462,10 @@ def _bauen(nische, bisher):
         if runde == 4:
             raise RuntimeError("Fakten nach 5 Runden nicht sauber -> verworfen")
         d = korrektor(d, quelle, nische, cfg, probleme)
+    import kritiker_check   # S1b: Hook/Thema-Sperre schon vor Bildern, Stimme und Rendern
+    grund = kritiker_check.aehnlich(d["zeilen"][0], thema, kritiker_check.letzte_posts(kritiker_check.konto_von(nische)))
+    if grund:
+        raise RuntimeError(f"Harte Sperre vor dem Rendern: {grund}")
     ordner = auto.OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{auto.slug(d['titel'])}"
     if ordner.exists():
         ordner = ordner.with_name(ordner.name + datetime.datetime.now().strftime("-%H%M"))

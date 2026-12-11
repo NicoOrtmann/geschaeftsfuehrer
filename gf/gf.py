@@ -19,6 +19,7 @@ PLAN = ROOT / "plan.json"
 LOG = ROOT / "log"
 HEUTE = f"{datetime.date.today()}"
 CHEF = "gpt-oss-120b"
+CI = os.environ.get("GITHUB_ACTIONS") == "true"   # oeffentliches Repo: in Actions-Logs keine Noten, Zahlen, Kritik-Texte
 
 
 def log(ereignis, **daten):
@@ -121,7 +122,7 @@ def produziere(nische):
             traceback.print_exc()
             raise SystemExit(1)
     log("video", **eintrag)
-    print(json.dumps(eintrag, ensure_ascii=False))
+    print(json.dumps(eintrag, ensure_ascii=False) if not CI else f"{nische}: {str(eintrag.get('post'))[:40]}")   # oeffentliche Logs
     gh = os.environ.get("GITHUB_OUTPUT")
     if gh:
         with open(gh, "a") as f:
@@ -152,18 +153,20 @@ def poste(nische, ordner):
         return f"Gesperrt (hart): {sperre}"
     # S1: Duplikat-Kennzeichen VOR dem Upload schreiben und (in der Cloud) committen -> ein paralleler/spaeterer Lauf sieht es sofort
     schluessel = ordner.relative_to(ROOT).as_posix()
-    posted[schluessel] = {"konto": name, "zeit": datetime.datetime.now().isoformat(timespec="minutes"),
-                          "titel": s.get("titel"), "hook": (s.get("zeilen") or [""])[0], "stil": s.get("stil"),
-                          "thema": s.get("thema", ""), "quelle": s.get("quelle", ""), "frame0_hash": f0,
-                          "status_s1": "upload_laeuft"}
-    post.POSTED.write_text(json.dumps(posted, indent=1, ensure_ascii=False), encoding="utf-8")
-    zustand_sichern(f"GF: Duplikat-Kennzeichen {ordner.name}")
+    _posted_setzen(schluessel, {"konto": name, "zeit": datetime.datetime.now().isoformat(timespec="minutes"),
+                                "titel": s.get("titel"), "hook": (s.get("zeilen") or [""])[0], "stil": s.get("stil"),
+                                "thema": s.get("thema", ""), "quelle": s.get("quelle", ""), "frame0_hash": f0,
+                                "status_s1": "upload_laeuft"})
+    try:
+        zustand_sichern(f"GF: Duplikat-Kennzeichen {ordner.name}")
+    except Exception:
+        _posted_setzen(schluessel, None)   # Kennzeichen nicht gesichert -> kein Upload, Eintrag zurueck (blockiert sonst das Thema)
+        raise
     caption = " ".join((ordner / "caption.txt").read_text(encoding="utf-8").split())
     try:
         url = post.hochladen(ordner / "video.mp4")
     except Exception:
-        posted.pop(schluessel)   # Upload sicher nicht passiert -> Kennzeichen zurueck
-        post.POSTED.write_text(json.dumps(posted, indent=1, ensure_ascii=False), encoding="utf-8")
+        _posted_setzen(schluessel, None)   # Upload sicher nicht passiert -> Kennzeichen zurueck
         raise
     st, d = post.api("POST", "/posts", {
         "content": caption, "mediaItems": [{"type": "video", "url": url}],
@@ -173,13 +176,25 @@ def poste(nische, ordner):
                            "express_consent_given": True, "is_aigc": True},
         "publishNow": True})
     if st not in (200, 201, 202):
-        posted.pop(schluessel)   # Zernio hat abgelehnt -> nichts gepostet, Kennzeichen zurueck
-        post.POSTED.write_text(json.dumps(posted, indent=1, ensure_ascii=False), encoding="utf-8")
-        return f"Fehler {st}: {str(d)[:200]}"
-    posted[schluessel]["status_s1"] = "gepostet"
-    posted[schluessel]["antwort"] = {k: v for k, v in {**d, **(d.get("post") or {})}.items() if k in ("_id", "id", "status")}
-    post.POSTED.write_text(json.dumps(posted, indent=1, ensure_ascii=False), encoding="utf-8")
+        _posted_setzen(schluessel, None)   # Zernio hat abgelehnt -> nichts gepostet, Kennzeichen zurueck
+        print(f"  Zernio-Antwort: {str(d)[:200]}" if not CI else "  Zernio hat abgelehnt")
+        raise RuntimeError(f"Zernio lehnte den Post ab (HTTP {st})")   # -> Fehlerzeile im Bericht + Exit 1
+    _posted_setzen(schluessel, {"status_s1": "gepostet",
+                                "antwort": {k: v for k, v in {**d, **(d.get("post") or {})}.items() if k in ("_id", "id", "status")}},
+                   ergaenzen=True)
     return f"gepostet ({name})"
+
+
+def _posted_setzen(schluessel, wert, ergaenzen=False):
+    """posted.json frisch von der Platte lesen (nach pull --rebase kann sie vom Remote kommen) und NUR den eigenen Eintrag aendern."""
+    p = json.loads(post.POSTED.read_text(encoding="utf-8")) if post.POSTED.exists() else {}
+    if wert is None:
+        p.pop(schluessel, None)
+    elif ergaenzen:
+        p.setdefault(schluessel, {}).update(wert)
+    else:
+        p[schluessel] = wert
+    post.POSTED.write_text(json.dumps(p, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
 def _norm(t):
@@ -269,7 +284,7 @@ def ueberwachung(datum=None, pushen=True):
     zeilen = _tag(tag.isoformat())
     videos = [z for z in zeilen if z.get("ereignis") == "video"]
     fehler = [z for z in zeilen if z.get("ereignis") == "fehler"]
-    gesperrt = [v for v in videos if not str(v.get("post", "")).startswith(("gepostet", "Posten aus"))]   # gesperrt, Duplikat, Limit
+    gesperrt = [v for v in videos if not str(v.get("post", "")).startswith(("gepostet", "Posten aus", "kein aktives Konto"))]   # gesperrt, Duplikat, Limit
     slots = len(videos) + len(fehler)
     ausgelassen = len(gesperrt) + len(fehler)
     anteil = ausgelassen / slots if slots else 0

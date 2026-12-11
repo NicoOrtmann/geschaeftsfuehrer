@@ -150,13 +150,13 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           for p in gf/*.json gf/log gf/regeln; do [ -e "$p" ] && git add "$p"; done
           git diff --cached --quiet || git commit -qm "GF: Zustand ${{ steps.auf.outputs.aufgabe }} $(date +%F_%H%M)"
-          git pull -q --rebase && git push -q || echo "::warning::Zustand nicht gepusht"
+          git pull -q --rebase --autostash && git push -q || echo "::warning::Zustand nicht gepusht"
           if [ -d vault/.git ]; then
             cd vault
             git config user.name "geschaeftsfuehrer-bot"; git config user.email "bot@users.noreply.github.com"
             [ -d "02 Projekte/00 Aktiv/Geschaeftsfuehrer" ] && git add "02 Projekte/00 Aktiv/Geschaeftsfuehrer"
             git diff --cached --quiet || git commit -qm "GF: Bericht $(date +%F)"
-            git pull -q --rebase && git push -q || echo "::warning::Vault nicht gepusht"
+            git pull -q --rebase --autostash && git push -q || echo "::warning::Vault nicht gepusht"
           fi
 
       - name: Push bei Fehler
