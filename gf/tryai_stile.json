@@ -142,5 +142,13 @@
   "chat": "terminal",
   "muster": "kreise",
   "erzaehlung": "klassisch"
+ },
+ {
+  "palette": "ocean",
+  "hook": "zoom",
+  "uebergang": "pixel",
+  "chat": "hell",
+  "muster": "streifen",
+  "erzaehlung": "mythos"
  }
 ]

@@ -52,9 +52,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "Sag 'Kürze auf 1 Satz', um die Kernbotschaft sofort zu erkennen",
-   "Erstelle eine Checkliste mit 'Worauf sollte ich achten, wenn ich...'",
-   "Verzweige deine Antwort mit 'Wenn...' und 'Sonst...', für klare Entscheidungswege",
    "Sag 'Formatiere das als Markdown-Liste', um sauberere Notizen zu bekommen",
    "Nutze 'Erkläre die Logik hinter Schritt 2', um Fehler im Prozess zu finden",
    "Erstelle eine FAQ-Liste mit 'Welche 5 Fragen haben User zu diesem Produkt?'",
@@ -62,7 +59,9 @@
    "Use this prompt to generate 10 unique character names for your D&D campaign",
    "error",
    "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea",
-   "Nutze 'Gib mir 3 Gegenbeispiele', um echte Schwachstellen in deiner Idee zu sehen"
+   "Nutze 'Gib mir 3 Gegenbeispiele', um echte Schwachstellen in deiner Idee zu sehen",
+   "Sag 'Kürze auf 1 Satz', um die Kernbotschaft sofort zu erkennen",
+   "Verzweige deine Antwort mit 'Wenn...' und 'Sonst...', für klare Entscheidungswege"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -84,7 +83,8 @@
    "Vermeide Halluzinationen: 'Nenne nur Fakten, die du mit 100% Sicherheit weißt'",
    "Verwende 'Gib mir ein konkretes Beispiel für...', statt abstrakte Theorien",
    "Automatisiere E-Mails mit 'Entwickle eine Antwort, die diese 3 Punkte enthält'",
-   "Verwende 'Widersprich mir', um blinde Flecken in deinem Text zu finden"
+   "Verwende 'Widersprich mir', um blinde Flecken in deinem Text zu finden",
+   "Erstelle eine Checkliste mit 'Worauf sollte ich achten, wenn ich...'"
   ]
  }
 }
