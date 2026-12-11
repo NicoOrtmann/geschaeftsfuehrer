@@ -20,6 +20,7 @@ def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True):
     system = gehirn.system_prompt(nische, cfg) if mit_skills else None
     modelle = [model] + [m for m in ("auto:smart", "auto") if m != model]
     for v, mod in enumerate(modelle):
+        auto.LETZTES_MODELL[0] = None
         txt = auto.llm(prompt if v == 0 else prompt + "\n\nIMPORTANT: answer with ONE compact JSON object only, no prose.",
                        system=system, model=mod)
         ROLLEN_LOG.append({"rolle": rolle, "model": auto.LETZTES_MODELL[0] or mod, "antwort": (txt or "")[:4000]})
@@ -202,6 +203,8 @@ def kritiker_runde(varianten, quelle, nische, cfg):
     best = max(range(len(varianten)), key=lambda i: summen[i])
     # S1 Stimmen-Budget: Skript-Note = Schnitt der Kritiker fuer die gewaehlte Variante (None, wenn kein Kritiker zaehlt)
     skript_note = round(summen[best] / len(urteile), 1) if urteile else None
+    if not urteile:
+        print("  WARNUNG: kein gueltiger Skript-Kritiker (ausgefallen oder = Autor-Modell) -> Skript-Note fehlt, keine ElevenLabs-Stimme")
     print(f"  Kritiker ({len(urteile)}): Punkte {summen} -> Variante {best}, Skript-Note {skript_note}")
     return best, urteile, skript_note
 

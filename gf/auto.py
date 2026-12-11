@@ -274,7 +274,7 @@ def run(je, nur):
             if i: time.sleep(25)
             print(f"[{n}] Video {i+1}/{je} ...", flush=True)
             try:
-                titel, q = (team.bauen if NICHEN[n].get('team') else bauen)(n, bisher)
+                titel, q, *_ = (team.bauen if NICHEN[n].get('team') else bauen)(n, bisher)
                 bisher.append(titel)
                 STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
                 bericht.append((n, titel, q["ok"], q.get("dauer_s"), q["fehler"]))

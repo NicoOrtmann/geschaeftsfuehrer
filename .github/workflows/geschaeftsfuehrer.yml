@@ -112,14 +112,17 @@ jobs:
           SONNTAG=$(date +%u)
           case "$A" in *plan*) python gf/gf.py plan || echo "::warning::Plan fehlgeschlagen, arbeite mit altem Plan";; esac
           case "$A" in *produziere*)
-            # S1: je Slot hoechstens 60 Min.; fehlgeschlagener Slot -> Push, Zeile im Tagesbericht (gf/log) und am Ende Exit != 0
-            for n in ${{ steps.auf.outputs.nischen }}; do timeout 60m python gf/gf.py produziere "$n" || { RC=$?; FEHL=1; echo "::error::$n fehlgeschlagen (Exit $RC)"; push "Video fehlgeschlagen" "$n konnte nicht produziert werden."
+            # S1: je Slot hoechstens 60 Min. und gemeinsames Restbudget; fehlgeschlagener Slot -> Push, Zeile im Tagesbericht (gf/log) und am Ende Exit != 0
+            for n in ${{ steps.auf.outputs.nischen }}; do
+              REST=$(( 115 - SECONDS / 60 )); [ "$REST" -gt 60 ] && REST=60   # Gesamtbudget 115 Min. (Rest fuer Bericht), je Slot max. 60
+              if [ "$REST" -lt 15 ]; then FEHL=1; echo "::error::$n ausgelassen: Laufbudget aufgebraucht"; python -c "import sys; sys.path.insert(0, 'gf'); import gf; gf.log('fehler', nische='$n', fehler='Laufbudget aufgebraucht')" || true; continue; fi
+              timeout "${REST}m" python gf/gf.py produziere "$n" || { RC=$?; FEHL=1; echo "::error::$n fehlgeschlagen (Exit $RC)"; push "Video fehlgeschlagen" "$n konnte nicht produziert werden."
               # gf.py schreibt seine Fehlerzeile selbst; nur beim Zeit-Abbruch (124) fehlt sie
               [ "$RC" = "124" ] && python -c "import sys; sys.path.insert(0, 'gf'); import gf; gf.log('fehler', nische='$n', fehler='60-Min-Budget je Slot ueberschritten')" || true; }
             done;;
           esac
-          case "$A" in *bericht*) python gf/gf.py bericht && push "Tagesbericht fertig" "Auto-Shorts: Bericht und Lern-Schleife gelaufen.";; esac
-          case "$A" in *lernen*) python gf/gf.py lernen;; esac
+          case "$A" in *bericht*) if python gf/gf.py bericht; then push "Tagesbericht fertig" "Auto-Shorts: Bericht und Lern-Schleife gelaufen."; else FEHL=1; echo "::error::Bericht fehlgeschlagen"; fi;; esac
+          case "$A" in *lernen*) python gf/gf.py lernen || { FEHL=1; echo "::error::Lernen fehlgeschlagen"; };; esac
           # S1: Kritiker-Kalibrierung woechentlich (Sonntag) im Berichtslauf
           if [ "$A" = "bericht+lernen" ] && [ "$SONNTAG" = "7" ]; then
             python gf/kalibrieren.py || echo "::warning::Kalibrierung fehlgeschlagen"

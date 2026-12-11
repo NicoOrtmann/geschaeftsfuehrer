@@ -126,7 +126,9 @@ def umbau_schleife(ordner, krit, neu_bauen, zielnote, runden=4, minuten=45):
             print(f"  Umbau-Schleife: {minuten} Min. erreicht bei Note {bestes['note']}")
             break
         probleme = "; ".join(str(x) for x in (bestes.get("probleme") or [])[:4]) or "make it more varied and readable"
-        print(f"  Note {bestes['note']} < {zielnote} -> Umbau Runde {runde}/{runden}: {probleme[:120]}")
+        import os
+        print(f"  Note {bestes['note']} < {zielnote} -> Umbau Runde {runde}/{runden}"
+              + ("" if os.environ.get("GITHUB_ACTIONS") == "true" else f": {probleme[:120]}"))   # keine Kritik-Texte in oeffentliche Logs
         try:
             neu_bauen(probleme)
         except Exception as e:

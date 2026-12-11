@@ -32,8 +32,8 @@ def holen(tage=60):
     while seite <= 10:
         st, d = post.api("GET", f"/analytics?platform=tiktok&fromDate={ab}&limit=40&page={seite}&view=full&source=all")
         if st != 200:
-            print(f"Zernio-Statistik {st}: {str(d)[:200]}")
-            break
+            # S1: nie mit leeren/halben Daten weitermachen -> zahlen.json bleibt unveraendert (vorher: 401 loeschte alle Zahlen)
+            raise RuntimeError(f"Zernio-Statistik {st}: {str(d)[:200]}")
         alle += d.get("posts") or []
         if seite >= ((d.get("pagination") or {}).get("pages") or 1):
             break

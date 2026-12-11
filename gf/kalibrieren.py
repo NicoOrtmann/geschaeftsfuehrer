@@ -55,6 +55,10 @@ def main():
     if not zahlen.exists():
         print("zahlen.json fehlt - erst gf.py lernen laufen lassen")
         return 1
+    if CI and not shutil.which("yt-dlp"):
+        # in der Cloud gibt es weder gf/out noch yt-dlp (neues Paket nur nach Nicos ok) -> ehrlich melden statt leere Tabelle
+        print("Kalibrierung uebersprungen: in Actions keine Videodateien (yt-dlp fehlt). Lokal ausfuehren: py -3.12 gf/kalibrieren.py")
+        return 3
     videos = json.loads(zahlen.read_text(encoding="utf-8")).get("videos", [])
     posted = json.loads((ROOT / "posted.json").read_text(encoding="utf-8")) if (ROOT / "posted.json").exists() else {}
     tabelle = ["| Kanal | Gruppe | Rang | Views | Sehdauer s | Note | Kritiker / Status | Titel |", "|---|---|---|---|---|---|---|---|"]
@@ -86,12 +90,14 @@ def main():
         gesamt_ok = gesamt_ok and ergebnis[konto]["ok"]
     zusammen = [f"{k}: Top {e.get('top')} ({e.get('n_top')}) vs Flop {e.get('flop')} ({e.get('n_flop')}) -> "
                 + ("OK" if e["ok"] else "PROBLEM: Kritiker trennt nicht - Prompt nachschaerfen") for k, e in ergebnis.items()]
-    (ROOT / "kalibrierung.json").write_text(json.dumps({"stand": f"{datetime.datetime.now():%Y-%m-%d %H:%M}", "ergebnis": ergebnis,
+    ziel = (pathlib.Path(os.environ.get("VAULT_DIR", "")) / "02 Projekte" / "00 Aktiv" / "Geschaeftsfuehrer") if CI else ROOT
+    ziel.mkdir(parents=True, exist_ok=True)   # Cloud: in den privaten Vault, nicht ins oeffentliche Repo
+    (ziel / "kalibrierung.json").write_text(json.dumps({"stand": f"{datetime.datetime.now():%Y-%m-%d %H:%M}", "ergebnis": ergebnis,
                                                         "tabelle": "\n".join(tabelle), "ok": gesamt_ok}, indent=1, ensure_ascii=False),
                                             encoding="utf-8")
     if not CI:
         print("\n".join(tabelle))
-    print("\n".join(zusammen))
+    print("\n".join(zusammen) if not CI else ("Kalibrierung OK" if gesamt_ok else "Kalibrierung: PROBLEM (Details im Vault)"))
     return 0 if gesamt_ok else 2
 
 

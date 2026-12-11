@@ -113,7 +113,12 @@ def produziere(nische):
     elif not q.get("ok"):
         eintrag["post"] = f"gesperrt (QC: {str(q.get('fehler'))[:120]})"
     else:
-        eintrag["post"] = poste(nische, ordner)
+        try:
+            eintrag["post"] = poste(nische, ordner)
+        except Exception as e:   # S1: auch Upload-/Push-Fehler landen im Tagesbericht und geben Exit != 0
+            log("fehler", nische=nische, fehler=f"Posten: {str(e)[:400]}", ordner=ordner.name)
+            traceback.print_exc()
+            raise SystemExit(1)
     log("video", **eintrag)
     print(json.dumps(eintrag, ensure_ascii=False))
     gh = os.environ.get("GITHUB_OUTPUT")
@@ -193,11 +198,12 @@ def zustand_sichern(nachricht):
     if os.environ.get("GITHUB_ACTIONS") != "true":
         return
     import subprocess
-    git = lambda *a: subprocess.run(["git", *a], cwd=ROOT.parent, capture_output=True, text=True)
-    git("add", "gf/posted.json")
-    git("commit", "-qm", nachricht)
-    for _ in range(3):
-        if git("pull", "-q", "--rebase").returncode == 0 and git("push", "-q").returncode == 0:
+    git = lambda *a: subprocess.run(["git", "-c", "user.name=geschaeftsfuehrer-bot", "-c", "user.email=bot@users.noreply.github.com",
+                                     *a], cwd=ROOT.parent, capture_output=True, text=True)
+    if git("add", "gf/posted.json").returncode or git("commit", "-qm", nachricht).returncode:
+        raise RuntimeError("Duplikat-Kennzeichen nicht committet -> kein Upload")
+    for _ in range(3):   # andere Zustandsdateien sind ungestaged geaendert -> --autostash
+        if git("pull", "-q", "--rebase", "--autostash").returncode == 0 and git("push", "-q").returncode == 0:
             return
     raise RuntimeError("Duplikat-Kennzeichen nicht gepusht -> kein Upload")
 
@@ -242,7 +248,7 @@ def ueberwachung(datum=None, pushen=True):
     zeilen = _tag(tag.isoformat())
     videos = [z for z in zeilen if z.get("ereignis") == "video"]
     fehler = [z for z in zeilen if z.get("ereignis") == "fehler"]
-    gesperrt = [v for v in videos if str(v.get("post", "")).startswith("gesperrt")]
+    gesperrt = [v for v in videos if not str(v.get("post", "")).startswith(("gepostet", "Posten aus"))]   # gesperrt, Duplikat, Limit
     slots = len(videos) + len(fehler)
     ausgelassen = len(gesperrt) + len(fehler)
     anteil = ausgelassen / slots if slots else 0
@@ -251,7 +257,7 @@ def ueberwachung(datum=None, pushen=True):
     med, med_vorher = (statistics.median(noten) if noten else None), (statistics.median(vorher) if vorher else None)
     ausweich = [v for v in videos if v.get("ausweichstimme")]
     text = (f"S1-Ueberwachung {tag}: {slots} Slots, davon ausgelassen {ausgelassen} ({round(anteil * 100)} %: "
-            f"{len(gesperrt)} gesperrt, {len(fehler)} Fehler). Noten {sorted(noten)}"
+            f"{len(gesperrt)} gesperrt/Duplikat/Limit, {len(fehler)} Fehler). Noten {sorted(noten)}"
             + (f", Median {med} (2 Vortage: {med_vorher})" if med is not None else "") + "."
             + (f" Ausweichstimme {len(ausweich)}x." if ausweich else "")
             + "".join(f"\n- FEHLER {z.get('nische')}: {str(z.get('fehler'))[:160]}" for z in fehler))
@@ -265,7 +271,7 @@ def ueberwachung(datum=None, pushen=True):
             _push(titel, msg)
     log("ueberwachung", anteil_ausgelassen=round(anteil, 2), noten=noten, median=med, median_vorher=med_vorher,
         alarme=[a[0] for a in alarme])
-    print(text)
+    print(text if os.environ.get("GITHUB_ACTIONS") != "true" else f"S1-Ueberwachung: {len(alarme)} Alarm(e)")   # oeffentliche Logs
     return text, alarme
 
 

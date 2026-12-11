@@ -460,9 +460,12 @@ def bauen(nische, cfg, thema):
     # S1: Umbau-Schleife Autor <-> Kritiker bis Note >= Mindestnote (max. 4 Runden / 45 Min.), sonst sperren
     stile = {1: dict(stil)}
 
-    def neu_bauen(probleme):
+    zaehler = [1]
+
+    def neu_bauen(probleme):   # jeder Aufruf = genau eine Runde -> Schluessel = Rundennummer, auch wenn ein Umbau scheitert
+        zaehler[0] += 1
         st = stil_waehlen(behalten={"erzaehlung": stil["erzaehlung"]})
-        stile[len(stile) + 1] = st
+        stile[zaehler[0]] = st
         render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, st, cfg.get("sprache", "en"))
 
     mindestnote = cfg.get("mindestnote", 8)
@@ -509,9 +512,12 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
     # S1: Umbau-Schleife: Kritik geht an den Direktor (Autor) zurueck, bis Note >= Mindestnote (max. 4 Runden / 45 Min.)
     plaene = {1: plan}
 
+    zaehler = [1]
+
     def neu_bauen(probleme):
+        zaehler[0] += 1
         plan2 = tryai_studio.pruefen(tryai_studio.direktor(fmt, k, a, b, d, nische, cfg, kritik=probleme), fmt, k, a, b, d)
-        plaene[len(plaene) + 1] = plan2
+        plaene[zaehler[0]] = plan2
         tryai_studio.render(ordner, plan2, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache)
 
     mindestnote = cfg.get("mindestnote", 8)
