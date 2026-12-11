@@ -134,5 +134,13 @@
   "chat": "dunkel",
   "muster": "punkte",
   "erzaehlung": "mythos"
+ },
+ {
+  "palette": "sunset",
+  "hook": "tippen",
+  "uebergang": "zoom",
+  "chat": "terminal",
+  "muster": "kreise",
+  "erzaehlung": "klassisch"
  }
 ]

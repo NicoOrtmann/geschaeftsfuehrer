@@ -2,11 +2,36 @@
  {
   "rolle": "Themen-Kritiker",
   "model": "auto",
-  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"The SS Waratah disappearance is a well‑documented maritime mystery with solid primary sources (contemporary newspaper reports, official inquiries, and survivor testimonies). It offers a dramatic, visceral hook (a whole passenger liner vanishing without a distress signal) that aligns with TikTok’s love for ship‑loss mysteries, giving high scroll‑stopping power while remaining fact‑safe. The other two options (the James Earl Jones phone call and the Taured passport story) are largely unverified urban legends, making them risky for factual integrity.\"\n}"
+  "antwort": "```json\n{\n  \"wahl\": 1,\n  \"begruendung\": \"Option 1 fokussiert sich direkt auf deutsche Textarbeit und Alltagsproduktivität. Der 2-Wörter-Prompt 'Widersprich mir' löst sofort das bekannte Problem der KI-Ja-Sagerei, lässt sich in 25 Sekunden visuell mit Vorher/Nachher demonstrieren und erzielt Scroll-Stopping 9/10 sowie Faktensicherheit 10/10.\"\n}\n```"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "auto",
-  "antwort": "{\"titel\": \"SS Waratah\"}"
+  "rolle": "Ideen-Chef",
+  "model": "gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Lernplan ohne blinde Flecken\",\n  \"prompt_schlecht\": \"Erstelle einen Lernplan für meine Matheprüfung.\",\n  \"prompt_gut\": \"Erstelle einen Lernplan für meine Matheprüfung und widersprich mir, indem du mögliche blinde Flecken im Plan aufzeigst.\",\n  \"trick\": \"widersprich mir\",\n  \"schritte\": [\n    \"Prompt tippen\",\n    \"Widerspruch anfordern\",\n    \"Ergebnis prüfen\"\n  ],\n  \"hook\": [\n    \"Blinde Flecken?\",\n    \"Jetzt testen!\"\n  ]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "auto:smart",
+  "antwort": "{\"beide_erledigt\": false, \"b_klar_besser\": false, \"grund\": \"A erledigt die Aufgabe voll: sofort ein konkreter, direkt nutzbarer Plan mit Phasen, Wochenplan-Tabelle, Zeitaufwand und Methoden – keine Rückfragen nötig. B erfüllt das strenge Kriterium nicht: Sie eröffnet mit einer Rückfrage nach fehlenden Infos ('benötige ich zunächst ein paar Basisdaten von dir') und liefert als eigentlichen Plan nur ein 4-Zeilen-Skelett. Der Widerspruchs-Teil (blinde Flecken) ist der einzige Mehrwert, reicht aber nicht: Für einen Normalnutzer, der sofort einen ausführbaren Lernplan will, ist A klar und sichtbar besser, nicht B.\"}"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Klare KI‑Antworten ohne Bullshit\",\n  \"prompt_schlecht\": \"Erstelle einen Lernplan für die nächste Woche.\",\n  \"prompt_gut\": \"Erstelle einen Lernplan für die nächste Woche, mit genauen Tages‑ und Stundenzielen, Pausen und ohne allgemeine Floskeln – nur konkrete Schritte.\",\n  \"trick\": \"ohne allgemeine Floskeln – nur konkrete Schritte\",\n  \"schritte\": [\n    \"Ziel festlegen\",\n    \"Zeitplan bauen\",\n    \"Floskeln weglassen\"\n  ],\n  \"hook\": [\n    \"Nie vage\",\n    \"Klar & direkt\",\n    \"Jetzt!\"\n  ]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "auto:smart",
+  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Beide liefern einen Plan: A weist zwar auf die fehlenden Fächer hin, blockiert aber nicht und gibt eine Vorlage – kein Refusal. B liefert sofort einen konkreten Stundenplan mit Uhrzeiten, Blöcken, Pausen und konkreten Aufgaben. B ist damit für eine normale Person klar sichtbar besser: sofort umsetzbar und kopierbar statt generischer Rahmenvorlage mit Prinzipien-Floskeln. Kleiner Abstrich: B erfindet Fächer (Mathe, Python, Physik), die Struktur lässt sich aber direkt austauschen; A müsste der Nutzer erst selbst mit Inhalt füllen.\"}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "gpt-oss-120b",
+  "antwort": "{\n  \"zeilen\": [\n    \"Dieser Prompt spart dir jede Lernplan‑Floskel.\",\n    \"Du schreibst: 'Erstelle einen Lernplan für die nächste Woche' – ChatGPT gibt nur eine grobe Übersicht ohne konkrete Zeiten.\",\n    \"Jetzt probier: 'Erstelle einen Lernplan … mit genauen Tages‑ und Stundenzielen, Pausen und ohne allgemeine Floskeln'.\",\n    \"Resultat: ein detaillierter Stunden‑plan mit Mathe, Python, Deutsch und Pausen, exakt nach Minuten.\",\n    \"Kopier einfach den Prompt, füge deine Fächer ein und lass die KI los.\",\n    \"Drei Schritte: Prompt anpassen, KI starten, Plan übernehmen.\",\n    \"Bist du Team A (vage) oder B (präzise)?\"\n  ],\n  \"beats\": [\n    { \"art\": \"hook\", \"hl\": [] },\n    { \"art\": \"chat_schlecht\", \"sticker\": \"VORHER:\", \"hl\": [] },\n    { \"art\": \"prompt\", \"sticker\": \"TRICK:\", \"hl\": [] },\n    { \"art\": \"chat_gut\", \"sticker\": \"DANACH:\", \"hl\": [] },\n    { \"art\": \"vergleich\", \"hl\": [] },\n    { \"art\": \"schritte\", \"hl\": [] },\n    { \"art\": \"wort\", \"hl\": [] }\n  ],\n  \"hook_text\": [\n    \"Dieser Prompt\",\n    \"spart dir jede\",\n    \"Lernplan‑Flos\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welches Team?\",\n    \"a\": \"A (vage)\",\n    \"b\": \"B (präzise)\"\n  },\n  \"caption\": \"Erhalte sofort einen fertigen Lernplan – ohne Floskeln. Prompt kopieren und loslegen!\"\n}"
+ },
+ {
+  "rolle": "Kritiker",
+  "model": "auto:smart",
+  "antwort": "\n\n{\"note\":5,\"fixes\":[\"Hook härter und konkreter: Erste Zeile durch 'Vager Lernplan? Dieser Satz liefert Minutenziele.' ersetzen und sofort das fertige Minutenplan-Ergebnis zeigen.\",\"Prompt exakt copy-paste-fähig machen: Ellipsis entfernen und kompletten Satz mit Platzhalter liefern: 'Erstelle einen Lernplan für [Thema/Woche] mit genauen Stundenzielen, Pausen und ohne Floskeln.'\",\"Beweis vor Erklärung setzen: Direkt nach dem schwachen Prompt für 2 Sekunden das grüne, fertige Stundenplan-Screenshot mit Minuten einblenden und die Zeile 'Drei Schritte' streichen oder stark kürzen.\"]}"
  }
 ]
