@@ -349,49 +349,14 @@ def render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil=None, sprach
     print(f"  Remotion TryTricks: {len(out)} Beats, {len(sfx)} Toene")
 
 
-def video_kritik(ordner, thema, stil=None, nische="ai-tricks", warten=True):
-    """S1: Note zaehlt nur von einem Kritiker-Modell, das nicht am Video geschrieben hat (auto.GENUTZTE_MODELLE)."""
-    raster = ordner / "raster.jpg"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ordner / "video.mp4"), "-vf", "fps=1,scale=216:384,tile=8x5",
-                    "-frames:v", "1", str(raster)], check=True)
-    import base64
-    b64 = base64.b64encode(raster.read_bytes()).decode()
-    stil = stil or "a bright, playful AI-tips channel"
-    zahlen = gehirn.zahlen(nische)
-    text = (f"You are a BRUTAL TikTok critic for {stil}. The grid shows one frame per second, left to right, row by row. "
-            f"Topic: {thema}. Viewers decide in under ONE second whether to swipe. Judge like a bored viewer scrolling late at night.\n"
-            "Scale: 10 = would go viral, 8 = clearly better than most creators in this niche, 7 = good, you would watch to the end, "
-            "5 = generic template, 3 = broken. Judge only what you see; do not be polite.\n"
-            "HARD CAPS: frame 1 has no big, instantly readable hook (bold text or a striking image) -> max 5; any text cut off, "
-            "overlapping or too small for a phone -> max 5; the same layout or image for more than 4 seconds -> max 6; "
-            "looks like a generic template -> max 6.\n"
-            + (f"The channel's real numbers, use them to judge what matters most:\n{zahlen[:1200]}\n" if zahlen else "")
-            + 'Return ONLY JSON: {"note": 1-10, "erster_frame": 1-10, "probleme": ["concrete, fixable"]}')
-    import time
-    for runde in range(4):      # Kritiker-Dienste fallen oft kurz aus (503/429/502) -> warten statt fertiges Video wegwerfen (08.12.)
-        for name, frag in (("Gemini", kritiker_video._gemini), ("FreeLLM", kritiker_video._freellm)):
-            try:
-                txt = frag(text, b64)
-                if txt:
-                    u = gehirn._json(txt, key="note")
-                    if u.get("note") is None:
-                        continue
-                    krit_modell = kritiker_video.LETZTES_MODELL[0]
-                    if krit_modell and krit_modell in auto.GENUTZTE_MODELLE:
-                        print(f"  Video-Kritiker {name} ({krit_modell}) hat am Video mitgeschrieben -> zaehlt nicht")
-                        continue
-                    (ordner / "video_kritik.json").write_text(json.dumps(u, indent=1, ensure_ascii=False), encoding="utf-8")
-                    print(f"  Video-Kritiker ({name}): Note {u.get('note')} {u.get('probleme', [])[:2]}")
-                    return u
-            except Exception as e:
-                kritiker_video.LETZTER_FEHLER[0] = f"{name}: {str(e)[:100]}"
-                print(f"  Video-Kritiker {name} ausgefallen: {str(e)[:100]}")
-        if not warten:
-            break
-        if runde < 3:
-            print(f"  Video-Kritiker nicht erreichbar -> warte {60 * (runde + 1)} s")
-            time.sleep(60 * (runde + 1))
-    return None
+def video_kritik(ordner, thema, stil=None, nische="ai-tricks", warten=True, hook=None, frueher=None, referenz_ausser=None):
+    """S1b: Pruef-Kritiker mit 10 ja/nein-Punkten + Vergleich gegen ein echtes Top-Video (kritiker_check.py).
+    Note zaehlt nur von einem Modell, das nicht am Video geschrieben hat (auto.GENUTZTE_MODELLE). None = nicht erreichbar."""
+    import kritiker_check
+    if frueher is None:
+        frueher = kritiker_check.letzte_posts(kritiker_check.konto_von(nische))
+    return kritiker_check.pruefen(ordner, thema, hook or thema, nische, stil=stil, frueher=frueher,
+                                  referenz_ausser=referenz_ausser, warten=warten)
 
 
 IDEEN = ["ask the AI to ask you questions first", "give the AI a role and an audience", "ask for 3 options and a recommendation",
@@ -473,10 +438,10 @@ def bauen(nische, cfg, thema):
         render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, st, cfg.get("sprache", "en"))
 
     mindestnote = cfg.get("mindestnote", 8)
-    urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema), neu_bauen, mindestnote)
+    urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema, hook=d["zeilen"][0]), neu_bauen, mindestnote)
     note = urteil.get("note")
     stil = stile.get(next(r["runde"] for r in protokoll if r.get("beste")), stil)
-    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote)
+    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote, cfg.get("noten_sperre_aktiv", False))
     cap = (d.get("caption") or k["titel"]).strip()
     hinweis = " | Antworten: echte Ausgaben eines kostenlosen KI-Modells" if cfg.get("sprache") == "de" else " | Answers: real outputs of a free AI model"
     (ordner / "caption.txt").write_text(cap + hinweis + "\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")
@@ -525,10 +490,10 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
         tryai_studio.render(ordner, plan2, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache)
 
     mindestnote = cfg.get("mindestnote", 8)
-    urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema, nische=nische), neu_bauen, mindestnote)
+    urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema, nische=nische, hook=d["zeilen"][0]), neu_bauen, mindestnote)
     note = urteil.get("note")
     plan = plaene.get(next(r["runde"] for r in protokoll if r.get("beste")), plan)
-    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote)
+    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote, cfg.get("noten_sperre_aktiv", False))
     cap = (d.get("caption") or k["titel"]).strip()
     hinweis = " | Antworten: echte Ausgaben eines kostenlosen KI-Modells" if sprache == "de" else " | Answers: real outputs of a free AI model"
     (ordner / "caption.txt").write_text(cap + hinweis + "\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")

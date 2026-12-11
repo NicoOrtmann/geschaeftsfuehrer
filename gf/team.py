@@ -496,7 +496,7 @@ def _bauen(nische, bisher):
     protokoll = []
     if cfg.get("render") == "remotion":
         import tryai_tricks
-        krit = lambda: tryai_tricks.video_kritik(ordner, thema, stil=ECHOES_STIL, nische=nische)
+        krit = lambda: tryai_tricks.video_kritik(ordner, thema, stil=ECHOES_STIL, nische=nische, hook=d["zeilen"][0])
 
         def neu_bauen(probleme):   # S1: Kritik geht an die Bild-Regie (Autor des Schnitts) zurueck
             m = remotion_echoes.vorbereiten(d, woerter, grenzen, plan, regie, cfg, nische, url, quelle, thema, kritik=probleme)
@@ -530,7 +530,7 @@ def _bauen(nische, bisher):
             urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema) or urteil
     note = urteil.get("note") if urteil else None
     print(f"  Video-Kritiker Endnote: {note}")
-    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote)
+    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote, cfg.get("noten_sperre_aktiv", False))
     cap = d.get("caption", "")
     if echt:
         cap += " | Photos: Wikimedia Commons" + (": " + ", ".join(dict.fromkeys(NACHWEISE)) if NACHWEISE else " (public domain)")

@@ -107,6 +107,7 @@ def produziere(nische):
                "noten_runden": [r.get("note") for r in d.get("noten_runden") or []],
                "umbau_sek": (d.get("noten_runden") or [{}])[-1].get("sek"), "skript_note": d.get("skript_note"),
                "el_zeichen": d.get("el_zeichen"), "ausweichstimme": d.get("ausweichstimme"),
+               "note_unter_mindest": (ordner / "NOTE_UNTER_MINDEST").exists(),
                "stimme": d.get("stimme"), "experiment": auftrag.get("experiment"), "ordner": ordner.name, "sperrt": sperrt}
     if sperrt or (ordner / "SPERREN").exists():
         eintrag["post"] = f"gesperrt (Note {d.get('video_note')} < {auto.NICHEN[nische].get('mindestnote', 8)})"
@@ -142,11 +143,19 @@ def poste(nische, ordner):
     if dup:
         log("duplikat", nische=nische, grund=dup, ordner=ordner.name)
         return dup
+    # S1b: harte Code-Sperren (Nico 12.12.): Frame-0-Hash und Hook/Thema-Aehnlichkeit zu den letzten 8 Posts
+    import kritiker_check
+    sperre, f0 = kritiker_check.harte_sperren(ordner / "video.mp4", (s.get("zeilen") or [""])[0], s.get("thema", ""),
+                                              kritiker_check.letzte_posts(name))
+    if sperre:
+        log("duplikat", nische=nische, grund=sperre, ordner=ordner.name)
+        return f"Gesperrt (hart): {sperre}"
     # S1: Duplikat-Kennzeichen VOR dem Upload schreiben und (in der Cloud) committen -> ein paralleler/spaeterer Lauf sieht es sofort
     schluessel = ordner.relative_to(ROOT).as_posix()
     posted[schluessel] = {"konto": name, "zeit": datetime.datetime.now().isoformat(timespec="minutes"),
                           "titel": s.get("titel"), "hook": (s.get("zeilen") or [""])[0], "stil": s.get("stil"),
-                          "thema": s.get("thema", ""), "quelle": s.get("quelle", ""), "status_s1": "upload_laeuft"}
+                          "thema": s.get("thema", ""), "quelle": s.get("quelle", ""), "frame0_hash": f0,
+                          "status_s1": "upload_laeuft"}
     post.POSTED.write_text(json.dumps(posted, indent=1, ensure_ascii=False), encoding="utf-8")
     zustand_sichern(f"GF: Duplikat-Kennzeichen {ordner.name}")
     caption = " ".join((ordner / "caption.txt").read_text(encoding="utf-8").split())
@@ -240,6 +249,18 @@ def _push(titel, text):
         return False
 
 
+def kalibrierung_stand():
+    """Nico 12.12.: taeglich im Bericht, ob die letzte Kalibrierung den Schalter noten_sperre_aktiv erlauben wuerde (Abstand >= 1,5)."""
+    for f in (GF_VAULT / "kalibrierung.json", ROOT / "kalibrierung.json"):
+        if f.exists():
+            k = json.loads(f.read_text(encoding="utf-8"))
+            teile = [f"{konto}: Top {e.get('top')} / Flop {e.get('flop')} -> Abstand {e.get('abstand')} -> Schalter "
+                     + ("ERLAUBT" if e.get("ok") else "nicht erlaubt") for konto, e in (k.get("ergebnis") or {}).items()]
+            aktiv = {n: c.get("noten_sperre_aktiv", False) for n, c in auto.NICHEN.items() if isinstance(c, dict) and "mindestnote" in c}
+            return f"Kalibrierung {k.get('stand')}: " + "; ".join(teile) + f". Noten-Sperre aktiv: {aktiv}"
+    return "Kalibrierung: noch kein Ergebnis (gf/kalibrieren.py lokal ausfuehren)"
+
+
 def ueberwachung(datum=None, pushen=True):
     """S1: Notenverteilung + Anteil ausgelassener Slots (gesperrt oder Fehler) in den Bericht.
     ntfy-Push, wenn > 50 % ausgelassen oder der Noten-Median gegenueber den 2 Vortagen um > 1 steigt (Kritiker-Inflation)."""
@@ -261,6 +282,7 @@ def ueberwachung(datum=None, pushen=True):
             + (f", Median {med} (2 Vortage: {med_vorher})" if med is not None else "") + "."
             + (f" Ausweichstimme {len(ausweich)}x." if ausweich else "")
             + "".join(f"\n- FEHLER {z.get('nische')}: {str(z.get('fehler'))[:160]}" for z in fehler))
+    text += "\n" + kalibrierung_stand()
     alarme = []
     if slots and anteil > 0.5:
         alarme.append(("S1: mehr als 50 % Slots ausgelassen", text))

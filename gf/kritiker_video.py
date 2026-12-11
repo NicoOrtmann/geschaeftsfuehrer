@@ -152,12 +152,18 @@ def umbau_schleife(ordner, krit, neu_bauen, zielnote, runden=4, minuten=45):
     return bestes, protokoll
 
 
-def sperre_pruefen(ordner, note, mindestnote):
-    """S1: Note < Mindestnote (oder keine Note) -> Datei SPERREN, Video wird nicht gepostet. Liefert True, wenn gesperrt."""
+def sperre_pruefen(ordner, note, mindestnote, aktiv=False):
+    """S1: Note < Mindestnote (oder keine Note) -> Datei SPERREN, Video wird nicht gepostet. Liefert True, wenn gesperrt.
+    Nico 12.12.: Die Sperre greift nur mit nischen.json "noten_sperre_aktiv": true - erst wenn die Kalibrierung Top und Flop
+    um >= 1,5 Punkte trennt. Bis dahin waehlt die Note nur die beste Fassung; Tore sind die harten Code-Sperren."""
     try:
         ok = note is not None and float(note) >= float(mindestnote)
     except (TypeError, ValueError):
         ok = False
+    if not ok and not aktiv:
+        print(f"  Note {note} < {mindestnote}, Noten-Sperre AUS (Kalibrierung trennt noch nicht) -> nur harte Sperren entscheiden")
+        (ordner / "NOTE_UNTER_MINDEST").write_text(f"Note {note} von {mindestnote} (Sperre aus)\n", encoding="utf-8")
+        return False
     if not ok:
         print(f"  SPERREN: Note {note} < {mindestnote} -> Video wird nicht gepostet")
         (ordner / "SPERREN").write_text(f"Note {note} von {mindestnote} nicht erreicht\n", encoding="utf-8")

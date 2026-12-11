@@ -1,0 +1,206 @@
+"""S1b: Video-Kritiker mit festen Pruefpunkten statt freier 1-10-Note (Nico 12.12.).
+10 Punkte, je ja/nein mit Begruendung; die Note ergibt sich aus den Punkten (10 * bestanden / 10) plus paarweiser Vergleich
+gegen ein echtes Top-Video des Kanals (besser +1 / gleich 0 / schlechter -1). Herkunft der Punkte: Top-Videos der Kanaele
+und SYNTHESE.md 11.12. (Abschnitt 3-5: Schnitt alle 1-3 s, Hook in Frame 0, Kommentar-CTA, Zahl/Kontrast/Neugier-Hooks).
+P1-P5 misst Code (ffmpeg/Text), P6-P10 beurteilt ein Bild-Modell, das NICHT am Video mitgeschrieben hat.
+Dazu harte Code-Sperren fuers Posten: Frame-0-Hash und Hook-Aehnlichkeit zu den letzten 8 Posts."""
+import base64, io, json, pathlib, re, subprocess
+import auto, gehirn, kritiker_video
+
+ROOT = pathlib.Path(__file__).parent
+REFERENZ = ROOT / "referenz"          # Raster echter Top-Videos je Kanal (eigene, oeffentlich gepostete Videos)
+HASH_GRENZE = 24                      # von 256 Bit; gemessen 12.12.: verschiedene echte Videos >= 28 (Try AI) / >= 62 (Echoes)
+JACCARD_GRENZE = 0.5
+
+PUNKTE = {
+    "P1": "erster Bildwechsel nach hoechstens 1,5 s",
+    "P2": "Schnitt-Tempo: im Schnitt alle hoechstens 3 s ein Bildwechsel",
+    "P3": "keine stehende Einstellung/Textkarte laenger als 2 s",
+    "P4": "Laenge 12-45 s",
+    "P5": "Hook und Thema unterscheiden sich von den letzten 8 Posts (Wort-Jaccard < 0,5)",
+    "P6": "Frame 0 zeigt ein Hook-Versprechen gross und in unter 1 s lesbar (max. ~8 Woerter)",
+    "P7": "Hook ist Zahl/Kontrast, Neugier-Luecke, Warnung oder klare Behauptung - kein Themen-Etikett",
+    "P8": "Bilder passen zum gesagten Satz (Untertitel) und zum Thema; kein Zufalls- oder Fehl-Bild",
+    "P9": "aller Text vollstaendig lesbar: nichts abgeschnitten, ueberlappend oder zu klein fuers Handy",
+    "P10": "am Ende ein Keyword-Kommentar-CTA ('Kommentiere WORT' / 'Comment WORD'), nicht nur eine allgemeine Frage",
+}
+
+
+# ------------------------------------------------------------------ Code-Messungen
+def _woerter(t):
+    return set(re.findall(r"[a-zäöüß0-9]+", str(t or "").lower())) - {"the", "a", "of", "and", "der", "die", "das", "und", "du", "ich", "in", "to", "is"}
+
+
+def jaccard(a, b):
+    a, b = _woerter(a), _woerter(b)
+    return len(a & b) / len(a | b) if a and b else 0.0
+
+
+def messen(video):
+    """Dauer, Bildwechsel (Szenenerkennung), laengste stehende Einstellung (freezedetect)."""
+    dauer = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
+                                 capture_output=True, text=True).stdout.strip() or 0)
+    lauf = lambda vf: subprocess.run(["ffmpeg", "-v", "info", "-i", str(video), "-an", "-vf", vf, "-f", "null", "-"],
+                                     capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
+    # Schwelle 0,12 + Zusammenfassen (0,6 s) + Einblendung in den ersten 0,3 s ignorieren: geeicht 12.12. an 8 lokalen Videos
+    # (gemessen 5-17 Wechsel gegen 8-18 Soll-Schnitte laut script.json); Wischer/Zooms erzeugen sonst Mehrfachtreffer
+    schnitte = []
+    for t in (float(x) for x in re.findall(r"pts_time:([\d.]+)", lauf("select='gt(scene,0.12)',showinfo"))):
+        if t >= 0.3 and (not schnitte or t - schnitte[-1] > 0.6):
+            schnitte.append(t)
+    r = lauf("freezedetect=n=0.003:d=2")
+    starts = [float(x) for x in re.findall(r"freeze_start: ([\d.]+)", r)]
+    enden = [float(x) for x in re.findall(r"freeze_end: ([\d.]+)", r)] + [dauer] * (len(re.findall(r"freeze_start", r)) - len(re.findall(r"freeze_end", r)))
+    stand = max([e - s for s, e in zip(starts, enden)], default=0.0)
+    return {"dauer": round(dauer, 1), "schnitte": len(schnitte), "erster": round(schnitte[0], 2) if schnitte else dauer,
+            "abstand": round(dauer / (len(schnitte) + 1), 2), "stand_max": round(stand, 1)}
+
+
+def frame0_hash(video, n=16):
+    """dHash (n*n Bit) von Frame 0 als Hex-String. Nur Pillow, kein neues Paket."""
+    from PIL import Image
+    png = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"],
+                         capture_output=True).stdout
+    im = Image.open(io.BytesIO(png)).convert("L").resize((n + 1, n))
+    px = list(im.getdata())
+    bits = "".join("1" if px[r * (n + 1) + c] > px[r * (n + 1) + c + 1] else "0" for r in range(n) for c in range(n))
+    return f"{int(bits, 2):0{n * n // 4}x}"
+
+
+def hash_abstand(a, b):
+    return bin(int(a, 16) ^ int(b, 16)).count("1")
+
+
+def konto_von(nische):
+    k = json.loads((ROOT / "konten.json").read_text(encoding="utf-8"))
+    return next((n for n, v in k.items() if nische in v.get("nischen", []) and v.get("aktiv")), None)
+
+
+def letzte_posts(konto, n=8, vor=None):
+    """Die letzten n Eintraege dieses Kontos aus posted.json (optional nur vor Zeitpunkt `vor`)."""
+    p = ROOT / "posted.json"
+    posted = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    liste = [v for v in posted.values() if v.get("konto") == konto and (vor is None or str(v.get("zeit", "")) < vor)]
+    return sorted(liste, key=lambda v: str(v.get("zeit", "")))[-n:]
+
+
+def harte_sperren(video, hook, thema, frueher):
+    """S1b: Code-Tore vor dem Upload. Liefert (Grund oder None, frame0_hash)."""
+    h = frame0_hash(video)
+    for v in frueher:
+        if v.get("frame0_hash") and hash_abstand(h, v["frame0_hash"]) <= HASH_GRENZE:
+            return f"Frame 0 fast gleich wie '{str(v.get('titel'))[:50]}' ({hash_abstand(h, v['frame0_hash'])}/256 Bit)", h
+        for feld, neu in (("hook", hook), ("thema", thema)):
+            j = jaccard(neu, v.get(feld))
+            if j >= JACCARD_GRENZE:
+                return f"{feld.capitalize()} zu aehnlich zu '{str(v.get('titel'))[:50]}' (Jaccard {j:.2f})", h
+    return None, h
+
+
+# ------------------------------------------------------------------ Bilder fuers Modell
+def _raster(video, ziel):
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf", "fps=1,scale=216:384,tile=8x5", "-frames:v", "1", str(ziel)],
+                   check=True)
+    return ziel
+
+
+def _bild_check(video, ordner):
+    """Links Frame 0 gross, rechts das 1-fps-Raster (bis 40 s)."""
+    f0, ras, ziel = ordner / "_f0.jpg", _raster(video, ordner / "raster.jpg"), ordner / "_check.jpg"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-frames:v", "1", "-vf", "scale=1080:1920", str(f0)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(f0), "-i", str(ras), "-filter_complex",
+                    "[0]scale=-2:1280[a];[1]scale=-2:1280[b];[a][b]hstack", str(ziel)], check=True)
+    return ziel
+
+
+def _bild_paar(raster_neu, raster_ref, ordner):
+    ziel = ordner / "_paar.jpg"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raster_neu), "-i", str(raster_ref), "-filter_complex",
+                    "[0]scale=-2:1100[a];[1]scale=-2:1100[b];[a][b]hstack", str(ziel)], check=True)
+    return ziel
+
+
+def referenz(nische, ausser=None):
+    """Raster eines echten Top-Videos des Kanals (nicht das gepruefte selbst)."""
+    meta = json.loads((REFERENZ / "meta.json").read_text(encoding="utf-8")) if (REFERENZ / "meta.json").exists() else {}
+    for r in meta.get(nische, []):
+        if r["id"] != ausser and (REFERENZ / r["datei"]).exists():
+            return REFERENZ / r["datei"], r
+    return None, None
+
+
+def _vision(text, bild, warten):
+    """Wie video_kritik: Gemini, dann FreeLLM; ein Modell, das am Video mitgeschrieben hat, zaehlt nicht."""
+    import time
+    b64 = base64.b64encode(bild.read_bytes()).decode()
+    for runde in range(3 if warten else 1):
+        for name, frag in (("Gemini", kritiker_video._gemini), ("FreeLLM", kritiker_video._freellm)):
+            try:
+                txt = frag(text, b64)
+                if not txt:
+                    continue
+                modell = kritiker_video.LETZTES_MODELL[0]
+                if modell and modell in auto.GENUTZTE_MODELLE:
+                    print(f"  Kritiker {name} ({modell}) hat am Video mitgeschrieben -> zaehlt nicht")
+                    continue
+                u = gehirn._json(txt)
+                u = next((x for x in u if isinstance(x, dict)), {}) if isinstance(u, list) else u
+                if isinstance(u, dict) and u:
+                    return u, modell
+            except Exception as e:
+                kritiker_video.LETZTER_FEHLER[0] = f"{name}: {str(e)[:100]}"
+                print(f"  Kritiker {name} ausgefallen: {str(e)[:100]}")
+        if warten and runde < 2:
+            time.sleep(60 * (runde + 1))
+    return None, None
+
+
+# ------------------------------------------------------------------ Gesamturteil
+def pruefen(ordner, thema, hook, nische, stil=None, frueher=None, referenz_ausser=None, warten=True):
+    """Liefert {note, punkte{P1..P10: {ok, warum}}, vergleich, probleme[...]} oder None (Kritiker nicht erreichbar)."""
+    video = ordner / "video.mp4"
+    m = messen(video)
+    frueher = frueher or []
+    j_max = max([max(jaccard(hook, v.get("hook")), jaccard(thema, v.get("thema"))) for v in frueher] or [0.0])
+    punkte = {
+        "P1": {"ok": m["erster"] <= 1.5, "warum": f"erster Wechsel bei {m['erster']} s"},
+        "P2": {"ok": m["abstand"] <= 3.0, "warum": f"{m['schnitte']} Wechsel in {m['dauer']} s, alle {m['abstand']} s"},
+        "P3": {"ok": m["stand_max"] <= 2.0, "warum": f"laengste stehende Einstellung {m['stand_max']} s"},
+        "P4": {"ok": 12 <= m["dauer"] <= 45, "warum": f"{m['dauer']} s"},
+        "P5": {"ok": j_max < JACCARD_GRENZE, "warum": f"groesste Aehnlichkeit zu den letzten {len(frueher)}: {j_max:.2f}"},
+    }
+    stil = stil or "a bright, playful AI-tips channel"
+    text = (f"You check a TikTok video of {stil}. Topic: {thema}. Spoken hook: {hook}\n"
+            "The image shows LEFT: frame 0 (what the viewer sees in the first split second), RIGHT: one frame per second, "
+            "left to right, row by row (subtitles are burned in).\n"
+            "Answer each check strictly with true/false and one short reason. Do not give an overall score.\n"
+            + "".join(f"{k}: {v}\n" for k, v in PUNKTE.items() if k in ("P6", "P7", "P8", "P9", "P10"))
+            + 'Return ONLY JSON: {"P6": {"ok": true, "warum": "..."}, "P7": {...}, "P8": {...}, "P9": {...}, "P10": {...}}')
+    u, modell = _vision(text, _bild_check(video, ordner), warten)
+    if not u:
+        return None
+    for k in ("P6", "P7", "P8", "P9", "P10"):
+        e = u.get(k) if isinstance(u.get(k), dict) else {}
+        punkte[k] = {"ok": bool(e.get("ok")) and str(e.get("ok")).lower() != "false", "warum": str(e.get("warum", "keine Antwort"))[:160]}
+    vergleich, ref_info = None, None
+    ref, ref_info = referenz(nische, referenz_ausser)
+    if ref:
+        t2 = (f"Two TikTok videos of the same channel ({stil}), each as one frame per second. LEFT = NEW video, RIGHT = a real "
+              "top-performing video of the channel. Would a scrolling viewer rather stop and keep watching the NEW one? Judge hook in "
+              "the first frames, visual variety, readability and pacing.\n"
+              'Return ONLY JSON: {"urteil": "besser"|"gleich"|"schlechter", "warum": "one sentence"}')
+        v, _ = _vision(t2, _bild_paar(ordner / "raster.jpg", ref, ordner), warten)
+        if v and str(v.get("urteil", "")).lower() in ("besser", "gleich", "schlechter"):
+            vergleich = {"urteil": str(v["urteil"]).lower(), "warum": str(v.get("warum", ""))[:160], "gegen": ref_info.get("titel")}
+    bestanden = sum(1 for p in punkte.values() if p["ok"])
+    note = 10 * bestanden / len(PUNKTE) + {"besser": 1, "gleich": 0, "schlechter": -1}.get((vergleich or {}).get("urteil"), 0)
+    note = round(min(10.0, max(0.0, note)), 1)
+    probleme = [f"{k} {PUNKTE[k]}: {p['warum']}" for k, p in punkte.items() if not p["ok"]]
+    if vergleich and vergleich["urteil"] == "schlechter":
+        probleme.append(f"schwaecher als Top-Video: {vergleich['warum']}")
+    kritiker_video.LETZTES_MODELL[0] = modell
+    u = {"note": note, "bestanden": bestanden, "punkte": punkte, "vergleich": vergleich, "messung": m, "probleme": probleme,
+         "kritiker": modell}
+    (ordner / "video_kritik.json").write_text(json.dumps(u, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"  Pruef-Kritiker ({modell}): {bestanden}/10 Punkte, Vergleich {(vergleich or {}).get('urteil')} -> Note {note}")
+    return u
