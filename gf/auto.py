@@ -39,7 +39,15 @@ def _chat(url, prompt, headers, model, system=None):
     body = json.dumps({"model": model, "temperature": 0.9, "messages": msgs}).encode()
     req = urllib.request.Request(url, body, {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0", **headers})
     with urllib.request.urlopen(req, timeout=75) as r:
-        return json.load(r)["choices"][0]["message"]["content"]
+        j = json.load(r)
+    # S1: echtes Modell merken (FreeLLM "auto" routet auf wechselnde Modelle) -> Kritiker != Autor pruefbar
+    LETZTES_MODELL[0] = str(j.get("model") or model)
+    GENUTZTE_MODELLE.add(LETZTES_MODELL[0])
+    return j["choices"][0]["message"]["content"]
+
+
+LETZTES_MODELL = [None]
+GENUTZTE_MODELLE = set()   # alle Text-Modelle, die am aktuellen Video geschrieben haben (team._bauen setzt zurueck)
 
 
 _GESPERRT = {}

@@ -84,6 +84,11 @@ def punkte(z):
     return (z["halt_3s"] or 0) * 0.6 + min((z["like_quote"] or 0) * 10, 1) * 0.3 + min(z["sehdauer_s"] / max(z["dauer_s"], 1), 1) * 0.1
 
 
+def rang(z):
+    """S1: Top/Flop nach VIEWS, bei Gleichstand nach Sehdauer (gleiche Sortierung wie kalibrieren.py)."""
+    return (z.get("views") or 0, z.get("sehdauer_s") or 0)
+
+
 def med(werte):
     w = [x for x in werte if isinstance(x, (int, float))]
     return statistics.median(w) if w else None
@@ -138,7 +143,7 @@ def main():
             daten.setdefault(z["nische"], []).append(z)
     gewinner = {}
     for nische, liste in daten.items():
-        reif = sorted((z for z in liste if z["views"] >= MIN_VIEWS), key=punkte, reverse=True)
+        reif = sorted((z for z in liste if z["views"] >= MIN_VIEWS), key=rang, reverse=True)
         fmt = lambda z: f"{z['titel']} | hook: {z['hook']} | {z['views']} views, kept after 3 s: {round((z['halt_3s'] or 0) * 100)}%"
         gewinner[nische] = {"lage": lagebild(liste), "top": [fmt(z) for z in reif[:3]],
                             "flop": [fmt(z) for z in reif[-3:]] if len(reif) >= 6 else [],
@@ -159,7 +164,7 @@ def regeln_neu(daten):
         alt = gehirn.regeln(nische)
         tabelle = "\n".join(f"{z['views']} views | likes {z['likes']} | kept 1s {round((z['halt_1s'] or 0) * 100)}% | "
                             f"kept 3s {round((z['halt_3s'] or 0) * 100)}% | watched {z['sehdauer_s']}s of {z['dauer_s']}s | "
-                            f"{z['titel']} | hook: {z['hook']}" for z in sorted(reif, key=punkte, reverse=True))
+                            f"{z['titel']} | hook: {z['hook']}" for z in sorted(reif, key=rang, reverse=True))
         prompt = ("You run this TikTok channel alone. Below are your videos with their REAL numbers, best first. "
                   "Compare the best and the worst: what do the winners do differently in the first seconds (hook type, wording, "
                   "topic, length)? Rewrite your rule list: max 10 short, concrete, testable rules for the next videos. "

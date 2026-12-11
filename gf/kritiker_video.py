@@ -70,13 +70,17 @@ def _gemini(text, b64):
             req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{modell}:generateContent?key={k}",
                                          body, {"Content-Type": "application/json"})
             r = json.load(urllib.request.urlopen(req, timeout=120))
-            return r["candidates"][0]["content"]["parts"][0]["text"]
+            txt = r["candidates"][0]["content"]["parts"][0]["text"]
+            LETZTES_MODELL[0] = modell
+            return txt
         except Exception as e:
+            LETZTER_FEHLER[0] = f"Gemini {modell}: {str(e)[:80]}"
             print(f"    Gemini {modell}: {str(e)[:80]}")
     return None
 
 
 def _freellm(text, b64):
+    LETZTES_MODELL[0] = "gemini-robotics-er-2-preview"
     body = json.dumps({"model": "gemini-robotics-er-2-preview", "messages": [{"role": "user", "content": [
         {"type": "text", "text": text}, {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + b64}}]}]}).encode()
     req = urllib.request.Request(auto.FREELLM_URL, body, {"Authorization": "Bearer " + (auto.env_key("FREELLMAPI_KEY") or ""),
@@ -85,6 +89,7 @@ def _freellm(text, b64):
 
 
 def _pollinations(text, b64):
+    LETZTES_MODELL[0] = "openai"
     k = auto.env_key("POLLINATIONS_TOKEN")
     if not k:
         return None
@@ -93,3 +98,65 @@ def _pollinations(text, b64):
     req = urllib.request.Request("https://gen.pollinations.ai/v1/chat/completions", body,
                                  {"Authorization": "Bearer " + k, "Content-Type": "application/json", "User-Agent": "auto-shorts/1.0"})
     return json.load(urllib.request.urlopen(req, timeout=120))["choices"][0]["message"]["content"]
+
+
+# ------------------------------------------------------------------ S1: Sperre >= Mindestnote
+LETZTER_FEHLER = [None]   # S1: letzter Kritiker-Fehler (z. B. 429) fuer die Kalibrierung
+LETZTES_MODELL = [None]   # welches Modell zuletzt als Video-Kritiker geantwortet hat
+
+
+def umbau_schleife(ordner, krit, neu_bauen, zielnote, runden=4, minuten=45):
+    """S1: Autor <-> Kritiker, bis die Note >= zielnote ist. Hoechstens `runden` Kritiker-Runden (Runde 1 = erster Schnitt)
+    oder `minuten` Minuten. krit() -> Urteil-dict oder None; neu_bauen(probleme) baut ordner/video.mp4 neu (Autor bekommt die Kritik).
+    Die beste Fassung bleibt als video.mp4 liegen. Liefert (bestes Urteil, Protokoll je Runde).
+    Kritiker beim ERSTEN Schnitt nicht erreichbar -> RuntimeError (Slot-Fehler, nie still auslassen)."""
+    import shutil, time
+    start = time.time()
+    urteil = krit()
+    if not urteil or urteil.get("note") is None:
+        raise RuntimeError("Video-Kritiker nicht erreichbar oder ohne Note -> Slot-Fehler")
+    note = float(urteil["note"])
+    protokoll = [{"runde": 1, "note": note, "kritiker": LETZTES_MODELL[0], "sek": round(time.time() - start)}]
+    bestes, beste_runde = urteil, 1
+    shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
+    for runde in range(2, runden + 1):
+        if float(bestes["note"]) >= zielnote:
+            break
+        if time.time() - start > minuten * 60:
+            print(f"  Umbau-Schleife: {minuten} Min. erreicht bei Note {bestes['note']}")
+            break
+        probleme = "; ".join(str(x) for x in (bestes.get("probleme") or [])[:4]) or "make it more varied and readable"
+        print(f"  Note {bestes['note']} < {zielnote} -> Umbau Runde {runde}/{runden}: {probleme[:120]}")
+        try:
+            neu_bauen(probleme)
+        except Exception as e:
+            print(f"  Umbau Runde {runde} fehlgeschlagen: {str(e)[:150]}")
+            protokoll.append({"runde": runde, "note": None, "fehler": str(e)[:150], "sek": round(time.time() - start)})
+            continue
+        u2 = krit()
+        n2 = u2.get("note") if u2 else None
+        protokoll.append({"runde": runde, "note": float(n2) if n2 is not None else None, "kritiker": LETZTES_MODELL[0],
+                          "sek": round(time.time() - start)})
+        if n2 is not None and float(n2) > float(bestes["note"]):
+            bestes, beste_runde = u2, runde
+            shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
+        elif n2 is None:
+            print("  Kritiker im Umbau nicht erreichbar -> beste bewertete Fassung bleibt, Schleife endet")
+            break
+    shutil.copy(ordner / "video_best.mp4", ordner / "video.mp4")
+    for r in protokoll:
+        r["beste"] = r["runde"] == beste_runde
+    print(f"  Umbau-Schleife: Noten je Runde {[r.get('note') for r in protokoll]}, {round(time.time() - start)} s")
+    return bestes, protokoll
+
+
+def sperre_pruefen(ordner, note, mindestnote):
+    """S1: Note < Mindestnote (oder keine Note) -> Datei SPERREN, Video wird nicht gepostet. Liefert True, wenn gesperrt."""
+    try:
+        ok = note is not None and float(note) >= float(mindestnote)
+    except (TypeError, ValueError):
+        ok = False
+    if not ok:
+        print(f"  SPERREN: Note {note} < {mindestnote} -> Video wird nicht gepostet")
+        (ordner / "SPERREN").write_text(f"Note {note} von {mindestnote} nicht erreicht\n", encoding="utf-8")
+    return not ok

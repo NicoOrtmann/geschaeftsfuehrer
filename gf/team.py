@@ -11,6 +11,9 @@ THEMEN_POOL = []
 STARK = "gpt-oss-120b"      # bestes zuverlaessiges Modell in Nicos FreeLLMAPI (Test 07.12.)
 PRUEFER = "auto:smart"     # anderes Modell als der Autor -> andere blinde Flecken
 CLIPS = []
+ECHOES_STIL = ("a history/mystery channel with an intentional vintage case-file look: newspaper headlines, rubber stamps "
+               "(UNSOLVED, TRUE STORY, CLASSIFIED ...), polaroids, a map, huge slammed words and an A/B vote card at the end are PART OF THE FORMAT "
+               "and are fine; judge image quality and fit, repetition of the same image, readability and pacing")
 
 
 def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True):
@@ -19,7 +22,7 @@ def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True):
     for v, mod in enumerate(modelle):
         txt = auto.llm(prompt if v == 0 else prompt + "\n\nIMPORTANT: answer with ONE compact JSON object only, no prose.",
                        system=system, model=mod)
-        ROLLEN_LOG.append({"rolle": rolle, "model": mod, "antwort": (txt or "")[:4000]})
+        ROLLEN_LOG.append({"rolle": rolle, "model": auto.LETZTES_MODELL[0] or mod, "antwort": (txt or "")[:4000]})
         try:
             return gehirn._json(txt or "", key=key)
         except ValueError:
@@ -168,6 +171,7 @@ def kritiker_runde(varianten, quelle, nische, cfg):
                     nische, cfg, model="auto:smart" if name == "Fakten-Kritiker" else "auto", key="scores")
             if not isinstance(r, dict) or not r.get("scores"):
                 raise ValueError("keine scores")
+            r["_modell"] = ROLLEN_LOG[-1]["model"]
             urteile[name] = r
         except Exception as e:
             try:   # zweiter Versuch: kurze Form
@@ -176,11 +180,18 @@ def kritiker_runde(varianten, quelle, nische, cfg):
                         + '\nAnswer with compact JSON only: {"scores": [..], "kritik": [..]}', nische, cfg,
                         key="scores", mit_skills=False)
                 if r.get("scores"):
+                    r["_modell"] = ROLLEN_LOG[-1]["model"]
                     urteile[name] = r
                     continue
             except Exception:
                 pass
             print(f"  {name} ausgefallen: {e}")
+    autoren = {e["model"] for e in ROLLEN_LOG if e["rolle"] == "Autor"}
+    for name in list(urteile):   # S1: Kritiker-Modell != Autor-Modell, sonst zaehlt das Urteil nicht
+        m = urteile[name].pop("_modell", None)
+        if m and m in autoren:
+            print(f"  {name}: gleiches Modell wie der Autor ({m}) -> Urteil zaehlt nicht")
+            del urteile[name]
     summen = [0.0] * len(varianten)
     for r in urteile.values():
         for i, s in enumerate(r.get("scores", [])[:len(varianten)]):
@@ -189,8 +200,10 @@ def kritiker_runde(varianten, quelle, nische, cfg):
             except (TypeError, ValueError):
                 pass
     best = max(range(len(varianten)), key=lambda i: summen[i])
-    print(f"  Kritiker ({len(urteile)}): Punkte {summen} -> Variante {best}")
-    return best, urteile
+    # S1 Stimmen-Budget: Skript-Note = Schnitt der Kritiker fuer die gewaehlte Variante (None, wenn kein Kritiker zaehlt)
+    skript_note = round(summen[best] / len(urteile), 1) if urteile else None
+    print(f"  Kritiker ({len(urteile)}): Punkte {summen} -> Variante {best}, Skript-Note {skript_note}")
+    return best, urteile, skript_note
 
 
 def chefredakteur(variante, urteile, quelle, nische, cfg, probleme=None):
@@ -403,6 +416,7 @@ def notschnitt(d, probleme):
 
 def _bauen(nische, bisher):
     ROLLEN_LOG.clear()
+    auto.GENUTZTE_MODELLE.clear()   # S1: Video-Kritiker darf keines dieser Modelle sein
     NACHWEISE.clear()
     CLIPS.clear()
     cfg = dict(auto.NICHEN[nische], _nische=nische)
@@ -429,7 +443,7 @@ def _bauen(nische, bisher):
         BISHER.append(thema.lower())
         thema = themen_wahl(nische, cfg)
     varianten = autor(thema, quelle, nische, cfg)
-    best, urteile = kritiker_runde(varianten, quelle, nische, cfg)
+    best, urteile, skript_note = kritiker_runde(varianten, quelle, nische, cfg)
     d = chefredakteur(varianten[best], urteile, quelle, nische, cfg)
     for runde in range(5):
         ok, probleme = faktenpruefer(d, quelle, nische, cfg)
@@ -449,7 +463,7 @@ def _bauen(nische, bisher):
     ordner.mkdir(parents=True)
     text = " ".join(d["zeilen"])
     plan, echt, regie = bildregie(d, nische, cfg, ordner)
-    woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema)
+    woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema, skript_note=skript_note)
     dauer = woerter[-1][1] + 1.0
     auto.ass(woerter, dauer, cfg["kanal"], cfg["akzent"], ordner / "sub.ass")
     starts, idx = [], 0
@@ -475,44 +489,18 @@ def _bauen(nische, bisher):
                 schnitte.append((bl[0], s, e)); saetze.append(d["zeilen"][i]); prompt_je_schnitt.append(regie[i].get("ki", ""))
         rendern = lambda sch: medien.render_v3(ordner, sch, dauer, mus)
     rendern(schnitte)
-    import shutil, time
-    zielnote = float(cfg.get("mindestnote", 7))   # S1: Note >= 8-Ziel -> mindestnote in nischen.json auf 8
+    mindestnote = cfg.get("mindestnote", 8)
+    protokoll = []
     if cfg.get("render") == "remotion":
         import tryai_tricks
-        krit = lambda: tryai_tricks.video_kritik(ordner, thema, stil=(
-            "a history/mystery channel with an intentional vintage case-file look: newspaper headlines, rubber stamps "
-            "(UNSOLVED, TRUE STORY, CLASSIFIED ...), polaroids, a map, huge slammed words and an A/B vote card at the end are PART OF THE FORMAT "
-            "and are fine; judge image quality and fit, repetition of the same image, readability and pacing"), nische=nische)
-        urteil = krit()
-        if urteil is None:
-            # S1: Kritik fehlt -> Slot als Fehler melden, nicht still auslassen
-            raise RuntimeError("Video-Kritiker nicht erreichbar (Note fehlt) -> Slot-Fehler")
-        note_vorher = urteil.get("note")
-        # S1: Umbau-Schleife Autor <-> Kritiker bis Note >= zielnote, max. 4 Runden oder 45 Min.
-        start = time.time()
-        for runde in range(4):
-            note = urteil.get("note") if urteil else None
-            if note is not None and float(note) >= zielnote:
-                break
-            if time.time() - start > 45 * 60:
-                print(f"  Umbau-Schleife: 45 Min. erreicht bei Note {note}")
-                break
-            probleme = "; ".join((urteil or {}).get("probleme", [])[:4]) or "make it more varied and readable"
-            print(f"  Note {note} < {zielnote} -> Umbau Runde {runde + 1}/4: {probleme[:120]}")
-            try:
-                shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
-                meta = remotion_echoes.vorbereiten(d, woerter, grenzen, plan, regie, cfg, nische, url, quelle, thema)
-                schnitte = meta["schnitte"]
-                remotion_echoes.render(ordner, meta, schnitte, dauer, mus)
-                u2 = krit()
-                n2 = u2.get("note") if u2 else None
-                if n2 is not None and float(n2) > float(note or 0):
-                    urteil = u2
-                else:
-                    shutil.copy(ordner / "video_best.mp4", ordner / "video.mp4")   # erste Fassung war besser
-            except Exception as e:
-                print(f"  Umbau Runde {runde + 1} fehlgeschlagen: {str(e)[:120]}")
-                break
+        krit = lambda: tryai_tricks.video_kritik(ordner, thema, stil=ECHOES_STIL, nische=nische)
+
+        def neu_bauen(probleme):   # S1: Kritik geht an die Bild-Regie (Autor des Schnitts) zurueck
+            m = remotion_echoes.vorbereiten(d, woerter, grenzen, plan, regie, cfg, nische, url, quelle, thema, kritik=probleme)
+            remotion_echoes.render(ordner, m, m["schnitte"], dauer, mus)
+            schnitte[:] = m["schnitte"]
+
+        urteil, protokoll = kritiker_video.umbau_schleife(ordner, krit, neu_bauen, mindestnote)
     else:
         urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema)
         if urteil is None:
@@ -539,16 +527,7 @@ def _bauen(nische, bisher):
             urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema) or urteil
     note = urteil.get("note") if urteil else None
     print(f"  Video-Kritiker Endnote: {note}")
-    # SPERREN >= 8: Note < mindestnote (default 7) -> Video sperren
-    mindestnote = cfg.get("mindestnote", 7)
-    sperrt = False
-    try:
-        if note is not None and float(note) < mindestnote:
-            print(f"  SPERREN: Note {note} < {mindestnote} -> Video wird nicht gepostet")
-            (ordner / "SPERREN").write_text(f"Note {note} von {mindestnote} nicht erreicht\n", encoding="utf-8")
-            sperrt = True
-    except (TypeError, ValueError):
-        pass
+    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote)
     cap = d.get("caption", "")
     if echt:
         cap += " | Photos: Wikimedia Commons" + (": " + ", ".join(dict.fromkeys(NACHWEISE)) if NACHWEISE else " (public domain)")
@@ -556,7 +535,7 @@ def _bauen(nische, bisher):
         cap += " | Video: Pixabay/Pexels"
     (ordner / "caption.txt").write_text(cap + "\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")
     d.update(thema=thema, quelle=url, stimme=art, stimm_kritik=stimm_kritik, schnitte=len(schnitte), echte_bilder=echt,
-             video_note_vorher=note_vorher, video_note=note)
+             video_note_vorher=note_vorher, video_note=note, noten_runden=protokoll, **stimmen.LETZTE_INFO)
     (ordner / "script.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
     (ordner / "team.json").write_text(json.dumps(ROLLEN_LOG, indent=1, ensure_ascii=False), encoding="utf-8")
     q = auto.qc(ordner)

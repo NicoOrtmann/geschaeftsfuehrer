@@ -1,5 +1,5 @@
 """Try-AI-Abteilung (Nische ai-tricks): EIN praktischer KI-Trick, echt ausgefuehrt.
-Ideen-Chef -> beide Prompts laufen wirklich ueber FreeLLM -> Autor (sieht die echten Antworten) -> Kritiker (+1 Ueberarbeitung)
+Ideen-Chef -> beide Prompts laufen wirklich ueber FreeLLM -> Autor (sieht die echten Antworten) -> Kritiker (+1 Ueberarbeitung, Neubewertung)
 -> Ehrlichkeits-Pruefer -> ElevenLabs (Noah) -> Remotion-Vorlage TryTricks -> Video-Kritiker auf Bildraster."""
 import datetime, json, pathlib, re, shutil, subprocess
 import auto, gehirn, kritiker_video, stimmen
@@ -55,12 +55,12 @@ def _ruf(rolle, prompt, nische, cfg, key, model=STARK):
 
 def _kurz(txt, n):
     txt = re.sub(r"[*#`>_]+", "", txt or "")
-    txt = re.sub(r"^\s*[-â€¢]\s*", "", txt, flags=re.M)
+    txt = re.sub(r"^\s*[-•]\s*", "", txt, flags=re.M)
     txt = re.sub(r"\s+", " ", txt).strip()
     if len(txt) <= n:
         return txt
     cut = txt[:n].rsplit(" ", 1)[0]
-    return cut.rstrip(",;:") + " â€¦"
+    return cut.rstrip(",;:") + " …"
 
 
 DE = ("\nLANGUAGE: write every text field in natural, casual GERMAN (informal 'du'). The prompts are German prompts a German "
@@ -138,7 +138,29 @@ def _gueltig(d):
     return 6 <= len(z) <= 11 and 50 <= wc <= 105 and isinstance(d.get("beats"), list)
 
 
+def _skript_note(d, autor_modell, nische, cfg):
+    """S1: Skript-Kritiker. Antwortet dasselbe Modell wie der Autor, zaehlt die Note nicht (None) -> keine ElevenLabs-Stimme."""
+    import team
+    for modell in ("auto:smart", "auto"):
+        r = _ruf("Kritiker",
+                 "You are a harsh TikTok editor. Score this script 1-10 for: hook strength in the first 2 seconds, clarity for a beginner, "
+                 "and whether a viewer can copy the trick right away. List the 3 most important concrete fixes.\n\n"
+                 + "\n".join(d["zeilen"]) + '\nReturn ONLY JSON: {"note": 1-10, "fixes": ["..."]}', nische, cfg, key="note", model=modell)
+        krit_modell = team.ROLLEN_LOG[-1]["model"] if team.ROLLEN_LOG else None
+        if autor_modell and krit_modell == autor_modell:
+            print(f"  Skript-Kritiker = Autor-Modell ({krit_modell}) -> Note zaehlt nicht, anderes Modell")
+            continue
+        try:
+            note = float(r.get("note"))
+        except (TypeError, ValueError):
+            note = None
+        print(f"  Skript-Kritiker ({krit_modell}): Note {note}")
+        return note, r
+    return None, {}
+
+
 def skript(k, a, b, nische, cfg, erz="klassisch"):
+    import team
     d = None
     for v in range(3):
         d = _autor(k, a, b, nische, cfg, erzaehlung=erz)
@@ -146,24 +168,18 @@ def skript(k, a, b, nische, cfg, erz="klassisch"):
             break
     if not d or not _gueltig(d):
         raise RuntimeError("Autor: ungueltiges Skript")
-    r = _ruf("Kritiker",
-             "You are a harsh TikTok editor. Score this script 1-10 for: hook strength in the first 2 seconds, clarity for a beginner, "
-             "and whether a viewer can copy the trick right away. List the 3 most important concrete fixes.\n\n"
-             + "\n".join(d["zeilen"]) + '\nReturn ONLY JSON: {"note": 1-10, "fixes": ["..."]}', nische, cfg, key="note", model="auto:smart")
-    try:
-        note = float(r.get("note", 0))
-    except (TypeError, ValueError):
-        note = 0
-    print(f"  Kritiker: Note {note}")
-    d["_skript_note"] = note
-    if note < 8:
+    autor_modell = team.ROLLEN_LOG[-1]["model"] if team.ROLLEN_LOG else None
+    note, r = _skript_note(d, autor_modell, nische, cfg)
+    if note is None or note < 8:
         try:   # Ueberarbeitung ist optional - bei LLM-Ausfall gilt die erste gueltige Fassung (Waechter 11.12.)
             neu = _autor(k, a, b, nische, cfg, kritik="; ".join(map(str, r.get("fixes", [])))[:600], erzaehlung=erz)
             if _gueltig(neu):
                 d = neu
-                d["_skript_note"] = note   # Budget gilt weiter (S1: keine zweite Chance auf ElevenLabs)
+                autor_modell = team.ROLLEN_LOG[-1]["model"] if team.ROLLEN_LOG else None
+                note, _ = _skript_note(d, autor_modell, nische, cfg)   # S1: neue Fassung neu bewerten (Stimmen-Budget)
         except Exception as e:
             print(f"  Ueberarbeitung uebersprungen: {str(e)[:120]}")
+    d["_skript_note"] = note
     p = _ruf("Ehrlichkeits-Pruefer",
              "Check this TikTok script against the two REAL answers. Flag any line that describes an answer wrongly, invents a result, "
              "or claims something about AI models, prices or features that may be false.\n"
@@ -329,7 +345,8 @@ def render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil=None, sprach
     print(f"  Remotion TryTricks: {len(out)} Beats, {len(sfx)} Toene")
 
 
-def video_kritik(ordner, thema, stil=None, nische="ai-tricks", autor_modell=None):
+def video_kritik(ordner, thema, stil=None, nische="ai-tricks", warten=True):
+    """S1: Note zaehlt nur von einem Kritiker-Modell, das nicht am Video geschrieben hat (auto.GENUTZTE_MODELLE)."""
     raster = ordner / "raster.jpg"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ordner / "video.mp4"), "-vf", "fps=1,scale=216:384,tile=8x5",
                     "-frames:v", "1", str(raster)], check=True)
@@ -340,7 +357,7 @@ def video_kritik(ordner, thema, stil=None, nische="ai-tricks", autor_modell=None
     text = (f"You are a BRUTAL TikTok critic for {stil}. The grid shows one frame per second, left to right, row by row. "
             f"Topic: {thema}. Viewers decide in under ONE second whether to swipe. Judge like a bored viewer scrolling late at night.\n"
             "Scale: 10 = would go viral, 8 = clearly better than most creators in this niche, 7 = good, you would watch to the end, "
-            "5 = generic template, 3 = broken. Most videos deserve 5-6; do not be polite.\n"
+            "5 = generic template, 3 = broken. Judge only what you see; do not be polite.\n"
             "HARD CAPS: frame 1 has no big, instantly readable hook (bold text or a striking image) -> max 5; any text cut off, "
             "overlapping or too small for a phone -> max 5; the same layout or image for more than 4 seconds -> max 6; "
             "looks like a generic template -> max 6.\n"
@@ -355,14 +372,18 @@ def video_kritik(ordner, thema, stil=None, nische="ai-tricks", autor_modell=None
                     u = gehirn._json(txt, key="note")
                     if u.get("note") is None:
                         continue
-                    if autor_modell and name.lower() == autor_modell.lower():
-                        print(f"  Kritiker ({name}) = Autor-Modell -> nicht verwenden")
+                    krit_modell = kritiker_video.LETZTES_MODELL[0]
+                    if krit_modell and krit_modell in auto.GENUTZTE_MODELLE:
+                        print(f"  Video-Kritiker {name} ({krit_modell}) hat am Video mitgeschrieben -> zaehlt nicht")
                         continue
                     (ordner / "video_kritik.json").write_text(json.dumps(u, indent=1, ensure_ascii=False), encoding="utf-8")
                     print(f"  Video-Kritiker ({name}): Note {u.get('note')} {u.get('probleme', [])[:2]}")
                     return u
             except Exception as e:
+                kritiker_video.LETZTER_FEHLER[0] = f"{name}: {str(e)[:100]}"
                 print(f"  Video-Kritiker {name} ausgefallen: {str(e)[:100]}")
+        if not warten:
+            break
         if runde < 3:
             print(f"  Video-Kritiker nicht erreichbar -> warte {60 * (runde + 1)} s")
             time.sleep(60 * (runde + 1))
@@ -436,38 +457,24 @@ def bauen(nische, cfg, thema):
     starts[0] = 0.0
     grenzen = starts + [dauer]
     render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil, cfg.get("sprache", "en"))
-    # Reparieren statt sperren (Nico 08.12.): bis zu 2 neue Schnitte mit anderem Look, der beste wird gepostet
-    import shutil
-    urteil = video_kritik(ordner, thema)
-    note = urteil.get("note") if urteil else None
-    beste = (float(note) if note is not None else 0.0, dict(stil))
-    shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
-    for runde in range(2):
-        if note is not None and float(note) >= cfg.get("mindestnote", 6):
-            break
-        print(f"  Note {note} -> Reparatur {runde + 1}: neuer Schnitt mit anderem Look")
-        stil = stil_waehlen(behalten={"erzaehlung": stil["erzaehlung"]})
-        render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil, cfg.get("sprache", "en"))
-        u2 = video_kritik(ordner, thema)
-        n2 = u2.get("note") if u2 else None
-        if n2 is not None and float(n2) > beste[0]:
-            beste = (float(n2), dict(stil)); shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
-            urteil, note = u2, n2
-    shutil.copy(ordner / "video_best.mp4", ordner / "video.mp4"); stil = beste[1]
-    # SPERREN >= 8: Note < mindestnote (default 7) -> Video sperren
-    mindestnote = cfg.get("mindestnote", 7)
-    sperrt = False
-    try:
-        if note is not None and float(note) < mindestnote:
-            print(f"  SPERREN: Note {note} < {mindestnote} -> Video wird nicht gepostet")
-            (ordner / "SPERREN").write_text(f"Note {note} von {mindestnote} nicht erreicht\n", encoding="utf-8")
-            sperrt = True
-    except (TypeError, ValueError):
-        pass
+    # S1: Umbau-Schleife Autor <-> Kritiker bis Note >= Mindestnote (max. 4 Runden / 45 Min.), sonst sperren
+    stile = {1: dict(stil)}
+
+    def neu_bauen(probleme):
+        st = stil_waehlen(behalten={"erzaehlung": stil["erzaehlung"]})
+        stile[len(stile) + 1] = st
+        render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, st, cfg.get("sprache", "en"))
+
+    mindestnote = cfg.get("mindestnote", 8)
+    urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema), neu_bauen, mindestnote)
+    note = urteil.get("note")
+    stil = stile.get(next(r["runde"] for r in protokoll if r.get("beste")), stil)
+    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote)
     cap = (d.get("caption") or k["titel"]).strip()
     hinweis = " | Antworten: echte Ausgaben eines kostenlosen KI-Modells" if cfg.get("sprache") == "de" else " | Answers: real outputs of a free AI model"
     (ordner / "caption.txt").write_text(cap + hinweis + "\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")
-    d.update(stil=stil, titel=k["titel"], thema=thema, stimme=art, stimm_kritik=stimm_kritik, video_note=note, beats=beats)
+    d.update(stil=stil, titel=k["titel"], thema=thema, stimme=art, stimm_kritik=stimm_kritik, video_note=note, beats=beats,
+             noten_runden=protokoll, **stimmen.LETZTE_INFO)
     (ordner / "script.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
     (ordner / "team.json").write_text(json.dumps(team.ROLLEN_LOG, indent=1, ensure_ascii=False), encoding="utf-8")
     q = auto.qc(ordner)
@@ -479,7 +486,7 @@ def bauen(nische, cfg, thema):
 
 
 def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
-    """Kreativ-Motor: Direktor entwirft Szenen, Pruefer erzwingt Ehrlichkeit, Kritik wird repariert statt gesperrt."""
+    """Kreativ-Motor: Direktor entwirft Szenen, Pruefer erzwingt Ehrlichkeit, Kritik geht an den Direktor zurueck; unter Mindestnote gesperrt (S1)."""
     import shutil, team, tryai_studio
     sprache = cfg.get("sprache", "en")
     ordner = auto.OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{auto.slug(k['titel'])}"
@@ -499,41 +506,25 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
     grenzen = starts + [dauer]
     plan = tryai_studio.pruefen(tryai_studio.direktor(fmt, k, a, b, d, nische, cfg), fmt, k, a, b, d)
     tryai_studio.render(ordner, plan, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache)
-    urteil = video_kritik(ordner, thema, nische=nische)
-    note = urteil.get("note") if urteil else None
-    beste = (float(note) if note is not None else 0.0, plan)
-    shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
-    for runde in range(2):                       # Reparatur: Kritik geht an den Direktor zurueck
-        if note is not None and float(note) >= cfg.get("mindestnote", 6):
-            break
-        probleme = "; ".join((urteil or {}).get("probleme", [])[:4]) or "make it more varied and readable"
-        print(f"  Note {note} -> Reparatur {runde + 1}: {probleme[:120]}")
-        try:
-            plan2 = tryai_studio.pruefen(tryai_studio.direktor(fmt, k, a, b, d, nische, cfg, kritik=probleme), fmt, k, a, b, d)
-            tryai_studio.render(ordner, plan2, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache)
-        except Exception as e:
-            print(f"  Reparatur fehlgeschlagen: {str(e)[:150]}"); continue
-        u2 = video_kritik(ordner, thema, nische=nische)
-        n2 = u2.get("note") if u2 else None
-        if n2 is not None and float(n2) > beste[0]:
-            beste = (float(n2), plan2); shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
-            urteil, note = u2, n2
-    shutil.copy(ordner / "video_best.mp4", ordner / "video.mp4"); plan = beste[1]
-    # SPERREN >= 8: Note < mindestnote (default 7) -> Video sperren
-    mindestnote = cfg.get("mindestnote", 7)
-    sperrt = False
-    try:
-        if note is not None and float(note) < mindestnote:
-            print(f"  SPERREN: Note {note} < {mindestnote} -> Video wird nicht gepostet")
-            (ordner / "SPERREN").write_text(f"Note {note} von {mindestnote} nicht erreicht\n", encoding="utf-8")
-            sperrt = True
-    except (TypeError, ValueError):
-        pass
+    # S1: Umbau-Schleife: Kritik geht an den Direktor (Autor) zurueck, bis Note >= Mindestnote (max. 4 Runden / 45 Min.)
+    plaene = {1: plan}
+
+    def neu_bauen(probleme):
+        plan2 = tryai_studio.pruefen(tryai_studio.direktor(fmt, k, a, b, d, nische, cfg, kritik=probleme), fmt, k, a, b, d)
+        plaene[len(plaene) + 1] = plan2
+        tryai_studio.render(ordner, plan2, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache)
+
+    mindestnote = cfg.get("mindestnote", 8)
+    urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema, nische=nische), neu_bauen, mindestnote)
+    note = urteil.get("note")
+    plan = plaene.get(next(r["runde"] for r in protokoll if r.get("beste")), plan)
+    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote)
     cap = (d.get("caption") or k["titel"]).strip()
     hinweis = " | Antworten: echte Ausgaben eines kostenlosen KI-Modells" if sprache == "de" else " | Answers: real outputs of a free AI model"
     (ordner / "caption.txt").write_text(cap + hinweis + "\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")
     stil = {"format": fmt, "theme": plan["theme"], "tracker": plan["tracker"]["art"]}
-    d.update(stil=stil, titel=k["titel"], thema=thema, stimme=art, stimm_kritik=stimm_kritik, video_note=note, szenen=plan["szenen"])
+    d.update(stil=stil, titel=k["titel"], thema=thema, stimme=art, stimm_kritik=stimm_kritik, video_note=note, szenen=plan["szenen"],
+             noten_runden=protokoll, **stimmen.LETZTE_INFO)
     (ordner / "script.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
     (ordner / "team.json").write_text(json.dumps(team.ROLLEN_LOG, indent=1, ensure_ascii=False), encoding="utf-8")
     q = auto.qc(ordner)

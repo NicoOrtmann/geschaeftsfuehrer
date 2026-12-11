@@ -32,6 +32,7 @@ def kontingent():
     return s["character_limit"] - s["character_count"], s
 
 
+LETZTE_ZEICHEN = [0]   # S1: verbrauchte Zeichen des letzten tts()-Aufrufs (0 bei Cache-Treffer)
 VERBRAUCH = ROOT / "el_verbrauch.json"   # wird in der Cloud mit dem Zustand zurueckgeschrieben
 
 
@@ -43,7 +44,8 @@ def tagesbudget(frei, sub):
     v = json.loads(VERBRAUCH.read_text(encoding="utf-8")) if VERBRAUCH.exists() else {}
     reset = sub.get("next_character_count_reset_unix") or 0
     tage = max(1.0, (reset - time.time()) / 86400) if reset else 30.0
-    budget = int((frei - RESERVE) / tage)   # S1: Restzeichen / Tage bis Reset, kein Faktor mehr
+    # S1: Tageslimit = Restzeichen zu Tagesbeginn / Tage bis Reset. frei ist schon um den heutigen Verbrauch kleiner -> zuruecklegen.
+    budget = int((frei + v.get(heute, 0) - RESERVE) / tage)
     return v.get(heute, 0), budget
 
 
@@ -69,6 +71,7 @@ def tts(zeilen, stimme, ordner):
             "voice_settings": {"stability": stimme.get("stability", 0.45), "similarity_boost": stimme.get("similarity", 0.8),
                                "style": stimme.get("style", 0.35), "use_speaker_boost": True, "speed": stimme.get("speed", 1.0)}}
     c = _cache("tts", [stimme["voice_id"], body]).with_suffix(".json")
+    LETZTE_ZEICHEN[0] = 0
     if c.exists():
         j = json.loads(c.read_text(encoding="utf-8"))
         print("  ElevenLabs: Cache-Treffer, keine Credits")
@@ -78,10 +81,11 @@ def tts(zeilen, stimme, ordner):
         if frei - len(text) < RESERVE:
             raise RuntimeError(f"ElevenLabs-Kontingent knapp ({frei} frei) -> Reserve bleibt")
         if heute + len(text) > budget:
-            raise RuntimeError(f"S1 Tageslimit erreicht ({heute}/{budget} Zeichen, Reset-Quote {int((frei - RESERVE) / max((sub.get('next_character_count_reset_unix') or 0) / 86400 - time.time() / 86400, 1))}/Tag) -> Ausweichstimme")
+            raise RuntimeError(f"ElevenLabs-Tageslimit erreicht ({heute} + {len(text)} > {budget} Zeichen) -> Ausweichstimme")
         j = _req(f"/v1/text-to-speech/{stimme['voice_id']}/with-timestamps?output_format=mp3_44100_128", body)
         c.write_text(json.dumps(j), encoding="utf-8")
         buchen(len(text))
+        LETZTE_ZEICHEN[0] = len(text)
         print(f"  ElevenLabs: {len(text)} Zeichen ({heute + len(text)}/{budget} Tagesbudget, {frei - len(text)} frei)")
     al = j.get("alignment") or j.get("normalized_alignment")
     woerter, cur = [], None

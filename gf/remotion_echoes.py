@@ -14,7 +14,7 @@ def _norm(s):
     return re.sub(r"[^a-z0-9 ]", "", s.lower())
 
 
-def regie(d, quelle, cfg, nische):
+def regie(d, quelle, cfg, nische, kritik=None):
     prompt = (
         "You are the director of a TikTok history channel with a vintage case-file look (old newspaper headlines, archive photos, "
         "rubber stamps, an old map). For EACH spoken line choose ONE visual beat:\n"
@@ -30,7 +30,8 @@ def regie(d, quelle, cfg, nische):
         "Also: 'hook' (max 6 words, shown big in the opening second), 'jahr' (year of the event as integer, or null), "
         "'ort' (place, max 3 words), 'fall' (case label, max 3 words, e.g. 'STRASBOURG 1518'), "
         "'cta' = {'frage': short question viewers argue about (max 6 words), 'a': answer A (max 6 words), 'b': answer B (max 6 words)}.\n\n"
-        f"{quelle[:3500]}\n\nLINES:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"])) +
+        + (f"THE VIDEO CRITIC REJECTED THE LAST CUT FOR: {kritik}\nFix exactly these points with different beat choices.\n\n" if kritik else "")
+        + f"{quelle[:3500]}\n\nLINES:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"])) +
         '\n\nReturn ONLY JSON: {"hook": "", "jahr": 0, "ort": "", "fall": "", "cta": {"frage": "", "a": "", "b": ""}, '
         '"beats": [{"art": "foto", "titel": "", "unter": "", "stempel": "", "zahl": "", "zahlKlein": "", "zitat": "", "quelle": "", "worte": [], "hl": []}]}')
     r = {}
@@ -125,10 +126,10 @@ def sfx_dateien():
     schreib("woosh.wav", rausch * np.sin(np.pi * t / t[-1]) ** 2)
 
 
-def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle, thema):
+def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle, thema, kritik=None):
     """Erstellt den Beat-Plan. Liefert meta mit schnitte (bild|None, s, e), saetze, prompts, props-Grundlage."""
     koord = koordinaten(url) if url else None
-    r, beats = regie(d, quelle, cfg, nische)
+    r, beats = regie(d, quelle, cfg, nische, kritik)
     beats = pruefen(r, beats, d, quelle, koord)
     hl_woerter = {_norm(h) for b in beats for h in (b.get("hl") or []) if isinstance(h, str)}
     props_woerter = [{"s": round(s, 3), "e": round(e, 3), "t": w, "hl": _norm(w) in hl_woerter} for s, e, w in woerter]

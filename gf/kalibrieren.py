@@ -1,13 +1,53 @@
-"""S1 Kalibrierung: Kritiker an den 5 besten und 5 schlechtesten Videos aus zahlen.json testen.
-Die besten muessen im Schnitt klar hoeher liegen, sonst Kritiker-Prompt nachschaerfen.
-Aufruf: python gf/kalibrieren.py [--out tabelle.md]
-Wird woechentlich im Sonntagslauf wiederholt (Workflow bericht+lernen).
+"""S1 Kalibrierung: Video-Kritiker an den 5 besten und 5 schlechtesten Videos JE KANAL aus zahlen.json neu laufen lassen.
+Rang = Views, bei Gleichstand Sehdauer (gleiche Sortierung wie lernen.rang). Die besten muessen im Schnitt klar (>= 1 Punkt)
+hoeher liegen, sonst Kritiker-Prompt nachschaerfen. Woechentlich im Sonntagslauf (Workflow bericht+lernen).
+Video-Datei: lokal aus gf/out (Zuordnung ueber posted.json-Hook), sonst Download der eigenen Veroeffentlichung mit yt-dlp
+(nur wenn yt-dlp schon installiert ist). Kritiker antwortet nicht (z. B. 429) -> Zeile "blockiert", nichts wird umgangen.
+Aufruf: python gf/kalibrieren.py
 """
-import json, pathlib, statistics, sys, datetime
+import datetime, json, os, pathlib, shutil, statistics, subprocess, sys
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).parent
 sys.path.insert(0, str(ROOT))
+import kritiker_video, lernen, team, tryai_tricks  # noqa: E402
+
+CI = os.environ.get("GITHUB_ACTIONS") == "true"   # oeffentliches Repo: in Actions-Logs keine Zahlen-Details
+
+
+def _norm(t):
+    return " ".join(str(t or "").lower().split())
+
+
+def video_datei(v, posted):
+    """Lokale video.mp4 zum zahlen.json-Eintrag, sonst yt-dlp-Download in gf/work/kalib/. None, wenn nicht moeglich."""
+    for key, p in posted.items():
+        if p.get("hook") and _norm(p["hook"]) == _norm(v.get("hook")):
+            f = ROOT / key.replace("\\", "/") / "video.mp4"   # Schluessel relativ zu gf/, z. B. out/ai-tricks/<ordner>
+            if f.exists():
+                return f, "lokal"
+    if not v.get("url") or not shutil.which("yt-dlp"):
+        return None, "keine Datei (kein lokales Video, kein yt-dlp)"
+    ziel = ROOT / "work" / "kalib" / f"{v['id']}.mp4"
+    if not ziel.exists():
+        ziel.parent.mkdir(parents=True, exist_ok=True)
+        r = subprocess.run(["yt-dlp", "-q", "--no-warnings", "-f", "mp4/best", "-o", str(ziel), v["url"]], capture_output=True, text=True)
+        if r.returncode or not ziel.exists():
+            return None, f"Download fehlgeschlagen: {(r.stderr or '')[:80]}"
+    return ziel, "yt-dlp"
+
+
+def bewerten(v, datei):
+    ordner = ROOT / "work" / "kalib" / f"o_{v['id']}"
+    ordner.mkdir(parents=True, exist_ok=True)
+    shutil.copy(datei, ordner / "video.mp4")
+    kritiker_video.LETZTER_FEHLER[0] = None
+    stil = team.ECHOES_STIL if v.get("nische") == "geschichte" else None
+    u = tryai_tricks.video_kritik(ordner, v.get("titel") or "video", stil=stil, nische=v.get("nische") or "ai-tricks", warten=False)
+    if u and u.get("note") is not None:
+        return float(u["note"]), kritiker_video.LETZTES_MODELL[0]
+    f = kritiker_video.LETZTER_FEHLER[0] or ""
+    return None, ("blockiert durch Kontingent (429)" if "429" in f else f"Kritiker ohne Antwort: {f[:60]}")
 
 
 def main():
@@ -15,65 +55,44 @@ def main():
     if not zahlen.exists():
         print("zahlen.json fehlt - erst gf.py lernen laufen lassen")
         return 1
-    z = json.loads(zahlen.read_text(encoding="utf-8"))
-    videos = [v for v in z.get("videos", []) if v.get("eigen") and (v.get("halt_3s") is not None or v.get("views", 0) >= 50)]
-    if len(videos) < 10:
-        print(f"Nur {len(videos)} reife Videos - Kalibrierung braucht >= 10")
-        return 1
-
-    def punkte(v):
-        return (v.get("halt_3s") or 0) * 0.6 + min((v.get("like_quote") or 0) * 10, 1) * 0.3 \
-            + min((v.get("sehdauer_s") or 0) / max(v.get("dauer_s") or 1, 1), 1) * 0.1
-
-    sortiert = sorted(videos, key=punkte, reverse=True)
-    beste, schlimmste = sortiert[:5], sortiert[-5:]
-
-    import tryai_tricks, kritiker_video
-    import auto as auto_mod
-    tabelle = ["| Video | Views | Halt 3s | Kritiker-Note |", "|---|---|---|---|"]
-    noten_top, noten_flop = [], []
-
-    def kritisieren(v):
-        """Beste Note aus den verfuegbaren Kritiker-Diensten holen."""
-        ordner = None
-        for p in (ROOT / "out").glob(f"*/{v.get('datum', '')}*/"):
-            if p.is_dir() and (p / "video.mp4").exists():
-                ordner = p
-                break
-        if not ordner:
-            return None
-        u = tryai_tricks.video_kritik(ordner, v.get("titel") or "video")
-        return float(u["note"]) if u and u.get("note") is not None else None
-
-    for label, gruppe, sammel in (("TOP", beste, noten_top), ("FLOP", schlimmste, noten_flop)):
-        print(f"--- {label} ---")
-        for v in gruppe:
-            note = kritisieren(v)
-            if note is not None:
-                sammel.append(note)
-            tabelle.append(f"| {label}: {v['titel'][:50]} | {v.get('views')} | "
-                           f"{round((v.get('halt_3s') or 0) * 100)}% | {note if note is not None else '-'} |")
-            print(f"  {v['titel'][:60]}: views={v.get('views')} -> Note {note}")
-
-    if noten_top and noten_flop:
-        m_top, m_flop = statistics.mean(noten_top), statistics.mean(noten_flop)
-        ok = m_top - m_flop >= 1.0
-        urteil = ("OK: beste Videos klar hoeher bewertet" if ok
-                  else "PROBLEM: Kritiker unterscheidet nicht sauber - Prompt nachschaerfen")
-        tabelle += ["", f"Beste (Schnitt): {m_top:.1f}", f"Schlechteste (Schnitt): {m_flop:.1f}",
-                    f"Abstand: {m_top - m_flop:.1f} -> **{urteil}**"]
-        print(f"\nBeste: {m_top:.1f} | Schlechteste: {m_flop:.1f} | {urteil}")
-    else:
-        tabelle.append("\nKalibrierung unvollstaendig: Kritiker nicht erreichbar.")
-        print("Kalibrierung unvollstaendig")
-        ok = False
-
-    out = ROOT / "kalibrierung.json"
-    out.write_text(json.dumps({"stand": f"{datetime.datetime.now():%Y-%m-%d %H:%M}",
-                               "tabelle": "\n".join(tabelle),
-                               "ok": ok}, indent=1, ensure_ascii=False), encoding="utf-8")
-    print("\n".join(tabelle))
-    return 0 if ok else 2
+    videos = json.loads(zahlen.read_text(encoding="utf-8")).get("videos", [])
+    posted = json.loads((ROOT / "posted.json").read_text(encoding="utf-8")) if (ROOT / "posted.json").exists() else {}
+    tabelle = ["| Kanal | Gruppe | Rang | Views | Sehdauer s | Note | Kritiker / Status | Titel |", "|---|---|---|---|---|---|---|---|"]
+    ergebnis, gesamt_ok = {}, True
+    for konto in sorted({v["konto"] for v in videos}):
+        liste = sorted((v for v in videos if v["konto"] == konto), key=lernen.rang, reverse=True)
+        if len(liste) < 10:
+            print(f"{konto}: nur {len(liste)} Videos - braucht >= 10")
+            gesamt_ok = False
+            continue
+        noten = {"TOP": [], "FLOP": []}
+        for gruppe, teil, start in (("TOP", liste[:5], 1), ("FLOP", liste[-5:], len(liste) - 4)):
+            for i, v in enumerate(teil):
+                datei, quelle = video_datei(v, posted)
+                note, info = bewerten(v, datei) if datei else (None, quelle)
+                if note is not None:
+                    noten[gruppe].append(note)
+                tabelle.append(f"| {konto} | {gruppe} | {start + i} | {v['views']} | {v.get('sehdauer_s')} | "
+                               f"{note if note is not None else '-'} | {info} | {str(v['titel'])[:45]} |")
+                if not CI:
+                    print(tabelle[-1])
+        if noten["TOP"] and noten["FLOP"]:
+            m_top, m_flop = statistics.mean(noten["TOP"]), statistics.mean(noten["FLOP"])
+            ok = m_top - m_flop >= 1.0
+            ergebnis[konto] = {"top": round(m_top, 2), "flop": round(m_flop, 2), "n_top": len(noten["TOP"]),
+                               "n_flop": len(noten["FLOP"]), "ok": ok}
+        else:
+            ergebnis[konto] = {"ok": False, "grund": "zu wenige Noten"}
+        gesamt_ok = gesamt_ok and ergebnis[konto]["ok"]
+    zusammen = [f"{k}: Top {e.get('top')} ({e.get('n_top')}) vs Flop {e.get('flop')} ({e.get('n_flop')}) -> "
+                + ("OK" if e["ok"] else "PROBLEM: Kritiker trennt nicht - Prompt nachschaerfen") for k, e in ergebnis.items()]
+    (ROOT / "kalibrierung.json").write_text(json.dumps({"stand": f"{datetime.datetime.now():%Y-%m-%d %H:%M}", "ergebnis": ergebnis,
+                                                        "tabelle": "\n".join(tabelle), "ok": gesamt_ok}, indent=1, ensure_ascii=False),
+                                            encoding="utf-8")
+    if not CI:
+        print("\n".join(tabelle))
+    print("\n".join(zusammen))
+    return 0 if gesamt_ok else 2
 
 
 if __name__ == "__main__":
