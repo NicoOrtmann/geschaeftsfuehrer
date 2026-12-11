@@ -309,5 +309,20 @@
    "_id": "6b1c46c2bfc8d50f80594154",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-11_besserer-lernplan-in-30-sek": {
+  "konto": "tryai",
+  "zeit": "2026-12-11T19:53",
+  "titel": "Besserer Lernplan in 30 Sek.",
+  "hook": "Hör auf, ChatGPT so zu fragen!",
+  "stil": {
+   "format": "kinetic_canvas",
+   "theme": "slate",
+   "tracker": "zeitleiste"
+  },
+  "antwort": {
+   "_id": "6b1c54bb13fc784df944fa99",
+   "status": "publishing"
+  }
  }
 }

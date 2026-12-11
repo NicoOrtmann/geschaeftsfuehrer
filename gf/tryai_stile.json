@@ -1,13 +1,5 @@
 [
  {
-  "erzaehlung": "ergebnis_zuerst",
-  "palette": "sunset",
-  "hook": "split",
-  "uebergang": "flip",
-  "chat": "terminal",
-  "muster": "gitter"
- },
- {
   "palette": "ocean",
   "hook": "stapel",
   "uebergang": "wischer",
@@ -158,5 +150,13 @@
   "uebergang": "pixel",
   "chat": "hell",
   "muster": "streifen"
+ },
+ {
+  "palette": "lime",
+  "hook": "split",
+  "uebergang": "flip",
+  "chat": "terminal",
+  "muster": "gitter",
+  "erzaehlung": "klassisch"
  }
 ]
