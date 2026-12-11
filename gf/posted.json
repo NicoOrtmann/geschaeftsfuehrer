@@ -291,5 +291,23 @@
    "_id": "6b1c38ac463dd53dd36c1580",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-11_erkl-rung-12-j-hriger-vs-experte": {
+  "konto": "tryai",
+  "zeit": "2026-12-11T18:53",
+  "titel": "Erklärung: 12‑Jähriger vs. Experte",
+  "hook": "ChatGPT erklärt dir alles zu kompliziert?",
+  "stil": {
+   "palette": "neon",
+   "hook": "stapel",
+   "uebergang": "wischer",
+   "chat": "dunkel",
+   "muster": "punkte",
+   "erzaehlung": "ergebnis_zuerst"
+  },
+  "antwort": {
+   "_id": "6b1c46c2bfc8d50f80594154",
+   "status": "publishing"
+  }
  }
 }
