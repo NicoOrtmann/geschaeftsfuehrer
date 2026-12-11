@@ -150,5 +150,13 @@
   "chat": "hell",
   "muster": "streifen",
   "erzaehlung": "mythos"
+ },
+ {
+  "palette": "lime",
+  "hook": "split",
+  "uebergang": "flip",
+  "chat": "hell",
+  "muster": "gitter",
+  "erzaehlung": "ergebnis_zuerst"
  }
 ]

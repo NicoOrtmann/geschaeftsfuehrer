@@ -265,5 +265,20 @@
    "_id": "6b1c0a22b4162a2ac8fd1fd5",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-11_sauberere-notizen-mit-markdown": {
+  "konto": "tryai",
+  "zeit": "2026-12-11T15:52",
+  "titel": "Sauberere Notizen mit Markdown",
+  "hook": "Dieser eine Zusatz rettet deine Lernwoche.",
+  "stil": {
+   "format": "split_explainer",
+   "theme": "creme",
+   "tracker": "brotkrumen"
+  },
+  "antwort": {
+   "_id": "6b1c1c4fae45edde6fa2abfe",
+   "status": "publishing"
+  }
  }
 }
