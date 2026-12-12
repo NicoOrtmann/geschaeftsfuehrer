@@ -19,6 +19,42 @@ LLM_URL = "https://text.pollinations.ai/openai"   # frei, ohne Key (Stand 07.12.
 
 import os
 FREELLM_URL = os.environ.get("FREELLM_URL", "http://127.0.0.1:31415/v1/chat/completions")   # FreeLLMAPI Desktop-App (lokal)
+FREELLM_EXE = os.environ.get("FREELLM_EXE") or os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "freellmapi-desktop",
+                                                            "FreeLLMAPI.exe")
+LLM_BUDGET_S = 420   # 12.12.: ein llm()-Aufruf darf hoechstens so lange dauern (vorher bis ~20 Min. im Pollinations-Rueckfall)
+
+
+def _freellm_antwortet(timeout=5):
+    """Antwortet der lokale Server ueberhaupt (auch 401/404 = Server laeuft)?"""
+    import urllib.error
+    try:
+        urllib.request.urlopen(FREELLM_URL.split("/v1/")[0] + "/", timeout=timeout)
+        return True
+    except urllib.error.HTTPError:
+        return True
+    except Exception:
+        return False
+
+
+def freellm_bereit(warten=30, starten=True):
+    """Nico 12.12.: vor jedem Lauf pruefen, ob FreeLLMAPI antwortet. Wenn nicht: einmal starten, bis `warten` s warten,
+    sonst RuntimeError mit klarer Meldung (statt stundenlang im Rueckfall zu haengen). Nur lokal; Cloud nutzt keinen lokalen Server."""
+    lokal = any(h in FREELLM_URL for h in ("127.0.0.1", "localhost"))
+    if not lokal or os.environ.get("GITHUB_ACTIONS") == "true" or not env_key("FREELLMAPI_KEY"):
+        return True
+    if _freellm_antwortet():
+        return True
+    if not (starten and os.path.exists(FREELLM_EXE)):
+        raise RuntimeError(f"FreeLLMAPI antwortet nicht ({FREELLM_URL.split('/v1/')[0]}) und Programm nicht gefunden (FREELLM_EXE)")
+    print(f"FreeLLMAPI antwortet nicht -> starte {FREELLM_EXE}, warte bis {warten} s")
+    subprocess.Popen([FREELLM_EXE], creationflags=getattr(subprocess, "DETACHED_PROCESS", 0), close_fds=True)
+    ende = time.time() + warten
+    while time.time() < ende:
+        time.sleep(2)
+        if _freellm_antwortet():
+            print("FreeLLMAPI antwortet wieder")
+            return True
+    raise RuntimeError(f"FreeLLMAPI antwortet nicht: einmal gestartet, nach {warten} s keine Antwort -> Lauf abgebrochen")
 
 
 def env_key(name):
@@ -39,7 +75,15 @@ def _chat(url, prompt, headers, model, system=None):
     body = json.dumps({"model": model, "temperature": 0.9, "messages": msgs}).encode()
     req = urllib.request.Request(url, body, {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0", **headers})
     with urllib.request.urlopen(req, timeout=75) as r:
-        return json.load(r)["choices"][0]["message"]["content"]
+        j = json.load(r)
+    # S1: echtes Modell merken (FreeLLM "auto" routet auf wechselnde Modelle) -> Kritiker != Autor pruefbar
+    LETZTES_MODELL[0] = str(j.get("model") or model)
+    GENUTZTE_MODELLE.add(LETZTES_MODELL[0])
+    return j["choices"][0]["message"]["content"]
+
+
+LETZTES_MODELL = [None]
+GENUTZTE_MODELLE = set()   # alle Text-Modelle, die am aktuellen Video geschrieben haben (team._bauen setzt zurueck)
 
 
 _GESPERRT = {}
@@ -47,6 +91,12 @@ _GESPERRT = {}
 
 def llm(prompt, versuche=7, system=None, model="auto"):
     """1. FreeLLMAPI (lokal, model=auto, Key FREELLMAPI_KEY)  2. Fallback Pollinations ohne Key."""
+    ende = time.time() + LLM_BUDGET_S
+
+    def pause(sek):   # nie ueber das Zeitbudget hinaus warten
+        if time.time() + sek > ende:
+            raise RuntimeError(f"LLM nicht erreichbar (Zeitbudget {LLM_BUDGET_S} s erschoepft)")
+        time.sleep(sek)
     k = env_key("FREELLMAPI_KEY")
     if k:
         kette = list(dict.fromkeys([model, "auto:smart", "auto"]))
@@ -60,7 +110,7 @@ def llm(prompt, versuche=7, system=None, model="auto"):
                     if "429" in str(e) and m != "auto":
                         _GESPERRT[m] = time.time() + 300   # Limit erreicht: 5 Min. direkt das naechste Modell
                         break
-                    time.sleep(6 * (i + 1))
+                    pause(6 * (i + 1))
     else:
         print("  FREELLMAPI_KEY fehlt -> Fallback Pollinations")
     for i in range(versuche):
@@ -68,7 +118,8 @@ def llm(prompt, versuche=7, system=None, model="auto"):
             return _chat(LLM_URL, prompt, {}, "openai", system)
         except Exception as e:
             print(f"  Pollinations-Fehler {i+1}/{versuche}: {e}")
-            time.sleep(20 * (i + 1))
+            if i < versuche - 1:
+                pause(20 * (i + 1))
     raise RuntimeError("LLM nicht erreichbar")
 
 
@@ -266,7 +317,7 @@ def run(je, nur):
             if i: time.sleep(25)
             print(f"[{n}] Video {i+1}/{je} ...", flush=True)
             try:
-                titel, q = (team.bauen if NICHEN[n].get('team') else bauen)(n, bisher)
+                titel, q, *_ = (team.bauen if NICHEN[n].get('team') else bauen)(n, bisher)
                 bisher.append(titel)
                 STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
                 bericht.append((n, titel, q["ok"], q.get("dauer_s"), q["fehler"]))

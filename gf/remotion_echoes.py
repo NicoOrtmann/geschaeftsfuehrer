@@ -5,8 +5,14 @@ import numpy as np
 import auto, gehirn, medien
 
 STUDIO = pathlib.Path(__file__).parent.parent / "studio"
-STEMPEL = ["UNSOLVED", "TRUE STORY", "LEGEND", "DEBUNKED", "CLASSIFIED", "CONFIRMED", "MYSTERY",
-           "UNGEKLÄRT", "WAHRE GESCHICHTE", "LEGENDE", "WIDERLEGT", "GEHEIM", "BESTÄTIGT", "RÄTSEL"]
+STEMPEL_EN = ["UNSOLVED", "TRUE STORY", "LEGEND", "DEBUNKED", "CLASSIFIED", "CONFIRMED", "MYSTERY"]
+STEMPEL_DE = ["UNGEKLÄRT", "WAHRE GESCHICHTE", "LEGENDE", "WIDERLEGT", "GEHEIM", "BESTÄTIGT", "RÄTSEL"]
+STEMPEL = STEMPEL_EN + STEMPEL_DE
+
+
+def stempel_fuer(cfg):
+    """12.12.: 'UNGEKLÄRT' erschien auf dem englischen Kanal -> nur Stempel in der Kanalsprache."""
+    return STEMPEL_DE if (cfg or {}).get("sprache") == "de" else STEMPEL_EN
 STARK = "gpt-oss-120b"
 
 
@@ -14,7 +20,7 @@ def _norm(s):
     return re.sub(r"[^a-z0-9 ]", "", s.lower())
 
 
-def regie(d, quelle, cfg, nische):
+def regie(d, quelle, cfg, nische, kritik=None):
     prompt = (
         "You are the director of a TikTok history channel with a vintage case-file look (old newspaper headlines, archive photos, "
         "rubber stamps, an old map). For EACH spoken line choose ONE visual beat:\n"
@@ -25,12 +31,13 @@ def regie(d, quelle, cfg, nische):
         "- karte: an old map zooming onto the place (use at most once, early)\n"
         "- zitat: ONLY a quote copied word-for-word from the source text, with 'quelle' = who said/wrote it\n"
         "- wort: 2-4 punchy words copied EXACTLY from that line, slammed huge on screen one by one ('worte': [..]); use for the 1-2 most dramatic lines only\n"
-        f"Optional 'stempel' on at most 2 lines, from: {STEMPEL}. Vary the beats: never 3 x the same type in a row, at least half fotos.\n"
+        f"Optional 'stempel' on at most 2 lines, from: {stempel_fuer(cfg)}. Vary the beats: never 3 x the same type in a row, at least half fotos.\n"
         "For every line give 'hl': 1-2 key words copied exactly from that line (they get highlighted).\n"
         "Also: 'hook' (max 6 words, shown big in the opening second), 'jahr' (year of the event as integer, or null), "
         "'ort' (place, max 3 words), 'fall' (case label, max 3 words, e.g. 'STRASBOURG 1518'), "
         "'cta' = {'frage': short question viewers argue about (max 6 words), 'a': answer A (max 6 words), 'b': answer B (max 6 words)}.\n\n"
-        f"{quelle[:3500]}\n\nLINES:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"])) +
+        + (f"THE VIDEO CRITIC REJECTED THE LAST CUT FOR: {kritik}\nFix exactly these points with different beat choices.\n\n" if kritik else "")
+        + f"{quelle[:3500]}\n\nLINES:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"])) +
         '\n\nReturn ONLY JSON: {"hook": "", "jahr": 0, "ort": "", "fall": "", "cta": {"frage": "", "a": "", "b": ""}, '
         '"beats": [{"art": "foto", "titel": "", "unter": "", "stempel": "", "zahl": "", "zahlKlein": "", "zitat": "", "quelle": "", "worte": [], "hl": []}]}')
     r = {}
@@ -51,7 +58,7 @@ def regie(d, quelle, cfg, nische):
     return r, beats[:len(d["zeilen"])]
 
 
-def pruefen(r, beats, d, quelle_text, koord):
+def pruefen(r, beats, d, quelle_text, koord, cfg=None):
     """Regieplan gegen Fakten absichern: Zahlen muessen im Satz stehen, Zitate woertlich in der Quelle."""
     n_stempel, vorher = 0, []
     for i, (b, z) in enumerate(zip(beats, d["zeilen"])):
@@ -81,7 +88,7 @@ def pruefen(r, beats, d, quelle_text, koord):
             art = "foto"
         b["art"] = art
         st = str(b.get("stempel") or "").upper().strip()
-        b["stempel"] = st if st in STEMPEL and n_stempel < 2 else ""
+        b["stempel"] = st if st in stempel_fuer(cfg) and n_stempel < 2 else ""
         n_stempel += bool(b["stempel"])
         b["titel"] = str(b.get("titel") or "")[:34]
         vorher.append(art)
@@ -125,11 +132,16 @@ def sfx_dateien():
     schreib("woosh.wav", rausch * np.sin(np.pi * t / t[-1]) ** 2)
 
 
-def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle, thema):
+def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle, thema, kritik=None):
     """Erstellt den Beat-Plan. Liefert meta mit schnitte (bild|None, s, e), saetze, prompts, props-Grundlage."""
     koord = koordinaten(url) if url else None
-    r, beats = regie(d, quelle, cfg, nische)
-    beats = pruefen(r, beats, d, quelle, koord)
+    r, beats = regie(d, quelle, cfg, nische, kritik)
+    beats = pruefen(r, beats, d, quelle, koord, cfg)
+    import kritiker_check   # Nico 12.12.: Keyword-CTA (harte Sperre) ersetzt die A/B-Karte; Schlussbild = COMMENT WORT
+    kw = kritiker_check.cta_wort((d.get("zeilen") or [""])[-1])
+    if kw and beats:
+        r["cta"] = None
+        beats[-1] = {"art": "wort", "cta": True, "worte": ["KOMMENTIERE" if cfg.get("sprache") == "de" else "COMMENT", kw]}
     hl_woerter = {_norm(h) for b in beats for h in (b.get("hl") or []) if isinstance(h, str)}
     props_woerter = [{"s": round(s, 3), "e": round(e, 3), "t": w, "hl": _norm(w) in hl_woerter} for s, e, w in woerter]
     schnitte, saetze, prompts, roh = [], [], [], []
@@ -148,6 +160,9 @@ def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle,
         for p in bevorzugt:
             if p in pool and p != zuletzt and nutzung.get(p, 0) < 2:
                 return p
+        for p in pool:   # 12.12.: freie Zweitnutzung aus dem ganzen Pool statt Textkarte (vorher 6 Wortkarten am Stueck)
+            if p != zuletzt and nutzung.get(p, 0) < 2:
+                return p
         return None
     zuletzt = None
     for i, b in enumerate(beats):
@@ -156,6 +171,8 @@ def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle,
         benutzt_hier = set()
         if i == len(beats) - 1 and r.get("cta"):
             roh.append(({"art": "cta"}, None, s, e)); continue
+        if b.get("cta"):   # 12.12.: Keyword-CTA fuellt seine Zeile selbst (vorher Lueckenfueller mit fremden Woertern)
+            roh.extend(cta_schluss(b, s, e)); continue
         t0 = s
         if b["art"] != "foto":
             g_e = min(e, s + 2.4) if e - s > 3.0 else e
@@ -211,6 +228,15 @@ VARIANTEN = ["voll", "polaroid", "voll", "lupe", "film", "voll", "split"]
 UEBERGAENGE = ["zoom", "whip", "flash", "drop", "glitch"]
 
 
+def cta_schluss(b, s, e, max_s=3.0):
+    """Schluss-CTA ueber die ganze letzte Zeile: Stuecke <= max_s, abwechselnd 'COMMENT WORT' und 'WORT' (sichtbarer Wechsel,
+    immer das Keyword im Bild, harte Sperre 'nichts > 4 s')."""
+    import math
+    n = max(1, math.ceil((e - s) / max_s))
+    return [({"art": "wort", "cta": True, "worte": b["worte"] if k % 2 == 0 else b["worte"][-1:]}, None,
+             s + (e - s) * k / n, s + (e - s) * (k + 1) / n) for k in range(n)]
+
+
 def gestalten(roh, pool):
     """Kein Bild-Look und kein Uebergang zweimal hintereinander (Nico 07.12.: 'mehr Variation')."""
     import random
@@ -218,6 +244,8 @@ def gestalten(roh, pool):
     t0 = random.randrange(len(UEBERGAENGE))
     for k, (b, pfad, s, e) in enumerate(roh):
         b["trans"] = UEBERGAENGE[(k + t0) % len(UEBERGAENGE)]
+        if k == 0 and b["trans"] in ("flash", "glitch"):   # 12.12.: Blitz ab Bild 0 ueberstrahlte den Hook in Frame 0
+            b["trans"] = "zoom"
         if b.get("art") == "foto" and pfad:
             v = "voll"
             for _ in range(len(VARIANTEN)):

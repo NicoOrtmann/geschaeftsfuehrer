@@ -32,17 +32,20 @@ def kontingent():
     return s["character_limit"] - s["character_count"], s
 
 
+LETZTE_ZEICHEN = [0]   # S1: verbrauchte Zeichen des letzten tts()-Aufrufs (0 bei Cache-Treffer)
 VERBRAUCH = ROOT / "el_verbrauch.json"   # wird in der Cloud mit dem Zustand zurueckgeschrieben
 
 
 def tagesbudget(frei, sub):
-    """Verteilt die freien Zeichen gleichmaessig bis zum Reset, damit das Abo nie mitten im Monat leer ist."""
+    """S1 Stimmen-Budget: Tageslimit Zeichen = Restzeichen / Tage bis Reset (ohne Reserve).
+    Darueber -> Ausweichstimme. Damit das Abo nie mitten im Monat leer ist."""
     import datetime
     heute = datetime.date.today().isoformat()
     v = json.loads(VERBRAUCH.read_text(encoding="utf-8")) if VERBRAUCH.exists() else {}
     reset = sub.get("next_character_count_reset_unix") or 0
     tage = max(1.0, (reset - time.time()) / 86400) if reset else 30.0
-    budget = int((frei - RESERVE + v.get(heute, 0)) / tage * 1.3)   # Nico 08.12.: "ganz viel posten" -> 4 Videos/Tag
+    # S1: Tageslimit = Restzeichen zu Tagesbeginn / Tage bis Reset. frei ist schon um den heutigen Verbrauch kleiner -> zuruecklegen.
+    budget = int((frei + v.get(heute, 0) - RESERVE) / tage)
     return v.get(heute, 0), budget
 
 
@@ -68,18 +71,24 @@ def tts(zeilen, stimme, ordner):
             "voice_settings": {"stability": stimme.get("stability", 0.45), "similarity_boost": stimme.get("similarity", 0.8),
                                "style": stimme.get("style", 0.35), "use_speaker_boost": True, "speed": stimme.get("speed", 1.0)}}
     c = _cache("tts", [stimme["voice_id"], body]).with_suffix(".json")
+    LETZTE_ZEICHEN[0] = 0
     if c.exists():
         j = json.loads(c.read_text(encoding="utf-8"))
         print("  ElevenLabs: Cache-Treffer, keine Credits")
     else:
         frei, sub = kontingent()
+        heute, budget = tagesbudget(frei, sub)
         if frei - len(text) < RESERVE:
             raise RuntimeError(f"ElevenLabs-Kontingent knapp ({frei} frei) -> Reserve bleibt")
-        # Nico 08.12.: ElevenLabs aufbrauchen, danach automatisch Ersatzstimme (kein Tagesbudget mehr, nur die Reserve)
+        if heute + len(text) > budget:
+            raise RuntimeError(f"ElevenLabs-Tageslimit erreicht ({heute} + {len(text)} > {budget} Zeichen) -> Ausweichstimme")
         j = _req(f"/v1/text-to-speech/{stimme['voice_id']}/with-timestamps?output_format=mp3_44100_128", body)
         c.write_text(json.dumps(j), encoding="utf-8")
         buchen(len(text))
-        print(f"  ElevenLabs: {len(text)} Zeichen ({frei - len(text)} frei)")
+        LETZTE_ZEICHEN[0] = len(text)
+        import os
+        print(f"  ElevenLabs: {len(text)} Zeichen ({heute + len(text)}/{budget} Tagesbudget, {frei - len(text)} frei)"
+              if os.environ.get("GITHUB_ACTIONS") != "true" else "  ElevenLabs: ok")   # oeffentliche Logs: keine Kontozahlen
     al = j.get("alignment") or j.get("normalized_alignment")
     woerter, cur = [], None
     for ch, s, e in zip(al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]):

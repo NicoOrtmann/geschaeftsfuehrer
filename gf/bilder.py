@@ -5,6 +5,35 @@ import json, re, time, subprocess, urllib.request, urllib.parse, base64, pathlib
 _LETZTE = 0.0
 _POLL_LEER = False
 _NV_AUS = False
+_GEPRUEFT = False
+BILD_TIMEOUT = 20            # Nico 12.12.: hoechstens 20 s je Bild (inkl. Wiederholungen); vorher ~2 Min. bei totem NVIDIA (410)
+TOT = (401, 402, 403, 404, 410)   # diese Antworten = Quelle fuer den ganzen Lauf tot, sofort ueberspringen
+NV_URL = "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-schnell"
+
+
+def _tot(e):
+    import urllib.error
+    return isinstance(e, urllib.error.HTTPError) and e.code in TOT
+
+
+def quellen_pruefen():
+    """Einmal pro Lauf: lebt das NVIDIA-Bildmodell? (GET auf den Endpunkt: 405/400 = lebt, 404/410 = abgeschaltet.)
+    Pollinations hat keine billige Probe - dort schaltet die erste 402/40x-Antwort die Quelle fuer den Lauf ab."""
+    global _GEPRUEFT, _NV_AUS
+    if _GEPRUEFT:
+        return
+    _GEPRUEFT = True
+    from auto import env_key
+    nv = env_key("NVIDIA_API_KEY")
+    if not nv:
+        _NV_AUS = True
+        return
+    try:
+        urllib.request.urlopen(urllib.request.Request(NV_URL, headers={"Authorization": "Bearer " + nv}), timeout=BILD_TIMEOUT)
+    except Exception as e:
+        if _tot(e) and e.code in (404, 410):
+            _NV_AUS = True
+            print(f"  Bildquelle NVIDIA tot (HTTP {e.code}) -> fuer diesen Lauf aus")
 EL_RESERVE = 6000            # so viele Zeichen bleiben immer fuer Try-AI-Hauptfolgen uebrig
 EL_MODELL = "eleven_turbo_v2_5"
 
@@ -79,11 +108,16 @@ def bildprompts(d, cfg, llm, system):
 def _nvidia(prompt, ziel, key):
     """FLUX.1-schnell ueber NVIDIA NIM (kostenlos mit Developer-Key)."""
     body = {"prompt": prompt[:900], "width": 768, "height": 1344, "steps": 4}
+    ende = time.time() + BILD_TIMEOUT
     for v in range(5):
+        rest = ende - time.time()
+        if rest <= 1:
+            print(f"  NVIDIA-Bild: {BILD_TIMEOUT} s erreicht -> naechste Quelle")
+            return False
         try:
             r = json.load(urllib.request.urlopen(urllib.request.Request(
-                "https://ai.api.nvidia.com/v1/genai/black-forest-labs/flux.1-schnell", json.dumps(body).encode(),
-                {"Authorization": "Bearer " + key, "Content-Type": "application/json", "Accept": "application/json"}), timeout=120))
+                NV_URL, json.dumps(body).encode(),
+                {"Authorization": "Bearer " + key, "Content-Type": "application/json", "Accept": "application/json"}), timeout=rest))
             a = (r.get("artifacts") or [{}])[0]
             if a.get("finishReason") not in (None, "SUCCESS"):
                 print(f"  NVIDIA-Bild gefiltert: {a.get('finishReason')}")
@@ -100,12 +134,15 @@ def _nvidia(prompt, ziel, key):
                 ziel.write_bytes(data); return True
         except Exception as e:
             print(f"  NVIDIA-Bild Versuch {v+1}: {e}")
-            if "404" in str(e) or "403" in str(e):
+            if _tot(e):
                 global _NV_AUS
                 _NV_AUS = True
                 print("  NVIDIA-Bildmodell nicht verfuegbar -> fuer diesen Lauf aus")
                 return False
-            time.sleep(8 * (v + 1))
+            pause = 2 * (v + 1)
+            if time.time() + pause >= ende:
+                return False
+            time.sleep(pause)
     return False
 
 
@@ -113,6 +150,7 @@ def bilder_laden(prompts, ordner, seed0):
     from auto import env_key
     token = env_key("POLLINATIONS_TOKEN")
     nv = env_key("NVIDIA_API_KEY")
+    quellen_pruefen()
     pfade = []
     for i, p in enumerate(prompts):
         if nv and not _NV_AUS and _nvidia(p, ordner / f"bild{i:02d}.jpg", nv):
@@ -123,7 +161,11 @@ def bilder_laden(prompts, ordner, seed0):
             time.sleep(warte)   # globales Tempolimit (anonym: sonst HTTP 402)
         ziel = ordner / f"bild{i:02d}.jpg"
         global _POLL_LEER
+        ende = time.time() + BILD_TIMEOUT
         for v in range(0 if _POLL_LEER else 4):
+            if ende - time.time() <= 1:
+                print(f"  Bild {i+1}: {BILD_TIMEOUT} s erreicht -> Notfall-Bild")
+                break
             modell = "zimage" if v < 2 else "flux"
             if token:
                 url = (f"https://gen.pollinations.ai/image/{urllib.parse.quote(p)}?model={modell}"
@@ -134,19 +176,22 @@ def bilder_laden(prompts, ordner, seed0):
                        + f"?width=1080&height=1920&nologo=true&seed={seed0 + i}")
                 kopf = {"User-Agent": "Mozilla/5.0"}
             try:
-                data = urllib.request.urlopen(urllib.request.Request(url, headers=kopf), timeout=150).read()
+                data = urllib.request.urlopen(urllib.request.Request(url, headers=kopf), timeout=max(1, ende - time.time())).read()
                 if len(data) > 15000:
                     ziel.write_bytes(data); break
                 print(f"  Bild {i+1}: Antwort zu klein ({len(data)} B): {data[:120]!r}")
             except Exception as e:
                 print(f"  Bild {i+1} Versuch {v+1}: {e}")
-                if "402" in str(e):
-                    _POLL_LEER = True   # Guthaben leer: in diesem Lauf nicht mehr versuchen
-                    print("  Pollinations ohne Guthaben -> fuer diesen Lauf aus")
+                if _tot(e) or "402" in str(e):
+                    _POLL_LEER = True   # Guthaben leer / kein Zugang: in diesem Lauf nicht mehr versuchen
+                    print("  Pollinations tot (kein Guthaben/Zugang) -> fuer diesen Lauf aus")
                     break
             finally:
                 _LETZTE = time.time()
-            time.sleep(20 * (v + 1))
+            pause = 3 * (v + 1)
+            if time.time() + pause >= ende:
+                break
+            time.sleep(pause)
         if not ziel.exists():
             if pfade:
                 ziel.write_bytes(pfade[-1].read_bytes())   # Notfall: vorheriges Bild wiederverwenden

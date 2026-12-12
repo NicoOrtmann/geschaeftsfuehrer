@@ -24,7 +24,7 @@ concurrency:
 jobs:
   arbeit:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150   # S1: Job-Grenze; Gesamtbudget Arbeit 125 Min., je Slot 60 Min.
     env:
       SKILLS_DIR: ${{ github.workspace }}/skills
       FONTS_DIR: ${{ github.workspace }}/fonts
@@ -41,6 +41,12 @@ jobs:
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Aktuellen Stand holen
+        # S1: ein wartender Lauf (concurrency) startet sonst mit dem posted.json vom Ausloese-Zeitpunkt -> Doppelposts
+        run: git pull -q --rebase origin "${GITHUB_REF_NAME}"
 
       - name: Vault holen
         if: env.HAS_VAULT == 'true'
@@ -98,15 +104,30 @@ jobs:
         run: python scripts/freellm_start.py
 
       - name: Arbeiten
+        timeout-minutes: 125
         run: |
+          FEHL=0
           push() { [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: $1" -H "Tags: robot" -H "Click: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" -d "$2" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true; }
           A="${{ steps.auf.outputs.aufgabe }}"
+          SONNTAG=$(date +%u)
           case "$A" in *plan*) python gf/gf.py plan || echo "::warning::Plan fehlgeschlagen, arbeite mit altem Plan";; esac
           case "$A" in *produziere*)
-            for n in ${{ steps.auf.outputs.nischen }}; do python gf/gf.py produziere "$n" || { echo "::warning::$n fehlgeschlagen"; push "Video fehlgeschlagen" "$n konnte nicht produziert werden."; }; done;;
+            # S1: je Slot hoechstens 60 Min. und gemeinsames Restbudget; fehlgeschlagener Slot -> Push, Zeile im Tagesbericht (gf/log) und am Ende Exit != 0
+            for n in ${{ steps.auf.outputs.nischen }}; do
+              REST=$(( 115 - SECONDS / 60 )); [ "$REST" -gt 60 ] && REST=60   # Gesamtbudget 115 Min. (Rest fuer Bericht), je Slot max. 60
+              if [ "$REST" -lt 15 ]; then FEHL=1; echo "::error::$n ausgelassen: Laufbudget aufgebraucht"; python -c "import sys; sys.path.insert(0, 'gf'); import gf; gf.log('fehler', nische='$n', fehler='Laufbudget aufgebraucht')" || true; continue; fi
+              timeout "${REST}m" python gf/gf.py produziere "$n" || { RC=$?; FEHL=1; echo "::error::$n fehlgeschlagen (Exit $RC)"; push "Video fehlgeschlagen" "$n konnte nicht produziert werden."
+              # gf.py schreibt seine Fehlerzeile selbst; nur beim Zeit-Abbruch (124) fehlt sie
+              [ "$RC" = "124" ] && python -c "import sys; sys.path.insert(0, 'gf'); import gf; gf.log('fehler', nische='$n', fehler='60-Min-Budget je Slot ueberschritten')" || true; }
+            done;;
           esac
-          case "$A" in *bericht*) python gf/gf.py bericht && push "Tagesbericht fertig" "Auto-Shorts: Bericht und Lern-Schleife gelaufen.";; esac
-          case "$A" in *lernen*) python gf/gf.py lernen;; esac
+          # S1: Kritiker-Kalibrierung woechentlich (Sonntag) VOR dem Bericht, damit der Bericht das neue Ergebnis meldet
+          if [ "$A" = "bericht+lernen" ] && [ "$SONNTAG" = "7" ]; then
+            python gf/kalibrieren.py || echo "::warning::Kalibrierung: Schalter nicht erlaubt oder Fehler (Details im Bericht)"
+          fi
+          case "$A" in *bericht*) if python gf/gf.py bericht; then push "Tagesbericht fertig" "Auto-Shorts: Bericht und Lern-Schleife gelaufen."; else FEHL=1; echo "::error::Bericht fehlgeschlagen"; fi;; esac
+          case "$A" in *lernen*) python gf/gf.py lernen || { FEHL=1; echo "::error::Lernen fehlgeschlagen"; };; esac
+          exit $FEHL
 
       - name: Videos sichern
         if: always()
@@ -117,9 +138,17 @@ jobs:
             gf/out/**/video.mp4
             gf/out/**/REVIEW.md
             gf/out/**/script.json
-            gf/out/**/video_kritik.json
-            gf/out/**/team.json
           retention-days: 14
+          if-no-files-found: ignore
+
+      # Nicht im Repo, aber: Artefakte eines oeffentlichen Repos kann jeder angemeldete GitHub-Nutzer laden (30 Tage)
+      - name: Archiv nicht geposteter Videos sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: archiv-gesperrt-${{ github.run_id }}
+          path: gf/out/**/archiv/
+          retention-days: 30
           if-no-files-found: ignore
 
       - name: Zustand zurueckschreiben
@@ -127,15 +156,16 @@ jobs:
         run: |
           git config user.name "geschaeftsfuehrer-bot"
           git config user.email "bot@users.noreply.github.com"
-          for p in gf/*.json gf/log gf/regeln; do [ -e "$p" ] && git add "$p"; done
+          for p in gf/*.json gf/log gf/regeln gf/referenz; do [ -e "$p" ] && git add "$p"; done
+          git add -A -- gf/archiv 2>/dev/null || true   # auch Loeschungen (90-Tage-Regel)
           git diff --cached --quiet || git commit -qm "GF: Zustand ${{ steps.auf.outputs.aufgabe }} $(date +%F_%H%M)"
-          git pull -q --rebase && git push -q || echo "::warning::Zustand nicht gepusht"
+          git pull -q --rebase --autostash && git push -q || echo "::warning::Zustand nicht gepusht"
           if [ -d vault/.git ]; then
             cd vault
             git config user.name "geschaeftsfuehrer-bot"; git config user.email "bot@users.noreply.github.com"
             [ -d "02 Projekte/00 Aktiv/Geschaeftsfuehrer" ] && git add "02 Projekte/00 Aktiv/Geschaeftsfuehrer"
             git diff --cached --quiet || git commit -qm "GF: Bericht $(date +%F)"
-            git pull -q --rebase && git push -q || echo "::warning::Vault nicht gepusht"
+            git pull -q --rebase --autostash && git push -q || echo "::warning::Vault nicht gepusht"
           fi
 
       - name: Push bei Fehler

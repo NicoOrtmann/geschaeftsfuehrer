@@ -1,7 +1,7 @@
 """Video-Kritiker mit Augen: sieht das fertige Video als Bildraster (Pollinations-Vision mit Nicos Key),
 benennt Schnitte, die nicht passen (falsche Epoche, modernes Zeug, Text/Wasserzeichen, Bild passt nicht zum Satz),
 und gibt eine Gesamtnote. team.py ersetzt die schlechten Bilder und rendert einmal neu."""
-import base64, json, subprocess, urllib.request, pathlib
+import base64, json, os, subprocess, urllib.request, pathlib
 import auto, gehirn
 
 
@@ -70,13 +70,17 @@ def _gemini(text, b64):
             req = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{modell}:generateContent?key={k}",
                                          body, {"Content-Type": "application/json"})
             r = json.load(urllib.request.urlopen(req, timeout=120))
-            return r["candidates"][0]["content"]["parts"][0]["text"]
+            txt = r["candidates"][0]["content"]["parts"][0]["text"]
+            LETZTES_MODELL[0] = modell
+            return txt
         except Exception as e:
+            LETZTER_FEHLER[0] = f"Gemini {modell}: {str(e)[:80]}"
             print(f"    Gemini {modell}: {str(e)[:80]}")
     return None
 
 
 def _freellm(text, b64):
+    LETZTES_MODELL[0] = "gemini-robotics-er-2-preview"
     body = json.dumps({"model": "gemini-robotics-er-2-preview", "messages": [{"role": "user", "content": [
         {"type": "text", "text": text}, {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + b64}}]}]}).encode()
     req = urllib.request.Request(auto.FREELLM_URL, body, {"Authorization": "Bearer " + (auto.env_key("FREELLMAPI_KEY") or ""),
@@ -85,6 +89,7 @@ def _freellm(text, b64):
 
 
 def _pollinations(text, b64):
+    LETZTES_MODELL[0] = "openai"
     k = auto.env_key("POLLINATIONS_TOKEN")
     if not k:
         return None
@@ -93,3 +98,109 @@ def _pollinations(text, b64):
     req = urllib.request.Request("https://gen.pollinations.ai/v1/chat/completions", body,
                                  {"Authorization": "Bearer " + k, "Content-Type": "application/json", "User-Agent": "auto-shorts/1.0"})
     return json.load(urllib.request.urlopen(req, timeout=120))["choices"][0]["message"]["content"]
+
+
+# ------------------------------------------------------------------ S1: Sperre >= Mindestnote
+LETZTER_FEHLER = [None]   # S1: letzter Kritiker-Fehler (z. B. 429) fuer die Kalibrierung
+LETZTES_MODELL = [None]   # welches Modell zuletzt als Video-Kritiker geantwortet hat
+
+
+def _rang(u):
+    """Beste Fassung: erst ohne harte Sperre, dann weniger Verstoesse, dann hoehere Note."""
+    return (-len(u.get("harte_sperren") or []), float(u["note"]))
+
+
+def umbau_schleife(ordner, krit, neu_bauen, zielnote, runden=4, minuten=45, sperren=None):
+    """S1: Autor <-> Kritiker, bis die Note >= zielnote ist. Hoechstens `runden` Kritiker-Runden (Runde 1 = erster Schnitt)
+    oder `minuten` Minuten. krit() -> Urteil-dict oder None; neu_bauen(probleme) baut ordner/video.mp4 neu (Autor bekommt die Kritik).
+    Die beste Fassung bleibt als video.mp4 liegen. Liefert (bestes Urteil, Protokoll je Runde).
+    Kritiker beim ERSTEN Schnitt nicht erreichbar -> RuntimeError (Slot-Fehler, nie still auslassen).
+    Nico 12.12.: sperren(urteil) -> [{code, text}] = harte Code-Sperren. Solange eine greift, wird umgebaut - mit GENAU diesen
+    Fehlern als Auftrag, auch wenn die Note reicht. Bleibt nach `runden` eine Sperre: urteil["harte_sperren"] (Slot auslassen).
+    Code 'laenge' ist per Bild-Umbau nicht behebbar -> sofort Ende."""
+    import shutil, time
+    start = time.time()
+    urteil = krit()
+    if not urteil or urteil.get("note") is None:
+        raise RuntimeError("Video-Kritiker nicht erreichbar oder ohne Note -> Slot-Fehler")
+    note = float(urteil["note"])
+    pruef = (lambda u: (sperren(u) if sperren else []))
+    urteil["harte_sperren"] = pruef(urteil)
+    protokoll = [{"runde": 1, "note": note, "kritiker": LETZTES_MODELL[0], "sek": round(time.time() - start),
+                  "sperren": [v["code"] for v in urteil["harte_sperren"]]}]
+    bestes, beste_runde = urteil, 1
+    shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
+    sichern = lambda: (ordner / "video_kritik.json").exists() and shutil.copy(ordner / "video_kritik.json", ordner / "video_kritik_best.json")
+    sichern()
+    for runde in range(2, runden + 1):
+        harte = bestes.get("harte_sperren") or []
+        if not harte and float(bestes["note"]) >= zielnote:
+            break
+        if any(v["code"] == "laenge" for v in harte):
+            print("  Harte Sperre Laenge: per Bild-Umbau nicht behebbar -> keine weiteren Runden")
+            break
+        if time.time() - start > minuten * 60:
+            print(f"  Umbau-Schleife: {minuten} Min. erreicht bei Note {bestes['note']}")
+            break
+        probleme = ("HARD RULE VIOLATED, fix exactly this: " + "; ".join(v["text"] for v in harte)) if harte else \
+            ("; ".join(str(x) for x in (bestes.get("probleme") or [])[:4]) or "make it more varied and readable")
+        import os
+        print((f"  Harte Sperre {[v['code'] for v in harte]}" if harte else f"  Note {bestes['note']} < {zielnote}") + f" -> Umbau Runde {runde}/{runden}"
+              + ("" if os.environ.get("GITHUB_ACTIONS") == "true" else f": {probleme[:120]}"))   # keine Kritik-Texte in oeffentliche Logs
+        try:
+            neu_bauen(probleme)
+        except Exception as e:
+            print(f"  Umbau Runde {runde} fehlgeschlagen: {str(e)[:150]}")
+            protokoll.append({"runde": runde, "note": None, "fehler": str(e)[:150], "sek": round(time.time() - start)})
+            continue
+        try:
+            u2 = krit()
+        except Exception as e:   # Review 12.12.: ffmpeg/ffprobe-Fehler duerfen die beste Fassung nicht verlieren
+            print(f"  Kritiker Runde {runde} fehlgeschlagen: {str(e)[:120]}")
+            u2 = None
+        n2 = u2.get("note") if u2 else None
+        if n2 is not None:
+            u2["harte_sperren"] = pruef(u2)
+        protokoll.append({"runde": runde, "note": float(n2) if n2 is not None else None, "kritiker": LETZTES_MODELL[0],
+                          "sek": round(time.time() - start), "sperren": [v["code"] for v in (u2 or {}).get("harte_sperren") or []]})
+        if n2 is not None and _rang(u2) > _rang(bestes):
+            bestes, beste_runde = u2, runde
+            shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
+            sichern()
+        elif n2 is None:
+            print("  Kritiker im Umbau nicht erreichbar -> beste bewertete Fassung bleibt, Schleife endet")
+            break
+    shutil.copy(ordner / "video_best.mp4", ordner / "video.mp4")
+    if (ordner / "video_kritik_best.json").exists():   # Kritik-Datei passt zur gewaehlten Fassung
+        shutil.copy(ordner / "video_kritik_best.json", ordner / "video_kritik.json")
+    for r in protokoll:
+        r["beste"] = r["runde"] == beste_runde
+    import os
+    if os.environ.get("GITHUB_ACTIONS") != "true":   # oeffentliche Logs: keine Noten
+        print(f"  Umbau-Schleife: Noten je Runde {[r.get('note') for r in protokoll]}, {round(time.time() - start)} s")
+    return bestes, protokoll
+
+
+def sperre_pruefen(ordner, note, mindestnote, aktiv=False, harte=None):
+    """S1: Note < Mindestnote (oder keine Note) -> Datei SPERREN, Video wird nicht gepostet. Liefert True, wenn gesperrt.
+    Nico 12.12.: Die Sperre greift nur mit nischen.json "noten_sperre_aktiv": true - erst wenn die Kalibrierung Top und Flop
+    um >= 1,5 Punkte trennt. Bis dahin waehlt die Note nur die beste Fassung; Tore sind die harten Code-Sperren (`harte`,
+    aus umbau_schleife) - die sperren IMMER, unabhaengig vom Schalter."""
+    if harte:
+        grund = "harte Sperre nach Umbau-Runden: " + "; ".join(v["text"] for v in harte)
+        print(f"  SPERREN: {grund}" if os.environ.get("GITHUB_ACTIONS") != "true" else "  SPERREN: harte Sperre")
+        (ordner / "SPERREN").write_text(grund + "\n", encoding="utf-8")
+        return True
+    try:
+        ok = note is not None and float(note) >= float(mindestnote)
+    except (TypeError, ValueError):
+        ok = False
+    if not ok and not aktiv:
+        if os.environ.get("GITHUB_ACTIONS") != "true":   # oeffentliche Logs: keine Noten
+            print(f"  Note {note} < {mindestnote}, Noten-Sperre AUS (Kalibrierung trennt noch nicht) -> nur harte Sperren entscheiden")
+        (ordner / "NOTE_UNTER_MINDEST").write_text(f"Note {note} von {mindestnote} (Sperre aus)\n", encoding="utf-8")
+        return False
+    if not ok:
+        print(f"  SPERREN: Note {note} < {mindestnote} -> Video wird nicht gepostet" if os.environ.get("GITHUB_ACTIONS") != "true" else "  SPERREN: Note zu niedrig")
+        (ordner / "SPERREN").write_text(f"Note {note} von {mindestnote} nicht erreicht\n", encoding="utf-8")
+    return not ok

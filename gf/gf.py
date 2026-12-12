@@ -19,6 +19,7 @@ PLAN = ROOT / "plan.json"
 LOG = ROOT / "log"
 HEUTE = f"{datetime.date.today()}"
 CHEF = "gpt-oss-120b"
+CI = os.environ.get("GITHUB_ACTIONS") == "true"   # oeffentliches Repo: in Actions-Logs keine Noten, Zahlen, Kritik-Texte
 
 
 def log(ereignis, **daten):
@@ -84,11 +85,20 @@ def produziere(nische):
     auto.NICHEN[nische]["themen_hinweis"] = auftrag.get("themen", "")
     state = json.loads(auto.STATE.read_text(encoding="utf-8")) if auto.STATE.exists() else {}
     bisher = state.setdefault(nische, [])
+    import kritiker_check
+    if os.environ.get("GF_POSTEN", "1") == "1" and tageslimit_erreicht(nische):
+        log("video", nische=nische, post="ausgelassen (Tageslimit erreicht, nicht gebaut)", sperrt=True)
+        print(f"{nische}: Tageslimit erreicht -> nicht gebaut")
+        return
     # Wächter 11.12.: ein zweiter Versuch, statt den Slot bei LLM-Aussetzern/ungueltigem Skript zu verlieren
     for versuch in range(2):
         try:
-            titel, q = team.bauen(nische, bisher)
+            titel, q, sperrt = team.bauen(nische, bisher)
             break
+        except kritiker_check.HarteSperre as e:   # Nico 12.12.: nach den Umbau-Runden weiter verletzt -> Slot auslassen, im Bericht melden (kein 2. Versuch)
+            log("video", nische=nische, post=f"ausgelassen (harte Sperre: {str(e)[:200]})", sperrt=True)
+            print(f"{nische}: Slot ausgelassen (harte Sperre)" if CI else f"Slot ausgelassen: harte Sperre: {e}")
+            return
         except Exception as e:
             log("fehler", nische=nische, fehler=str(e)[:500], versuch=versuch + 1)
             traceback.print_exc()
@@ -104,17 +114,54 @@ def produziere(nische):
     ordner = max((auto.OUT / nische).glob("*/script.json"), key=lambda f: f.stat().st_mtime).parent
     d = json.loads((ordner / "script.json").read_text(encoding="utf-8"))
     eintrag = {"nische": nische, "titel": titel, "qc": q.get("ok"), "note": d.get("video_note"),
-               "stimme": d.get("stimme"), "experiment": auftrag.get("experiment"), "ordner": ordner.name}
-    if q.get("ok") and not (ordner / "SPERREN").exists():
-        eintrag["post"] = poste(nische, ordner)
+               "noten_runden": [r.get("note") for r in d.get("noten_runden") or []],
+               "umbau_sek": (d.get("noten_runden") or [{}])[-1].get("sek"),
+               **({} if CI else {"skript_note": d.get("skript_note"), "el_zeichen": d.get("el_zeichen")}),   # Review 12.12.: Kontodetails nicht ins oeffentliche Repo-Log
+               "ausweichstimme": d.get("ausweichstimme"),
+               "note_unter_mindest": (ordner / "NOTE_UNTER_MINDEST").exists(),
+               "stimme": d.get("stimme"), "experiment": auftrag.get("experiment"), "ordner": ordner.name, "sperrt": sperrt}
+    if sperrt or (ordner / "SPERREN").exists():
+        grund = (ordner / "SPERREN").read_text(encoding="utf-8").strip() if (ordner / "SPERREN").exists() else ""
+        eintrag["post"] = (f"gesperrt ({grund[:300]})" if grund.startswith("harte Sperre")
+                           else f"gesperrt (Note {d.get('video_note')} < {auto.NICHEN[nische].get('mindestnote', 8)})")
+    elif not q.get("ok"):
+        eintrag["post"] = f"gesperrt (QC: {str(q.get('fehler'))[:120]})"
     else:
-        eintrag["post"] = "gesperrt (QC/Note)"
+        try:
+            eintrag["post"] = poste(nische, ordner)
+        except Exception as e:   # S1: auch Upload-/Push-Fehler landen im Tagesbericht und geben Exit != 0
+            log("fehler", nische=nische, fehler=f"Posten: {str(e)[:400]}", ordner=ordner.name)
+            traceback.print_exc()
+            raise SystemExit(1)
+    eintrag["archiv"] = _archivieren(ordner, nische, str(eintrag.get("post", "")).startswith("gepostet"))
     log("video", **eintrag)
-    print(json.dumps(eintrag, ensure_ascii=False))
+    print(json.dumps(eintrag, ensure_ascii=False) if not CI else f"{nische}: {str(eintrag.get('post'))[:40]}")   # oeffentliche Logs
     gh = os.environ.get("GITHUB_OUTPUT")
     if gh:
         with open(gh, "a") as f:
             f.write(f"ordner={ordner}\n")
+
+
+def _archivieren(ordner, nische, gepostet):
+    """Nico 12.12.: Frame 0 + Raster. Gepostet -> gf/archiv/ (Repo, Kalibrierung). Gesperrt/nicht gepostet -> nur in den
+    Videoordner (gitignored; in Actions als Artefakt, 30 Tage), nie ins oeffentliche Repo. Fehler kosten den Slot nicht."""
+    try:
+        import kritiker_check
+        z = kritiker_check.archivieren(ordner, nische, basis=None if gepostet else ordner)
+        return ("repo:" if gepostet else "lokal:") + z.name
+    except Exception as e:
+        print(f"  Archiv nicht geschrieben: {str(e)[:150]}")
+        return None
+
+
+def tageslimit_erreicht(nische):
+    """Review 12.12.: vor dem Bauen pruefen - sonst baut der ueberzaehlige Slot ein ganzes Video (Stimme, Kritiker) und verwirft es."""
+    konten = json.loads((ROOT / "konten.json").read_text(encoding="utf-8"))
+    name, konto = next(((n, k) for n, k in konten.items() if nische in k["nischen"] and k.get("aktiv")), (None, None))
+    if not konto:
+        return False
+    posted = json.loads(post.POSTED.read_text(encoding="utf-8")) if post.POSTED.exists() else {}
+    return sum(1 for v in posted.values() if v["konto"] == name and v["zeit"].startswith(HEUTE)) >= konto.get("max_pro_tag", 3)
 
 
 def poste(nische, ordner):
@@ -127,8 +174,35 @@ def poste(nische, ordner):
     posted = json.loads(post.POSTED.read_text(encoding="utf-8")) if post.POSTED.exists() else {}
     if sum(1 for v in posted.values() if v["konto"] == name and v["zeit"].startswith(HEUTE)) >= konto.get("max_pro_tag", 3):
         return "Tageslimit erreicht"
+    s = json.loads((ordner / "script.json").read_text(encoding="utf-8")) if (ordner / "script.json").exists() else {}
+    dup = duplikat(posted, name, ordner, s)
+    if dup:
+        log("duplikat", nische=nische, grund=dup, ordner=ordner.name)
+        return dup
+    # S1b: harte Code-Sperren (Nico 12.12.): Frame-0-Hash und Hook/Thema-Aehnlichkeit zu den letzten 8 Posts
+    import kritiker_check
+    sperre, f0 = kritiker_check.harte_sperren(ordner / "video.mp4", (s.get("zeilen") or [""])[0], s.get("thema", ""),
+                                              kritiker_check.letzte_posts(name))
+    if sperre:
+        log("duplikat", nische=nische, grund=sperre, ordner=ordner.name)
+        return f"Gesperrt (hart): {sperre}"
+    # S1: Duplikat-Kennzeichen VOR dem Upload schreiben und (in der Cloud) committen -> ein paralleler/spaeterer Lauf sieht es sofort
+    schluessel = ordner.relative_to(ROOT).as_posix()
+    _posted_setzen(schluessel, {"konto": name, "zeit": datetime.datetime.now().isoformat(timespec="minutes"),
+                                "titel": s.get("titel"), "hook": (s.get("zeilen") or [""])[0], "stil": s.get("stil"),
+                                "thema": s.get("thema", ""), "quelle": s.get("quelle", ""), "frame0_hash": f0,
+                                "status_s1": "upload_laeuft"})
+    try:
+        zustand_sichern(f"GF: Duplikat-Kennzeichen {ordner.name}")
+    except Exception:
+        _posted_setzen(schluessel, None)   # Kennzeichen nicht gesichert -> kein Upload, Eintrag zurueck (blockiert sonst das Thema)
+        raise
     caption = " ".join((ordner / "caption.txt").read_text(encoding="utf-8").split())
-    url = post.hochladen(ordner / "video.mp4")
+    try:
+        url = post.hochladen(ordner / "video.mp4")
+    except Exception:
+        _posted_setzen(schluessel, None)   # Upload sicher nicht passiert -> Kennzeichen zurueck
+        raise
     st, d = post.api("POST", "/posts", {
         "content": caption, "mediaItems": [{"type": "video", "url": url}],
         "platforms": [{"platform": "tiktok", "accountId": konto["accountId"]}],
@@ -137,25 +211,175 @@ def poste(nische, ordner):
                            "express_consent_given": True, "is_aigc": True},
         "publishNow": True})
     if st not in (200, 201, 202):
-        return f"Fehler {st}: {str(d)[:200]}"
-    s = json.loads((ordner / "script.json").read_text(encoding="utf-8")) if (ordner / "script.json").exists() else {}
-    posted[str(ordner.relative_to(ROOT))] = {"konto": name, "zeit": datetime.datetime.now().isoformat(timespec="minutes"),
-                                             "titel": s.get("titel"), "hook": (s.get("zeilen") or [""])[0], "stil": s.get("stil"),
-                                             "antwort": {k: v for k, v in {**d, **(d.get("post") or {})}.items()
-                                                         if k in ("_id", "id", "status")}}
-    post.POSTED.write_text(json.dumps(posted, indent=1, ensure_ascii=False), encoding="utf-8")
+        _posted_setzen(schluessel, None)   # Zernio hat abgelehnt -> nichts gepostet, Kennzeichen zurueck
+        print(f"  Zernio-Antwort: {str(d)[:200]}" if not CI else "  Zernio hat abgelehnt")
+        raise RuntimeError(f"Zernio lehnte den Post ab (HTTP {st})")   # -> Fehlerzeile im Bericht + Exit 1
+    _posted_setzen(schluessel, {"status_s1": "gepostet",
+                                "antwort": {k: v for k, v in {**d, **(d.get("post") or {})}.items() if k in ("_id", "id", "status")}},
+                   ergaenzen=True)
     return f"gepostet ({name})"
 
 
+def _posted_setzen(schluessel, wert, ergaenzen=False):
+    """posted.json frisch von der Platte lesen (nach pull --rebase kann sie vom Remote kommen) und NUR den eigenen Eintrag aendern."""
+    p = json.loads(post.POSTED.read_text(encoding="utf-8")) if post.POSTED.exists() else {}
+    if wert is None:
+        p.pop(schluessel, None)
+    elif ergaenzen:
+        p.setdefault(schluessel, {}).update(wert)
+    else:
+        p[schluessel] = wert
+    post.POSTED.write_text(json.dumps(p, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+def _norm(t):
+    import re
+    return re.sub(r"[^a-z0-9äöüß]+", " ", str(t or "").lower()).strip()
+
+
+def duplikat(posted, konto, ordner, s):
+    """S1: gleiches Video, Thema, Titel oder gleiche Quelle schon auf diesem Konto (auch nur angemeldet) -> Grund, sonst None."""
+    schluessel = ordner.relative_to(ROOT).as_posix()
+    for k, v in posted.items():
+        if k.replace("\\", "/") == schluessel:
+            return f"Duplikat-Ordner: {ordner.name}"
+        if v.get("konto") != konto:
+            continue
+        for feld in ("thema", "titel", "quelle"):
+            neu, alt = _norm(s.get(feld)), _norm(v.get(feld))
+            if neu and neu == alt:
+                return f"Duplikat-{feld.capitalize()}: {neu[:80]}"
+    return None
+
+
+def zustand_sichern(nachricht):
+    """S1: posted.json sofort committen und pushen - nur in GitHub Actions, lokal nie."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    import subprocess
+    git = lambda *a: subprocess.run(["git", "-c", "user.name=geschaeftsfuehrer-bot", "-c", "user.email=bot@users.noreply.github.com",
+                                     *a], cwd=ROOT.parent, capture_output=True, text=True)
+    if git("add", "gf/posted.json").returncode or git("commit", "-qm", nachricht).returncode:
+        raise RuntimeError("Duplikat-Kennzeichen nicht committet -> kein Upload")
+    for _ in range(3):   # andere Zustandsdateien sind ungestaged geaendert -> --autostash
+        if git("pull", "-q", "--rebase", "--autostash").returncode == 0 and git("push", "-q").returncode == 0:
+            return
+    raise RuntimeError("Duplikat-Kennzeichen nicht gepusht -> kein Upload")
+
+
 # ------------------------------------------------------------------ Bericht
+def _tag(datum):
+    f = LOG / f"{datum}.jsonl"
+    zeilen = []
+    if f.exists():
+        for z in f.read_text(encoding="utf-8").splitlines():
+            try:
+                zeilen.append(json.loads(z))
+            except ValueError:
+                pass
+    return zeilen
+
+
+def _noten(zeilen):
+    return [z["note"] for z in zeilen if z.get("ereignis") == "video" and isinstance(z.get("note"), (int, float))]
+
+
+def _push(titel, text):
+    topic = os.environ.get("NTFY_TOPIC")
+    if not topic:
+        print(f"  (ohne NTFY_TOPIC kein Push: {titel})")
+        return False
+    import urllib.request
+    try:
+        urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{topic}", text.encode(),
+                                                      {"Title": titel, "Tags": "rotating_light"}), timeout=15)
+        return True
+    except Exception as e:
+        print(f"  ntfy-Push fehlgeschlagen: {str(e)[:100]}")
+        return False
+
+
+REPO_GRENZE_MB = 500   # Nico 12.12.: ab hier Archiv in eigenes Repo/eigenen Branch auslagern
+
+
+def repo_groesse():
+    """Nico 12.12.: Sonntagsbericht nennt die Repo-Groesse (git count-objects -vH); ab 500 MB Vorschlag zum Auslagern."""
+    import subprocess
+    try:
+        r = subprocess.run(["git", "count-objects", "-v"], cwd=ROOT.parent, capture_output=True, text=True, timeout=30)
+        w = dict(z.split(": ", 1) for z in r.stdout.splitlines() if ": " in z)
+        mb = (int(w.get("size", 0)) + int(w.get("size-pack", 0))) / 1024   # Werte in KiB
+    except Exception as e:
+        return f"Repo-Groesse: nicht messbar ({str(e)[:60]})"
+    text = f"Repo-Groesse: {mb:.1f} MB (git count-objects)"
+    if mb >= REPO_GRENZE_MB:
+        text += (f". UEBER {REPO_GRENZE_MB} MB -> Vorschlag: gf/archiv in ein eigenes Repo oder einen eigenen Branch auslagern "
+                 "(Kalibrierung liest dann von dort)")
+    return text
+
+
+def kalibrierung_stand():
+    """Nico 12.12.: taeglich im Bericht, ob die letzte Kalibrierung den Schalter noten_sperre_aktiv erlauben wuerde (Abstand >= 1,5)."""
+    for f in (GF_VAULT / "kalibrierung.json", ROOT / "kalibrierung.json"):
+        if f.exists():
+            k = json.loads(f.read_text(encoding="utf-8"))
+            teile = [(f"{konto}: Top {e.get('top')} / Flop {e.get('flop')} -> Abstand {e.get('abstand')} -> Schalter "
+                      + ("ERLAUBT" if e.get("ok") else "nicht erlaubt")) if "abstand" in e
+                     else f"{konto}: {e.get('grund', 'kein Ergebnis')} -> Schalter nicht erlaubt" for konto, e in (k.get("ergebnis") or {}).items()]
+            aktiv = {n: c.get("noten_sperre_aktiv", False) for n, c in auto.NICHEN.items() if isinstance(c, dict) and "mindestnote" in c}
+            return f"Kalibrierung {k.get('stand')}: " + "; ".join(teile) + f". Noten-Sperre aktiv: {aktiv}"
+    return "Kalibrierung: noch kein Ergebnis (gf/kalibrieren.py lokal ausfuehren)"
+
+
+def ueberwachung(datum=None, pushen=True):
+    """S1: Notenverteilung + Anteil ausgelassener Slots (gesperrt oder Fehler) in den Bericht.
+    ntfy-Push, wenn > 50 % ausgelassen oder der Noten-Median gegenueber den 2 Vortagen um > 1 steigt (Kritiker-Inflation)."""
+    import statistics
+    tag = datetime.date.fromisoformat(datum or HEUTE)
+    zeilen = _tag(tag.isoformat())
+    videos = [z for z in zeilen if z.get("ereignis") == "video"]
+    fehler = [z for z in zeilen if z.get("ereignis") == "fehler"]
+    gesperrt = [v for v in videos if not str(v.get("post", "")).startswith(("gepostet", "Posten aus", "kein aktives Konto"))]   # gesperrt, Duplikat, Limit
+    slots = len(videos) + len(fehler)
+    ausgelassen = len(gesperrt) + len(fehler)
+    anteil = ausgelassen / slots if slots else 0
+    noten = _noten(zeilen)
+    vorher = _noten(_tag((tag - datetime.timedelta(days=1)).isoformat())) + _noten(_tag((tag - datetime.timedelta(days=2)).isoformat()))
+    med, med_vorher = (statistics.median(noten) if noten else None), (statistics.median(vorher) if vorher else None)
+    ausweich = [v for v in videos if v.get("ausweichstimme")]
+    text = (f"S1-Ueberwachung {tag}: {slots} Slots, davon ausgelassen {ausgelassen} ({round(anteil * 100)} %: "
+            f"{len(gesperrt)} gesperrt/Duplikat/Limit, {len(fehler)} Fehler). Noten {sorted(noten)}"
+            + (f", Median {med} (2 Vortage: {med_vorher})" if med is not None else "") + "."
+            + (f" Ausweichstimme {len(ausweich)}x." if ausweich else "")
+            + "".join(f"\n- FEHLER {z.get('nische')}: {str(z.get('fehler'))[:160]}" for z in fehler)
+            + "".join(f"\n- HARTE SPERRE {v.get('nische')}: {str(v.get('post'))[:200]}" for v in videos if "harte Sperre" in str(v.get("post"))))
+    text += "\n" + kalibrierung_stand()
+    if tag.isoweekday() == 7:   # Sonntagsbericht
+        text += "\n" + repo_groesse()
+    alarme = []
+    if slots and anteil > 0.5:
+        alarme.append(("S1: mehr als 50 % Slots ausgelassen", text))
+    if med is not None and med_vorher is not None and med - med_vorher > 1:
+        alarme.append(("S1: Kritiker-Inflation?", f"Noten-Median {med_vorher} -> {med} in 2 Tagen. Kritiker pruefen (kalibrieren.py)."))
+    if pushen:
+        for titel, msg in alarme:
+            _push(titel, msg)
+    log("ueberwachung", anteil_ausgelassen=round(anteil, 2), noten=noten, median=med, median_vorher=med_vorher,
+        alarme=[a[0] for a in alarme])
+    print(text if os.environ.get("GITHUB_ACTIONS") != "true" else f"S1-Ueberwachung: {len(alarme)} Alarm(e)")   # oeffentliche Logs
+    return text, alarme
+
+
 def bericht():
+    ueber, _ = ueberwachung()
     ereignisse = (LOG / f"{HEUTE}.jsonl").read_text(encoding="utf-8") if (LOG / f"{HEUTE}.jsonl").exists() else ""
     prompt = (f"You are the managing director. Write today's short report ({HEUTE}) for the owner, IN GERMAN, informal 'du', "
               "max 15 lines, result first: what was produced and posted, critic scores, failures and their cause, "
               "what the experiments showed, ONE decision for tomorrow, and anything the owner must do (keys, quotas). "
               f"No invented numbers.\n\nGOALS:\n{ziele()[:1500]}\n\nTODAY'S LOG:\n{ereignisse[:6000]}\n\n"
-              f"RECENT POSTS AND VIEWS:\n{statistik_kurz()}\n\nReturn plain markdown.")
+              f"{ueber}\n\nRECENT POSTS AND VIEWS:\n{statistik_kurz()}\n\nReturn plain markdown.")
     text = auto.llm(prompt, model=CHEF).strip()
+    text += "\n\n## Ueberwachung (S1, automatisch, ungekuerzt)\n" + ueber   # Fehlerzeilen nie dem LLM ueberlassen
     GF_VAULT.mkdir(parents=True, exist_ok=True)
     (GF_VAULT / "Berichte").mkdir(exist_ok=True)
     kopf = f"---\nname: gf-bericht-{HEUTE}\ndescription: Tagesbericht des FreeLLM-Geschaeftsfuehrers vom {HEUTE}\n---\n"
@@ -172,4 +396,18 @@ def lernen():
 
 if __name__ == "__main__":
     a = sys.argv[1:] or ["plan"]
-    {"plan": plan, "bericht": bericht, "lernen": lernen}.get(a[0], lambda: produziere(a[1]))()
+    sys.stdout.reconfigure(line_buffering=True)   # Log-Datei zeigt den Fortschritt sofort (12.12.: Lauf wirkte "haengend")
+    try:   # Nico 12.12.: vor jedem Lauf FreeLLMAPI pruefen (einmal starten, 30 s), sonst klarer Abbruch
+        auto.freellm_bereit()
+    except RuntimeError as e:
+        print(str(e))
+        log("fehler", nische=a[1] if len(a) > 1 else a[0], fehler=str(e)[:300])
+        raise SystemExit(1)
+    try:   # Review 12.12.: jede unerwartete Ausnahme -> Fehlerzeile im Tagesbericht + Exit 1 (nie still)
+        {"plan": plan, "bericht": bericht, "lernen": lernen}.get(a[0], lambda: produziere(a[1]))()
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("fehler", nische=a[1] if len(a) > 1 else a[0], fehler=f"unerwartet: {str(e)[:300]}")
+        traceback.print_exc()
+        raise SystemExit(1)

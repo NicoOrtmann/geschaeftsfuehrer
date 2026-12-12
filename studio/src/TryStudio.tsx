@@ -65,6 +65,38 @@ const Fenster: React.FC<{titel: string; children: React.ReactNode; rand?: string
 );
 
 // ---------------------------------------------------------------- Szenen
+// Icon zum gesprochenen Wort im Kanal-Look: Kachel mit Pop, Schweben, Funken-Ring (Nico 12.12.)
+const Symbol: React.FC<{z: Szene; lt: number}> = ({z, lt}) => {
+  const pop = interpolate(lt, [0, 0.13, 0.3], [0.2, 1.18, 1], {...clamp, easing: outE});
+  const r = interpolate(lt, [0.05, 0.65], [110, 300], clamp), fo = interpolate(lt, [0.05, 0.65], [1, 0], clamp);
+  const w = String(z.wort || '');
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: 400, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{position: 'relative', width: 380, height: 380}}>
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <div key={i} style={{position: 'absolute', left: 190 + Math.cos(i * 0.785) * r - 11, top: 190 + Math.sin(i * 0.785) * r - 11,
+          width: 22, height: 22, borderRadius: 11, background: i % 2 ? T.a1 : T.a2, opacity: fo}} />)}
+        <div style={{position: 'absolute', inset: 0, borderRadius: 96, background: T.karte, border: `3px solid ${T.rand}`, boxShadow: `0 30px 80px ${T.glow}`,
+          display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif', fontSize: 210,
+          transform: `translateY(${Math.sin(lt * 2.4) * 10}px) rotate(${Math.sin(lt * 5) * 4}deg) scale(${pop})`}}>{String(z.icon || '✨')}</div>
+      </div>
+      {w ? <div style={{marginTop: 46, fontFamily: KOPF, fontSize: fit(w, 92, 960, 0.82), color: T.ink,
+        opacity: interpolate(lt, [0.15, 0.35], [0, 1], clamp), transform: `translateY(${interpolate(lt, [0.15, 0.35], [30, 0], clamp)}px)`}}>{w}</div> : null}
+    </div>
+  );
+};
+
+// Nico 12.12.: Szenenwechsel muessen sichtbar sein (hell auf hell wurde weder vom Zuschauer noch von der Messung als Schnitt
+// erkannt). Jede neue Szene: schneller diagonaler Farbwisch in den Kanalfarben, Richtung wechselt. Punch-ins haben ihren Blitz.
+const Wisch: React.FC<{lt: number; i: number}> = ({lt, i}) => {
+  if (lt < 0 || lt > 0.3) return null;
+  const k = interpolate(lt, [0, 0.3], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const r = i % 2 ? -1 : 1;
+  // Flaeche 130 % breit zieht einmal ganz durchs Bild (in der Mitte deckt sie alles ab), zweite Farbe versetzt
+  const band = (farbe: string, v: number) => <div style={{position: 'absolute', top: '-20%', bottom: '-20%', width: '130%', background: farbe,
+    left: `${r * (-140 + (k - v) * 280)}%`, transform: `skewX(${-12 * r}deg)`}} />;
+  return <AbsoluteFill style={{overflow: 'hidden'}}>{band(T.a2, 0)}{band(T.a1, 0.15)}</AbsoluteFill>;
+};
+
 const Titel: React.FC<{z: Szene; lt: number}> = ({z, lt}) => {
   const k = useSpring(lt), m = interpolate(lt, [0.35, 0.8], [0, 100], {...clamp, easing: outE});
   const z1 = z.zeile1 || '', z2 = z.zeile2 || '';
@@ -243,7 +275,7 @@ const Wort: React.FC<{z: Szene; lt: number}> = ({z, lt}) => {
     <div style={{position: 'absolute', left: 50, right: 50, top: 520, textAlign: 'center'}}>
       {ws.map((w, i) => {
         const k = interpolate(lt, [i * 0.22, i * 0.22 + 0.16], [0, 1], {...clamp, easing: outE});
-        return <div key={i} style={{fontFamily: KOPF, fontSize: fit(w, 190, 960, 0.66), lineHeight: 1.02, color: i === ws.length - 1 ? T.a1 : T.ink,
+        return <div key={i} style={{fontFamily: KOPF, fontSize: fit(w, 190, 960, 0.82), lineHeight: 1.02, color: i === ws.length - 1 ? T.a1 : T.ink,
           opacity: k, transform: `scale(${1.8 - 0.8 * k})`, filter: `blur(${(1 - k) * 8}px)`}}>{w}</div>;
       })}
     </div>
@@ -320,12 +352,21 @@ export const TryStudio: React.FC<StudioProps> = (p) => {
   const idx = p.szenen.findIndex((z) => t >= z.s && t < z.e);
   const z = idx >= 0 ? p.szenen[idx] : null;
   const ctaAn = !!(p.cta && t >= p.cta.s);
-  const lt = z ? t - z.s : 0, d = z ? z.e - z.s : 1;
-  const ein = z ? interpolate(lt, [0, 0.18], [0, 1], {...clamp, easing: outE}) : 1;
+  // Nico 12.12.: geteilte Szene -> Inhalt laeuft ueber die Originalzeit (basis_s/basis_e) weiter, kein Neustart der Animation
+  const zb = z && z.basis_s != null ? {...z, s: z.basis_s, e: z.basis_e ?? z.e} : z;
+  const lt0 = z ? t - z.s : 0;
+  const lt = zb ? t - zb.s : 0, d = zb ? zb.e - zb.s : 1;
+  const weiter = !!(z && z.basis_s != null && z.s > z.basis_s + 0.01);
+  // Nico 12.12. (Trockenlauf): Frame 0 zeigte nur Untertitel, der Hook-Titel wurde erst eingeblendet. Szene 1 steht ab Bild 0 voll da.
+  const start0 = idx === 0 ? 1 : 0;
+  const ein = z ? (weiter || start0 ? 1 : interpolate(lt0, [0, 0.1], [0, 1], {...clamp, easing: outE})) : 1;
+  // Punch-in: schneller Zoom mit Ueberschwingen auf das Detail, kurzer Blitz, danach langsames Nachziehen
+  const zk = z && z.zoom ? interpolate(lt0, [0, 0.12, 0.24], [1, z.zoom.k * 1.06, z.zoom.k], {...clamp, easing: outE}) * (1 + 0.02 * Math.min(1, lt0 / Math.max(0.5, z.e - z.s))) : 1;
+  const blitz = z && z.zoom ? interpolate(lt0, [0, 0.12], [0.35, 0], clamp) : 0;
   const sprichtAn = p.woerter.some((w) => t >= w.s - 0.05 && t <= w.e + 0.1);
   const inhalt = (s: Szene) => {
     switch (s.art) {
-      case 'titel': return <Titel z={s} lt={lt} />;
+      case 'titel': return <Titel z={s} lt={lt + start0} />;
       case 'chat': return <Chat z={s} lt={lt} d={d} />;
       case 'vorher_nachher': return <VorherNachher z={s} lt={lt} />;
       case 'zahl': return <Zahl z={s} lt={lt} />;
@@ -335,6 +376,7 @@ export const TryStudio: React.FC<StudioProps> = (p) => {
       case 'klick': return <Klick z={s} lt={lt} d={d} />;
       case 'terminal': return <Terminal z={s} lt={lt} d={d} />;
       case 'dialog': return <Dialog z={s} lt={lt} d={d} t={t} />;
+      case 'symbol': return <Symbol z={s} lt={lt0} />;
       default: return <Wort z={s} lt={lt} />;
     }
   };
@@ -345,7 +387,13 @@ export const TryStudio: React.FC<StudioProps> = (p) => {
       {p.serie && idx === 0 ? <div style={{position: 'absolute', top: 120, width: '100%', textAlign: 'center'}}>
         <span style={{fontFamily: MONO, fontWeight: 700, fontSize: 30, letterSpacing: 4, color: T.mute, border: `2px solid ${T.rand}`, padding: '10px 26px', borderRadius: 999}}>{p.serie}</span></div> : null}
       {!ctaAn ? <Tracker tr={p.tracker} szenen={p.szenen} t={t} tag={z?.tag} /> : null}
-      {!ctaAn && z ? <AbsoluteFill style={{opacity: ein, transform: `translateY(${(1 - ein) * 30 + (z.art === 'dialog' ? 0 : 90)}px) scale(${1.05 + 0.03 * Math.min(1, lt / Math.max(d, 0.5))})`, transformOrigin: '50% 40%'}}>{inhalt(z)}</AbsoluteFill> : null}
+      {!ctaAn && z ? <AbsoluteFill style={z.zoom ? {transform: `scale(${zk})`, transformOrigin: `${z.zoom.x}% ${z.zoom.y}%`} : undefined}>
+        <AbsoluteFill style={{opacity: ein, transform: `translateY(${(1 - ein) * 30 + (z.art === 'dialog' ? 0 : 90)}px) scale(${1.05 + 0.03 * Math.min(1, lt / Math.max(d, 0.5))})`, transformOrigin: '50% 40%'}}>{inhalt(z)}</AbsoluteFill>
+      </AbsoluteFill> : null}
+      {blitz > 0 ? <AbsoluteFill style={{background: '#FFFFFF', opacity: blitz}} /> : null}
+      {!ctaAn && z && z.zoom ? <AbsoluteFill style={{pointerEvents: 'none', opacity: interpolate(lt0, [0, 0.1], [0, 1], clamp),
+        background: `radial-gradient(ellipse 62% 30% at ${z.zoom.x}% ${z.zoom.y}%, transparent 55%, ${T.dunkel ? 'rgba(0,0,0,0.7)' : 'rgba(20,20,20,0.62)'} 100%)`}} /> : null}
+      {!ctaAn && z && idx > 0 && !weiter ? <Wisch lt={lt0} i={idx} /> : null}
       {ctaAn ? <Abstimmung c={p.cta!} t={t} sprache={p.sprache} /> : null}
       {!ctaAn && z && z.art !== 'dialog' ? <Untertitel woerter={p.woerter} t={t} /> : null}
       <Audio src={staticFile(p.audio)} />

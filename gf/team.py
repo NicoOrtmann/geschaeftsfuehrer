@@ -2,7 +2,7 @@
 Themen-Kritiker -> Rechercheur (Wikipedia) -> Autor (3 Varianten) -> 4 Kritiker -> Chefredakteur
 -> Faktenpruefer gegen die Quelle (bis 2 Korrekturrunden) -> Bild-Regie -> Bild-Kritiker -> Render v3.
 Protokoll jedes Schritts: team.json im Video-Ordner."""
-import json, asyncio, datetime, pathlib, random, re
+import json, asyncio, datetime, os, pathlib, random, re
 import auto, gehirn, bilder, medien, kritiker_video, stimmen, remotion_echoes
 
 ROLLEN_LOG = []
@@ -11,17 +11,34 @@ THEMEN_POOL = []
 STARK = "gpt-oss-120b"      # bestes zuverlaessiges Modell in Nicos FreeLLMAPI (Test 07.12.)
 PRUEFER = "auto:smart"     # anderes Modell als der Autor -> andere blinde Flecken
 CLIPS = []
+ECHOES_STIL = ("a history/mystery channel with an intentional vintage case-file look: newspaper headlines, rubber stamps "
+               "(UNSOLVED, TRUE STORY, CLASSIFIED ...), polaroids, a map, huge slammed words and a keyword comment card at the end are PART OF THE FORMAT "
+               "and are fine; judge image quality and fit, repetition of the same image, readability and pacing")
+
+
+def _als_objekt(obj, key=None):
+    """Alle Rollen verlangen EIN JSON-Objekt. Manche Modelle liefern [ {...} ] (Trockenlauf 12.12.: AttributeError
+    'list' has no 'get'). Liste -> Objekt mit dem Schluessel, sonst erstes Objekt; ohne Objekt -> ValueError (= neuer Versuch)."""
+    if isinstance(obj, dict):
+        return obj
+    if isinstance(obj, list):
+        dicts = [x for x in obj if isinstance(x, dict)]
+        passend = [x for x in dicts if key is not None and key in x]
+        if passend or dicts:
+            return (passend or dicts)[0]
+    raise ValueError(f"kein JSON-Objekt (sondern {type(obj).__name__})")
 
 
 def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True):
     system = gehirn.system_prompt(nische, cfg) if mit_skills else None
     modelle = [model] + [m for m in ("auto:smart", "auto") if m != model]
     for v, mod in enumerate(modelle):
+        auto.LETZTES_MODELL[0] = None
         txt = auto.llm(prompt if v == 0 else prompt + "\n\nIMPORTANT: answer with ONE compact JSON object only, no prose.",
                        system=system, model=mod)
-        ROLLEN_LOG.append({"rolle": rolle, "model": mod, "antwort": (txt or "")[:4000]})
+        ROLLEN_LOG.append({"rolle": rolle, "model": auto.LETZTES_MODELL[0] or mod, "antwort": (txt or "")[:4000]})
         try:
-            return gehirn._json(txt or "", key=key)
+            return _als_objekt(gehirn._json(txt or "", key=key), key)
         except ValueError:
             print(f"  {rolle}: kein JSON von {mod} -> neuer Versuch")
     raise ValueError(f"{rolle}: kein JSON nach {len(modelle)} Versuchen")
@@ -104,13 +121,33 @@ def recherche(thema, nische, cfg):
                 'Return ONLY JSON: {"fakten": ["..."], "offen": ["..."]}', nische, cfg, model="auto:smart", key="fakten",
                 mit_skills=False)
     print(f"  Rechercheur: {len(blatt.get('fakten', []))} Fakten aus '{titel}'")
+    if len([f for f in (blatt.get("fakten") or []) if str(f).strip()]) < 3:   # 12.12.: 0 Fakten aus Ortsartikel -> erfundene Details
+        raise RuntimeError(f"keine belastbare Quelle fuer: {thema} (nur {len(blatt.get('fakten') or [])} Fakten in '{titel}')")
     return url, f"SOURCE: {titel}\n{text[:5000]}\n\nFACT SHEET:\n" + "\n".join("- " + f for f in blatt.get("fakten", [])) \
         + "\nUNKNOWN/DISPUTED:\n" + "\n".join("- " + f for f in blatt.get("offen", []))
 
 
+def recherche_mit_ersatz(thema, nische, cfg, versuche=3):
+    """Trockenlauf 12.12.: 'Man from Taured' hat keinen eigenen Wikipedia-Artikel (nur Weiterleitung) -> ganzer Slot brach ab.
+    Ohne belastbare Quelle nimmt Echoes ein anderes Thema (das verworfene bleibt in 'erledigt'), hoechstens `versuche` Themen."""
+    for i in range(versuche):
+        if not thema:
+            raise RuntimeError("kein Thema mit belastbarer Quelle mehr im Pool")
+        try:
+            url, quelle = recherche(thema, nische, cfg)
+            return thema, url, quelle
+        except RuntimeError as e:
+            if not str(e).startswith("keine belastbare Quelle") or i == versuche - 1:
+                raise
+            print(f"  {e} -> anderes Thema")
+            BISHER.append(thema.lower())
+            thema = themen_wahl(nische, cfg)
+
+
 FORMAT = ("English. 7 to 11 spoken lines, 65 to 85 words in total (about 28-32 seconds). Line 1 is the hook (max 10 words). "
           "Short, plain sentences, one idea per line, every line moves the story. No emojis, no hashtags. "
-          "Last line invites comments with a concrete question.")
+          "Last line is a keyword comment CTA: 'Comment <ONE KEYWORD IN CAPS> ...' as a reaction or vote, e.g. 'Comment GEL if you would have touched it'. "
+          "Never promise to send anything (no files, reports, links, DMs, part 2). No A/B vote, no generic question.")
 
 
 def gueltig(d):
@@ -168,6 +205,7 @@ def kritiker_runde(varianten, quelle, nische, cfg):
                     nische, cfg, model="auto:smart" if name == "Fakten-Kritiker" else "auto", key="scores")
             if not isinstance(r, dict) or not r.get("scores"):
                 raise ValueError("keine scores")
+            r["_modell"] = ROLLEN_LOG[-1]["model"]
             urteile[name] = r
         except Exception as e:
             try:   # zweiter Versuch: kurze Form
@@ -176,11 +214,18 @@ def kritiker_runde(varianten, quelle, nische, cfg):
                         + '\nAnswer with compact JSON only: {"scores": [..], "kritik": [..]}', nische, cfg,
                         key="scores", mit_skills=False)
                 if r.get("scores"):
+                    r["_modell"] = ROLLEN_LOG[-1]["model"]
                     urteile[name] = r
                     continue
             except Exception:
                 pass
             print(f"  {name} ausgefallen: {e}")
+    autoren = {e["model"] for e in ROLLEN_LOG if e["rolle"] == "Autor"}
+    for name in list(urteile):   # S1: Kritiker-Modell != Autor-Modell, sonst zaehlt das Urteil nicht
+        m = urteile[name].pop("_modell", None)
+        if m and m in autoren:
+            print(f"  {name}: gleiches Modell wie der Autor ({m}) -> Urteil zaehlt nicht")
+            del urteile[name]
     summen = [0.0] * len(varianten)
     for r in urteile.values():
         for i, s in enumerate(r.get("scores", [])[:len(varianten)]):
@@ -189,8 +234,14 @@ def kritiker_runde(varianten, quelle, nische, cfg):
             except (TypeError, ValueError):
                 pass
     best = max(range(len(varianten)), key=lambda i: summen[i])
-    print(f"  Kritiker ({len(urteile)}): Punkte {summen} -> Variante {best}")
-    return best, urteile
+    # S1 Stimmen-Budget: Skript-Note = Schnitt der Kritiker fuer die gewaehlte Variante (None, wenn kein Kritiker zaehlt)
+    skript_note = round(summen[best] / len(urteile), 1) if urteile else None
+    if not urteile:
+        print("  WARNUNG: kein gueltiger Skript-Kritiker (ausgefallen oder = Autor-Modell) -> Skript-Note fehlt, keine ElevenLabs-Stimme")
+    import os
+    print(f"  Kritiker ({len(urteile)}): Punkte {summen} -> Variante {best}, Skript-Note {skript_note}"
+          if os.environ.get("GITHUB_ACTIONS") != "true" else f"  Kritiker ({len(urteile)}): Variante {best}")
+    return best, urteile, skript_note
 
 
 def chefredakteur(variante, urteile, quelle, nische, cfg, probleme=None):
@@ -351,7 +402,8 @@ def bildregie(d, nische, cfg, ordner):
                     print(f"  Zeile {i}: Themenfoto statt KI ({k['titel'][:50]})")
                     break
         versuche = 0
-        while len(bilder_i) < 2 and versuche < (3 if not bilder_i else 1):
+        # Nico 12.12.: Echoes nimmt nur echte, frei lizenzierte Archivbilder -> "ki_bilder": false in nischen.json
+        while ki_bilder_erlaubt(cfg) and len(bilder_i) < 2 and versuche < (3 if not bilder_i else 1):
             versuche += 1
             try:
                 ziel = bilder.bilder_laden([prompt_i], ordner, seed0=random.randint(1, 99999))[0]
@@ -401,8 +453,44 @@ def notschnitt(d, probleme):
     return d
 
 
+MIN_ECHTE_BILDER = 6   # Echoes ohne KI: 9 Zeilen x ~1,3 Schnitte / 2 Nutzungen je Bild
+
+
+def ki_bilder_erlaubt(cfg):
+    """KI-Bilder nur, wenn der Kanal sie nicht ausdruecklich ausschliesst (Echoes: nur echte Archivbilder)."""
+    return cfg.get("ki_bilder", True) is not False
+
+
+def cta_erzwingen(d, nische, cfg, runden=4):
+    """Nico 12.12.: Keyword-CTA ist harte Sperre. Fehlt er, schreibt der Autor NUR die letzte Zeile neu - mit genau diesem Fehler
+    als Auftrag, hoechstens `runden` Mal, vor Stimme und Rendern (kostet kein ElevenLabs). Danach HarteSperre -> Slot auslassen."""
+    import kritiker_check
+    de = cfg.get("sprache") == "de"
+    for runde in range(runden + 1):
+        letzte = str((d.get("zeilen") or [""])[-1])
+        if kritiker_check.cta_ok(letzte):
+            if runde:
+                print(f"  CTA-Sperre: nach {runde} Umbau-Runde(n) behoben")
+            return d
+        if runde == runden:
+            break
+        print(f"  CTA-Sperre: letzte Zeile ohne Keyword-CTA -> Umbau Runde {runde + 1}/{runden}")
+        grund = (f"it promises something the channel cannot deliver ('{kritiker_check.cta_verspricht(letzte)}')"
+                 if kritiker_check.cta_wort(letzte) else "it is not a keyword comment CTA")
+        r = ruf("Autor", f"HARD RULE VIOLATED: the last spoken line of this TikTok script is invalid: {grund}.\n"
+                + "\n".join(d["zeilen"]) + "\n\nRewrite ONLY the last line as a keyword comment CTA, max 12 words, "
+                + ("in casual German: 'Kommentiere „WORT“ ...' with ONE keyword in capitals as a reaction or vote (e.g. 'Kommentiere „PROMPT“, wenn du es ausprobierst'). "
+                   if de else "in English: 'Comment WORD ...' with ONE keyword in capitals as a reaction or vote (e.g. 'Comment GEL if you would have touched it'). ")
+                + "Never promise to send anything (no files, templates, links, DMs, part 2). No A/B vote, no generic question.\nReturn ONLY JSON: {\"zeile\": \"...\"}", nische, cfg, key="zeile")
+        neu = str(r.get("zeile") or "").strip()
+        if neu:
+            d["zeilen"] = list(d["zeilen"][:-1]) + [neu]
+    raise kritiker_check.HarteSperre(f"kein Keyword-CTA nach {runden} Umbau-Runden")
+
+
 def _bauen(nische, bisher):
     ROLLEN_LOG.clear()
+    auto.GENUTZTE_MODELLE.clear()   # S1: Video-Kritiker darf keines dieser Modelle sein
     NACHWEISE.clear()
     CLIPS.clear()
     cfg = dict(auto.NICHEN[nische], _nische=nische)
@@ -415,7 +503,7 @@ def _bauen(nische, bisher):
     except Exception:
         schon = []
     for versuch in range(3):     # Kritik 08.12.: Tylenol-Video hatte nur 2 Bilder im Wechsel -> Themen mit zu wenig Archivbildern meiden
-        url, quelle = recherche(thema, nische, cfg)
+        thema, url, quelle = recherche_mit_ersatz(thema, nische, cfg)
         if QUELL_TITEL.lower() in schon and versuch < 2:   # Nico 08.12.: Chupacabra 2x an einem Tag -> gleiche Quelle nie doppelt
             print(f"  '{QUELL_TITEL}' gab es schon -> anderes Thema")
             thema = themen_wahl(nische, cfg)
@@ -429,7 +517,7 @@ def _bauen(nische, bisher):
         BISHER.append(thema.lower())
         thema = themen_wahl(nische, cfg)
     varianten = autor(thema, quelle, nische, cfg)
-    best, urteile = kritiker_runde(varianten, quelle, nische, cfg)
+    best, urteile, skript_note = kritiker_runde(varianten, quelle, nische, cfg)
     d = chefredakteur(varianten[best], urteile, quelle, nische, cfg)
     for runde in range(5):
         ok, probleme = faktenpruefer(d, quelle, nische, cfg)
@@ -443,14 +531,23 @@ def _bauen(nische, bisher):
         if runde == 4:
             raise RuntimeError("Fakten nach 5 Runden nicht sauber -> verworfen")
         d = korrektor(d, quelle, nische, cfg, probleme)
+    import kritiker_check   # S1b: Hook/Thema-Sperre schon vor Bildern, Stimme und Rendern
+    grund = kritiker_check.aehnlich(d["zeilen"][0], thema, kritiker_check.letzte_posts(kritiker_check.konto_von(nische)))
+    if grund:
+        raise kritiker_check.HarteSperre(f"vor dem Rendern: {grund}")
+    d = cta_erzwingen(d, nische, cfg)
     ordner = auto.OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{auto.slug(d['titel'])}"
     if ordner.exists():
         ordner = ordner.with_name(ordner.name + datetime.datetime.now().strftime("-%H%M"))
     ordner.mkdir(parents=True)
     text = " ".join(d["zeilen"])
     plan, echt, regie = bildregie(d, nische, cfg, ordner)
-    woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema)
+    import kritiker_check
+    if not ki_bilder_erlaubt(cfg) and echt < MIN_ECHTE_BILDER:   # 12.12.: 4 Fotos fuer 9 Zeilen -> Wortkarten-Film
+        raise kritiker_check.HarteSperre(f"nur {echt} echte Archivbilder (mind. {MIN_ECHTE_BILDER}, KI-Bilder aus)")
+    woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema, skript_note=skript_note)
     dauer = woerter[-1][1] + 1.0
+    kritiker_check.laenge_pruefen(dauer, cfg)   # Review 12.12.: Laenge steht nach der Stimme fest -> vor dem Rendern sperren
     auto.ass(woerter, dauer, cfg["kanal"], cfg["akzent"], ordner / "sub.ass")
     starts, idx = [], 0
     for z in d["zeilen"]:
@@ -475,32 +572,25 @@ def _bauen(nische, bisher):
                 schnitte.append((bl[0], s, e)); saetze.append(d["zeilen"][i]); prompt_je_schnitt.append(regie[i].get("ki", ""))
         rendern = lambda sch: medien.render_v3(ordner, sch, dauer, mus)
     rendern(schnitte)
+    mindestnote = cfg.get("mindestnote", 8)
+    protokoll = []
     if cfg.get("render") == "remotion":
         import tryai_tricks
-        krit = lambda: tryai_tricks.video_kritik(ordner, thema, stil=(
-            "a history/mystery channel with an intentional vintage case-file look: newspaper headlines, rubber stamps "
-            "(UNSOLVED, TRUE STORY, CLASSIFIED ...), polaroids, a map, huge slammed words and an A/B vote card at the end are PART OF THE FORMAT "
-            "and are fine; judge image quality and fit, repetition of the same image, readability and pacing"), nische=nische)
-        urteil = krit()
-        try:
-            if urteil and urteil.get("note") is not None and float(urteil["note"]) < cfg.get("mindestnote", 6):
-                print(f"  Note {urteil['note']} zu schwach -> zweiter Schnitt mit neuer Gestaltung")
-                import shutil
-                shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
-                meta = remotion_echoes.vorbereiten(d, woerter, grenzen, plan, regie, cfg, nische, url, quelle, thema)
-                schnitte = meta["schnitte"]
-                remotion_echoes.render(ordner, meta, schnitte, dauer, mus)
-                u2 = krit()
-                if u2 and u2.get("note") is not None and float(u2["note"]) >= float(urteil["note"]):
-                    urteil = u2
-                else:
-                    shutil.copy(ordner / "video_best.mp4", ordner / "video.mp4")   # erste Fassung war besser
-        except Exception as e:
-            print(f"  Zweiter Schnitt fehlgeschlagen: {str(e)[:120]}")
+        krit = lambda: tryai_tricks.video_kritik(ordner, thema, stil=ECHOES_STIL, nische=nische, hook=d["zeilen"][0])
+
+        def neu_bauen(probleme):   # S1: Kritik geht an die Bild-Regie (Autor des Schnitts) zurueck
+            m = remotion_echoes.vorbereiten(d, woerter, grenzen, plan, regie, cfg, nische, url, quelle, thema, kritik=probleme)
+            remotion_echoes.render(ordner, m, m["schnitte"], dauer, mus)
+            schnitte[:] = m["schnitte"]
+
+        urteil, protokoll = kritiker_video.umbau_schleife(ordner, krit, neu_bauen, mindestnote,
+                                                          sperren=kritiker_check.sperren_fuer(ordner, d, cfg))
     else:
         urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema)
+        if urteil is None:
+            raise RuntimeError("Video-Kritiker nicht erreichbar (Note fehlt) -> Slot-Fehler")
     note_vorher = urteil.get("note") if urteil else None
-    if urteil and urteil.get("schlecht"):
+    if urteil and urteil.get("schlecht") and ki_bilder_erlaubt(cfg):
         neu_prompts = urteil.get("neue_prompts", {})
         ersetzt = 0
         for nr in urteil["schlecht"]:
@@ -520,12 +610,10 @@ def _bauen(nische, bisher):
             rendern(schnitte)
             urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema) or urteil
     note = urteil.get("note") if urteil else None
-    print(f"  Video-Kritiker Endnote: {note}")
-    try:
-        if note is not None and float(note) < cfg.get("mindestnote", 6):
-            print(f"  Beste Fassung Note {note} - wird trotzdem gepostet (reparieren statt sperren, Nico 08.12.)")
-    except (TypeError, ValueError):
-        pass
+    if not os.environ.get("GITHUB_ACTIONS") == "true":   # oeffentliche Logs: keine Noten
+        print(f"  Video-Kritiker Endnote: {note}")
+    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote, cfg.get("noten_sperre_aktiv", False),
+                                           harte=(urteil or {}).get("harte_sperren"))
     cap = d.get("caption", "")
     if echt:
         cap += " | Photos: Wikimedia Commons" + (": " + ", ".join(dict.fromkeys(NACHWEISE)) if NACHWEISE else " (public domain)")
@@ -533,11 +621,11 @@ def _bauen(nische, bisher):
         cap += " | Video: Pixabay/Pexels"
     (ordner / "caption.txt").write_text(cap + "\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")
     d.update(thema=thema, quelle=url, stimme=art, stimm_kritik=stimm_kritik, schnitte=len(schnitte), echte_bilder=echt,
-             video_note_vorher=note_vorher, video_note=note)
+             video_note_vorher=note_vorher, video_note=note, noten_runden=protokoll, **stimmen.LETZTE_INFO)
     (ordner / "script.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
     (ordner / "team.json").write_text(json.dumps(ROLLEN_LOG, indent=1, ensure_ascii=False), encoding="utf-8")
     q = auto.qc(ordner)
     (ordner / "REVIEW.md").write_text(
         f"# {d['titel']} ({nische})\n\nThema: {thema}\nQuelle: {url}\nStimme: {art} | Schnitte: {len(schnitte)} | echte Bilder: {echt}\n"
-        f"QC: {'OK' if q['ok'] else q['fehler']}\n\n" + "\n".join(f"- {z}" for z in d["zeilen"]) + "\n", encoding="utf-8")
-    return d["titel"], q
+        f"QC: {'OK' if q['ok'] else q['fehler']}\nVideo-Note: {note}\n\n" + "\n".join(f"- {z}" for z in d["zeilen"]) + "\n", encoding="utf-8")
+    return d["titel"], q, sperrt

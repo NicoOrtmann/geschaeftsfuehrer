@@ -6,7 +6,10 @@ import {AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurre
 
 export type TWort = {s: number; e: number; t: string; hl?: boolean};
 export type TBeat = {
-  s: number; e: number; art: 'hook' | 'chat' | 'prompt' | 'vergleich' | 'schritte' | 'wort' | 'zahl';
+  s: number; e: number; art: 'hook' | 'chat' | 'prompt' | 'vergleich' | 'schritte' | 'wort' | 'zahl' | 'symbol';
+  // Nico 12.12.: geteilte Einstellungen - basis_s/basis_e = Zeit der Originalszene (Animation laeuft weiter),
+  // zoom = Punch-in auf ein Detail, symbol = Icon zum gesprochenen Wort
+  basis_s?: number; basis_e?: number; zoom?: {k: number; x: number; y: number}; icon?: string; wort?: string; folge?: string;
   sticker?: string[]; seite?: 'schlecht' | 'gut'; worte?: string[]; schritte?: string[]; stempel?: string; zahl?: string; zahlKlein?: string;
   robo?: 'froh' | 'meh' | 'wow';
 };
@@ -130,6 +133,34 @@ const Sticker: React.FC<{zeilen: string[]; lt: number}> = ({zeilen, lt}) => {
 
 // ---------------------------------------------------------------- Knall-Woerter (Hook / Wortwand)
 const fit = (s: string, max: number, breite = 960) => Math.min(max, Math.floor(breite / (Math.max(1, s.length) * 0.74)));
+// Icon zum gesprochenen Wort: Pop mit Ueberschwingen, leichtes Wackeln/Schweben, Funken-Ring (Nico 12.12.)
+const SymbolKarte: React.FC<{icon: string; wort?: string; lt: number}> = ({icon, wort, lt}) => {
+  const pop = interpolate(lt, [0, 0.13, 0.3], [0.2, 1.2, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  const r = interpolate(lt, [0.05, 0.65], [120, 330], clamp), fo = interpolate(lt, [0.05, 0.65], [1, 0], clamp);
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: 380, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+      <div style={{position: 'relative', width: 420, height: 420}}>
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <div key={i} style={{position: 'absolute', left: 210 + Math.cos(i * 0.785) * r - 12, top: 210 + Math.sin(i * 0.785) * r - 12,
+          width: 24, height: 24, borderRadius: 12, background: i % 2 ? P.a1 : P.a2, opacity: fo}} />)}
+        <div style={{position: 'absolute', inset: 0, borderRadius: 110, background: 'rgba(255,255,255,0.12)', border: `4px solid ${P.a1}`,
+          display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: '"Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif', fontSize: 240,
+          transform: `translateY(${Math.sin(lt * 2.4) * 12}px) rotate(${Math.sin(lt * 5) * 5}deg) scale(${pop})`}}>{icon}</div>
+      </div>
+      {wort ? <div style={{marginTop: 50, fontFamily: FONT, fontSize: fit(wort, 110, 900), color: '#FFFFFF', textTransform: 'uppercase',
+        opacity: interpolate(lt, [0.15, 0.35], [0, 1], clamp), transform: `translateY(${interpolate(lt, [0.15, 0.35], [40, 0], clamp)}px)`}}>{wort}</div> : null}
+    </div>
+  );
+};
+
+// Punch-in: schneller Zoom (Ueberschwingen) auf das Detail, danach langsames Nachziehen
+const zoomStil = (x: TBeat | null, t: number): React.CSSProperties | undefined => {
+  if (!x || !x.zoom) return undefined;
+  const lt = t - x.s, k = x.zoom.k;
+  const s = interpolate(lt, [0, 0.12, 0.24], [1, k * 1.06, k], {...clamp, easing: Easing.out(Easing.cubic)}) * (1 + 0.02 * Math.min(1, lt / Math.max(0.5, x.e - x.s)));
+  return {transform: `scale(${s})`, transformOrigin: `${x.zoom.x}% ${x.zoom.y}%`};
+};
+const basisVon = (x: TBeat | null): TBeat | null => (x && x.basis_s != null ? {...x, s: x.basis_s, e: x.basis_e ?? x.e} : x);
+
 const Knallwand: React.FC<{worte: string[]; lt: number; top?: number}> = ({worte, lt, top = 470}) => (
   <div style={{position: 'absolute', left: 30, right: 30, top, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
     {worte.map((w, i) => {
@@ -427,7 +458,9 @@ export const TryTricks: React.FC<TryProps> = (p) => {
   const hl = (lt: number) => interpolate(lt, [0, 0.22], [0, 1], {...clamp, easing: outE});
   const puls = (p.shakes || []).reduce((m, s) => {const d = t - s; return d >= 0 && d < 0.4 ? Math.max(m, 1 - d / 0.4) : m;}, 0);
   const phase = interpolate(t, p.beats.map((x) => x.s).concat([Math.max(p.dauer, p.beats[p.beats.length - 1].s + 0.01)]), p.beats.map((_, i) => (i % 4) * 22 - 20).concat([((p.beats.length) % 4) * 22 - 20]), clamp);
-  const vorher = idx > 0 && t - p.beats[idx].s < 0.3 ? p.beats[idx - 1] : null;
+  // Folgestueck derselben Szene (Punch-in): kein Wisch-Uebergang, die Szene laeuft weiter und springt nur naeher ran
+  const weiter = !!(b && b.basis_s != null && b.s > b.basis_s + 0.01);
+  const vorher = idx > 0 && t - p.beats[idx].s < 0.3 && !weiter ? p.beats[idx - 1] : null;
   const rausK = vorher ? interpolate(t - p.beats[idx].s, [0, 0.3], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)}) : 1;
   const reinK = b ? interpolate(t - b.s, [0, 0.3], [0, 1], {...clamp, easing: outE}) : 1;
   const inhalt = (x: TBeat) => (
@@ -437,7 +470,8 @@ export const TryTricks: React.FC<TryProps> = (p) => {
     x.art === 'prompt' ? <PromptKarte b={x} t={t} prompt={p.promptGut} trick={p.trick} /> :
     x.art === 'vergleich' ? <Vergleich b={x} t={t} schlecht={p.antwortSchlecht} gut={p.antwortGut} /> :
     x.art === 'schritte' ? <Schritte b={x} t={t} /> :
-    x.art === 'zahl' ? <Zahl b={x} t={t} /> : null);
+    x.art === 'zahl' ? <Zahl b={x} t={t} /> :
+    x.art === 'symbol' ? <SymbolKarte icon={x.icon || '✨'} wort={x.wort} lt={t - x.s} /> : null);
   const untenTop = 1345;
   return (
     <AbsoluteFill style={{background: LILA}}>
@@ -449,7 +483,7 @@ export const TryTricks: React.FC<TryProps> = (p) => {
           <AbsoluteFill style={{transform: ST.uebergang === 'zoom' ? `scale(${1 + rausK * 0.8})` : ST.uebergang === 'flip' ? `perspective(1600px) rotateY(${rausK * 90}deg)`
             : ST.uebergang === 'pixel' ? `translateY(${-rausK * 400}px)` : `translateX(${-rausK * 1200}px) rotate(${-rausK * 8}deg) scale(${1 - rausK * 0.15})`,
             filter: `blur(${rausK * 14}px)`, opacity: 1 - rausK * (ST.uebergang === 'flip' ? 1 : 0.6)}}>
-            {inhalt(vorher)}
+            <AbsoluteFill style={zoomStil(vorher, t)}>{inhalt(basisVon(vorher)!)}</AbsoluteFill>
           </AbsoluteFill>
         ) : null}
         {!ctaAn && b ? (
@@ -459,7 +493,7 @@ export const TryTricks: React.FC<TryProps> = (p) => {
             filter: vorher && reinK < 1 ? `blur(${(1 - reinK) * 12}px)` : undefined}}>
             <AbsoluteFill style={{transform: `scale(${1 + 0.05 * Math.min(1, Math.max(0, (t - b.s) / Math.max(b.e - b.s, 0.5)))})`,
               filter: t - b.s < 0.13 ? `drop-shadow(${9 - (t - b.s) * 60}px 0 0 rgba(255,0,90,0.75)) drop-shadow(${-9 + (t - b.s) * 60}px 0 0 rgba(0,235,255,0.75))` : undefined}}>
-              {inhalt(b)}
+              <AbsoluteFill style={zoomStil(b, t)}>{inhalt(basisVon(b)!)}</AbsoluteFill>
             </AbsoluteFill>
             {b.art === 'hook' && p.serie ? <Serie text={p.serie} lt={t - b.s} /> : null}
             {b.stempel ? <Stempel text={b.stempel} lt={t - b.s - Math.min(b.e - b.s - 0.6, 1.4)} gut={b.seite === 'gut'} /> : null}
@@ -469,7 +503,7 @@ export const TryTricks: React.FC<TryProps> = (p) => {
         {ctaAn ? <Abstimmung c={p.cta!} t={t} /> : null}
         {ctaAn ? <Robo t={t} s={p.cta!.s + 0.5} e={p.dauer} stimmung="froh" spricht={spricht[f]} x={760} y={1110} gr={200} /> : null}
       </AbsoluteFill>
-      {!ctaAn ? <Wischer beats={p.beats} t={t} /> : null}
+      {!ctaAn ? <Wischer beats={p.beats.filter((x) => !(x.basis_s != null && x.s > x.basis_s + 0.01 && x.zoom))} t={t} /> : null}
       {b && b.art !== 'wort' && !(b.art === 'hook' && t - b.s < 1.2) ? <Untertitel woerter={p.woerter} t={t} top={untenTop} /> : null}
       <Audio src={staticFile(p.audio)} />
       {p.musik ? <Audio src={staticFile(p.musik)} loop volume={musikVol} /> : null}

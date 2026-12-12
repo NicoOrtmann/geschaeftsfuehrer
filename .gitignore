@@ -20,3 +20,8 @@ gf/log/task_*.log
 _nv_*
 
 gf/log/anstoss.log
+
+# S1: Hilfs- und Testdateien, nie committen
+_tmp/
+gf/log/anstoss.lock
+review.diff
