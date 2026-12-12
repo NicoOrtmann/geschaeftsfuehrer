@@ -357,14 +357,16 @@ export const TryStudio: React.FC<StudioProps> = (p) => {
   const lt0 = z ? t - z.s : 0;
   const lt = zb ? t - zb.s : 0, d = zb ? zb.e - zb.s : 1;
   const weiter = !!(z && z.basis_s != null && z.s > z.basis_s + 0.01);
-  const ein = z ? (weiter ? 1 : interpolate(lt0, [0, 0.1], [0, 1], {...clamp, easing: outE})) : 1;
+  // Nico 12.12. (Trockenlauf): Frame 0 zeigte nur Untertitel, der Hook-Titel wurde erst eingeblendet. Szene 1 steht ab Bild 0 voll da.
+  const start0 = idx === 0 ? 1 : 0;
+  const ein = z ? (weiter || start0 ? 1 : interpolate(lt0, [0, 0.1], [0, 1], {...clamp, easing: outE})) : 1;
   // Punch-in: schneller Zoom mit Ueberschwingen auf das Detail, kurzer Blitz, danach langsames Nachziehen
   const zk = z && z.zoom ? interpolate(lt0, [0, 0.12, 0.24], [1, z.zoom.k * 1.06, z.zoom.k], {...clamp, easing: outE}) * (1 + 0.02 * Math.min(1, lt0 / Math.max(0.5, z.e - z.s))) : 1;
   const blitz = z && z.zoom ? interpolate(lt0, [0, 0.12], [0.35, 0], clamp) : 0;
   const sprichtAn = p.woerter.some((w) => t >= w.s - 0.05 && t <= w.e + 0.1);
   const inhalt = (s: Szene) => {
     switch (s.art) {
-      case 'titel': return <Titel z={s} lt={lt} />;
+      case 'titel': return <Titel z={s} lt={lt + start0} />;
       case 'chat': return <Chat z={s} lt={lt} d={d} />;
       case 'vorher_nachher': return <VorherNachher z={s} lt={lt} />;
       case 'zahl': return <Zahl z={s} lt={lt} />;

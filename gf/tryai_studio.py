@@ -132,7 +132,7 @@ def pruefen(r, fmt, k, a, b, d):
 
 # Nico 12.12.: harte Sperren "erster Bildwechsel <= 2,0 s" und "kein Bild > 4 s". Ursache Lauf 12.12. (erster Wechsel 25,8 s
 # gemessen, Einstellungen 10-13 s): eine Szene pro SATZ. Die Vorlage teilt jetzt jede Einstellung > MAX_SZENE an Wortgrenzen.
-HOOK_MAX = 1.8     # Puffer zu 2,0 s
+HOOK_MAX = 1.6     # Puffer zu 2,0 s (12.12.: bei 1,8 mass die 5-fps-Messung den Wechsel bei genau 2,0 s)
 MAX_SZENE = 3.5    # Puffer zu 4,0 s
 _STOP = {"the", "and", "with", "that", "this", "your", "you", "for", "from", "just", "then", "what", "dann", "dass", "nicht",
          "eine", "einen", "einem", "einer", "und", "oder", "aber", "mit", "der", "die", "das", "den", "dem", "des", "ist", "sind",
