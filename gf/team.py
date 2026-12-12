@@ -399,7 +399,8 @@ def bildregie(d, nische, cfg, ordner):
                     print(f"  Zeile {i}: Themenfoto statt KI ({k['titel'][:50]})")
                     break
         versuche = 0
-        while len(bilder_i) < 2 and versuche < (3 if not bilder_i else 1):
+        # Nico 12.12.: Echoes nimmt nur echte, frei lizenzierte Archivbilder -> "ki_bilder": false in nischen.json
+        while ki_bilder_erlaubt(cfg) and len(bilder_i) < 2 and versuche < (3 if not bilder_i else 1):
             versuche += 1
             try:
                 ziel = bilder.bilder_laden([prompt_i], ordner, seed0=random.randint(1, 99999))[0]
@@ -447,6 +448,11 @@ def notschnitt(d, probleme):
         print(f"  Notschnitt: streiche Zeilen {sorted(weg)}")
         d = dict(d, zeilen=[z for i, z in enumerate(d["zeilen"]) if i not in weg])
     return d
+
+
+def ki_bilder_erlaubt(cfg):
+    """KI-Bilder nur, wenn der Kanal sie nicht ausdruecklich ausschliesst (Echoes: nur echte Archivbilder)."""
+    return cfg.get("ki_bilder", True) is not False
 
 
 def cta_erzwingen(d, nische, cfg, runden=4):
@@ -572,7 +578,7 @@ def _bauen(nische, bisher):
         if urteil is None:
             raise RuntimeError("Video-Kritiker nicht erreichbar (Note fehlt) -> Slot-Fehler")
     note_vorher = urteil.get("note") if urteil else None
-    if urteil and urteil.get("schlecht"):
+    if urteil and urteil.get("schlecht") and ki_bilder_erlaubt(cfg):
         neu_prompts = urteil.get("neue_prompts", {})
         ersetzt = 0
         for nr in urteil["schlecht"]:

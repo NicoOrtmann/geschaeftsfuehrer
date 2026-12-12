@@ -548,6 +548,60 @@ try:
     pruef(not any("\U0001F1E6" <= ch <= "\U0001F1FF" for v in tryai_studio.SYMBOLE.values() for ch in v), "keine Flaggen-Emojis (Windows rendert sie als Buchstaben)")
     pruef("SICH" not in tryai_studio.stichworte(["sich", "Tabelle", "Ziele"]), "Fuellwoerter keine Stichworte")
 
+    # ------------------------------------------------------------ Bildquellen (Nico 12.12.: Echoes ~2 Min. je Bild)
+    print("\nBildquellen: tote Quelle sofort aus, <= 20 s je Bild, Echoes ohne KI-Bilder")
+    import bilder, urllib.error, urllib.request as _ur
+    alt_b = (_ur.urlopen, bilder.time.sleep, bilder.time.time, bilder._NV_AUS, bilder._POLL_LEER, bilder._GEPRUEFT)
+    try:
+        aufrufe, uhr = [], [1000.0]
+        bilder.time.sleep = lambda s: uhr.__setitem__(0, uhr[0] + s)
+        bilder.time.time = lambda: uhr[0]
+        def gone(req, timeout=None):
+            aufrufe.append(timeout); uhr[0] += 0.3
+            raise urllib.error.HTTPError(getattr(req, "full_url", str(req)), 410, "Gone", {}, None)
+        _ur.urlopen = gone
+        bilder._NV_AUS = False
+        pruef(bilder._nvidia("p", TMP / "nv.jpg", "key") is False and len(aufrufe) == 1 and bilder._NV_AUS,
+              f"NVIDIA 410 -> 1 Versuch, fuer den Lauf aus (vorher 5 Versuche + 120 s Pausen) ({len(aufrufe)} Aufruf)")
+        aufrufe.clear(); bilder._NV_AUS = False; bilder._GEPRUEFT = False
+        auto_env = bilder.__dict__.get("env_key")
+        import auto as _auto
+        env_alt = _auto.env_key
+        _auto.env_key = lambda n: "key"
+        bilder.quellen_pruefen()
+        pruef(bilder._NV_AUS and len(aufrufe) == 1, "Vorabpruefung einmal pro Lauf erkennt totes NVIDIA")
+        bilder.quellen_pruefen()
+        pruef(len(aufrufe) == 1, "Vorabpruefung laeuft nur einmal")
+        _auto.env_key = env_alt
+        def haengt(req, timeout=None):
+            aufrufe.append(timeout); uhr[0] += timeout   # jede Anfrage schoepft ihren Timeout aus
+            raise urllib.error.URLError("timed out")
+        aufrufe.clear(); bilder._NV_AUS = False
+        start = uhr[0]
+        _ur.urlopen = haengt
+        bilder._nvidia("p", TMP / "nv.jpg", "key")
+        print(f"  NVIDIA haengt: {len(aufrufe)} Aufruf(e), {uhr[0] - start:.0f} s (simuliert)")
+        pruef(uhr[0] - start <= bilder.BILD_TIMEOUT + 0.5 and all(t <= bilder.BILD_TIMEOUT for t in aufrufe), "NVIDIA: hoechstens 20 s je Bild")
+        def leer(req, timeout=None):
+            aufrufe.append(timeout); uhr[0] += 0.3
+            raise urllib.error.HTTPError(getattr(req, "full_url", str(req)), 402, "Payment Required", {}, None)
+        aufrufe.clear(); bilder._NV_AUS = True; bilder._POLL_LEER = False; bilder._GEPRUEFT = True
+        _ur.urlopen = leer
+        (TMP / "pl").mkdir(exist_ok=True); (TMP / "pl" / "vorher.jpg").write_bytes(b"x" * 20000)
+        try:
+            bilder.bilder_laden(["a", "b"], TMP / "pl", 1); fehler = None
+        except RuntimeError as e:
+            fehler = e
+        pruef(len(aufrufe) == 1 and bilder._POLL_LEER, f"Pollinations 402 -> 1 Versuch, danach fuer den Lauf aus ({len(aufrufe)} Aufruf)")
+    finally:
+        _ur.urlopen, bilder.time.sleep, bilder.time.time, bilder._NV_AUS, bilder._POLL_LEER, bilder._GEPRUEFT = alt_b
+    nischen_ = json.loads((GF / "nischen.json").read_text(encoding="utf-8"))
+    pruef(team.ki_bilder_erlaubt(nischen_["geschichte"]) is False and team.ki_bilder_erlaubt(nischen_["ai-tricks"]) is True,
+          "Echoes: KI-Bilder aus (nur echte Archivbilder), andere Kanaele unveraendert")
+    quelle_team = pathlib.Path(team.__file__).read_text(encoding="utf-8")
+    pruef(quelle_team.count("bilder.bilder_laden(") == 2 and quelle_team.count("ki_bilder_erlaubt(cfg)") - quelle_team.count("def ki_bilder_erlaubt(cfg)") == 2,
+          "beide KI-Bild-Aufrufe in team.py haengen am Schalter ki_bilder")
+
     # ------------------------------------------------------------ Repo-Groesse im Sonntagsbericht
     print("\nRepo-Groesse (Sonntagsbericht)")
     import subprocess as _sp2

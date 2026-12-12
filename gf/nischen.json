@@ -93,6 +93,7 @@
   "team": true,
   "quelle": "wikipedia",
   "bildquelle": "commons",
+  "ki_bilder": false,
   "musik": "geschichte",
   "fakten_pflicht": true,
   "mindestnote": 8,
