@@ -8,6 +8,31 @@ import auto, gehirn, bilder, medien, kritiker_video, stimmen, remotion_echoes
 ROLLEN_LOG = []
 NACHWEISE = []   # Urheber von CC-BY/BY-SA-Fotos -> Caption
 THEMEN_POOL = []
+EREIGNIS_JAHR = [None]   # S2: Jahr des Ereignisses (aus Thema/Faktenblatt) -> nur zeitlich passende Bilder
+BILDJAHRE = []           # S2: Beleg je genutztem Bild {datei, titel, jahr}
+
+
+def ereignis_jahr(thema, quelle=""):
+    """S2 (Nico 12.12.): Ereignisjahr = erste Jahreszahl im Thema, sonst die erste im Faktenblatt. None = unbekannt."""
+    blatt = quelle.split("FACT SHEET:", 1)[1] if "FACT SHEET:" in quelle else ""
+    for text in (thema or "", blatt):
+        m = re.search(r"(?<!\d)(1[0-9]{3}|20[0-2][0-9])(?!\d)", text)
+        if m:
+            return int(m.group(1))
+    return None
+
+
+def passt_zeitlich(bild_jahr, jahr):
+    """True/False, None wenn ein Jahr fehlt. Fenster: 10 Jahre vorher bis 20 danach; vor 1850 (ohne Fotografie)
+    zaehlen auch spaetere Darstellungen bis 200 Jahre danach. 12.12.: Ortsfotos von 1890/1906 zu 1994 = falsch."""
+    if bild_jahr is None or jahr is None:
+        return None
+    return jahr - 10 <= bild_jahr <= jahr + (20 if jahr >= 1850 else 200)
+
+
+def zeit_bilder(kandidaten, jahr):
+    """Bei bekanntem Ereignisjahr nur datierte Bilder im Fenster (undatiert = nicht belegbar); sonst alle."""
+    return kandidaten if jahr is None else [k for k in kandidaten if passt_zeitlich(k.get("jahr"), jahr)]
 STARK = "gpt-oss-120b"      # bestes zuverlaessiges Modell in Nicos FreeLLMAPI (Test 07.12.)
 PRUEFER = "auto:smart"     # anderes Modell als der Autor -> andere blinde Flecken
 CLIPS = []
@@ -338,15 +363,15 @@ def bildregie(d, nische, cfg, ordner):
     kandidaten = []
     if cfg.get("bildquelle") == "commons":
         pool, gesehen = [], set()
-        for k in medien.artikel_bilder(QUELL_TITEL) + medien.commons(QUELL_TITEL, 12):
+        for k in zeit_bilder(medien.artikel_bilder(QUELL_TITEL) + medien.commons(QUELL_TITEL, 12), EREIGNIS_JAHR[0]):
             if k["url"] not in gesehen:
                 gesehen.add(k["url"]); pool.append(k)
-        print(f"  Themen-Pool: {len(pool)} freie Archivbilder zu '{QUELL_TITEL}'")
+        print(f"  Themen-Pool: {len(pool)} freie, zeitlich passende Archivbilder zu '{QUELL_TITEL}' (Ereignisjahr {EREIGNIS_JAHR[0]})")
         THEMEN_POOL[:] = pool
         for i, p in enumerate(regie):
             ks = []
             for s in p.get("suche", [])[:2]:
-                ks += [k for k in medien.commons(s, 6) if k["url"] not in gesehen]
+                ks += [k for k in zeit_bilder(medien.commons(s, 6), EREIGNIS_JAHR[0]) if k["url"] not in gesehen]
             kandidaten.append(ks[:5] + pool[:14])
         print(f"  Commons: {sum(len(k) for k in kandidaten)} freie Kandidaten fuer {len(kandidaten)} Zeilen")
         try:
@@ -377,6 +402,7 @@ def bildregie(d, nische, cfg, ordner):
             ziel = ordner / f"b{i:02d}_{len(bilder_i)}.jpg"
             if medien.laden(k["url"], ziel):
                 benutzt.add(k["url"]); bilder_i.append(ziel); echt += 1
+                BILDJAHRE.append({"datei": ziel.name, "titel": k["titel"], "jahr": k.get("jahr")})
                 if k.get("art") == "nennung":
                     NACHWEISE.append(f"{k.get('autor', 'unknown')} ({k.get('lizenz')})")
         if len(bilder_i) < 2 and regie[i].get("pexels") and cfg.get("pexels", True):
@@ -397,6 +423,7 @@ def bildregie(d, nische, cfg, ordner):
                 ziel = ordner / f"b{i:02d}_{len(bilder_i)}.jpg"
                 if medien.laden(k["url"], ziel):
                     benutzt.add(k["url"]); bilder_i.append(ziel); echt += 1
+                    BILDJAHRE.append({"datei": ziel.name, "titel": k["titel"], "jahr": k.get("jahr")})
                     if k.get("art") == "nennung":
                         NACHWEISE.append(f"{k.get('autor', 'unknown')} ({k.get('lizenz')})")
                     print(f"  Zeile {i}: Themenfoto statt KI ({k['titel'][:50]})")
@@ -418,6 +445,8 @@ def bildregie(d, nische, cfg, ordner):
     if not any(plan):
         raise RuntimeError("kein einziges Bild ladbar")
     print(f"  Bilder: {echt} echte (Commons), {ki} KI")
+    (ordner / "bildjahre.json").write_text(json.dumps({"ereignis_jahr": EREIGNIS_JAHR[0], "bilder": BILDJAHRE},
+                                                      indent=1, ensure_ascii=False), encoding="utf-8")
     return plan, echt, regie
 
 
@@ -493,6 +522,8 @@ def _bauen(nische, bisher):
     auto.GENUTZTE_MODELLE.clear()   # S1: Video-Kritiker darf keines dieser Modelle sein
     NACHWEISE.clear()
     CLIPS.clear()
+    BILDJAHRE.clear()
+    EREIGNIS_JAHR[0] = None
     cfg = dict(auto.NICHEN[nische], _nische=nische)
     thema = themen_wahl(nische, cfg)
     if cfg.get("render") == "tryai":
@@ -508,12 +539,21 @@ def _bauen(nische, bisher):
             print(f"  '{QUELL_TITEL}' gab es schon -> anderes Thema")
             thema = themen_wahl(nische, cfg)
             continue
-        if cfg.get("bildquelle") != "commons" or versuch == 2:
+        EREIGNIS_JAHR[0] = ereignis_jahr(thema, quelle)
+        if cfg.get("bildquelle") != "commons":
             break
-        n = len({k["url"] for k in medien.artikel_bilder(QUELL_TITEL) + medien.commons(QUELL_TITEL, 12)})
-        if n >= 8:
+        alle = medien.artikel_bilder(QUELL_TITEL) + medien.commons(QUELL_TITEL, 12)
+        n = len({k["url"] for k in alle})
+        passend = len({k["url"] for k in zeit_bilder(alle, EREIGNIS_JAHR[0])})
+        # S2 (Nico 12.12.): Bild-Vorcheck VOR dem Skript - Thema nur mit genug zeitlich passenden echten Bildern
+        if n >= 8 and (ki_bilder_erlaubt(cfg) or passend >= MIN_ECHTE_BILDER):
+            print(f"  Bild-Vorcheck: {passend} von {n} Bildern passen zum Ereignisjahr {EREIGNIS_JAHR[0]} -> Thema bleibt")
             break
-        print(f"  Nur {n} freie Bilder zu '{QUELL_TITEL}' -> anderes Thema")
+        print(f"  Bild-Vorcheck: nur {passend} zeitlich passende von {n} Bildern zu '{QUELL_TITEL}' "
+              f"(Ereignisjahr {EREIGNIS_JAHR[0]}, mind. {MIN_ECHTE_BILDER}) -> anderes Thema")
+        if versuch == 2:
+            import kritiker_check   # lokal in _bauen (siehe unten) -> hier vor der Nutzung importieren
+            raise kritiker_check.HarteSperre(f"Bild-Vorcheck: 3 Themen ohne genug zeitlich passende Bilder (zuletzt '{QUELL_TITEL}')")
         BISHER.append(thema.lower())
         thema = themen_wahl(nische, cfg)
     varianten = autor(thema, quelle, nische, cfg)
