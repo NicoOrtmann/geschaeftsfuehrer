@@ -600,8 +600,10 @@ try:
     pruef(team.ki_bilder_erlaubt(nischen_["geschichte"]) is False and team.ki_bilder_erlaubt(nischen_["ai-tricks"]) is True,
           "Echoes: KI-Bilder aus (nur echte Archivbilder), andere Kanaele unveraendert")
     quelle_team = pathlib.Path(team.__file__).read_text(encoding="utf-8")
-    pruef(quelle_team.count("bilder.bilder_laden(") == 2 and quelle_team.count("ki_bilder_erlaubt(cfg)") - quelle_team.count("def ki_bilder_erlaubt(cfg)") == 2,
-          "beide KI-Bild-Aufrufe in team.py haengen am Schalter ki_bilder")
+    import re as _re
+    bloecke = [quelle_team[max(0, m.start() - 600):m.start()] for m in _re.finditer(r"bilder\.bilder_laden\(", quelle_team)]
+    pruef(len(bloecke) == 2 and all("ki_bilder_erlaubt(cfg)" in b for b in bloecke),
+          "jeder KI-Bild-Aufruf in team.py haengt am Schalter ki_bilder")
 
     # ------------------------------------------------------------ Echoes-Trockenlauf 12.12.: CTA-Versprechen, 0 Fakten, Stempel, Frame 0
     print("\nEchoes-Funde: CTA ohne Versprechen, 0 Fakten, Stempel-Sprache, kein Blitz in Frame 0")
