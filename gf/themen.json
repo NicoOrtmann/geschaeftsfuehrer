@@ -67,10 +67,23 @@
  },
  "ai-tricks": {
   "offen": [
-   "error",
+   "Schluss mit langen Recherchen: 'Gib mir 2 Spalten: Was Anfänger glauben vs. Was Experten tun'",
+   "Stunden sparen beim Lernen: 'Erstelle einen 7-Tage-Plan mit maximal 15 Minuten Lernzeit pro Tag'",
+   "Lass KI deine Argumente testen: 'Finde die 3 schwächsten Stellen in meinem Text und schlage Ersatz vor'",
+   "Nie wieder unübersichtliche Notizen: 'Sortiere diese Gedanken nach Dringlichkeit und Aufwand in eine 2x2-Matrix'",
+   "Besseres Verständnis ohne Fachchinesisch: 'Erkläre mir dieses Konzept anhand einer Analogie aus dem Fußball'",
+   "Meeting-Chaos aufräumen: 'Filtere aus diesem Protokoll nur To-Dos, Deadlines und Verantwortliche heraus'",
+   "Fakten-Check in Sekunden: 'Markiere jede Behauptung in diesem Text, die unbelegt oder spekulativ ist'",
+   "Schneller Entscheidungen treffen: 'Erstelle eine Pro-Contra-Tabelle mit einer Wichtigkeits-Skala von 1 bis 10'",
+   "Heikle E-Mails entschärfen: 'Formuliere diese Absage so diplomatisch, dass kein böses Blut entsteht'",
+   "Kopiere deinen Text und sag: 'Kürze jedes Füllwort und behalte nur Sätze mit echtem Informationswert'",
+   "Praxis-Check für Pläne: 'Nenne mir zu jedem vorgeschlagenen Schritt die größte Hürde in der echten Umsetzung'",
+   "Komplexe PDF-Auszüge scannen: 'Extrahiere die 5 wichtigsten Zahlen und ihre exakte Bedeutung'",
+   "Sprachnachrichten-Trick: 'Fasse diesen langen Text so zusammen, dass man ihn in 20 Sekunden laut vorlesen kann'",
    "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea",
    "Nutze 'Gib mir 3 Gegenbeispiele', um echte Schwachstellen in deiner Idee zu sehen",
-   "Erstelle eine FAQ-Liste mit 'Welche 5 Fragen haben User zu diesem Produkt?'"
+   "Erstelle eine FAQ-Liste mit 'Welche 5 Fragen haben User zu diesem Produkt?'",
+   "Erstelle ein 5-Fragen-Quiz zu deinem Stoff: 'Prüfe mich ab und korrigiere falsche Antworten'"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -99,7 +112,9 @@
    "Sag 'Kürze auf 1 Satz', um die Kernbotschaft sofort zu erkennen",
    "Nutze 'Erkläre die Logik hinter Schritt 2', um Fehler im Prozess zu finden",
    "Sag 'Wiederhole meine Frage anders', um sicherzugehen, dass die KI dich verstanden hat",
-   "Verzweige deine Antwort mit 'Wenn...' und 'Sonst...', für klare Entscheidungswege"
+   "Verzweige deine Antwort mit 'Wenn...' und 'Sonst...', für klare Entscheidungswege",
+   "error",
+   "Sag 'Stell mir 3 gezielte Rückfragen, bevor du antwortest', um halbgare Antworten zu stoppen"
   ]
  }
 }

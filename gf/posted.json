@@ -394,6 +394,10 @@
   "thema": "ask for a step-by-step plan with times",
   "quelle": "",
   "frame0_hash": "2602cc4cccccb8c0fb20e310b532fe2063c0f680d80024000000000000000000",
-  "status_s1": "upload_laeuft"
+  "status_s1": "gepostet",
+  "antwort": {
+   "_id": "6b1d9eafc8eed0b2cd804ed9",
+   "status": "publishing"
+  }
  }
 }

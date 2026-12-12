@@ -1,0 +1,34 @@
+{
+ "nische": "ai-tricks",
+ "ordner": "2026-12-12_lernplan-f-r-mathe-in-1-woche",
+ "titel": "Lernplan für Mathe in 1 Woche",
+ "thema": "ask for a step-by-step plan with times",
+ "hook": "Schluss mit nutzlosen Lernplänen für Mathe!",
+ "frame0_hash": "2602cc4cccccb8c0fb20e310b532fe2063c0f680d80024000000000000000000",
+ "messung": {
+  "dauer": 40.0,
+  "schnitte": 15,
+  "erster": 1.6,
+  "abstand": 2.5,
+  "stand_max": 0.0,
+  "laengste": 3.4,
+  "wechsel": [
+   1.6,
+   4.4,
+   7.2,
+   8.0,
+   11.2,
+   12.8,
+   15.8,
+   19.2,
+   22.6,
+   24.6,
+   27.4,
+   30.8,
+   34.2,
+   35.0,
+   38.2
+  ]
+ },
+ "gebaut": "2026-12-12 19:21"
+}
