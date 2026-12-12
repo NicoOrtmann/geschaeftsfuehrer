@@ -130,6 +130,56 @@ def pruefen(r, fmt, k, a, b, d):
     return {"theme": theme, "tracker": tracker, "szenen": szenen}
 
 
+# Nico 12.12.: harte Sperren "erster Bildwechsel <= 2,0 s" und "kein Bild > 4 s". Ursache Lauf 12.12. (erster Wechsel 25,8 s
+# gemessen, Einstellungen 10-13 s): eine Szene pro SATZ. Die Vorlage teilt jetzt jede Einstellung > MAX_SZENE an Wortgrenzen.
+HOOK_MAX = 1.8     # Puffer zu 2,0 s
+MAX_SZENE = 3.5    # Puffer zu 4,0 s
+_STOP = {"the", "and", "with", "that", "this", "your", "you", "for", "from", "just", "then", "what", "dann", "dass", "nicht",
+         "eine", "einen", "einem", "einer", "und", "oder", "aber", "mit", "der", "die", "das", "den", "dem", "des", "ist", "sind",
+         "wird", "auch", "noch", "nur", "wie", "was", "dir", "dich", "mir", "mich", "hier", "jetzt", "sofort", "ganz"}
+
+
+def stichworte(worte, n=3):
+    """Die laengsten Inhaltswoerter eines gesprochenen Stuecks, in Sprechreihenfolge, GROSS."""
+    rein = [re.sub(r"[^\wÄÖÜäöüß-]", "", w) for w in worte]
+    kand = [w for w in rein if len(w) >= 4 and w.lower() not in _STOP]
+    top = set(sorted(kand, key=len, reverse=True)[:n])
+    return [w.upper() for w in dict.fromkeys(w for w in kand if w in top)][:n]
+
+
+def teilen(eintraege, woerter, weiter, max_s=MAX_SZENE, min_s=1.2):
+    """Jede Einstellung laenger als max_s an Wortanfaengen in Stuecke <= max_s teilen. Stueck 1 behaelt die Szene (die Animation
+    skaliert mit der Dauer), weitere Stuecke = weiter(original, worte_des_stuecks, nr) -> sichtbarer Bildwechsel."""
+    out = []
+    for x in eintraege:
+        s, e, nr, cur = float(x["s"]), float(x["e"]), 0, float(x["s"])
+        while e - cur > max_s:
+            kand = [w[0] for w in woerter if cur + min_s < w[0] <= cur + max_s and e - w[0] >= 0.6]
+            cut = max(kand) if kand else cur + max_s
+            stueck = [w[2] for w in woerter if cur <= w[0] < cut]
+            out.append({**(x if nr == 0 else weiter(x, stueck, nr)), "s": round(cur, 3), "e": round(cut, 3)})
+            cur, nr = cut, nr + 1
+        stueck = [w[2] for w in woerter if cur <= w[0] < e]
+        out.append({**(x if nr == 0 else weiter(x, stueck, nr)), "s": round(cur, 3), "e": round(e, 3)})
+    return out
+
+
+def _weiter(x, stueck, nr):
+    """TryStudio-Folgestueck: abwechselnd Wortwand (Stichworte) und Titel (erste Woerter) - beides grosser, neuer Bildinhalt."""
+    sw = stichworte(stueck)
+    basis = {"tag": x.get("tag", ""), "schritt": x.get("schritt", 0)}
+    if nr % 2 == 1 and len(sw) >= 2:
+        return {**basis, "art": "wort", "worte": sw}
+    return {**basis, "art": "titel", "zeile1": " ".join(stueck[:4]).strip(".,!?")[:32] or " ".join(sw)[:32], "zeile2": ""}
+
+
+def cta_szene(d, sprache):
+    """Keyword-CTA (harte Sperre) als Schlussbild statt A/B-Karte; None, wenn die letzte Zeile keinen Keyword-CTA hat."""
+    import kritiker_check
+    w = kritiker_check.cta_wort((d.get("zeilen") or [""])[-1])
+    return {"art": "wort", "worte": ["KOMMENTIERE" if sprache == "de" else "COMMENT", w]} if w else None
+
+
 def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprache="de"):
     job = re.sub(r"[^a-z0-9-]", "", ordner.name.lower())[:60]
     ziel = STUDIO / "public" / "jobs" / job
@@ -140,15 +190,23 @@ def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprac
     def ton(t, n, v):
         if (STUDIO / "public" / S / f"{n}.mp3").exists():
             sfx.append({"t": round(max(0, t), 3), "f": S + n + ".mp3", "v": v})
-    szenen = []
-    cta = d.get("cta") if isinstance(d.get("cta"), dict) and all(d["cta"].get(x) for x in ("frage", "a", "b")) else None
+    szenen, basis = [], []
+    schluss = cta_szene(d, sprache)
+    cta = None if schluss else (d.get("cta") if isinstance(d.get("cta"), dict) and all(d["cta"].get(x) for x in ("frage", "a", "b")) else None)
     for i, z in enumerate(plan["szenen"]):
         s, e = grenzen[i], grenzen[i + 1]
         if cta and i == len(plan["szenen"]) - 1:
             cta = {"s": round(s, 3), **{x: str(cta[x])[:40] for x in ("frage", "a", "b")}}
             ton(s, "boom", 0.45)
             break
-        szenen.append({**z, "s": round(s, 3), "e": round(e, 3)})
+        if schluss and i == len(plan["szenen"]) - 1:
+            z = {**schluss, "tag": z.get("tag", ""), "schritt": z.get("schritt", 0)}
+        basis.append({**z, "s": round(s, 3), "e": round(e, 3)})
+    else:
+        cta = None if not isinstance(cta, dict) or "s" not in cta else cta
+    for z in teilen(basis, woerter, _weiter):
+        s, e = z["s"], z["e"]
+        szenen.append(z)
         ton(s, {"titel": "boom", "wort": "impact", "zahl": "whoosh", "chat": "swoosh", "klick": "pop"}.get(z["art"], "whoosh"), 0.35)
         if z["art"] == "chat":
             ton(s + 0.2, "typing", 0.25); ton(s + min(1.2, (e - s) * 0.4), "ding" if z["seite"] == "nachher" else "pop", 0.35)
@@ -157,8 +215,6 @@ def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprac
         if z["art"] in ("liste", "slots"):
             for j in range(len(z.get("punkte", []))):
                 ton(s + 0.15 + j * max(0.35, min(0.9, (e - s - 0.6) / max(1, len(z["punkte"])))), "pop", 0.3)
-    else:
-        cta = None if not isinstance(cta, dict) or "s" not in cta else cta
     musik_el = sorted((STUDIO / "public" / "musik_el").glob("tryai_*.mp3"))
     props = {"audio": f"jobs/{job}/voice.mp3", "musik": f"musik_el/{random.choice(musik_el).name}" if musik_el else None,
              "dauer": round(dauer, 2), "woerter": [{"s": s, "e": e, "t": w} for s, e, w in woerter], "szenen": szenen, "sfx": sfx,

@@ -1,6 +1,6 @@
 """S1-Tests ohne Netz: Duplikat (a), Sperre (b), Kritiker != Autor, Stimmen-Budget, Ueberwachung.
 Isoliert: posted.json wird vorher gesichert und am Ende byte-genau zurueckgeschrieben; Upload/API sind Attrappen."""
-import hashlib, json, os, pathlib, shutil, sys, tempfile, types
+import hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile, types
 
 os.environ["ZERNIO_API_KEY"] = "ungueltig-test"      # selbst ein Fehler im Test kann nichts posten
 os.environ.pop("NTFY_TOPIC", None)
@@ -271,7 +271,9 @@ try:
     kritiker_check.ARCHIV = TMP / "archiv"
     kalib_work = kalibrieren.ROOT / "work" / "kalib" / "o_testarchiv"
     try:
-        o = TMP / "2026-12-12_test-archiv"
+        import datetime as _dt
+        heute = _dt.date.today()
+        o = TMP / f"{heute.isoformat()}_test-archiv"
         o.mkdir()
         shutil.copy(ECHT[0], o / "video.mp4")
         (o / "script.json").write_text(json.dumps({"titel": "Archivtest", "thema": "T", "zeilen": ["Sag das NIEMALS zu ChatGPT", "b"]}),
@@ -280,9 +282,13 @@ try:
         meta = json.loads((a / "meta.json").read_text(encoding="utf-8"))
         groesse = sum(f.stat().st_size for f in a.iterdir())
         print(f"  {a.name}: {sorted(f.name for f in a.iterdir())}, {groesse // 1024} KB, Messung {meta['messung']}")
-        pruef(a.name == "2026-12-12_test-archiv" and {f.name for f in a.iterdir()} == {"frame0.jpg", "raster.jpg", "meta.json"},
+        pruef(a.name == o.name and a.parent == kritiker_check.ARCHIV and {f.name for f in a.iterdir()} == {"frame0.jpg", "raster.jpg", "meta.json"},
               "Archiv gf/archiv/<datum>_<slug>/ mit frame0.jpg, raster.jpg, meta.json")
-        pruef(groesse < 400 * 1024, f"klein: {groesse // 1024} KB < 400 KB")
+        breite = int(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width", "-of", "csv=p=0", str(a / "raster.jpg")],
+                                    capture_output=True, text=True).stdout.strip())
+        bilder_kb = ((a / "frame0.jpg").stat().st_size + (a / "raster.jpg").stat().st_size) / 1024
+        pruef(breite == 720, f"Raster 720 px breit ({breite})")
+        pruef(bilder_kb <= 80, f"Frame 0 + Raster {bilder_kb:.0f} KB <= 80 KB")
         pruef(meta["hook"] == "Sag das NIEMALS zu ChatGPT" and meta["frame0_hash"] == kritiker_check.frame0_hash(o / "video.mp4")
               and meta["messung"] == kritiker_check.messen(o / "video.mp4"), "meta: Hook, Frame-0-Hash, Messwerte P1-P4")
         v = {"id": "testarchiv", "nische": "ai-tricks", "hook": "sag das niemals  zu chatgpt", "titel": "Archivtest"}
@@ -300,6 +306,26 @@ try:
         pruef(note is not None and u["messung"] == meta["messung"] and not (kalib_work / "video.mp4").exists(),
               "Kritiker bewertet aus Archiv-Bildern + gespeicherten Messwerten, ohne video.mp4")
         pruef(not (a / "_check.jpg").exists(), "Hilfsbilder landen in der Arbeitskopie, nicht im Archiv")
+        # Nico 12.12.: nur gepostete ins Repo, gesperrte nur lokal (Videoordner, gitignored / Actions-Artefakt)
+        shutil.rmtree(a)
+        r_ges = gf._archivieren(o, "ai-tricks", gepostet=False)
+        pruef(r_ges == "lokal:archiv" and (o / "archiv" / "raster.jpg").exists() and not any(kritiker_check.ARCHIV.glob("*/meta.json")),
+              f"gesperrt -> nur Videoordner, nichts im Repo-Archiv ({r_ges})")
+        r_post = gf._archivieren(o, "ai-tricks", gepostet=True)
+        pruef(r_post == "repo:" + o.name and (kritiker_check.ARCHIV / o.name / "meta.json").exists(), f"gepostet -> Repo-Archiv ({r_post})")
+        # 90 Tage: Aufraeumen + Kalibrierfenster
+        alt_e = kritiker_check.ARCHIV / f"{(heute - _dt.timedelta(days=91)).isoformat()}_alt"
+        grenz_e = kritiker_check.ARCHIV / f"{(heute - _dt.timedelta(days=90)).isoformat()}_grenze"
+        for e_ in (alt_e, grenz_e):
+            shutil.copytree(kritiker_check.ARCHIV / o.name, e_)
+            m_ = json.loads((e_ / "meta.json").read_text(encoding="utf-8")); m_["hook"] = "Hook " + e_.name
+            (e_ / "meta.json").write_text(json.dumps(m_), encoding="utf-8")
+        pruef(kalibrieren.archiv_eintrag({**v, "hook": "Hook " + alt_e.name}, {})[0] is None
+              and kalibrieren.archiv_eintrag({**v, "hook": "Hook " + grenz_e.name}, {})[0] == grenz_e,
+              "Kalibrierung nutzt nur Eintraege der letzten 90 Tage")
+        weg = kritiker_check.archiv_aufraeumen(heute=heute)
+        print("  aufgeraeumt:", weg)
+        pruef(weg == [alt_e.name] and grenz_e.exists() and (kritiker_check.ARCHIV / o.name).exists(), "Aufraeumen entfernt nur > 90 Tage")
         quelltext = pathlib.Path(kalibrieren.__file__).read_text(encoding="utf-8")
         pruef("yt-dlp" not in quelltext and "subprocess" not in quelltext, "kalibrieren.py: kein yt-dlp, keine Downloads")
     finally:
@@ -356,6 +382,158 @@ try:
     finally:
         (auto._freellm_antwortet, auto.FREELLM_EXE, auto.time.sleep, auto.subprocess.Popen, auto.env_key, auto._chat,
          auto.LLM_BUDGET_S) = alt
+
+    # ------------------------------------------------------------ Harte Code-Sperren (Nico 12.12.)
+    print("\nHarte Code-Sperren: Messung, CTA, Umbau-Schleife")
+    spanisch = next((v for v in ECHT if "spanisch-lernplan" in str(v)), None)
+    if spanisch:   # Lauf 12.12.: alte Messung meldete den ersten Wechsel bei 25,8 s, Soll laut props: 2,2 / 12,2 / 25,8 / 32,2
+        m = kritiker_check.messen(spanisch)
+        print("  Try-AI-Video 12.12.:", m)
+        pruef(abs(m["erster"] - 2.2) < 0.3 and all(any(abs(w - t) < 0.3 for w in m["wechsel"]) for t in (2.2, 12.2, 25.8, 32.2)),
+              "Messung findet die weichen Uebergaenge (erster Wechsel 2,2 s statt 25,8 s)")
+        pruef(m["laengste"] > 4, f"alte Vorlage: laengste Einstellung {m['laengste']} s -> harte Sperre greift")
+    for t, soll in (("Kommentiere „PROMPT“ und ich schick dir die Vorlage", "PROMPT"), ("Comment FILE for part 2", "FILE"),
+                    ("Welche Antwort ist besser, A oder B? Kommentiere!", None), ("Comment below: A or B?", None),
+                    ("Was meinst du? Schreib es in die Kommentare", None)):
+        pruef(kritiker_check.cta_wort(t) == soll, f"CTA {soll or 'ungueltig'}: {t[:40]}")
+    gut_m = {"erster": 1.8, "laengste": 3.4, "dauer": 33.0}
+    gut_p = {"hook": ["SAG DAS", "NIEMALS"]}
+    gut_s = {"zeilen": ["Sag das niemals zu ChatGPT", "Kommentiere „PROMPT“ für die Vorlage"]}
+    cfg_t = {"laenge": [20, 45]}
+    pruef(kritiker_check.code_sperren(gut_m, gut_p, gut_s, cfg_t) == [], "alles erfuellt -> keine Sperre")
+    codes = lambda m_, p_, s_: [v["code"] for v in kritiker_check.code_sperren(m_, p_, s_, cfg_t)]
+    pruef(codes({**gut_m, "erster": 2.2}, gut_p, gut_s) == ["erster"], "erster Wechsel 2,2 s -> Sperre")
+    pruef(codes({**gut_m, "laengste": 4.6}, gut_p, gut_s) == ["laengste"], "Bild steht 4,6 s -> Sperre")
+    pruef(codes(gut_m, {"szenen": [{"art": "titel", "zeile1": "", "s": 0}]}, gut_s) == ["hook"], "kein Hook-Text in props -> Sperre")
+    pruef(codes(gut_m, {"szenen": [{"art": "titel", "zeile1": "NIE WIEDER", "s": 0}]}, gut_s) == [], "TryStudio-Hook aus Szene 1 erkannt")
+    pruef(codes(gut_m, gut_p, {"zeilen": ["x", "A oder B? Kommentiere!"]}) == ["cta"], "A/B-Ende -> CTA-Sperre")
+    pruef(codes({**gut_m, "dauer": 52.0}, gut_p, gut_s) == ["laenge"], "52 s bei Grenze 20-45 -> Laengen-Sperre")
+
+    uo = TMP / "umbau"; uo.mkdir()
+    (uo / "video.mp4").write_bytes(b"v1")
+    def schleife(fix_nach, codes_=("erster",)):
+        runde, auftraege = [0], []
+        def krit():
+            runde[0] += 1
+            return {"note": 9.0, "probleme": [], "runde": runde[0]}
+        def sperren(u):
+            return [] if u["runde"] > fix_nach else [{"code": c, "text": f"{c} verletzt"} for c in codes_]
+        def neu(probleme):
+            auftraege.append(probleme)
+        u, prot = kritiker_video.umbau_schleife(uo, krit, neu, 8, sperren=sperren)
+        return u, prot, auftraege
+    u, prot, auftr = schleife(fix_nach=2)
+    print("  Sperre bis Runde 2:", [(r["runde"], r["sperren"]) for r in prot], "| Auftrag:", auftr[0][:60])
+    pruef(len(prot) == 3 and not u["harte_sperren"] and auftr[0].startswith("HARD RULE") and "erster verletzt" in auftr[0],
+          "Note 9 reicht nicht: Umbau mit genau dem Fehler als Auftrag, bis die Sperre weg ist")
+    u, prot, auftr = schleife(fix_nach=99)
+    pruef(len(prot) == 4 and u["harte_sperren"], "nach 4 Runden weiter verletzt -> harte_sperren bleibt")
+    (uo / "SPERREN").unlink(missing_ok=True)
+    pruef(kritiker_video.sperre_pruefen(uo, 9.0, 8, aktiv=False, harte=u["harte_sperren"]) is True
+          and "harte Sperre" in (uo / "SPERREN").read_text(encoding="utf-8"), "harte Sperre sperrt auch mit Noten-Schalter AUS")
+    u, prot, auftr = schleife(fix_nach=99, codes_=("laenge",))
+    pruef(len(prot) == 1 and u["harte_sperren"], "Laenge per Bild-Umbau nicht behebbar -> keine Umbau-Runden")
+
+    # CTA-Umbau vor Stimme/Render: genau dieser Fehler als Auftrag, nach 4 Runden HarteSperre
+    ruf_alt = team.ruf
+    try:
+        auftraege = []
+        antw = iter(["Was meinst du?", "Kommentiere „PROMPT“ und ich schick dir die Vorlage"])
+        team.ruf = lambda rolle, prompt, *a, **k: (auftraege.append(prompt), {"zeile": next(antw)})[1]
+        d_ = team.cta_erzwingen({"zeilen": ["Hook", "A oder B?"]}, "ai-tricks", {"sprache": "de"})
+        pruef(d_["zeilen"][-1].startswith("Kommentiere „PROMPT“") and len(auftraege) == 2 and "HARD RULE" in auftraege[0],
+              "fehlender CTA -> nur letzte Zeile neu, mit dem Fehler als Auftrag")
+        team.ruf = lambda *a, **k: {"zeile": "Welche ist besser, A oder B?"}
+        try:
+            team.cta_erzwingen({"zeilen": ["Hook", "A oder B?"]}, "ai-tricks", {"sprache": "de"}); fehler = None
+        except kritiker_check.HarteSperre as e:
+            fehler = e
+        pruef(fehler is not None and "4 Umbau-Runden" in str(fehler), "nach 4 Runden ohne CTA -> HarteSperre (Slot auslassen)")
+    finally:
+        team.ruf = ruf_alt
+    log_alt, bauen_alt = gf.log, team.bauen
+    try:
+        geloggt = []
+        gf.log = lambda ereignis, **k: geloggt.append((ereignis, k))
+        team.bauen = lambda n, b: (_ for _ in ()).throw(kritiker_check.HarteSperre("kein Keyword-CTA nach 4 Umbau-Runden"))
+        gf.produziere("ai-tricks")
+        pruef(geloggt and geloggt[-1][0] == "video" and "ausgelassen (harte Sperre" in geloggt[-1][1]["post"],
+              "HarteSperre in produziere -> Slot ausgelassen (Exit 0), Grund im Log")
+    finally:
+        gf.log, team.bauen = log_alt, bauen_alt
+
+    # ------------------------------------------------------------ Vorlagen-Fix Try AI (Ursache erster Wechsel 25,8 s)
+    print("\nVorlage Try AI: Hook <= 1,8 s, keine Einstellung > 3,5 s, Keyword-CTA als Schluss")
+    import tryai_studio
+    run_alt = tryai_studio.subprocess.run
+    tryai_studio.subprocess.run = lambda *a, **k: types.SimpleNamespace(returncode=0, stderr="", stdout="")   # kein echtes Rendern
+    try:
+        quelle = spanisch.parent if spanisch else None
+        props_alt = json.loads((quelle / "props.json").read_text(encoding="utf-8")) if quelle else None
+        if props_alt:
+            vo = TMP / "vorlage-studio"; vo.mkdir()
+            shutil.copy(quelle / "voice.mp3", vo / "voice.mp3")
+            woerter_ = [(w["s"], w["e"], w["t"]) for w in props_alt["woerter"]]
+            plan = {"theme": "creme", "tracker": {"art": "keiner", "labels": []},
+                    "szenen": [{k_: v_ for k_, v_ in z.items() if k_ not in ("s", "e")} for z in props_alt["szenen"]] + [{"art": "titel", "zeile1": "x"}]}
+            grenzen_ = [0.0, 1.8] + [z["s"] for z in props_alt["szenen"][2:]] + [props_alt["szenen"][-1]["e"], props_alt["dauer"]]
+            d_ = {"zeilen": ["l"] * (len(plan["szenen"]) - 1) + ["Kommentiere „PLAN“ und ich schick dir die Vorlage"],
+                  "cta": {"frage": "A oder B?", "a": "A", "b": "B"}}
+            tryai_studio.render(vo, plan, d_, woerter_, grenzen_, props_alt["dauer"], sprache="de")
+            neu_p = json.loads((vo / "props.json").read_text(encoding="utf-8"))
+            dauern = [round(z["e"] - z["s"], 2) for z in neu_p["szenen"]]
+            print("  TryStudio alt:", [round(z["e"] - z["s"], 1) for z in props_alt["szenen"]], "-> neu:", dauern)
+            pruef(neu_p["szenen"][0]["e"] <= 1.8 and max(dauern) <= 3.5, "TryStudio: Hook <= 1,8 s, alle Szenen <= 3,5 s")
+            pruef(neu_p["cta"] is None and neu_p["szenen"][-1]["art"] in ("wort", "titel")
+                  and any(z.get("worte") == ["KOMMENTIERE", "PLAN"] for z in neu_p["szenen"]), "Schluss = KOMMENTIERE PLAN statt A/B-Karte")
+            pruef(kritiker_check.hook_text(neu_p) != "", "Hook-Text in Frame 0 aus props")
+            shutil.rmtree(tryai_studio.STUDIO / "public" / "jobs" / "vorlage-studio", ignore_errors=True)
+        # klassische Vorlage (neon_klassik): gleiche Pflicht
+        vk = TMP / "vorlage-klassik"; vk.mkdir()
+        if quelle:
+            shutil.copy(quelle / "voice.mp3", vk / "voice.mp3")
+        zeilen_k = ["Sag das niemals zu ChatGPT", "So fragen die meisten und bekommen eine lange langweilige Antwort ohne jeden Nutzen fuer dich",
+                    "Mit dem Trick kommt eine klare Liste mit drei Schritten die du sofort umsetzen kannst ohne Umwege",
+                    "Der Unterschied ist riesig und du siehst ihn direkt im Vergleich der beiden Antworten nebeneinander",
+                    "Kommentiere „PROMPT“ und ich schick dir die Vorlage direkt in deine Nachrichten"]
+        woerter_k, t_ = [], 0.0
+        for z in zeilen_k:
+            for w in z.split():
+                woerter_k.append((round(t_, 2), round(t_ + 0.36, 2), w)); t_ += 0.4
+        starts_k, idx = [], 0
+        for z in zeilen_k:
+            starts_k.append(woerter_k[idx][0]); idx += len(z.split())
+        starts_k[0], starts_k[1] = 0.0, min(starts_k[1], tryai_studio.HOOK_MAX)
+        dauer_k = woerter_k[-1][1] + 1.2
+        beats_k = [{"art": "hook"}, {"art": "chat", "seite": "schlecht"}, {"art": "chat", "seite": "gut"}, {"art": "vergleich"}, {"art": "wort", "worte": ["X", "Y"]}]
+        k_ = {"hook": ["SAG DAS", "NIEMALS"], "titel": "t", "prompt_schlecht": "a", "prompt_gut": "b", "trick": "c"}
+        tryai_tricks.subprocess.run = tryai_studio.subprocess.run
+        tryai_tricks.render(vk, k_, "antwort a", "antwort b", {"zeilen": zeilen_k, "cta": {"frage": "A?", "a": "A", "b": "B"}},
+                            beats_k, woerter_k, starts_k + [dauer_k], dauer_k, stil={}, sprache="de")
+        pk = json.loads((vk / "props.json").read_text(encoding="utf-8"))
+        dk = [round(x["e"] - x["s"], 2) for x in pk["beats"]]
+        print("  klassisch: Beats", [(x["art"], round(x["e"] - x["s"], 1)) for x in pk["beats"]])
+        pruef(pk["beats"][0]["e"] <= 1.8 and max(dk) <= 3.5, "klassisch: Hook <= 1,8 s, alle Beats <= 3,5 s")
+        pruef(pk["cta"] is None and any(x.get("worte") == ["KOMMENTIERE", "PROMPT"] for x in pk["beats"]), "klassisch: Schluss = KOMMENTIERE PROMPT")
+        shutil.rmtree(tryai_studio.STUDIO / "public" / "jobs" / "vorlage-klassik", ignore_errors=True)
+    finally:
+        tryai_studio.subprocess.run = run_alt
+
+    # ------------------------------------------------------------ Repo-Groesse im Sonntagsbericht
+    print("\nRepo-Groesse (Sonntagsbericht)")
+    import subprocess as _sp2
+    run_alt = _sp2.run
+    try:
+        _sp2.run = lambda *a, **k: types.SimpleNamespace(stdout="count: 1\nsize: 1024\nsize-pack: 520000\n")
+        t = gf.repo_groesse(); print(" ", t)
+        pruef("508.8 MB" in t and "auslagern" in t, "ab 500 MB: Vorschlag Archiv auslagern")
+        _sp2.run = lambda *a, **k: types.SimpleNamespace(stdout="count: 1\nsize: 6451\nsize-pack: 0\n")
+        t = gf.repo_groesse(); print(" ", t)
+        pruef("6.3 MB" in t and "auslagern" not in t, "unter 500 MB: nur Groesse")
+    finally:
+        _sp2.run = run_alt
+    pruef("Repo-Groesse" in gf.ueberwachung("2026-12-13", pushen=False)[0]
+          and "Repo-Groesse" not in gf.ueberwachung("2026-12-12", pushen=False)[0], "nur im Sonntagsbericht")
 
     # ------------------------------------------------------------ Ueberwachung
     print("\nUeberwachung")

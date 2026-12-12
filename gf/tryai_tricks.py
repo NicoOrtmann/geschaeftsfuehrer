@@ -2,7 +2,7 @@
 Ideen-Chef -> beide Prompts laufen wirklich ueber FreeLLM -> Autor (sieht die echten Antworten) -> Kritiker (+1 Ueberarbeitung, Neubewertung)
 -> Ehrlichkeits-Pruefer -> ElevenLabs (Noah) -> Remotion-Vorlage TryTricks -> Video-Kritiker auf Bildraster."""
 import datetime, json, pathlib, re, shutil, subprocess
-import auto, gehirn, kritiker_video, stimmen
+import auto, gehirn, kritiker_check, kritiker_video, stimmen
 
 STUDIO = pathlib.Path(__file__).parent.parent / "studio"
 STARK = "gpt-oss-120b"
@@ -116,7 +116,8 @@ def _autor(k, a, b, nische, cfg, kritik="", erzaehlung="klassisch"):
                 "'Diese eine Zeile macht ChatGPT zehnmal besser', 'Hoer auf, so zu fragen'). Never open with a topic label like 'Der Unterschied zwischen...', 'Heute zeige ich', 'So nutzt du'. No greeting, no "
                 "'hold on', no 'wait for it', no vague teaser. "
                 "Describe the two answers ONLY as they really are (you can read them above). Plain spoken language, no hype words. "
-                "The last line is a question viewers answer with A or B.\n"
+                "The last line is a keyword comment CTA with ONE keyword in capitals, e.g. 'Kommentiere „PROMPT“ und ich schick dir die Vorlage' / "
+                "'Comment PROMPT and I'll send you the template'. No A/B vote, no generic question.\n"
                 + ERZAEHLUNG.get(erzaehlung, "") + "\n"
                 "For EACH line pick the visual 'art': 'hook' (only line 1), 'chat_schlecht' (normal prompt is typed, real answer appears), "
                 "'chat_gut' (trick prompt + real answer), 'prompt' (the trick prompt to copy, trick highlighted), 'vergleich' (both answers), "
@@ -202,7 +203,8 @@ def skript(k, a, b, nische, cfg, erz="klassisch"):
         if _gueltig(neu):
             d = neu
     d["zeilen"] = [HYPE.sub("", str(z)).replace("  ", " ").strip() for z in d["zeilen"] if str(z).strip()]
-    return d
+    import team
+    return team.cta_erzwingen(d, nische, cfg)   # Nico 12.12.: Keyword-CTA = harte Sperre, Umbau vor Stimme/Render
 
 
 def beats_pruefen(d, k):
@@ -282,12 +284,16 @@ def render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil=None, sprach
     hl = {re.sub(r"[^a-z0-9]", "", h.lower()) for x in beats for h in x.get("hl", [])}
     pw = [{"s": s, "e": e, "t": w, "hl": re.sub(r"[^a-z0-9]", "", w.lower()) in hl} for s, e, w in woerter]
     out = []
-    cta = d.get("cta") if isinstance(d.get("cta"), dict) and all(d["cta"].get(x) for x in ("frage", "a", "b")) else None
+    import tryai_studio
+    schluss = tryai_studio.cta_szene(d, sprache)   # Nico 12.12.: Keyword-CTA statt A/B-Karte
+    cta = None if schluss else (d.get("cta") if isinstance(d.get("cta"), dict) and all(d["cta"].get(x) for x in ("frage", "a", "b")) else None)
     roh = []
     for i, x in enumerate(beats):
         s, e = grenzen[i], grenzen[i + 1]
         if cta and i == len(beats) - 1:
             break
+        if schluss and i == len(beats) - 1:
+            x = dict(schluss)
         x = {**x, "s": round(s, 3), "e": round(e, 3)}
         x.pop("hl", None)
         v = roh[-1] if roh else None
@@ -299,11 +305,13 @@ def render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil=None, sprach
                     v[f] = x[f]
             continue
         # Wortwand nur kurz, danach der Vergleich (nichts steht laenger als ~2,5 s still)
-        if x["art"] == "wort" and e - s > 2.8:
+        if x["art"] == "wort" and e - s > 2.8 and not (schluss and i == len(beats) - 1):   # CTA-Schluss bleibt
             roh.append({**x, "e": round(s + 2.4, 3)})
             roh.append({"art": "vergleich", "s": round(s + 2.4, 3), "e": round(e, 3)})
             continue
         roh.append(x)
+    # Nico 12.12.: nichts > 4 s ohne Bildwechsel -> lange Beats an Wortgrenzen teilen, Folgestuecke = Wortwand mit Stichworten
+    roh = tryai_studio.teilen(roh, woerter, lambda x, st, nr: {"art": "wort", "worte": tryai_studio.stichworte(st) or [w.upper() for w in st[:2]]})
     for x in roh:
         s, e = x["s"], x["e"]
         out.append(x)
@@ -433,6 +441,9 @@ def bauen(nische, cfg, thema):
     for z in d["zeilen"]:
         starts.append(woerter[min(idx, len(woerter) - 1)][0]); idx += len(z.split())
     starts[0] = 0.0
+    if len(starts) > 1:
+        import tryai_studio
+        starts[1] = min(starts[1], tryai_studio.HOOK_MAX)   # Nico 12.12.: erster Bildwechsel spaetestens 2,0 s
     grenzen = starts + [dauer]
     render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil, cfg.get("sprache", "en"))
     # S1: Umbau-Schleife Autor <-> Kritiker bis Note >= Mindestnote (max. 4 Runden / 45 Min.), sonst sperren
@@ -447,10 +458,11 @@ def bauen(nische, cfg, thema):
         render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, st, cfg.get("sprache", "en"))
 
     mindestnote = cfg.get("mindestnote", 8)
-    urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema, hook=d["zeilen"][0]), neu_bauen, mindestnote)
+    urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema, hook=d["zeilen"][0]), neu_bauen, mindestnote,
+                                                      sperren=kritiker_check.sperren_fuer(ordner, d, cfg))
     note = urteil.get("note")
     stil = stile.get(next(r["runde"] for r in protokoll if r.get("beste")), stil)
-    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote, cfg.get("noten_sperre_aktiv", False))
+    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote, cfg.get("noten_sperre_aktiv", False), harte=urteil.get("harte_sperren"))
     cap = (d.get("caption") or k["titel"]).strip()
     hinweis = " | Antworten: echte Ausgaben eines kostenlosen KI-Modells" if cfg.get("sprache") == "de" else " | Answers: real outputs of a free AI model"
     (ordner / "caption.txt").write_text(cap + hinweis + "\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")
@@ -483,7 +495,7 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
         starts.append(woerter[min(idx, len(woerter) - 1)][0]); idx += len(z.split())
     starts[0] = 0.0
     if len(starts) > 1:
-        starts[1] = min(starts[1], 2.2)          # Hook-Bild kurz halten
+        starts[1] = min(starts[1], tryai_studio.HOOK_MAX)   # Nico 12.12.: erster Bildwechsel spaetestens 2,0 s (vorher 2,2 s)
     grenzen = starts + [dauer]
     plan = tryai_studio.pruefen(tryai_studio.direktor(fmt, k, a, b, d, nische, cfg), fmt, k, a, b, d)
     tryai_studio.render(ordner, plan, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache)
@@ -499,10 +511,11 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
         tryai_studio.render(ordner, plan2, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache)
 
     mindestnote = cfg.get("mindestnote", 8)
-    urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema, nische=nische, hook=d["zeilen"][0]), neu_bauen, mindestnote)
+    urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema, nische=nische, hook=d["zeilen"][0]), neu_bauen, mindestnote,
+                                                      sperren=kritiker_check.sperren_fuer(ordner, d, cfg))
     note = urteil.get("note")
     plan = plaene.get(next(r["runde"] for r in protokoll if r.get("beste")), plan)
-    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote, cfg.get("noten_sperre_aktiv", False))
+    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote, cfg.get("noten_sperre_aktiv", False), harte=urteil.get("harte_sperren"))
     cap = (d.get("caption") or k["titel"]).strip()
     hinweis = " | Antworten: echte Ausgaben eines kostenlosen KI-Modells" if sprache == "de" else " | Answers: real outputs of a free AI model"
     (ordner / "caption.txt").write_text(cap + hinweis + "\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")

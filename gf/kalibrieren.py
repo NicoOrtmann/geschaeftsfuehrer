@@ -28,7 +28,10 @@ def archiv_eintrag(v, posted):
     hook = _norm(v.get("hook"))
     if not hook:
         return None, "kein Hook in zahlen.json"
+    grenze = datetime.date.today() - datetime.timedelta(days=kritiker_check.ARCHIV_TAGE)
     for meta in sorted(kritiker_check.ARCHIV.glob("*/meta.json")):
+        if (kritiker_check.archiv_datum(meta.parent) or grenze) < grenze:   # Nico 12.12.: nur die letzten 90 Tage
+            continue
         m = json.loads(meta.read_text(encoding="utf-8"))
         if _norm(m.get("hook")) == hook and m.get("nische") == v.get("nische") \
                 and all((meta.parent / f).exists() for f in ("frame0.jpg", "raster.jpg")):
@@ -83,7 +86,10 @@ def main():
     if not zahlen.exists():
         print("zahlen.json fehlt - erst gf.py lernen laufen lassen")
         return 1
-    videos = json.loads(zahlen.read_text(encoding="utf-8")).get("videos", [])
+    weg = kritiker_check.archiv_aufraeumen()   # Sonntagslauf: Archiv im Repo nur 90 Tage
+    print(f"Archiv: {len(weg)} Eintraege aelter als {kritiker_check.ARCHIV_TAGE} Tage entfernt")
+    grenze = (datetime.date.today() - datetime.timedelta(days=kritiker_check.ARCHIV_TAGE)).isoformat()
+    videos = [v for v in json.loads(zahlen.read_text(encoding="utf-8")).get("videos", []) if str(v.get("datum", "")) >= grenze]
     posted = json.loads((ROOT / "posted.json").read_text(encoding="utf-8")) if (ROOT / "posted.json").exists() else {}
     nur = sys.argv[sys.argv.index("--kanal") + 1] if "--kanal" in sys.argv else None
     if "--referenz" in sys.argv or not (kritiker_check.REFERENZ / "meta.json").exists():

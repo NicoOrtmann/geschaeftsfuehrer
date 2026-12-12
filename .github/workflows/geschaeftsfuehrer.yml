@@ -143,12 +143,22 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+      - name: Archiv nicht geposteter Videos sichern (nie ins oeffentliche Repo)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: archiv-gesperrt-${{ github.run_id }}
+          path: gf/out/**/archiv/
+          retention-days: 30
+          if-no-files-found: ignore
+
       - name: Zustand zurueckschreiben
         if: always()
         run: |
           git config user.name "geschaeftsfuehrer-bot"
           git config user.email "bot@users.noreply.github.com"
-          for p in gf/*.json gf/log gf/regeln gf/archiv gf/referenz; do [ -e "$p" ] && git add "$p"; done
+          for p in gf/*.json gf/log gf/regeln gf/referenz; do [ -e "$p" ] && git add "$p"; done
+          git add -A -- gf/archiv 2>/dev/null || true   # auch Loeschungen (90-Tage-Regel)
           git diff --cached --quiet || git commit -qm "GF: Zustand ${{ steps.auf.outputs.aufgabe }} $(date +%F_%H%M)"
           git pull -q --rebase --autostash && git push -q || echo "::warning::Zustand nicht gepusht"
           if [ -d vault/.git ]; then

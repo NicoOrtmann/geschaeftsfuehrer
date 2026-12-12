@@ -105,31 +105,47 @@ LETZTER_FEHLER = [None]   # S1: letzter Kritiker-Fehler (z. B. 429) fuer die Kal
 LETZTES_MODELL = [None]   # welches Modell zuletzt als Video-Kritiker geantwortet hat
 
 
-def umbau_schleife(ordner, krit, neu_bauen, zielnote, runden=4, minuten=45):
+def _rang(u):
+    """Beste Fassung: erst ohne harte Sperre, dann weniger Verstoesse, dann hoehere Note."""
+    return (-len(u.get("harte_sperren") or []), float(u["note"]))
+
+
+def umbau_schleife(ordner, krit, neu_bauen, zielnote, runden=4, minuten=45, sperren=None):
     """S1: Autor <-> Kritiker, bis die Note >= zielnote ist. Hoechstens `runden` Kritiker-Runden (Runde 1 = erster Schnitt)
     oder `minuten` Minuten. krit() -> Urteil-dict oder None; neu_bauen(probleme) baut ordner/video.mp4 neu (Autor bekommt die Kritik).
     Die beste Fassung bleibt als video.mp4 liegen. Liefert (bestes Urteil, Protokoll je Runde).
-    Kritiker beim ERSTEN Schnitt nicht erreichbar -> RuntimeError (Slot-Fehler, nie still auslassen)."""
+    Kritiker beim ERSTEN Schnitt nicht erreichbar -> RuntimeError (Slot-Fehler, nie still auslassen).
+    Nico 12.12.: sperren(urteil) -> [{code, text}] = harte Code-Sperren. Solange eine greift, wird umgebaut - mit GENAU diesen
+    Fehlern als Auftrag, auch wenn die Note reicht. Bleibt nach `runden` eine Sperre: urteil["harte_sperren"] (Slot auslassen).
+    Code 'laenge' ist per Bild-Umbau nicht behebbar -> sofort Ende."""
     import shutil, time
     start = time.time()
     urteil = krit()
     if not urteil or urteil.get("note") is None:
         raise RuntimeError("Video-Kritiker nicht erreichbar oder ohne Note -> Slot-Fehler")
     note = float(urteil["note"])
-    protokoll = [{"runde": 1, "note": note, "kritiker": LETZTES_MODELL[0], "sek": round(time.time() - start)}]
+    pruef = (lambda u: (sperren(u) if sperren else []))
+    urteil["harte_sperren"] = pruef(urteil)
+    protokoll = [{"runde": 1, "note": note, "kritiker": LETZTES_MODELL[0], "sek": round(time.time() - start),
+                  "sperren": [v["code"] for v in urteil["harte_sperren"]]}]
     bestes, beste_runde = urteil, 1
     shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
     sichern = lambda: (ordner / "video_kritik.json").exists() and shutil.copy(ordner / "video_kritik.json", ordner / "video_kritik_best.json")
     sichern()
     for runde in range(2, runden + 1):
-        if float(bestes["note"]) >= zielnote:
+        harte = bestes.get("harte_sperren") or []
+        if not harte and float(bestes["note"]) >= zielnote:
+            break
+        if any(v["code"] == "laenge" for v in harte):
+            print("  Harte Sperre Laenge: per Bild-Umbau nicht behebbar -> keine weiteren Runden")
             break
         if time.time() - start > minuten * 60:
             print(f"  Umbau-Schleife: {minuten} Min. erreicht bei Note {bestes['note']}")
             break
-        probleme = "; ".join(str(x) for x in (bestes.get("probleme") or [])[:4]) or "make it more varied and readable"
+        probleme = ("HARD RULE VIOLATED, fix exactly this: " + "; ".join(v["text"] for v in harte)) if harte else \
+            ("; ".join(str(x) for x in (bestes.get("probleme") or [])[:4]) or "make it more varied and readable")
         import os
-        print(f"  Note {bestes['note']} < {zielnote} -> Umbau Runde {runde}/{runden}"
+        print((f"  Harte Sperre {[v['code'] for v in harte]}" if harte else f"  Note {bestes['note']} < {zielnote}") + f" -> Umbau Runde {runde}/{runden}"
               + ("" if os.environ.get("GITHUB_ACTIONS") == "true" else f": {probleme[:120]}"))   # keine Kritik-Texte in oeffentliche Logs
         try:
             neu_bauen(probleme)
@@ -143,9 +159,11 @@ def umbau_schleife(ordner, krit, neu_bauen, zielnote, runden=4, minuten=45):
             print(f"  Kritiker Runde {runde} fehlgeschlagen: {str(e)[:120]}")
             u2 = None
         n2 = u2.get("note") if u2 else None
+        if n2 is not None:
+            u2["harte_sperren"] = pruef(u2)
         protokoll.append({"runde": runde, "note": float(n2) if n2 is not None else None, "kritiker": LETZTES_MODELL[0],
-                          "sek": round(time.time() - start)})
-        if n2 is not None and float(n2) > float(bestes["note"]):
+                          "sek": round(time.time() - start), "sperren": [v["code"] for v in (u2 or {}).get("harte_sperren") or []]})
+        if n2 is not None and _rang(u2) > _rang(bestes):
             bestes, beste_runde = u2, runde
             shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
             sichern()
@@ -163,10 +181,16 @@ def umbau_schleife(ordner, krit, neu_bauen, zielnote, runden=4, minuten=45):
     return bestes, protokoll
 
 
-def sperre_pruefen(ordner, note, mindestnote, aktiv=False):
+def sperre_pruefen(ordner, note, mindestnote, aktiv=False, harte=None):
     """S1: Note < Mindestnote (oder keine Note) -> Datei SPERREN, Video wird nicht gepostet. Liefert True, wenn gesperrt.
     Nico 12.12.: Die Sperre greift nur mit nischen.json "noten_sperre_aktiv": true - erst wenn die Kalibrierung Top und Flop
-    um >= 1,5 Punkte trennt. Bis dahin waehlt die Note nur die beste Fassung; Tore sind die harten Code-Sperren."""
+    um >= 1,5 Punkte trennt. Bis dahin waehlt die Note nur die beste Fassung; Tore sind die harten Code-Sperren (`harte`,
+    aus umbau_schleife) - die sperren IMMER, unabhaengig vom Schalter."""
+    if harte:
+        grund = "harte Sperre nach Umbau-Runden: " + "; ".join(v["text"] for v in harte)
+        print(f"  SPERREN: {grund}")
+        (ordner / "SPERREN").write_text(grund + "\n", encoding="utf-8")
+        return True
     try:
         ok = note is not None and float(note) >= float(mindestnote)
     except (TypeError, ValueError):

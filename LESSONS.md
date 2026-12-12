@@ -2,6 +2,17 @@
 
 Format: **Fehler → Ursache → neue Regel → wo umgesetzt**. Neueste oben. Vor Code-Änderungen die neuesten 15 Einträge lesen.
 
+## 12.12.2026 – Session S1c (Abschluss vor Merge, Claude Opus 5.5)
+
+| # | Fehler | Ursache | Neue Regel | Wo umgesetzt |
+|---|---|---|---|---|
+| 9 | Try AI brach erneut mit `'list' object has no attribute 'get'` ab (Ehrlichkeits-Pruefer) – nach #7 | #7 nur an einer Aufrufstelle geflickt; `gehirn._json` liefert ohne passenden Schluessel das groesste JSON, auch eine Liste | Fehlerklasse an der Quelle beheben, nicht am Symptom: `team.ruf` normalisiert JEDE Rollen-Antwort auf ein Objekt (Liste -> passendes Objekt, sonst neuer Versuch) | `team._als_objekt()` + Test „JSON-Liste statt Objekt“ |
+| 10 | Echoes-Slot verloren: „keine belastbare Quelle“ (Man from Taured = nur Wikipedia-Weiterleitung) | `recherche()` wirft, `_bauen` fing das nicht ab | Fehlende Quelle = anderes Thema (max. 3), erst dann sichtbarer Fehler | `team.recherche_mit_ersatz()` + Test |
+| 11 | Offline-Tests lagen nur in `_tmp/` (gitignored), Tests 6 + Stimme liefen nach Review-2-Fixes rot, ohne dass es jemand merkte | Tests nicht versioniert, nach Code-Aenderung nicht erneut gelaufen | Tests gehoeren ins Repo (`tests/`), nach jedem Fix-Commit komplett laufen lassen | `tests/test_s1_offline.py` |
+| 12 | Eigener Fehler: Testlauf schrieb `gf/archiv/x` ins echte Repo | Test rief `produziere` ohne umgelenktes `ARCHIV` | Jede neue Schreibstelle im Test sofort auf TMP umlenken; nach Testlauf `git status` pruefen | Test setzt `kritiker_check.ARCHIV = TMP/...` |
+| 13 | Trockenlauf „haengt“ 28 Min. ohne Ausgabe | FreeLLMAPI-App lief nicht; Rueckfall Pollinations mit 7 Versuchen + wachsenden Pausen (~20 Min./Aufruf); stdout gepuffert | Vor jedem Lauf Dienst pruefen (einmal starten, 30 s, sonst klarer Abbruch); Gesamt-Zeitbudget je LLM-Aufruf; Log ungepuffert | `auto.freellm_bereit()`, `auto.LLM_BUDGET_S`, `gf.py __main__`, Windows-Aufgabe „FreeLLMAPI Autostart“ |
+| 14 | Kalibrierung brauchte yt-dlp/Download von TikTok, in der Cloud nie lauffaehig | Kritiker brauchte die Videodatei | Frame 0 + Raster + Messwerte beim Bauen archivieren (`gf/archiv/`), Kalibrierung nur daraus | `kritiker_check.archivieren()`, `kalibrieren.archiv_eintrag()` |
+
 ## 12.12.2026 – Session S1 (Abschluss, Claude Opus 5.5)
 
 | # | Fehler | Ursache | Neue Regel | Wo umgesetzt |

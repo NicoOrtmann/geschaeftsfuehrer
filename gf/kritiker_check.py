@@ -8,7 +8,10 @@ import base64, io, json, pathlib, re, subprocess
 import auto, gehirn, kritiker_video
 
 ROOT = pathlib.Path(__file__).parent
-ARCHIV = ROOT / "archiv"              # Nico 12.12.: Frame 0 + Raster jedes gebauten Videos (Kalibrierung ohne Videodatei)
+ARCHIV = ROOT / "archiv"              # Nico 12.12.: Frame 0 + Raster NUR geposteter Videos im Repo (Kalibrierung ohne Videodatei)
+ARCHIV_TAGE = 90                      # Nico 12.12.: Archiv im Repo nur 90 Tage, Kalibrierung nur aus diesem Zeitraum
+RASTER_BREITE = 720                   # Nico 12.12.: Raster 720 px breit (8 Kacheln a 90x160)
+JPG_QV = 10                           # ffmpeg-Qualitaet (2 = beste); 12.12. an 6 Videos gemessen: 39-79 KB/Video (Ziel <= 80 KB)
 REFERENZ = ROOT / "referenz"          # Raster echter Top-Videos je Kanal (eigene, oeffentlich gepostete Videos)
 HASH_GRENZE = 16                      # von 256 Bit; gemessen 12.12.: verschiedene echte Videos >= 28 (Try AI) / >= 62 (Echoes) -> Abstand zur Grenze
 JACCARD_GRENZE = 0.5
@@ -23,7 +26,7 @@ PUNKTE = {
     "P7": "Hook ist Zahl/Kontrast, Neugier-Luecke, Warnung oder klare Behauptung - kein Themen-Etikett",
     "P8": "Bilder passen zum gesagten Satz (Untertitel) und zum Thema; kein Zufalls- oder Fehl-Bild",
     "P9": "aller Text vollstaendig lesbar: nichts abgeschnitten, ueberlappend oder zu klein fuers Handy",
-    "P10": "am Ende ein Keyword-Kommentar-CTA ('Kommentiere WORT' / 'Comment WORD'), nicht nur eine allgemeine Frage",
+    "P10": "am Ende ein Keyword-Kommentar-CTA ('Kommentiere WORT' / 'Comment WORD'), keine A/B-Abstimmung, keine allgemeine Frage",
 }
 
 
@@ -43,29 +46,89 @@ def messen(video):
                                  capture_output=True, text=True).stdout.strip() or 0)
     lauf = lambda vf: subprocess.run(["ffmpeg", "-v", "info", "-i", str(video), "-an", "-vf", vf, "-f", "null", "-"],
                                      capture_output=True, text=True, encoding="utf-8", errors="replace").stderr
-    # Schwelle 0,12 + Zusammenfassen (0,6 s) + Einblendung in den ersten 0,3 s ignorieren: geeicht 12.12. an 8 lokalen Videos
-    # (gemessen 5-17 Wechsel gegen 8-18 Soll-Schnitte laut script.json); Wischer/Zooms erzeugen sonst Mehrfachtreffer
+    # 12.12. neu geeicht an 9 lokalen Videos gegen die Soll-Szenen aus props.json: 5 Bilder/s + Schwelle 0,08 findet JEDEN
+    # Soll-Wechsel (alt: Einzelbild + 0,12 uebersah weiche Uebergaenge auf hellem Grund -> Try AI "erster Wechsel 25,8 s" statt 2,2 s).
+    # Treffer < 0,8 s = Hook-Einblendung, Treffer < 0,6 s nach dem vorigen = derselbe Uebergang.
     schnitte = []
-    for t in (float(x) for x in re.findall(r"pts_time:([\d.]+)", lauf("select='gt(scene,0.12)',showinfo"))):
-        if t >= 0.3 and (not schnitte or t - schnitte[-1] > 0.6):
+    for t in (float(x) for x in re.findall(r"pts_time:([\d.]+)", lauf("fps=5,select='gt(scene,0.08)',showinfo"))):
+        if t >= 0.8 and (not schnitte or t - schnitte[-1] > 0.6):
             schnitte.append(t)
+    # laengste Einstellung = groesster Abstand zwischen zwei Wechseln, letzter Wechsel bis Ende eingeschlossen (freezedetect
+    # taugt dafuer nicht: eingebrannte Untertitel aendern sich staendig)
+    punkte_t = schnitte + [dauer]
+    laengste = max([b - a for a, b in zip(punkte_t, punkte_t[1:])], default=dauer)
     r = lauf("freezedetect=n=0.003:d=2")
     starts = [float(x) for x in re.findall(r"freeze_start: ([\d.]+)", r)]
     enden = [float(x) for x in re.findall(r"freeze_end: ([\d.]+)", r)] + [dauer] * (len(re.findall(r"freeze_start", r)) - len(re.findall(r"freeze_end", r)))
     stand = max([e - s for s, e in zip(starts, enden)], default=0.0)
     return {"dauer": round(dauer, 1), "schnitte": len(schnitte), "erster": round(schnitte[0], 2) if schnitte else dauer,
-            "abstand": round(dauer / (len(schnitte) + 1), 2), "stand_max": round(stand, 1)}
+            "abstand": round(dauer / (len(schnitte) + 1), 2), "stand_max": round(stand, 1), "laengste": round(laengste, 1),
+            "wechsel": [round(t, 2) for t in schnitte]}
+
+
+def cta_wort(text):
+    """Keyword des Kommentar-CTA ('Kommentiere „PROMPT“', 'Comment WORD') oder None.
+    Nico 12.12.: NUR ein echter Keyword-CTA zaehlt; A/B-Abstimmung oder allgemeine Frage nicht."""
+    t = str(text or "")
+    m = re.search(r"(?i)\b(kommentier\w*|schreib\w*|comment|type)\b(.*)", t)
+    if not m:
+        return None
+    rest = m.group(2)
+    q = re.search(r"[\"'„“»«]\s*([^\"'„“»«\s]{2,25})\s*[\"'„“»«]", rest)
+    if q:
+        return q.group(1).strip(".,!?:").upper()
+    g = re.search(r"\b([A-ZÄÖÜ][A-ZÄÖÜ0-9]{2,})\b", rest)   # mind. 3 Grossbuchstaben (nicht "KI"/"AI")
+    return g.group(1) if g else None
 
 
 def cta_ok(text):
-    """P10 per Code: Kommentar-Aufruf mit einem konkreten Wort (in Anfuehrungszeichen, GROSS oder direkt nach 'Kommentiere'),
-    oder eine A/B-Abstimmung zum Kommentieren. Eine allgemeine Frage ('What do you think?') zaehlt nicht."""
-    t = str(text or "")
-    if not re.search(r"(?i)kommentier|comment|schreib\w* .{0,20}kommentar|type", t):
-        return bool(re.search(r"(?i)\bA\b.{0,30}\bB\b", t) and re.search(r"(?i)vote|abstimm|comment|kommentar|which|welche", t))
-    return bool(re.search(r"[\"'„“»«][^\"'„“»«]{1,25}[\"'„“»«]", t) or re.search(r"\b[A-ZÄÖÜ0-9]{2,}\b", t)
-                or re.search(r"(?i)(kommentiere|comment)\s+[\"'„“]?\w+[\"'“]?\s*$", t)
-                or re.search(r"(?i)\bA\b.{0,30}\bB\b", t))
+    """P10 per Code: Keyword-Kommentar-CTA vorhanden."""
+    return cta_wort(text) is not None
+
+
+class HarteSperre(RuntimeError):
+    """Video verstoesst gegen eine harte Code-Sperre und wird nach den Umbau-Runden ausgelassen (kein Slot-Fehler)."""
+
+
+HART = {"erster": 2.0, "laengste": 4.0}   # Nico 12.12.: erster Bildwechsel <= 2,0 s, danach nichts laenger als 4 s
+
+
+def hook_text(props):
+    """Hook-Text in Frame 0 aus den Render-props (nicht per KI geraten): Echoes/klassisch props['hook'], TryStudio Szene 1."""
+    h = props.get("hook")
+    if isinstance(h, list):
+        h = " ".join(str(x) for x in h)
+    if not h and props.get("szenen"):
+        z = props["szenen"][0]
+        h = (str(z.get("zeile1") or "") + " " + str(z.get("zeile2") or "")).strip() if float(z.get("s", 1)) == 0 else ""
+    return str(h or "").strip()
+
+
+def sperren_fuer(ordner, script, cfg):
+    """Fuer umbau_schleife: urteil -> harte Sperren des aktuell gerenderten Videos (Messung aus dem Urteil, props aus dem Ordner)."""
+    def f(urteil):
+        props = json.loads((ordner / "props.json").read_text(encoding="utf-8")) if (ordner / "props.json").exists() else {}
+        return code_sperren(urteil["messung"], props, script, cfg)
+    return f
+
+
+def code_sperren(messung, props, script, cfg):
+    """Nico 12.12.: messbare Pruefpunkte als harte Sperren, unabhaengig vom Noten-Schalter. Liefert [{code, text}], leer = frei.
+    Code 'laenge' laesst sich durch einen Bild-Umbau nicht beheben (Ton steht fest)."""
+    v = []
+    if messung["erster"] > HART["erster"]:
+        v.append({"code": "erster", "text": f"erster Bildwechsel erst bei {messung['erster']} s (Pflicht: spaetestens {HART['erster']} s)"})
+    if messung.get("laengste", 0) > HART["laengste"]:
+        v.append({"code": "laengste", "text": f"ein Bild steht {messung['laengste']} s (Pflicht: hoechstens {HART['laengste']} s ohne Wechsel)"})
+    if not hook_text(props or {}):
+        v.append({"code": "hook", "text": "kein Hook-Text in Frame 0 (props)"})
+    zeilen = (script or {}).get("zeilen") or [""]
+    if not cta_ok(zeilen[-1]):
+        v.append({"code": "cta", "text": "letzte Zeile ist kein Keyword-CTA ('Kommentiere „WORT“' / 'Comment WORD')"})
+    lo, hi = (cfg or {}).get("laenge", [12, 45])
+    if not lo <= messung["dauer"] <= hi:
+        v.append({"code": "laenge", "text": f"Laenge {messung['dauer']} s ausserhalb {lo}-{hi} s"})
+    return v
 
 
 def frame0_hash(video, n=16):
@@ -139,26 +202,49 @@ def _bild_check_archiv(ordner):
     return ziel
 
 
-def archivieren(ordner, nische):
+def archivieren(ordner, nische, basis=None):
     """Nico 12.12.: Frame 0 + Kontaktbogen jedes gebauten Videos dauerhaft im Repo (gf/archiv/<datum>_<slug>/), klein als JPG,
     plus Messwerte fuer P1-P4 und Hook -> kalibrieren.py braucht weder Videodatei noch Download von TikTok.
-    Groessen = was das Bildmodell in _bild_check ohnehin sieht (Hoehe 1280): Frame 0 720x1280, Raster 8x5 a 144x256."""
+    Nur gepostete Videos ins Repo (basis=None -> ARCHIV); gesperrte bekommen basis=<Videoordner> (gitignored, nur Actions-Artefakt).
+    Raster 8x5 Bilder, RASTER_BREITE px breit; Frame 0 540x960."""
     import datetime
     video = ordner / "video.mp4"
     s = json.loads((ordner / "script.json").read_text(encoding="utf-8")) if (ordner / "script.json").exists() else {}
     if not video.exists():
         raise FileNotFoundError(f"kein video.mp4 in {ordner.name}")
-    ziel = ARCHIV / ordner.name
+    ziel = ARCHIV / ordner.name if basis is None else basis / "archiv"
     ziel.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-frames:v", "1", "-vf", "scale=720:1280", "-q:v", "7",
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-frames:v", "1", "-vf", "scale=540:960", "-q:v", str(JPG_QV),
                     str(ziel / "frame0.jpg")], check=True)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf", "fps=1,scale=144:256,tile=8x5", "-frames:v", "1",
-                    "-q:v", "7", str(ziel / "raster.jpg")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf", f"fps=1,scale={RASTER_BREITE // 8}:-2,tile=8x5",
+                    "-frames:v", "1", "-q:v", str(JPG_QV), str(ziel / "raster.jpg")], check=True)
     meta = {"nische": nische, "ordner": ordner.name, "titel": s.get("titel"), "thema": s.get("thema"),
             "hook": (s.get("zeilen") or [""])[0], "frame0_hash": frame0_hash(video), "messung": messen(video),
             "gebaut": f"{datetime.datetime.now():%Y-%m-%d %H:%M}"}
     (ziel / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
     return ziel
+
+
+def archiv_datum(eintrag):
+    """Datum eines Archiv-Eintrags aus dem Ordnernamen <YYYY-MM-DD>_<slug>; None, wenn nicht lesbar."""
+    import datetime
+    try:
+        return datetime.date.fromisoformat(eintrag.name[:10])
+    except ValueError:
+        return None
+
+
+def archiv_aufraeumen(tage=None, heute=None):
+    """Sonntagslauf: Eintraege aelter als ARCHIV_TAGE aus dem Repo-Archiv entfernen. Liefert die entfernten Namen."""
+    import datetime, shutil
+    grenze = (heute or datetime.date.today()) - datetime.timedelta(days=tage or ARCHIV_TAGE)
+    weg = []
+    for e in sorted(ARCHIV.glob("*/")) if ARCHIV.exists() else []:
+        d = archiv_datum(e)
+        if d and d < grenze:
+            shutil.rmtree(e)
+            weg.append(e.name)
+    return weg
 
 
 def _bild_paar(raster_neu, raster_ref, ordner):

@@ -144,7 +144,7 @@ def recherche_mit_ersatz(thema, nische, cfg, versuche=3):
 
 FORMAT = ("English. 7 to 11 spoken lines, 65 to 85 words in total (about 28-32 seconds). Line 1 is the hook (max 10 words). "
           "Short, plain sentences, one idea per line, every line moves the story. No emojis, no hashtags. "
-          "Last line invites comments with a concrete question.")
+          "Last line is a keyword comment CTA: 'Comment <ONE KEYWORD IN CAPS> ...' (e.g. 'Comment FILE and I'll send part 2'). No A/B vote, no generic question.")
 
 
 def gueltig(d):
@@ -449,6 +449,31 @@ def notschnitt(d, probleme):
     return d
 
 
+def cta_erzwingen(d, nische, cfg, runden=4):
+    """Nico 12.12.: Keyword-CTA ist harte Sperre. Fehlt er, schreibt der Autor NUR die letzte Zeile neu - mit genau diesem Fehler
+    als Auftrag, hoechstens `runden` Mal, vor Stimme und Rendern (kostet kein ElevenLabs). Danach HarteSperre -> Slot auslassen."""
+    import kritiker_check
+    de = cfg.get("sprache") == "de"
+    for runde in range(runden + 1):
+        letzte = str((d.get("zeilen") or [""])[-1])
+        if kritiker_check.cta_ok(letzte):
+            if runde:
+                print(f"  CTA-Sperre: nach {runde} Umbau-Runde(n) behoben")
+            return d
+        if runde == runden:
+            break
+        print(f"  CTA-Sperre: letzte Zeile ohne Keyword-CTA -> Umbau Runde {runde + 1}/{runden}")
+        r = ruf("Autor", "HARD RULE VIOLATED: the last spoken line of this TikTok script is not a keyword comment CTA.\n"
+                + "\n".join(d["zeilen"]) + "\n\nRewrite ONLY the last line as a keyword comment CTA, max 12 words, "
+                + ("in casual German: 'Kommentiere „WORT“ ...' with ONE keyword in capitals (e.g. 'Kommentiere „PROMPT“ und ich schick dir die Vorlage'). "
+                   if de else "in English: 'Comment WORD ...' with ONE keyword in capitals (e.g. 'Comment FILE and I'll send part 2'). ")
+                + "No A/B vote, no generic question.\nReturn ONLY JSON: {\"zeile\": \"...\"}", nische, cfg, key="zeile")
+        neu = str(r.get("zeile") or "").strip()
+        if neu:
+            d["zeilen"] = list(d["zeilen"][:-1]) + [neu]
+    raise kritiker_check.HarteSperre(f"kein Keyword-CTA nach {runden} Umbau-Runden")
+
+
 def _bauen(nische, bisher):
     ROLLEN_LOG.clear()
     auto.GENUTZTE_MODELLE.clear()   # S1: Video-Kritiker darf keines dieser Modelle sein
@@ -496,6 +521,7 @@ def _bauen(nische, bisher):
     grund = kritiker_check.aehnlich(d["zeilen"][0], thema, kritiker_check.letzte_posts(kritiker_check.konto_von(nische)))
     if grund:
         raise RuntimeError(f"Harte Sperre vor dem Rendern: {grund}")
+    d = cta_erzwingen(d, nische, cfg)
     ordner = auto.OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{auto.slug(d['titel'])}"
     if ordner.exists():
         ordner = ordner.with_name(ordner.name + datetime.datetime.now().strftime("-%H%M"))
@@ -539,7 +565,8 @@ def _bauen(nische, bisher):
             remotion_echoes.render(ordner, m, m["schnitte"], dauer, mus)
             schnitte[:] = m["schnitte"]
 
-        urteil, protokoll = kritiker_video.umbau_schleife(ordner, krit, neu_bauen, mindestnote)
+        urteil, protokoll = kritiker_video.umbau_schleife(ordner, krit, neu_bauen, mindestnote,
+                                                          sperren=kritiker_check.sperren_fuer(ordner, d, cfg))
     else:
         urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema)
         if urteil is None:
@@ -566,7 +593,8 @@ def _bauen(nische, bisher):
             urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema) or urteil
     note = urteil.get("note") if urteil else None
     print(f"  Video-Kritiker Endnote: {note}")
-    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote, cfg.get("noten_sperre_aktiv", False))
+    sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote, cfg.get("noten_sperre_aktiv", False),
+                                           harte=(urteil or {}).get("harte_sperren"))
     cap = d.get("caption", "")
     if echt:
         cap += " | Photos: Wikimedia Commons" + (": " + ", ".join(dict.fromkeys(NACHWEISE)) if NACHWEISE else " (public domain)")

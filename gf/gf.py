@@ -85,11 +85,16 @@ def produziere(nische):
     auto.NICHEN[nische]["themen_hinweis"] = auftrag.get("themen", "")
     state = json.loads(auto.STATE.read_text(encoding="utf-8")) if auto.STATE.exists() else {}
     bisher = state.setdefault(nische, [])
+    import kritiker_check
     # Wächter 11.12.: ein zweiter Versuch, statt den Slot bei LLM-Aussetzern/ungueltigem Skript zu verlieren
     for versuch in range(2):
         try:
             titel, q, sperrt = team.bauen(nische, bisher)
             break
+        except kritiker_check.HarteSperre as e:   # Nico 12.12.: nach den Umbau-Runden weiter verletzt -> Slot auslassen, im Bericht melden (kein 2. Versuch)
+            log("video", nische=nische, post=f"ausgelassen (harte Sperre: {str(e)[:200]})", sperrt=True)
+            print(f"{nische}: Slot ausgelassen (harte Sperre)" if CI else f"Slot ausgelassen: harte Sperre: {e}")
+            return
         except Exception as e:
             log("fehler", nische=nische, fehler=str(e)[:500], versuch=versuch + 1)
             traceback.print_exc()
@@ -104,20 +109,16 @@ def produziere(nische):
     auto.STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
     ordner = max((auto.OUT / nische).glob("*/script.json"), key=lambda f: f.stat().st_mtime).parent
     d = json.loads((ordner / "script.json").read_text(encoding="utf-8"))
-    try:   # Nico 12.12.: Frame 0 + Raster dauerhaft im Repo -> Kalibrierung ohne Videodatei
-        import kritiker_check
-        archiv = kritiker_check.archivieren(ordner, nische).name
-    except Exception as e:
-        archiv = None
-        print(f"  Archiv nicht geschrieben: {str(e)[:150]}")
-    eintrag = {"nische": nische, "titel": titel, "archiv": archiv, "qc": q.get("ok"), "note": d.get("video_note"),
+    eintrag = {"nische": nische, "titel": titel, "qc": q.get("ok"), "note": d.get("video_note"),
                "noten_runden": [r.get("note") for r in d.get("noten_runden") or []],
                "umbau_sek": (d.get("noten_runden") or [{}])[-1].get("sek"), "skript_note": d.get("skript_note"),
                "el_zeichen": d.get("el_zeichen"), "ausweichstimme": d.get("ausweichstimme"),
                "note_unter_mindest": (ordner / "NOTE_UNTER_MINDEST").exists(),
                "stimme": d.get("stimme"), "experiment": auftrag.get("experiment"), "ordner": ordner.name, "sperrt": sperrt}
     if sperrt or (ordner / "SPERREN").exists():
-        eintrag["post"] = f"gesperrt (Note {d.get('video_note')} < {auto.NICHEN[nische].get('mindestnote', 8)})"
+        grund = (ordner / "SPERREN").read_text(encoding="utf-8").strip() if (ordner / "SPERREN").exists() else ""
+        eintrag["post"] = (f"gesperrt ({grund[:300]})" if grund.startswith("harte Sperre")
+                           else f"gesperrt (Note {d.get('video_note')} < {auto.NICHEN[nische].get('mindestnote', 8)})")
     elif not q.get("ok"):
         eintrag["post"] = f"gesperrt (QC: {str(q.get('fehler'))[:120]})"
     else:
@@ -127,12 +128,25 @@ def produziere(nische):
             log("fehler", nische=nische, fehler=f"Posten: {str(e)[:400]}", ordner=ordner.name)
             traceback.print_exc()
             raise SystemExit(1)
+    eintrag["archiv"] = _archivieren(ordner, nische, str(eintrag.get("post", "")).startswith("gepostet"))
     log("video", **eintrag)
     print(json.dumps(eintrag, ensure_ascii=False) if not CI else f"{nische}: {str(eintrag.get('post'))[:40]}")   # oeffentliche Logs
     gh = os.environ.get("GITHUB_OUTPUT")
     if gh:
         with open(gh, "a") as f:
             f.write(f"ordner={ordner}\n")
+
+
+def _archivieren(ordner, nische, gepostet):
+    """Nico 12.12.: Frame 0 + Raster. Gepostet -> gf/archiv/ (Repo, Kalibrierung). Gesperrt/nicht gepostet -> nur in den
+    Videoordner (gitignored; in Actions als Artefakt, 30 Tage), nie ins oeffentliche Repo. Fehler kosten den Slot nicht."""
+    try:
+        import kritiker_check
+        z = kritiker_check.archivieren(ordner, nische, basis=None if gepostet else ordner)
+        return ("repo:" if gepostet else "lokal:") + z.name
+    except Exception as e:
+        print(f"  Archiv nicht geschrieben: {str(e)[:150]}")
+        return None
 
 
 def poste(nische, ordner):
@@ -270,6 +284,25 @@ def _push(titel, text):
         return False
 
 
+REPO_GRENZE_MB = 500   # Nico 12.12.: ab hier Archiv in eigenes Repo/eigenen Branch auslagern
+
+
+def repo_groesse():
+    """Nico 12.12.: Sonntagsbericht nennt die Repo-Groesse (git count-objects -vH); ab 500 MB Vorschlag zum Auslagern."""
+    import subprocess
+    try:
+        r = subprocess.run(["git", "count-objects", "-v"], cwd=ROOT.parent, capture_output=True, text=True, timeout=30)
+        w = dict(z.split(": ", 1) for z in r.stdout.splitlines() if ": " in z)
+        mb = (int(w.get("size", 0)) + int(w.get("size-pack", 0))) / 1024   # Werte in KiB
+    except Exception as e:
+        return f"Repo-Groesse: nicht messbar ({str(e)[:60]})"
+    text = f"Repo-Groesse: {mb:.1f} MB (git count-objects)"
+    if mb >= REPO_GRENZE_MB:
+        text += (f". UEBER {REPO_GRENZE_MB} MB -> Vorschlag: gf/archiv in ein eigenes Repo oder einen eigenen Branch auslagern "
+                 "(Kalibrierung liest dann von dort)")
+    return text
+
+
 def kalibrierung_stand():
     """Nico 12.12.: taeglich im Bericht, ob die letzte Kalibrierung den Schalter noten_sperre_aktiv erlauben wuerde (Abstand >= 1,5)."""
     for f in (GF_VAULT / "kalibrierung.json", ROOT / "kalibrierung.json"):
@@ -303,8 +336,11 @@ def ueberwachung(datum=None, pushen=True):
             f"{len(gesperrt)} gesperrt/Duplikat/Limit, {len(fehler)} Fehler). Noten {sorted(noten)}"
             + (f", Median {med} (2 Vortage: {med_vorher})" if med is not None else "") + "."
             + (f" Ausweichstimme {len(ausweich)}x." if ausweich else "")
-            + "".join(f"\n- FEHLER {z.get('nische')}: {str(z.get('fehler'))[:160]}" for z in fehler))
+            + "".join(f"\n- FEHLER {z.get('nische')}: {str(z.get('fehler'))[:160]}" for z in fehler)
+            + "".join(f"\n- HARTE SPERRE {v.get('nische')}: {str(v.get('post'))[:200]}" for v in videos if "harte Sperre" in str(v.get("post"))))
     text += "\n" + kalibrierung_stand()
+    if tag.isoweekday() == 7:   # Sonntagsbericht
+        text += "\n" + repo_groesse()
     alarme = []
     if slots and anteil > 0.5:
         alarme.append(("S1: mehr als 50 % Slots ausgelassen", text))
