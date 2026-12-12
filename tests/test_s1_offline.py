@@ -15,6 +15,7 @@ POSTED = post.POSTED
 SICHERUNG = POSTED.read_bytes()
 HASH = hashlib.sha256(SICHERUNG).hexdigest()
 TMP = pathlib.Path(tempfile.mkdtemp(prefix="s1test_"))
+kritiker_check.ARCHIV = TMP / "archiv_gesamt"   # Test darf nie ins echte gf/archiv schreiben
 ok_zahl = 0
 
 
@@ -262,6 +263,48 @@ try:
     finally:
         team.recherche, team.themen_wahl = rech_alt, wahl_alt
         team.BISHER[:] = bisher_alt
+
+    # ------------------------------------------------------------ Aufgabe 4: Archiv Frame 0 + Raster, Kalibrierung ohne Videodatei
+    print("\nArchiv (Frame 0 + Raster) und Kalibrierung daraus")
+    import kalibrieren
+    archiv_alt = kritiker_check.ARCHIV
+    kritiker_check.ARCHIV = TMP / "archiv"
+    kalib_work = kalibrieren.ROOT / "work" / "kalib" / "o_testarchiv"
+    try:
+        o = TMP / "2026-12-12_test-archiv"
+        o.mkdir()
+        shutil.copy(ECHT[0], o / "video.mp4")
+        (o / "script.json").write_text(json.dumps({"titel": "Archivtest", "thema": "T", "zeilen": ["Sag das NIEMALS zu ChatGPT", "b"]}),
+                                       encoding="utf-8")
+        a = kritiker_check.archivieren(o, "ai-tricks")
+        meta = json.loads((a / "meta.json").read_text(encoding="utf-8"))
+        groesse = sum(f.stat().st_size for f in a.iterdir())
+        print(f"  {a.name}: {sorted(f.name for f in a.iterdir())}, {groesse // 1024} KB, Messung {meta['messung']}")
+        pruef(a.name == "2026-12-12_test-archiv" and {f.name for f in a.iterdir()} == {"frame0.jpg", "raster.jpg", "meta.json"},
+              "Archiv gf/archiv/<datum>_<slug>/ mit frame0.jpg, raster.jpg, meta.json")
+        pruef(groesse < 400 * 1024, f"klein: {groesse // 1024} KB < 400 KB")
+        pruef(meta["hook"] == "Sag das NIEMALS zu ChatGPT" and meta["frame0_hash"] == kritiker_check.frame0_hash(o / "video.mp4")
+              and meta["messung"] == kritiker_check.messen(o / "video.mp4"), "meta: Hook, Frame-0-Hash, Messwerte P1-P4")
+        v = {"id": "testarchiv", "nische": "ai-tricks", "hook": "sag das niemals  zu chatgpt", "titel": "Archivtest"}
+        e, quelle = kalibrieren.archiv_eintrag(v, {})
+        pruef(e == a and quelle == "archiv", "kalibrieren findet den Archiv-Eintrag ueber den Hook (ohne Videodatei)")
+        e2, quelle2 = kalibrieren.archiv_eintrag({**v, "hook": "ganz anderer hook"}, {})
+        pruef(e2 is None and "nicht archiviert" in quelle2, f"unbekannter Hook -> ehrlicher Grund ({quelle2})")
+        antworten = iter(['{"P6": {"ok": true, "text": "SAG DAS NIEMALS", "warum": "gross"}, "P7": {"ok": true, "warum": "Warnung"}, '
+                          '"P8": {"ok": true, "warum": "passt"}, "P9": {"ok": true, "warum": "lesbar"}, "P10": {"ok": false, "text": "", "warum": "keiner"}}',
+                          '{"urteil": "gleich", "warum": "aehnlich"}'])
+        kritiker_video._gemini = lambda t, b: (kritiker_video.LETZTES_MODELL.__setitem__(0, "gemini-flash-lite-latest"), next(antworten))[1]
+        note, info = kalibrieren.bewerten(v, e)
+        print(f"  Kalibrier-Note aus Archiv: {note} | {info}")
+        u = json.loads((kalib_work / "video_kritik.json").read_text(encoding="utf-8"))
+        pruef(note is not None and u["messung"] == meta["messung"] and not (kalib_work / "video.mp4").exists(),
+              "Kritiker bewertet aus Archiv-Bildern + gespeicherten Messwerten, ohne video.mp4")
+        pruef(not (a / "_check.jpg").exists(), "Hilfsbilder landen in der Arbeitskopie, nicht im Archiv")
+        quelltext = pathlib.Path(kalibrieren.__file__).read_text(encoding="utf-8")
+        pruef("yt-dlp" not in quelltext and "subprocess" not in quelltext, "kalibrieren.py: kein yt-dlp, keine Downloads")
+    finally:
+        kritiker_check.ARCHIV = archiv_alt   # = TMP/archiv_gesamt
+        shutil.rmtree(kalib_work, ignore_errors=True)
 
     # ------------------------------------------------------------ Ueberwachung
     print("\nUeberwachung")

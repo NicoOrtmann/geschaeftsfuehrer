@@ -121,12 +121,12 @@ jobs:
               [ "$RC" = "124" ] && python -c "import sys; sys.path.insert(0, 'gf'); import gf; gf.log('fehler', nische='$n', fehler='60-Min-Budget je Slot ueberschritten')" || true; }
             done;;
           esac
+          # S1: Kritiker-Kalibrierung woechentlich (Sonntag) VOR dem Bericht, damit der Bericht das neue Ergebnis meldet
+          if [ "$A" = "bericht+lernen" ] && [ "$SONNTAG" = "7" ]; then
+            python gf/kalibrieren.py || echo "::warning::Kalibrierung: Schalter nicht erlaubt oder Fehler (Details im Bericht)"
+          fi
           case "$A" in *bericht*) if python gf/gf.py bericht; then push "Tagesbericht fertig" "Auto-Shorts: Bericht und Lern-Schleife gelaufen."; else FEHL=1; echo "::error::Bericht fehlgeschlagen"; fi;; esac
           case "$A" in *lernen*) python gf/gf.py lernen || { FEHL=1; echo "::error::Lernen fehlgeschlagen"; };; esac
-          # S1: Kritiker-Kalibrierung woechentlich (Sonntag) im Berichtslauf
-          if [ "$A" = "bericht+lernen" ] && [ "$SONNTAG" = "7" ]; then
-            python gf/kalibrieren.py || echo "::warning::Kalibrierung fehlgeschlagen"
-          fi
           exit $FEHL
 
       - name: Videos sichern
@@ -148,7 +148,7 @@ jobs:
         run: |
           git config user.name "geschaeftsfuehrer-bot"
           git config user.email "bot@users.noreply.github.com"
-          for p in gf/*.json gf/log gf/regeln; do [ -e "$p" ] && git add "$p"; done
+          for p in gf/*.json gf/log gf/regeln gf/archiv gf/referenz; do [ -e "$p" ] && git add "$p"; done
           git diff --cached --quiet || git commit -qm "GF: Zustand ${{ steps.auf.outputs.aufgabe }} $(date +%F_%H%M)"
           git pull -q --rebase --autostash && git push -q || echo "::warning::Zustand nicht gepusht"
           if [ -d vault/.git ]; then

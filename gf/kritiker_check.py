@@ -8,6 +8,7 @@ import base64, io, json, pathlib, re, subprocess
 import auto, gehirn, kritiker_video
 
 ROOT = pathlib.Path(__file__).parent
+ARCHIV = ROOT / "archiv"              # Nico 12.12.: Frame 0 + Raster jedes gebauten Videos (Kalibrierung ohne Videodatei)
 REFERENZ = ROOT / "referenz"          # Raster echter Top-Videos je Kanal (eigene, oeffentlich gepostete Videos)
 HASH_GRENZE = 16                      # von 256 Bit; gemessen 12.12.: verschiedene echte Videos >= 28 (Try AI) / >= 62 (Echoes) -> Abstand zur Grenze
 JACCARD_GRENZE = 0.5
@@ -130,6 +131,36 @@ def _bild_check(video, ordner):
     return ziel
 
 
+def _bild_check_archiv(ordner):
+    """Wie _bild_check, aber aus den archivierten Bildern (frame0.jpg, raster.jpg) statt aus der Videodatei."""
+    ziel = ordner / "_check.jpg"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ordner / "frame0.jpg"), "-i", str(ordner / "raster.jpg"), "-filter_complex",
+                    "[0]scale=-2:1280[a];[1]scale=-2:1280[b];[a][b]hstack", str(ziel)], check=True)
+    return ziel
+
+
+def archivieren(ordner, nische):
+    """Nico 12.12.: Frame 0 + Kontaktbogen jedes gebauten Videos dauerhaft im Repo (gf/archiv/<datum>_<slug>/), klein als JPG,
+    plus Messwerte fuer P1-P4 und Hook -> kalibrieren.py braucht weder Videodatei noch Download von TikTok.
+    Groessen = was das Bildmodell in _bild_check ohnehin sieht (Hoehe 1280): Frame 0 720x1280, Raster 8x5 a 144x256."""
+    import datetime
+    video = ordner / "video.mp4"
+    s = json.loads((ordner / "script.json").read_text(encoding="utf-8")) if (ordner / "script.json").exists() else {}
+    if not video.exists():
+        raise FileNotFoundError(f"kein video.mp4 in {ordner.name}")
+    ziel = ARCHIV / ordner.name
+    ziel.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-frames:v", "1", "-vf", "scale=720:1280", "-q:v", "7",
+                    str(ziel / "frame0.jpg")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf", "fps=1,scale=144:256,tile=8x5", "-frames:v", "1",
+                    "-q:v", "7", str(ziel / "raster.jpg")], check=True)
+    meta = {"nische": nische, "ordner": ordner.name, "titel": s.get("titel"), "thema": s.get("thema"),
+            "hook": (s.get("zeilen") or [""])[0], "frame0_hash": frame0_hash(video), "messung": messen(video),
+            "gebaut": f"{datetime.datetime.now():%Y-%m-%d %H:%M}"}
+    (ziel / "meta.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
+    return ziel
+
+
 def _bild_paar(raster_neu, raster_ref, ordner):
     ziel = ordner / "_paar.jpg"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raster_neu), "-i", str(raster_ref), "-filter_complex",
@@ -176,7 +207,8 @@ def _vision(text, bild, warten):
 def pruefen(ordner, thema, hook, nische, stil=None, frueher=None, referenz_ausser=None, warten=True):
     """Liefert {note, punkte{P1..P10: {ok, warum}}, vergleich, probleme[...]} oder None (Kritiker nicht erreichbar)."""
     video = ordner / "video.mp4"
-    m = messen(video)
+    archiv = not video.exists() and (ordner / "meta.json").exists()   # Kalibrierung: Archiv-Eintrag statt Videodatei
+    m = json.loads((ordner / "meta.json").read_text(encoding="utf-8"))["messung"] if archiv else messen(video)
     frueher = frueher or []
     j_max = max([max(jaccard(hook, v.get("hook")), jaccard(thema, v.get("thema"))) for v in frueher] or [0.0])
     punkte = {
@@ -196,7 +228,7 @@ def pruefen(ordner, thema, hook, nische, stil=None, frueher=None, referenz_ausse
               "last frames); write \"\" if there is none. Do not paraphrase.\n"
             + 'Return ONLY JSON: {"P6": {"ok": true, "text": "...", "warum": "..."}, "P7": {...}, "P8": {...}, "P9": {...}, '
               '"P10": {"ok": false, "text": "...", "warum": "..."}}')
-    u, modell = _vision(text, _bild_check(video, ordner), warten)
+    u, modell = _vision(text, _bild_check_archiv(ordner) if archiv else _bild_check(video, ordner), warten)
     if not u:
         return None
     for k in ("P6", "P7", "P8", "P9", "P10"):

@@ -104,7 +104,13 @@ def produziere(nische):
     auto.STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
     ordner = max((auto.OUT / nische).glob("*/script.json"), key=lambda f: f.stat().st_mtime).parent
     d = json.loads((ordner / "script.json").read_text(encoding="utf-8"))
-    eintrag = {"nische": nische, "titel": titel, "qc": q.get("ok"), "note": d.get("video_note"),
+    try:   # Nico 12.12.: Frame 0 + Raster dauerhaft im Repo -> Kalibrierung ohne Videodatei
+        import kritiker_check
+        archiv = kritiker_check.archivieren(ordner, nische).name
+    except Exception as e:
+        archiv = None
+        print(f"  Archiv nicht geschrieben: {str(e)[:150]}")
+    eintrag = {"nische": nische, "titel": titel, "archiv": archiv, "qc": q.get("ok"), "note": d.get("video_note"),
                "noten_runden": [r.get("note") for r in d.get("noten_runden") or []],
                "umbau_sek": (d.get("noten_runden") or [{}])[-1].get("sek"), "skript_note": d.get("skript_note"),
                "el_zeichen": d.get("el_zeichen"), "ausweichstimme": d.get("ausweichstimme"),
@@ -269,8 +275,9 @@ def kalibrierung_stand():
     for f in (GF_VAULT / "kalibrierung.json", ROOT / "kalibrierung.json"):
         if f.exists():
             k = json.loads(f.read_text(encoding="utf-8"))
-            teile = [f"{konto}: Top {e.get('top')} / Flop {e.get('flop')} -> Abstand {e.get('abstand')} -> Schalter "
-                     + ("ERLAUBT" if e.get("ok") else "nicht erlaubt") for konto, e in (k.get("ergebnis") or {}).items()]
+            teile = [(f"{konto}: Top {e.get('top')} / Flop {e.get('flop')} -> Abstand {e.get('abstand')} -> Schalter "
+                      + ("ERLAUBT" if e.get("ok") else "nicht erlaubt")) if "abstand" in e
+                     else f"{konto}: {e.get('grund', 'kein Ergebnis')} -> Schalter nicht erlaubt" for konto, e in (k.get("ergebnis") or {}).items()]
             aktiv = {n: c.get("noten_sperre_aktiv", False) for n, c in auto.NICHEN.items() if isinstance(c, dict) and "mindestnote" in c}
             return f"Kalibrierung {k.get('stand')}: " + "; ".join(teile) + f". Noten-Sperre aktiv: {aktiv}"
     return "Kalibrierung: noch kein Ergebnis (gf/kalibrieren.py lokal ausfuehren)"
