@@ -311,7 +311,7 @@ def render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil=None, sprach
             continue
         roh.append(x)
     # Nico 12.12.: nichts > 4 s ohne Bildwechsel -> lange Beats an Wortgrenzen teilen, Folgestuecke = Wortwand mit Stichworten
-    roh = tryai_studio.teilen(roh, woerter, lambda x, st, nr: {"art": "wort", "worte": tryai_studio.stichworte(st) or [w.upper() for w in st[:2]]})
+    roh = tryai_studio.teilen(roh, woerter)   # Folgestuecke: Punch-in / Symbol / Stichwort-Karte im Wechsel
     for x in roh:
         s, e = x["s"], x["e"]
         out.append(x)

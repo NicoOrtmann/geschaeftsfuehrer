@@ -136,7 +136,10 @@ HOOK_MAX = 1.8     # Puffer zu 2,0 s
 MAX_SZENE = 3.5    # Puffer zu 4,0 s
 _STOP = {"the", "and", "with", "that", "this", "your", "you", "for", "from", "just", "then", "what", "dann", "dass", "nicht",
          "eine", "einen", "einem", "einer", "und", "oder", "aber", "mit", "der", "die", "das", "den", "dem", "des", "ist", "sind",
-         "wird", "auch", "noch", "nur", "wie", "was", "dir", "dich", "mir", "mich", "hier", "jetzt", "sofort", "ganz"}
+         "wird", "auch", "noch", "nur", "wie", "was", "dir", "dich", "mir", "mich", "hier", "jetzt", "sofort", "ganz", "sich",
+         "mehr", "alle", "alles", "kann", "kannst", "wenn", "weil", "diese", "dieser", "dieses", "dein", "deine", "deinen", "mein",
+         "meine", "haben", "hast", "werden", "über", "unter", "immer", "schon", "einfach", "wirklich", "statt", "eben", "selbst",
+         "will", "have", "more", "about", "because", "every", "really", "into", "them", "they", "their", "there", "here", "when"}
 
 
 def stichworte(worte, n=3):
@@ -147,37 +150,112 @@ def stichworte(worte, n=3):
     return [w.upper() for w in dict.fromkeys(w for w in kand if w in top)][:n]
 
 
-def teilen(eintraege, woerter, weiter, max_s=MAX_SZENE, min_s=1.2):
-    """Jede Einstellung laenger als max_s an Wortanfaengen in Stuecke <= max_s teilen. Stueck 1 behaelt die Szene (die Animation
-    skaliert mit der Dauer), weitere Stuecke = weiter(original, worte_des_stuecks, nr) -> sichtbarer Bildwechsel."""
-    out = []
-    for x in eintraege:
+# Nico 12.12.: Folgestuecke wechseln zwischen mind. 3 Arten, nie zwei Stichwort-Karten hintereinander:
+# (a) zoom = Punch-in in die laufende Szene (Animation laeuft ueber die Originaldauer weiter), (b) wort = Stichwort-Karte im
+# Kanal-Look, (c) symbol = Icon zum gesprochenen Wort (feste Wortliste, keine KI).
+SYMBOLE = {"prompt": "⌨️", "chatgpt": "🤖", "gpt": "🤖", "ki": "🤖", "ai": "🤖", "antwort": "💬", "answer": "💬", "liste": "📋",
+           "list": "📋", "lernplan": "🗓️", "plan": "🗓️", "zeit": "⏱️", "time": "⏱️", "sekund": "⏱️", "second": "⏱️", "minut": "⏱️",
+           "geld": "💰", "money": "💰", "euro": "💶", "lern": "📚", "learn": "📚", "schul": "🎒", "school": "🎒", "prüfung": "📝",
+           "exam": "📝", "fehler": "❌", "falsch": "❌", "wrong": "❌", "mistake": "❌", "richtig": "✅", "besser": "✅", "better": "✅",
+           "idee": "💡", "idea": "💡", "trick": "🪄", "geheim": "🤫", "secret": "🤫", "niemals": "⚠️", "never": "⚠️", "warn": "⚠️",
+           "schnell": "⚡", "fast": "⚡", "sofort": "⚡", "foto": "📸", "photo": "📸", "bild": "🖼️", "image": "🖼️", "video": "🎬",
+           "musik": "🎵", "music": "🎵", "mail": "📧", "schreib": "✍️", "write": "✍️", "text": "📝", "sprach": "🗣️", "spanisch": "🗣️",
+           "englisch": "🗣️", "english": "🗣️", "language": "🗣️", "reise": "✈️", "travel": "✈️", "rezept": "🍝", "recipe": "🍝",
+           "essen": "🍽️", "food": "🍽️", "sport": "🏋️", "fitness": "🏋️", "training": "🏋️", "code": "💻", "program": "💻",
+           "bewerb": "💼", "job": "💼", "arbeit": "💼", "work": "💼", "ziel": "🎯", "goal": "🎯", "frage": "❓", "question": "❓",
+           "schritt": "👣", "step": "👣", "kopier": "📋", "copy": "📋", "vorlage": "📄", "template": "📄", "buch": "📖", "book": "📖",
+           "handy": "📱", "phone": "📱", "gehirn": "🧠", "brain": "🧠", "denk": "🧠", "wachs": "📈", "grow": "📈", "verwirr": "🌀",
+           "chaos": "🌀", "textwüst": "🏜️", "wüste": "🏜️", "klar": "🔍", "clear": "🔍", "struktur": "🧱", "zusammenfass": "🧾",
+           "summar": "🧾", "kommentar": "💬", "comment": "💬", "freund": "🤝", "friend": "🤝", "zuhause": "🏠", "home": "🏠"}
+ZOOM_ZIEL = {"chat": (50, 44), "terminal": (45, 28), "vorher_nachher": (50, 48), "liste": (42, 45), "slots": (42, 45),
+             "vergleich": (50, 50), "prompt": (45, 45), "schritte": (40, 48), "balken": (50, 40), "zahl": (50, 42), "klick": (50, 45)}
+ROTATION = ("zoom", "symbol", "wort")
+KEIN_ZOOM = ("wort", "hook", "titel", "symbol")   # Zoom in eine Textkarte waere wieder eine Textkarte
+
+
+def symbol_fuer(worte):
+    """(Icon, Wort) zum ersten gesprochenen Wort mit Eintrag in SYMBOLE, sonst None."""
+    for w in worte:
+        wl = re.sub(r"[^\wäöüß]", "", w.lower()).replace("ae", "ä").replace("oe", "ö").replace("ue", "ü")
+        for key, icon in SYMBOLE.items():
+            if wl == key or (len(key) >= 4 and wl.startswith(key)):
+                return icon, re.sub(r"[^\wÄÖÜäöüß-]", "", w).upper()
+    return None
+
+
+def _folge(x, stueck, art_davor, zaehler, art_danach=None):
+    art_davor = "zoom" if art_davor == "__zoom__" else art_davor
+    """Art des Folgestuecks: Rotation zoom -> symbol -> wort ueber das ganze Video, mit Regeln (kein Wort nach Wort, kein Zoom
+    in eine Textkarte, Symbol nur mit passendem Icon); bleibt nichts: Symbol ✨ + Stichwort."""
+    sw = stichworte(stueck)
+    sym = symbol_fuer(stueck)
+    basis = {k: x[k] for k in ("tag", "schritt") if k in x}
+    if x.get("cta"):   # Schluss-CTA: Folgestuecke halten das Keyword im Bild, abwechselnd Sprechblase + WORT und CTA-Karte
+        if art_davor == "symbol":
+            return {**x, "folge": "wort"}
+        return {**basis, "art": "symbol", "icon": "💬", "wort": (x.get("worte") or [""])[-1], "folge": "symbol"}
+    for i in range(3):
+        art = ROTATION[(zaehler + i) % 3]
+        if art == "zoom" and x.get("art") not in KEIN_ZOOM and art_davor != "zoom":   # zwei Punch-ins am Stueck = kein Wechsel
+            zx, zy = ZOOM_ZIEL.get(x.get("art"), (50, 44))
+            z = {k: v for k, v in x.items() if k not in ("stempel", "sticker", "robo", "folge")}
+            return {**z, "zoom": {"k": 1.15, "x": 50, "y": zy}, "folge": "zoom"}   # 12.12.: 1,45 schnitt Karten am Rand ab
+        if art == "symbol" and art_davor != "symbol":   # passendes Icon, sonst ✨ + Stichwort (sonst fiele die dritte Art weg)
+            icon, wort = sym or ("✨", (sw or [w.upper() for w in stueck[:1]] or [""])[0])
+            return {**basis, "art": "symbol", "icon": icon, "wort": wort, "folge": "symbol"}
+        if art == "wort" and "wort" not in (art_davor, art_danach) and sw:
+            return {**basis, "art": "wort", "worte": sw, "folge": "wort"}
+    return {**basis, "art": "symbol", "icon": "✨", "wort": (sw or [w.upper() for w in stueck[:1]] or [""])[0], "folge": "symbol"}
+
+
+def teilen(eintraege, woerter, max_s=MAX_SZENE, min_s=1.2):
+    """Jede Einstellung laenger als max_s an Wortanfaengen in Stuecke <= max_s teilen. Stueck 1 behaelt die Szene; geteilte Szenen
+    tragen basis_s/basis_e, damit ihre Animation ueber die Originaldauer laeuft (kein Neustart beim Punch-in).
+    Folgestuecke: siehe _folge. Danach: nie zwei Wort-Karten hintereinander (auch nicht vor der CTA-Karte)."""
+    out, zaehler = [], 0
+    for idx, x in enumerate(eintraege):
         s, e, nr, cur = float(x["s"]), float(x["e"]), 0, float(x["s"])
-        while e - cur > max_s:
-            kand = [w[0] for w in woerter if cur + min_s < w[0] <= cur + max_s and e - w[0] >= 0.6]
-            cut = max(kand) if kand else cur + max_s
+        geteilt = e - s > max_s
+        while True:
+            if e - cur > max_s:
+                kand = [w[0] for w in woerter if cur + min_s < w[0] <= cur + max_s and e - w[0] >= 0.6]
+                cut = max(kand) if kand else cur + max_s
+            else:
+                cut = e
             stueck = [w[2] for w in woerter if cur <= w[0] < cut]
-            out.append({**(x if nr == 0 else weiter(x, stueck, nr)), "s": round(cur, 3), "e": round(cut, 3)})
+            if nr == 0:
+                teil = {**x, **({"basis_s": round(s, 3), "basis_e": round(e, 3)} if geteilt else {})}
+            else:
+                davor = ("__zoom__" if out[-1].get("zoom") else out[-1]["art"]) if out else None
+                danach = eintraege[idx + 1]["art"] if cut >= e and idx + 1 < len(eintraege) else None   # Vorausschau (z. B. CTA-Karte)
+                teil = _folge(x, stueck, davor, zaehler, danach)
+                zaehler += 1
+                if teil.get("zoom"):
+                    teil.update(basis_s=round(s, 3), basis_e=round(e, 3))
+            out.append({**teil, "s": round(cur, 3), "e": round(cut, 3)})
+            if cut >= e:
+                break
             cur, nr = cut, nr + 1
-        stueck = [w[2] for w in woerter if cur <= w[0] < e]
-        out.append({**(x if nr == 0 else weiter(x, stueck, nr)), "s": round(cur, 3), "e": round(e, 3)})
+    for i in range(1, len(out)):   # Wort-Karte direkt neben Wort-Karte (z. B. vor dem CTA) -> das Folgestueck wird Symbol
+        if out[i]["art"] == "wort" and out[i - 1]["art"] == "wort":
+            j = i - 1 if out[i - 1].get("folge") else i if out[i].get("folge") else None
+            if j is not None:
+                sym = symbol_fuer(out[j].get("worte") or []) or ("✨", (out[j].get("worte") or [""])[0])
+                out[j] = {**{k: v for k, v in out[j].items() if k != "worte"}, "art": "symbol", "icon": sym[0], "wort": sym[1], "folge": "symbol"}
     return out
 
 
-def _weiter(x, stueck, nr):
-    """TryStudio-Folgestueck: abwechselnd Wortwand (Stichworte) und Titel (erste Woerter) - beides grosser, neuer Bildinhalt."""
-    sw = stichworte(stueck)
-    basis = {"tag": x.get("tag", ""), "schritt": x.get("schritt", 0)}
-    if nr % 2 == 1 and len(sw) >= 2:
-        return {**basis, "art": "wort", "worte": sw}
-    return {**basis, "art": "titel", "zeile1": " ".join(stueck[:4]).strip(".,!?")[:32] or " ".join(sw)[:32], "zeile2": ""}
+def arten_zaehlen(szenen):
+    """Fuer den Trockenlauf-Bericht: Folgestuecke je Art + Szenen-Arten insgesamt."""
+    from collections import Counter
+    return {"folge": dict(Counter(z.get("folge") for z in szenen if z.get("folge"))), "alle": dict(Counter(z["art"] for z in szenen))}
 
 
 def cta_szene(d, sprache):
     """Keyword-CTA (harte Sperre) als Schlussbild statt A/B-Karte; None, wenn die letzte Zeile keinen Keyword-CTA hat."""
     import kritiker_check
     w = kritiker_check.cta_wort((d.get("zeilen") or [""])[-1])
-    return {"art": "wort", "worte": ["KOMMENTIERE" if sprache == "de" else "COMMENT", w]} if w else None
+    return {"art": "wort", "worte": ["KOMMENTIERE" if sprache == "de" else "COMMENT", w], "cta": True} if w else None
 
 
 def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprache="de"):
@@ -204,7 +282,7 @@ def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprac
         basis.append({**z, "s": round(s, 3), "e": round(e, 3)})
     else:
         cta = None if not isinstance(cta, dict) or "s" not in cta else cta
-    for z in teilen(basis, woerter, _weiter):
+    for z in teilen(basis, woerter):
         s, e = z["s"], z["e"]
         szenen.append(z)
         ton(s, {"titel": "boom", "wort": "impact", "zahl": "whoosh", "chat": "swoosh", "klick": "pop"}.get(z["art"], "whoosh"), 0.35)

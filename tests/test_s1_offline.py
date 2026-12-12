@@ -484,7 +484,7 @@ try:
             dauern = [round(z["e"] - z["s"], 2) for z in neu_p["szenen"]]
             print("  TryStudio alt:", [round(z["e"] - z["s"], 1) for z in props_alt["szenen"]], "-> neu:", dauern)
             pruef(neu_p["szenen"][0]["e"] <= 1.8 and max(dauern) <= 3.5, "TryStudio: Hook <= 1,8 s, alle Szenen <= 3,5 s")
-            pruef(neu_p["cta"] is None and neu_p["szenen"][-1]["art"] in ("wort", "titel")
+            pruef(neu_p["cta"] is None and neu_p["szenen"][-1]["art"] in ("wort", "symbol")
                   and any(z.get("worte") == ["KOMMENTIERE", "PLAN"] for z in neu_p["szenen"]), "Schluss = KOMMENTIERE PLAN statt A/B-Karte")
             pruef(kritiker_check.hook_text(neu_p) != "", "Hook-Text in Frame 0 aus props")
             shutil.rmtree(tryai_studio.STUDIO / "public" / "jobs" / "vorlage-studio", ignore_errors=True)
@@ -518,6 +518,35 @@ try:
         shutil.rmtree(tryai_studio.STUDIO / "public" / "jobs" / "vorlage-klassik", ignore_errors=True)
     finally:
         tryai_studio.subprocess.run = run_alt
+
+    # ------------------------------------------------------------ Folgestuecke: 3 Arten im Wechsel (Nico 12.12.)
+    print("\nFolgestuecke: Punch-in / Symbol / Stichwort-Karte")
+    ww = []
+    tt_ = 0.0
+    text_ = ("Der Spanisch-Lernplan liefert Tabelle Zielen Vokabeln Uebungen Minuten Wiederholung Grammatik Aussprache Dialoge "
+             "Lieder Serien Podcasts Karteikarten Lernzettel Tagesziele Wochenziele Fortschritt Motivation Routine Erfolg "
+             "Reisen Urlaub Restaurant Bestellung Smalltalk Plan ") * 2
+    for w in text_.split():
+        ww.append((round(tt_, 2), round(tt_ + 0.36, 2), w)); tt_ += 0.42
+    eintr = [{"art": "titel", "zeile1": "HOOK", "s": 0.0, "e": 1.8}, {"art": "chat", "seite": "vorher", "s": 1.8, "e": 12.0},
+             {"art": "terminal", "s": 12.0, "e": 17.0}, {"art": "wort", "worte": ["KOMMENTIERE", "PLAN"], "cta": True, "s": 17.0, "e": tt_ + 1.2}]
+    erg = tryai_studio.teilen(eintr, ww)
+    arten = [(z["art"], z.get("folge")) for z in erg]
+    print("  ", [(round(z["e"] - z["s"], 1), z["art"], z.get("folge") or "-", z.get("icon") or z.get("worte") or "") for z in erg])
+    folgen = [z.get("folge") for z in erg if z.get("folge")]
+    pruef({"zoom", "symbol", "wort"} <= set(folgen), f"alle 3 Arten kommen vor: {tryai_studio.arten_zaehlen(erg)['folge']}")
+    pruef(all(not (a[0] == "wort" and b[0] == "wort") for a, b in zip(arten, arten[1:])), "nie zwei Stichwort-Karten hintereinander")
+    pruef(all(not (a.get("zoom") and b.get("zoom")) for a, b in zip(erg, erg[1:])), "nie zwei Punch-ins hintereinander")
+    pruef(all(z["basis_s"] == 1.8 and z["basis_e"] == 12.0 for z in erg if z.get("zoom") and z["art"] == "chat"), "Punch-in laeuft auf der Originalzeit weiter (basis_s/basis_e)")
+    pruef(all(not (a[1] == "symbol" and b[1] == "symbol") for a, b in zip(arten, arten[1:])), "nie zwei Symbole hintereinander")
+    cta_teile = [z for z in erg if z["s"] >= 17.0]
+    pruef(all(z.get("worte") == ["KOMMENTIERE", "PLAN"] or (z.get("icon") == "💬" and z.get("wort") == "PLAN") for z in cta_teile)
+          and len(cta_teile) >= 2, "CTA-Folgestuecke halten das Keyword (💬 PLAN / KOMMENTIERE PLAN im Wechsel)")
+    pruef(not any(z.get("zoom") and z["art"] in tryai_studio.KEIN_ZOOM for z in erg), "kein Punch-in in Textkarten")
+    pruef(tryai_studio.symbol_fuer(["den", "Lernplan"]) == ("🗓️", "LERNPLAN") and tryai_studio.symbol_fuer(["und", "dann"]) is None,
+          "Symbol aus fester Wortliste, sonst keins")
+    pruef(not any("\U0001F1E6" <= ch <= "\U0001F1FF" for v in tryai_studio.SYMBOLE.values() for ch in v), "keine Flaggen-Emojis (Windows rendert sie als Buchstaben)")
+    pruef("SICH" not in tryai_studio.stichworte(["sich", "Tabelle", "Ziele"]), "Fuellwoerter keine Stichworte")
 
     # ------------------------------------------------------------ Repo-Groesse im Sonntagsbericht
     print("\nRepo-Groesse (Sonntagsbericht)")
