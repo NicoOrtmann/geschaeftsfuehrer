@@ -380,5 +380,20 @@
    "_id": "6b1d8375fe102a650d73c8ee",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-12_lernplan-f-r-mathe-in-1-woche": {
+  "konto": "tryai",
+  "zeit": "2026-12-12T19:21",
+  "titel": "Lernplan für Mathe in 1 Woche",
+  "hook": "Schluss mit nutzlosen Lernplänen für Mathe!",
+  "stil": {
+   "format": "tages_sprint",
+   "theme": "creme",
+   "tracker": "zeitleiste"
+  },
+  "thema": "ask for a step-by-step plan with times",
+  "quelle": "",
+  "frame0_hash": "2602cc4cccccb8c0fb20e310b532fe2063c0f680d80024000000000000000000",
+  "status_s1": "upload_laeuft"
  }
 }
