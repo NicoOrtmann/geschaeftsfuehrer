@@ -133,8 +133,12 @@ def _autor(k, a, b, nische, cfg, kritik="", erzaehlung="klassisch"):
 
 
 def _gueltig(d):
+    if not isinstance(d, dict):
+        return False
     z = d.get("zeilen") or []
-    wc = sum(len(x.split()) for x in z)
+    if not isinstance(z, list):
+        return False
+    wc = sum(len(str(x).split()) for x in z)
     return 6 <= len(z) <= 11 and 50 <= wc <= 105 and isinstance(d.get("beats"), list)
 
 

@@ -16,6 +16,19 @@ ECHOES_STIL = ("a history/mystery channel with an intentional vintage case-file 
                "and are fine; judge image quality and fit, repetition of the same image, readability and pacing")
 
 
+def _als_objekt(obj, key=None):
+    """Alle Rollen verlangen EIN JSON-Objekt. Manche Modelle liefern [ {...} ] (Trockenlauf 12.12.: AttributeError
+    'list' has no 'get'). Liste -> Objekt mit dem Schluessel, sonst erstes Objekt; ohne Objekt -> ValueError (= neuer Versuch)."""
+    if isinstance(obj, dict):
+        return obj
+    if isinstance(obj, list):
+        dicts = [x for x in obj if isinstance(x, dict)]
+        passend = [x for x in dicts if key is not None and key in x]
+        if passend or dicts:
+            return (passend or dicts)[0]
+    raise ValueError(f"kein JSON-Objekt (sondern {type(obj).__name__})")
+
+
 def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True):
     system = gehirn.system_prompt(nische, cfg) if mit_skills else None
     modelle = [model] + [m for m in ("auto:smart", "auto") if m != model]
@@ -25,7 +38,7 @@ def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True):
                        system=system, model=mod)
         ROLLEN_LOG.append({"rolle": rolle, "model": auto.LETZTES_MODELL[0] or mod, "antwort": (txt or "")[:4000]})
         try:
-            return gehirn._json(txt or "", key=key)
+            return _als_objekt(gehirn._json(txt or "", key=key), key)
         except ValueError:
             print(f"  {rolle}: kein JSON von {mod} -> neuer Versuch")
     raise ValueError(f"{rolle}: kein JSON nach {len(modelle)} Versuchen")
@@ -110,6 +123,23 @@ def recherche(thema, nische, cfg):
     print(f"  Rechercheur: {len(blatt.get('fakten', []))} Fakten aus '{titel}'")
     return url, f"SOURCE: {titel}\n{text[:5000]}\n\nFACT SHEET:\n" + "\n".join("- " + f for f in blatt.get("fakten", [])) \
         + "\nUNKNOWN/DISPUTED:\n" + "\n".join("- " + f for f in blatt.get("offen", []))
+
+
+def recherche_mit_ersatz(thema, nische, cfg, versuche=3):
+    """Trockenlauf 12.12.: 'Man from Taured' hat keinen eigenen Wikipedia-Artikel (nur Weiterleitung) -> ganzer Slot brach ab.
+    Ohne belastbare Quelle nimmt Echoes ein anderes Thema (das verworfene bleibt in 'erledigt'), hoechstens `versuche` Themen."""
+    for i in range(versuche):
+        if not thema:
+            raise RuntimeError("kein Thema mit belastbarer Quelle mehr im Pool")
+        try:
+            url, quelle = recherche(thema, nische, cfg)
+            return thema, url, quelle
+        except RuntimeError as e:
+            if not str(e).startswith("keine belastbare Quelle") or i == versuche - 1:
+                raise
+            print(f"  {e} -> anderes Thema")
+            BISHER.append(thema.lower())
+            thema = themen_wahl(nische, cfg)
 
 
 FORMAT = ("English. 7 to 11 spoken lines, 65 to 85 words in total (about 28-32 seconds). Line 1 is the hook (max 10 words). "
@@ -434,7 +464,7 @@ def _bauen(nische, bisher):
     except Exception:
         schon = []
     for versuch in range(3):     # Kritik 08.12.: Tylenol-Video hatte nur 2 Bilder im Wechsel -> Themen mit zu wenig Archivbildern meiden
-        url, quelle = recherche(thema, nische, cfg)
+        thema, url, quelle = recherche_mit_ersatz(thema, nische, cfg)
         if QUELL_TITEL.lower() in schon and versuch < 2:   # Nico 08.12.: Chupacabra 2x an einem Tag -> gleiche Quelle nie doppelt
             print(f"  '{QUELL_TITEL}' gab es schon -> anderes Thema")
             thema = themen_wahl(nische, cfg)
