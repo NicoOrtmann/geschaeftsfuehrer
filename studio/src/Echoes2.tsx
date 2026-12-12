@@ -62,7 +62,9 @@ const Staub: React.FC<{t: number; f: number}> = ({t, f}) => (
 // ---------------------------------------------------------------- Eingang: jeder Beat kommt anders rein (Variation)
 const Eingang: React.FC<{b: Beat; t: number; children: React.ReactNode}> = ({b, t, children}) => {
   const lt = t - b.s, d = b.e - b.s;
-  const k = interpolate(lt, [0, 0.24], [0, 1], {...clamp, easing: outE});
+  // 12.12. (Trockenlauf): jeder Eingang war bei Bild 0 unlesbar (whip/drop ausserhalb, zoom 1,7x + Unschaerfe, flash weiss)
+  // -> der erste Beat steht ab Bild 0 fertig da, Frame 0 zeigt den Hook
+  const k = b.s < 0.05 ? 1 : interpolate(lt, [0, 0.24], [0, 1], {...clamp, easing: outE});
   const aus = interpolate(lt, [d - 0.08, d], [1, 0.0], clamp);
   let tf = '', filt = '';
   if (b.trans === 'whip') {tf = `translateX(${(1 - k) * 1100}px) skewX(${(1 - k) * -14}deg)`; filt = `blur(${(1 - k) * 26}px)`;}
@@ -456,7 +458,7 @@ const Abstimmung: React.FC<{c: NonNullable<Echoes2Props['cta']>; t: number}> = (
 // Blitz bei 'flash'-Uebergaengen, Lichtstreifen bei 'whip'
 const Uebergang: React.FC<{beats: Beat[]; t: number}> = ({beats, t}) => {
   const n = beats.find((b) => t >= b.s && t < b.s + 0.16);
-  if (!n) return null;
+  if (!n || n.s < 0.05) return null;   // kein Blitz/Wischer auf Bild 0
   const lt = t - n.s;
   if (n.trans === 'flash') return <AbsoluteFill style={{background: '#FFF6E0', opacity: interpolate(lt, [0, 0.16], [0.95, 0], clamp)}} />;
   if (n.trans === 'whip') return <AbsoluteFill style={{background: 'linear-gradient(90deg, transparent, rgba(255,240,210,0.5), transparent)', opacity: interpolate(lt, [0, 0.16], [0.9, 0], clamp),

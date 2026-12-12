@@ -121,6 +121,8 @@ def recherche(thema, nische, cfg):
                 'Return ONLY JSON: {"fakten": ["..."], "offen": ["..."]}', nische, cfg, model="auto:smart", key="fakten",
                 mit_skills=False)
     print(f"  Rechercheur: {len(blatt.get('fakten', []))} Fakten aus '{titel}'")
+    if len([f for f in (blatt.get("fakten") or []) if str(f).strip()]) < 3:   # 12.12.: 0 Fakten aus Ortsartikel -> erfundene Details
+        raise RuntimeError(f"keine belastbare Quelle fuer: {thema} (nur {len(blatt.get('fakten') or [])} Fakten in '{titel}')")
     return url, f"SOURCE: {titel}\n{text[:5000]}\n\nFACT SHEET:\n" + "\n".join("- " + f for f in blatt.get("fakten", [])) \
         + "\nUNKNOWN/DISPUTED:\n" + "\n".join("- " + f for f in blatt.get("offen", []))
 
@@ -144,7 +146,8 @@ def recherche_mit_ersatz(thema, nische, cfg, versuche=3):
 
 FORMAT = ("English. 7 to 11 spoken lines, 65 to 85 words in total (about 28-32 seconds). Line 1 is the hook (max 10 words). "
           "Short, plain sentences, one idea per line, every line moves the story. No emojis, no hashtags. "
-          "Last line is a keyword comment CTA: 'Comment <ONE KEYWORD IN CAPS> ...' (e.g. 'Comment FILE and I'll send part 2'). No A/B vote, no generic question.")
+          "Last line is a keyword comment CTA: 'Comment <ONE KEYWORD IN CAPS> ...' as a reaction or vote, e.g. 'Comment GEL if you would have touched it'. "
+          "Never promise to send anything (no files, reports, links, DMs, part 2). No A/B vote, no generic question.")
 
 
 def gueltig(d):
@@ -469,11 +472,13 @@ def cta_erzwingen(d, nische, cfg, runden=4):
         if runde == runden:
             break
         print(f"  CTA-Sperre: letzte Zeile ohne Keyword-CTA -> Umbau Runde {runde + 1}/{runden}")
-        r = ruf("Autor", "HARD RULE VIOLATED: the last spoken line of this TikTok script is not a keyword comment CTA.\n"
+        grund = (f"it promises something the channel cannot deliver ('{kritiker_check.cta_verspricht(letzte)}')"
+                 if kritiker_check.cta_wort(letzte) else "it is not a keyword comment CTA")
+        r = ruf("Autor", f"HARD RULE VIOLATED: the last spoken line of this TikTok script is invalid: {grund}.\n"
                 + "\n".join(d["zeilen"]) + "\n\nRewrite ONLY the last line as a keyword comment CTA, max 12 words, "
-                + ("in casual German: 'Kommentiere „WORT“ ...' with ONE keyword in capitals (e.g. 'Kommentiere „PROMPT“ und ich schick dir die Vorlage'). "
-                   if de else "in English: 'Comment WORD ...' with ONE keyword in capitals (e.g. 'Comment FILE and I'll send part 2'). ")
-                + "No A/B vote, no generic question.\nReturn ONLY JSON: {\"zeile\": \"...\"}", nische, cfg, key="zeile")
+                + ("in casual German: 'Kommentiere „WORT“ ...' with ONE keyword in capitals as a reaction or vote (e.g. 'Kommentiere „PROMPT“, wenn du es ausprobierst'). "
+                   if de else "in English: 'Comment WORD ...' with ONE keyword in capitals as a reaction or vote (e.g. 'Comment GEL if you would have touched it'). ")
+                + "Never promise to send anything (no files, templates, links, DMs, part 2). No A/B vote, no generic question.\nReturn ONLY JSON: {\"zeile\": \"...\"}", nische, cfg, key="zeile")
         neu = str(r.get("zeile") or "").strip()
         if neu:
             d["zeilen"] = list(d["zeilen"][:-1]) + [neu]

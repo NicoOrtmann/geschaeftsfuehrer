@@ -438,11 +438,12 @@ try:
     ruf_alt = team.ruf
     try:
         auftraege = []
-        antw = iter(["Was meinst du?", "Kommentiere „PROMPT“ und ich schick dir die Vorlage"])
+        antw = iter(["Was meinst du?", "Kommentiere „PROMPT“ und ich schick dir die Vorlage", "Kommentiere „PROMPT“, wenn du es ausprobierst"])
         team.ruf = lambda rolle, prompt, *a, **k: (auftraege.append(prompt), {"zeile": next(antw)})[1]
         d_ = team.cta_erzwingen({"zeilen": ["Hook", "A oder B?"]}, "ai-tricks", {"sprache": "de"})
-        pruef(d_["zeilen"][-1].startswith("Kommentiere „PROMPT“") and len(auftraege) == 2 and "HARD RULE" in auftraege[0],
-              "fehlender CTA -> nur letzte Zeile neu, mit dem Fehler als Auftrag")
+        pruef(d_["zeilen"][-1] == "Kommentiere „PROMPT“, wenn du es ausprobierst" and len(auftraege) == 3 and "HARD RULE" in auftraege[0]
+              and "promises something" in auftraege[2] and "'schick'" in auftraege[2],
+              "fehlender CTA / Versand-Versprechen -> letzte Zeile neu, mit genau dem Fehler als Auftrag")
         team.ruf = lambda *a, **k: {"zeile": "Welche ist besser, A oder B?"}
         try:
             team.cta_erzwingen({"zeilen": ["Hook", "A oder B?"]}, "ai-tricks", {"sprache": "de"}); fehler = None
@@ -601,6 +602,36 @@ try:
     quelle_team = pathlib.Path(team.__file__).read_text(encoding="utf-8")
     pruef(quelle_team.count("bilder.bilder_laden(") == 2 and quelle_team.count("ki_bilder_erlaubt(cfg)") - quelle_team.count("def ki_bilder_erlaubt(cfg)") == 2,
           "beide KI-Bild-Aufrufe in team.py haengen am Schalter ki_bilder")
+
+    # ------------------------------------------------------------ Echoes-Trockenlauf 12.12.: CTA-Versprechen, 0 Fakten, Stempel, Frame 0
+    print("\nEchoes-Funde: CTA ohne Versprechen, 0 Fakten, Stempel-Sprache, kein Blitz in Frame 0")
+    pruef(not kritiker_check.cta_ok("Comment GEL and I'll send the lab reports.") and kritiker_check.cta_ok("Comment GEL if you would have touched it")
+          and kritiker_check.cta_ok("Comment LINK if you agree"), "CTA mit Versand-Versprechen ungueltig, Keyword als Reaktion gueltig")
+    import medien, remotion_echoes
+    wiki_alt, ruf_alt = medien.wikipedia, team.ruf
+    try:
+        medien.wikipedia = lambda s: ("Oakville, Washington", "Oakville blobs: in 1994 a gel rained from the sky over Oakville, Washington, a small city. " * 40, "https://x")
+        antw_ = iter([{"titel": "Oakville, Washington"}, {"fakten": [], "offen": []}])
+        team.ruf = lambda *a, **k: next(antw_)
+        try:
+            team.recherche("The 1994 Oakville Blobs: gel rained from the sky", "geschichte", {"quelle": "wikipedia"}); fehler = None
+        except RuntimeError as e:
+            fehler = e
+        print("  ->", fehler)
+        pruef(fehler is not None and str(fehler).startswith("keine belastbare Quelle") and "0 Fakten" in str(fehler),
+              "0 Fakten aus der Quelle -> 'keine belastbare Quelle' (-> Ersatzthema)")
+    finally:
+        medien.wikipedia, team.ruf = wiki_alt, ruf_alt
+    pruef("UNGEKLÄRT" not in remotion_echoes.stempel_fuer({"sprache": "en"}) and "UNSOLVED" not in remotion_echoes.stempel_fuer({"sprache": "de"}),
+          "Stempel nur in der Kanalsprache")
+    import random as _rnd
+    erste = set()
+    for seed in range(40):
+        _rnd.seed(seed)
+        roh_ = [({"art": "titel"}, None, 0.0, 2.0), ({"art": "wort"}, None, 2.0, 4.0)]
+        remotion_echoes.gestalten(roh_, [])
+        erste.add(roh_[0][0]["trans"])
+    pruef(not erste & {"flash", "glitch"}, f"erster Beat nie mit Blitz/Glitch (Frame 0 lesbar): {sorted(erste)}")
 
     # ------------------------------------------------------------ Repo-Groesse im Sonntagsbericht
     print("\nRepo-Groesse (Sonntagsbericht)")

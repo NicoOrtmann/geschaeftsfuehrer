@@ -5,8 +5,14 @@ import numpy as np
 import auto, gehirn, medien
 
 STUDIO = pathlib.Path(__file__).parent.parent / "studio"
-STEMPEL = ["UNSOLVED", "TRUE STORY", "LEGEND", "DEBUNKED", "CLASSIFIED", "CONFIRMED", "MYSTERY",
-           "UNGEKLÄRT", "WAHRE GESCHICHTE", "LEGENDE", "WIDERLEGT", "GEHEIM", "BESTÄTIGT", "RÄTSEL"]
+STEMPEL_EN = ["UNSOLVED", "TRUE STORY", "LEGEND", "DEBUNKED", "CLASSIFIED", "CONFIRMED", "MYSTERY"]
+STEMPEL_DE = ["UNGEKLÄRT", "WAHRE GESCHICHTE", "LEGENDE", "WIDERLEGT", "GEHEIM", "BESTÄTIGT", "RÄTSEL"]
+STEMPEL = STEMPEL_EN + STEMPEL_DE
+
+
+def stempel_fuer(cfg):
+    """12.12.: 'UNGEKLÄRT' erschien auf dem englischen Kanal -> nur Stempel in der Kanalsprache."""
+    return STEMPEL_DE if (cfg or {}).get("sprache") == "de" else STEMPEL_EN
 STARK = "gpt-oss-120b"
 
 
@@ -25,7 +31,7 @@ def regie(d, quelle, cfg, nische, kritik=None):
         "- karte: an old map zooming onto the place (use at most once, early)\n"
         "- zitat: ONLY a quote copied word-for-word from the source text, with 'quelle' = who said/wrote it\n"
         "- wort: 2-4 punchy words copied EXACTLY from that line, slammed huge on screen one by one ('worte': [..]); use for the 1-2 most dramatic lines only\n"
-        f"Optional 'stempel' on at most 2 lines, from: {STEMPEL}. Vary the beats: never 3 x the same type in a row, at least half fotos.\n"
+        f"Optional 'stempel' on at most 2 lines, from: {stempel_fuer(cfg)}. Vary the beats: never 3 x the same type in a row, at least half fotos.\n"
         "For every line give 'hl': 1-2 key words copied exactly from that line (they get highlighted).\n"
         "Also: 'hook' (max 6 words, shown big in the opening second), 'jahr' (year of the event as integer, or null), "
         "'ort' (place, max 3 words), 'fall' (case label, max 3 words, e.g. 'STRASBOURG 1518'), "
@@ -82,7 +88,7 @@ def pruefen(r, beats, d, quelle_text, koord):
             art = "foto"
         b["art"] = art
         st = str(b.get("stempel") or "").upper().strip()
-        b["stempel"] = st if st in STEMPEL and n_stempel < 2 else ""
+        b["stempel"] = st if st in stempel_fuer(cfg) and n_stempel < 2 else ""
         n_stempel += bool(b["stempel"])
         b["titel"] = str(b.get("titel") or "")[:34]
         vorher.append(art)
@@ -131,6 +137,12 @@ def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle,
     koord = koordinaten(url) if url else None
     r, beats = regie(d, quelle, cfg, nische, kritik)
     beats = pruefen(r, beats, d, quelle, koord)
+    import kritiker_check   # Nico 12.12.: Keyword-CTA (harte Sperre) ersetzt die A/B-Karte; Schlussbild = COMMENT WORT
+    kw = kritiker_check.cta_wort((d.get("zeilen") or [""])[-1])
+    if kw and beats:
+        r["cta"] = None
+        beats[-1] = {**{k: v for k, v in beats[-1].items() if k in ("hl",)}, "art": "wort",
+                     "worte": ["KOMMENTIERE" if cfg.get("sprache") == "de" else "COMMENT", kw]}
     hl_woerter = {_norm(h) for b in beats for h in (b.get("hl") or []) if isinstance(h, str)}
     props_woerter = [{"s": round(s, 3), "e": round(e, 3), "t": w, "hl": _norm(w) in hl_woerter} for s, e, w in woerter]
     schnitte, saetze, prompts, roh = [], [], [], []
@@ -219,6 +231,8 @@ def gestalten(roh, pool):
     t0 = random.randrange(len(UEBERGAENGE))
     for k, (b, pfad, s, e) in enumerate(roh):
         b["trans"] = UEBERGAENGE[(k + t0) % len(UEBERGAENGE)]
+        if k == 0 and b["trans"] in ("flash", "glitch"):   # 12.12.: Blitz ab Bild 0 ueberstrahlte den Hook in Frame 0
+            b["trans"] = "zoom"
         if b.get("art") == "foto" and pfad:
             v = "voll"
             for _ in range(len(VARIANTEN)):

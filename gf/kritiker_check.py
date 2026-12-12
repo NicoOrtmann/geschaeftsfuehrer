@@ -81,9 +81,20 @@ def cta_wort(text):
     return g.group(1) if g else None
 
 
+VERSPRECHEN = re.compile(r"(?i)\b(send\w*|schick\w*|zuschick\w*|dm|direct message|teil 2|part 2|part two|"
+                         r"bekommst du|you'?ll get|you get)\b")
+
+
+def cta_verspricht(text):
+    """Nico 12.12. (Trockenlauf: 'Comment GEL and I'll send the lab reports' - die gibt es nicht): ein CTA darf nichts
+    versprechen, was der Kanal nicht liefert (Datei, Vorlage, DM, Link, Teil 2). Liefert das Versprechen-Wort oder None."""
+    m = VERSPRECHEN.search(str(text or ""))
+    return m.group(0) if m else None
+
+
 def cta_ok(text):
-    """P10 per Code: Keyword-Kommentar-CTA vorhanden."""
-    return cta_wort(text) is not None
+    """P10 per Code: Keyword-Kommentar-CTA vorhanden UND ohne Versand-Versprechen."""
+    return cta_wort(text) is not None and not cta_verspricht(text)
 
 
 class HarteSperre(RuntimeError):
