@@ -401,6 +401,17 @@ def bildregie(d, nische, cfg, ordner):
                         NACHWEISE.append(f"{k.get('autor', 'unknown')} ({k.get('lizenz')})")
                     print(f"  Zeile {i}: Themenfoto statt KI ({k['titel'][:50]})")
                     break
+        if not bilder_i and not ki_bilder_erlaubt(cfg):   # 12.12.: ohne KI-Ersatz -> naechstes freies Themenfoto statt Wiederholung
+            for k in THEMEN_POOL:
+                if k["url"] in benutzt:
+                    continue
+                ziel = ordner / f"b{i:02d}_{len(bilder_i)}.jpg"
+                if medien.laden(k["url"], ziel):
+                    benutzt.add(k["url"]); bilder_i.append(ziel); echt += 1
+                    if k.get("art") == "nennung":
+                        NACHWEISE.append(f"{k.get('autor', 'unknown')} ({k.get('lizenz')})")
+                    print(f"  Zeile {i}: Themenfoto ohne Wortbezug ({k['titel'][:50]})")
+                    break
         versuche = 0
         # Nico 12.12.: Echoes nimmt nur echte, frei lizenzierte Archivbilder -> "ki_bilder": false in nischen.json
         while ki_bilder_erlaubt(cfg) and len(bilder_i) < 2 and versuche < (3 if not bilder_i else 1):
