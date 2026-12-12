@@ -453,6 +453,9 @@ def notschnitt(d, probleme):
     return d
 
 
+MIN_ECHTE_BILDER = 6   # Echoes ohne KI: 9 Zeilen x ~1,3 Schnitte / 2 Nutzungen je Bild
+
+
 def ki_bilder_erlaubt(cfg):
     """KI-Bilder nur, wenn der Kanal sie nicht ausdruecklich ausschliesst (Echoes: nur echte Archivbilder)."""
     return cfg.get("ki_bilder", True) is not False
@@ -539,6 +542,9 @@ def _bauen(nische, bisher):
     ordner.mkdir(parents=True)
     text = " ".join(d["zeilen"])
     plan, echt, regie = bildregie(d, nische, cfg, ordner)
+    import kritiker_check
+    if not ki_bilder_erlaubt(cfg) and echt < MIN_ECHTE_BILDER:   # 12.12.: 4 Fotos fuer 9 Zeilen -> Wortkarten-Film
+        raise kritiker_check.HarteSperre(f"nur {echt} echte Archivbilder (mind. {MIN_ECHTE_BILDER}, KI-Bilder aus)")
     woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema, skript_note=skript_note)
     dauer = woerter[-1][1] + 1.0
     auto.ass(woerter, dauer, cfg["kanal"], cfg["akzent"], ordner / "sub.ass")

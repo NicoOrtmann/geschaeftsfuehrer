@@ -141,8 +141,7 @@ def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle,
     kw = kritiker_check.cta_wort((d.get("zeilen") or [""])[-1])
     if kw and beats:
         r["cta"] = None
-        beats[-1] = {**{k: v for k, v in beats[-1].items() if k in ("hl",)}, "art": "wort",
-                     "worte": ["KOMMENTIERE" if cfg.get("sprache") == "de" else "COMMENT", kw]}
+        beats[-1] = {"art": "wort", "cta": True, "worte": ["KOMMENTIERE" if cfg.get("sprache") == "de" else "COMMENT", kw]}
     hl_woerter = {_norm(h) for b in beats for h in (b.get("hl") or []) if isinstance(h, str)}
     props_woerter = [{"s": round(s, 3), "e": round(e, 3), "t": w, "hl": _norm(w) in hl_woerter} for s, e, w in woerter]
     schnitte, saetze, prompts, roh = [], [], [], []
@@ -161,6 +160,9 @@ def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle,
         for p in bevorzugt:
             if p in pool and p != zuletzt and nutzung.get(p, 0) < 2:
                 return p
+        for p in pool:   # 12.12.: freie Zweitnutzung aus dem ganzen Pool statt Textkarte (vorher 6 Wortkarten am Stueck)
+            if p != zuletzt and nutzung.get(p, 0) < 2:
+                return p
         return None
     zuletzt = None
     for i, b in enumerate(beats):
@@ -169,6 +171,8 @@ def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle,
         benutzt_hier = set()
         if i == len(beats) - 1 and r.get("cta"):
             roh.append(({"art": "cta"}, None, s, e)); continue
+        if b.get("cta"):   # 12.12.: Keyword-CTA fuellt seine Zeile selbst (vorher Lueckenfueller mit fremden Woertern)
+            roh.extend(cta_schluss(b, s, e)); continue
         t0 = s
         if b["art"] != "foto":
             g_e = min(e, s + 2.4) if e - s > 3.0 else e
@@ -222,6 +226,15 @@ def plan_flat(plan):
 
 VARIANTEN = ["voll", "polaroid", "voll", "lupe", "film", "voll", "split"]
 UEBERGAENGE = ["zoom", "whip", "flash", "drop", "glitch"]
+
+
+def cta_schluss(b, s, e, max_s=3.0):
+    """Schluss-CTA ueber die ganze letzte Zeile: Stuecke <= max_s, abwechselnd 'COMMENT WORT' und 'WORT' (sichtbarer Wechsel,
+    immer das Keyword im Bild, harte Sperre 'nichts > 4 s')."""
+    import math
+    n = max(1, math.ceil((e - s) / max_s))
+    return [({"art": "wort", "cta": True, "worte": b["worte"] if k % 2 == 0 else b["worte"][-1:]}, None,
+             s + (e - s) * k / n, s + (e - s) * (k + 1) / n) for k in range(n)]
 
 
 def gestalten(roh, pool):

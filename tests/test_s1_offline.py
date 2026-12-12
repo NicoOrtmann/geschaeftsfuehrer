@@ -637,6 +637,11 @@ try:
         erste.add(roh_[0][0]["trans"])
     pruef(not erste & {"flash", "glitch"}, f"erster Beat nie mit Blitz/Glitch (Frame 0 lesbar): {sorted(erste)}")
 
+    cs = remotion_echoes.cta_schluss({"art": "wort", "cta": True, "worte": ["COMMENT", "ORIGINS"]}, 27.99, 32.61)
+    print("  CTA-Schluss Echoes:", [(round(e_ - s_, 2), b_["worte"]) for b_, _, s_, e_ in cs])
+    pruef(len(cs) == 2 and cs[0][0]["worte"] == ["COMMENT", "ORIGINS"] and cs[1][0]["worte"] == ["ORIGINS"]
+          and all(e_ - s_ <= 3.0 for _, _, s_, e_ in cs) and cs[-1][3] == 32.61, "Echoes-Schluss: nur das Keyword bis zum Ende, Stuecke <= 3 s")
+
     # ------------------------------------------------------------ Repo-Groesse im Sonntagsbericht
     print("\nRepo-Groesse (Sonntagsbericht)")
     import subprocess as _sp2
