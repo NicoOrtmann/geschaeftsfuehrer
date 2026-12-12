@@ -365,5 +365,16 @@
    "_id": "6b1d6e4026cc78820fd7a385",
    "status": "publishing"
   }
+ },
+ "out/geschichte/2026-12-12_the-impossible-cell": {
+  "konto": "neu",
+  "zeit": "2026-12-12T17:25",
+  "titel": "The Impossible Cell",
+  "hook": "A victim is found in a room locked from the inside.",
+  "stil": null,
+  "thema": "A prisoner's cell was empty, but his fingerprint was on the inside of the window.",
+  "quelle": "https://en.wikipedia.org/wiki/Locked-room_mystery",
+  "frame0_hash": "907f022f095f054e00c711d61137198f945f043f07b945cf258e279f038f034f",
+  "status_s1": "upload_laeuft"
  }
 }
