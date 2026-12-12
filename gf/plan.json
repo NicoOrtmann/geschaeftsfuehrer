@@ -1,17 +1,17 @@
 {
  "abteilungen": {
   "ai-tricks": {
-   "videos": 3,
-   "experiment": "Hook‑Typ ändern: Statt Benefit‑Claim einen provokanten Fakt‑Hook nutzen (z. B. \"80 % deiner To‑Do‑Liste verschwinden nie – bis jetzt\") und den Fakt sofort visualisieren.",
-   "themen": "Alltags‑Produktivität: KI‑Prompt für sofortigen 4‑Wochen‑Arbeitsplan, KI‑gestützte E‑Mail‑Zusammenfassung, und KI‑Prompt zum automatischen Termin‑Matching im Kalender."
+   "videos": 2,
+   "experiment": "Ersetze den bisherigen Text‑Hook durch einen animierten Zahlen‑Overlay‑Hook (große, pulsierende Zahl im ersten Frame, die den Nutzen sofort visualisiert). Nur diese Variable ändern, Länge, Stimme und Call‑to‑Action bleiben unverändert.",
+   "themen": "Prompt für einen 4‑Wochen‑Mathe‑Lernplan + KI‑Prompt zum automatischen Sortieren von Einkaufslisten nach Supermarkt‑Reihenfolge"
   },
   "geschichte": {
    "videos": 2,
-   "experiment": "Visueller Stil ändern: Statt blutiger Overlays einen dezenten, schnellen Farb‑Flash (rot‑orange) beim ersten Schock‑Fakt einsetzen, um das visuelle Unbehagen zu reduzieren und die Retention zu prüfen.",
-   "themen": "Mysteriöse Todesfälle: \"12 Knochen in einer alten Scheune gefunden – das Rätsel der mittelalterlichen Pest\", und \"7 verblasste Schriftrollen mit unbekannten Symbolen – das ungelöste Rätsel von X\"."
+   "experiment": "Entferne den Farb‑Flash‑Hook und setze stattdessen einen rein textbasierten, provokativen Hook (z. B. „150 Tiere entblutet – echter Chupacabra?“) im ersten Frame, ohne visuelle Farbeffekte. Nur diese Variable ändern, sonst gleiche Schnitt‑ und Erzählstruktur.",
+   "themen": "150 Tiere entblutet – Chupacabra‑Mythos + Drei Stichwunden an Schafen – blutiger Schäfermord"
   }
  },
- "fokus_des_tages": "Steigerung der 3‑Sekunden‑Retention durch provokante Fakt‑Hooks bei AI‑Tricks und Test eines dezenten Farb‑Flashes bei Geschichte, während wir die täglichen Video‑Limits einhalten und nur belegte Fakten nutzen.",
- "risiken": "Mögliche Überschreitung des 3‑Posts‑Limits pro Kanal, Gefahr von zu starkem visuellen Schock bei Geschichte trotz reduziertem Effekt, und das Risiko, dass provokante Fakten nicht korrekt belegt sind – daher stets Wikipedia‑Quellen prüfen.",
- "datum": "2026-12-11"
+ "fokus_des_tages": "Steigerung der 3‑Sekunden‑Retention und Median‑Views durch gezielte Hook‑Optimierung, während das Qualitäts‑ und Fakten‑Kriterium strikt eingehalten wird.",
+ "risiken": "Mögliche Unstimmigkeiten bei Quellen (Geschichte) → vorherige Wikipedia‑Verlinkung prüfen; LLM‑Ausfall (ai‑tricks) → API‑Key und Serverstatus vor Upload kontrollieren; Gefahr, das tägliche Posting‑Limit von 3 Videos pro Kanal zu überschreiten, wenn Experimente länger dauern.",
+ "datum": "2026-12-12"
 }
