@@ -306,6 +306,57 @@ try:
         kritiker_check.ARCHIV = archiv_alt   # = TMP/archiv_gesamt
         shutil.rmtree(kalib_work, ignore_errors=True)
 
+    # ------------------------------------------------------------ FreeLLMAPI-Vorpruefung + LLM-Zeitbudget (12.12.)
+    print("\nFreeLLMAPI-Vorpruefung und LLM-Zeitbudget")
+    import subprocess as _sp
+    alt = (auto._freellm_antwortet, auto.FREELLM_EXE, auto.time.sleep, _sp.Popen, auto.env_key, auto._chat, auto.LLM_BUDGET_S)
+    try:
+        auto.env_key = lambda n: "x"
+        auto.time.sleep = lambda s: None
+        gestartet = []
+        auto.subprocess.Popen = lambda *a, **k: gestartet.append(a[0])
+        auto._freellm_antwortet = lambda timeout=5: True
+        pruef(auto.freellm_bereit() is True and not gestartet, "laeuft -> kein Start")
+        zustand = iter([False] + [False] * 3 + [True])
+        auto._freellm_antwortet = lambda timeout=5: next(zustand)
+        auto.FREELLM_EXE = str(GF / "gf.py")   # existierende Datei als Platzhalter, Popen ist gemockt
+        pruef(auto.freellm_bereit() is True and len(gestartet) == 1, "tot -> genau einmal gestartet, dann bereit")
+        auto._freellm_antwortet = lambda timeout=5: False
+        uhr = iter(range(0, 1000, 5))
+        zeit_alt = auto.time.time
+        auto.time.time = lambda: next(uhr)
+        try:
+            auto.freellm_bereit(); fehler = None
+        except RuntimeError as e:
+            fehler = e
+        finally:
+            auto.time.time = zeit_alt
+        print("  ->", fehler)
+        pruef(fehler is not None and "nach 30 s keine Antwort" in str(fehler) and len(gestartet) == 2, "startet nicht -> klarer Abbruch nach 30 s")
+        auto.FREELLM_EXE = str(TMP / "gibtsnicht.exe")
+        try:
+            auto.freellm_bereit(); fehler = None
+        except RuntimeError as e:
+            fehler = e
+        pruef(fehler is not None and "nicht gefunden" in str(fehler), "Programm fehlt -> klarer Abbruch")
+        def tot(*a, **k):
+            raise OSError("Verbindung verweigert")
+        auto._chat = tot
+        auto.LLM_BUDGET_S = 50
+        uhr = iter(range(0, 10000, 10))
+        auto.time.time = lambda: next(uhr)
+        try:
+            auto.llm("p"); fehler = None
+        except RuntimeError as e:
+            fehler = e
+        finally:
+            auto.time.time = zeit_alt
+        print("  ->", fehler)
+        pruef(fehler is not None and "Zeitbudget" in str(fehler), "llm(): Zeitbudget statt endloser Wiederholungen")
+    finally:
+        (auto._freellm_antwortet, auto.FREELLM_EXE, auto.time.sleep, auto.subprocess.Popen, auto.env_key, auto._chat,
+         auto.LLM_BUDGET_S) = alt
+
     # ------------------------------------------------------------ Ueberwachung
     print("\nUeberwachung")
     gf.log = lambda *a, **k: None

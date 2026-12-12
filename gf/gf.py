@@ -345,4 +345,11 @@ def lernen():
 
 if __name__ == "__main__":
     a = sys.argv[1:] or ["plan"]
+    sys.stdout.reconfigure(line_buffering=True)   # Log-Datei zeigt den Fortschritt sofort (12.12.: Lauf wirkte "haengend")
+    try:   # Nico 12.12.: vor jedem Lauf FreeLLMAPI pruefen (einmal starten, 30 s), sonst klarer Abbruch
+        auto.freellm_bereit()
+    except RuntimeError as e:
+        print(str(e))
+        log("fehler", nische=a[1] if len(a) > 1 else a[0], fehler=str(e)[:300])
+        raise SystemExit(1)
     {"plan": plan, "bericht": bericht, "lernen": lernen}.get(a[0], lambda: produziere(a[1]))()
