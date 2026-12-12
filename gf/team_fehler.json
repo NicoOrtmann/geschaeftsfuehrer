@@ -2,26 +2,11 @@
  {
   "rolle": "Themen-Kritiker",
   "model": "auto",
-  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Harold Holt's 1967 disappearance scores the highest overall: a dramatic, real‑life mystery that instantly grabs attention (scroll‑stopping power ~8/10) and is backed by extensive, verifiable historical records and official inquiries (fact safety ~9/10). The other options either rely on speculative treasure lore (Oak Island) or an obscure, likely apocryphal phone call (James Earl Jones), which are less compelling and harder to source reliably.\"\n}"
+  "antwort": "{\"wahl\": 1, \"begruendung\": \"The frozen body in the Alps with a giant, jagged hole cut from its chest scores high on both scroll-stopping power (9/10) due to its shocking and mysterious nature, and fact safety (9/10) as it can be based on well-documented cases such as Ötzi the Iceman, whose discovery and condition are extensively recorded and verified by scientific communities.\"}"
  },
  {
   "rolle": "Rechercheur",
   "model": "auto",
-  "antwort": "{\n\"titel\": \"Disappearance of Harold Holt\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "auto:smart",
-  "antwort": "{\n  \"fakten\": [\n    \"Harold Holt, the 17th prime minister of Australia, disappeared on 17 December 1967 while swimming in the sea near Portsea, Victoria.\",\n    \"An enormous search operation was mounted in and around Cheviot Beach, but his body was never recovered.\",\n    \"His memorial service was held five days after his disappearance and was attended by many world leaders.\",\n    \"Holt was the third Australian prime minister to die in office, after Joseph Lyons in 1939 and John Curtin in 1945.\",\n    \"Holt was introduced to spearfishing in 1954 and preferred skin diving or snorkelling because he found air tanks burdensome.\",\n    \"On 20 May 1967, Holt had a close call at Cheviot Beach where he became distressed, turned purple, and vomited a large amount of seawater.\",\n    \"In 1955, Holt suffered a severe concussion in a road accident in which the driver of his ministerial car was killed.\",\n    \"In September 1967, Holt began treatment for a painful shoulder injury and was prescribed painkillers and twice-weekly physiotherapy.\",\n    \"A few days before his death, his personal physician Marcus Faunce advised him to avoid overexerting himself and to cut back on swimming and tennis.\",\n    \"Refusing a security detail initially, Holt only grudgingly accepted a single bodyguard for official duties after a sniper incident and an assassination attempt on Arthur Calwell in mid-1966.\"\n  ],\n  \"offen\": [\n    \"It is generally agreed that Holt's disappearance was an accidental drowning, but the only other plausible explanation is that he was attacked by a shark.\",\n    \"Conspiracy theories, such as him being a spy for China or collected by a Chinese submarine, surfaced but are dismissed due to a lack of evidence.\",\n    \"Whether Holt bought or read the specific newspaper headline 'PM advised to swim less' at the local general store is unknown.\",\n    \"While a 2008 docudrama suggested Holt's judgement was impaired by morphine, there is no direct evidence that he took any on the day of his death.\"\n  ]\n}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "auto",
-  "antwort": "{\"wahl\": 1, \"begruendung\": \"This topic offers a visceral, physical mystery with a high shock value (46.5 feet of slime) that mimics the performance of the '150 animals' and 'three puncture wounds' videos. It provides a concrete, disturbing visual hook that beats abstract historical mysteries like the Mary Celeste. It is well-documented in paranormal and local archival records, balancing high scroll-stopping power (9/10) with sufficient factual safety (8/10).\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "auto",
-  "antwort": "{\"title\": \"Ogopogo\"}"
+  "antwort": "```json\n{\"titel\": \"Ötzi\"}\n```"
  }
 ]
