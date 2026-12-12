@@ -19,6 +19,8 @@ Format: **Fehler → Ursache → neue Regel → wo umgesetzt**. Neueste oben. Vo
 | 19 | Echoes-Video aus allgemeinem Ortsartikel gebaut („0 Fakten“) | Faktenblatt-Laenge wurde nicht geprueft | < 3 Fakten = keine belastbare Quelle -> Ersatzthema | `team.recherche` |
 | 20 | Eigener Fehler: Trockenlauf brach mit NameError ab (`cfg` in `remotion_echoes.pruefen`) | Test pruefte nur die Hilfsfunktion `stempel_fuer`, nicht die Aufrufstelle | Neue Parameter immer an der echten Aufrufstelle testen; AST-Pruefung „Name ohne Parameter“ | Test `pruefen: deutscher Stempel…` |
 | 21 | Eigener Fehler: alter Echoes-Lauf lief 50 Min. parallel weiter | `Stop-Process` traf den `py`-Starter, der Python-Kindprozess lief weiter | Nach dem Beenden mit `Get-CimInstance … CommandLine` pruefen, ob noch `python.exe gf/gf.py` laeuft | dieser Eintrag |
+| 22 | Eigener Fehler: Commit trotz rotem Test (`grep -E "FAIL|^ALLE" && git commit`) | `grep` war auch bei FAIL erfolgreich -> Commit lief | Nur committen, wenn „ALLE … BESTANDEN“ im Log steht UND kein FAIL (`if grep -q … && ! grep -q FAIL`) | Ablauf dieser Session ab Commit 101532e |
+| 23 | Rueckfall „Themenfoto ohne Wortbezug“ fuellte Echoes mit Ortsfotos von 1890/1906 zu einem Ereignis von 1994 | Mehr Bilder um jeden Preis statt passender Bilder | Lieber Slot auslassen als vorgetaeuschte Belege; Bilder ohne Bezug nie als Archivbeleg | zurueckgenommen (Commit „Rueckfall … zurueckgenommen“), Sperre mind. 6 echte Bilder |
 
 ## 12.12.2026 – Session S1 (Abschluss, Claude Opus 5.5)
 
