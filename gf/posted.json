@@ -335,5 +335,20 @@
    "_id": "6b1d191e718af6b3324a22d9",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-12_der-12-j-hrige-vs-experte-trick": {
+  "konto": "tryai",
+  "zeit": "2026-12-12T12:47",
+  "titel": "Der 12-Jährige vs. Experte Trick",
+  "hook": "Hör auf, ChatGPT so nach Erklärungen zu fragen.",
+  "stil": {
+   "format": "tages_sprint",
+   "theme": "creme",
+   "tracker": "zeitleiste"
+  },
+  "antwort": {
+   "_id": "6b1d427cfdbceed7b4e87e75",
+   "status": "publishing"
+  }
  }
 }

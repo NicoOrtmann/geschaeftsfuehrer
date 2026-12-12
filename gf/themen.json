@@ -67,13 +67,12 @@
  },
  "ai-tricks": {
   "offen": [
-   "Verzweige deine Antwort mit 'Wenn...' und 'Sonst...', für klare Entscheidungswege",
-   "Nutze 'Erkläre die Logik hinter Schritt 2', um Fehler im Prozess zu finden",
-   "Erstelle eine FAQ-Liste mit 'Welche 5 Fragen haben User zu diesem Produkt?'",
    "Sag 'Wiederhole meine Frage anders', um sicherzugehen, dass die KI dich verstanden hat",
    "error",
    "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea",
-   "Nutze 'Gib mir 3 Gegenbeispiele', um echte Schwachstellen in deiner Idee zu sehen"
+   "Nutze 'Gib mir 3 Gegenbeispiele', um echte Schwachstellen in deiner Idee zu sehen",
+   "Verzweige deine Antwort mit 'Wenn...' und 'Sonst...', für klare Entscheidungswege",
+   "Erstelle eine FAQ-Liste mit 'Welche 5 Fragen haben User zu diesem Produkt?'"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -99,7 +98,8 @@
    "Erstelle eine Checkliste mit 'Worauf sollte ich achten, wenn ich...'",
    "Sag 'Formatiere das als Markdown-Liste', um sauberere Notizen zu bekommen",
    "Use this prompt to generate 10 unique character names for your D&D campaign",
-   "Sag 'Kürze auf 1 Satz', um die Kernbotschaft sofort zu erkennen"
+   "Sag 'Kürze auf 1 Satz', um die Kernbotschaft sofort zu erkennen",
+   "Nutze 'Erkläre die Logik hinter Schritt 2', um Fehler im Prozess zu finden"
   ]
  }
 }
