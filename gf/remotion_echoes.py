@@ -58,7 +58,7 @@ def regie(d, quelle, cfg, nische, kritik=None):
     return r, beats[:len(d["zeilen"])]
 
 
-def pruefen(r, beats, d, quelle_text, koord):
+def pruefen(r, beats, d, quelle_text, koord, cfg=None):
     """Regieplan gegen Fakten absichern: Zahlen muessen im Satz stehen, Zitate woertlich in der Quelle."""
     n_stempel, vorher = 0, []
     for i, (b, z) in enumerate(zip(beats, d["zeilen"])):
@@ -136,7 +136,7 @@ def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle,
     """Erstellt den Beat-Plan. Liefert meta mit schnitte (bild|None, s, e), saetze, prompts, props-Grundlage."""
     koord = koordinaten(url) if url else None
     r, beats = regie(d, quelle, cfg, nische, kritik)
-    beats = pruefen(r, beats, d, quelle, koord)
+    beats = pruefen(r, beats, d, quelle, koord, cfg)
     import kritiker_check   # Nico 12.12.: Keyword-CTA (harte Sperre) ersetzt die A/B-Karte; Schlussbild = COMMENT WORT
     kw = kritiker_check.cta_wort((d.get("zeilen") or [""])[-1])
     if kw and beats:

@@ -622,6 +622,10 @@ try:
               "0 Fakten aus der Quelle -> 'keine belastbare Quelle' (-> Ersatzthema)")
     finally:
         medien.wikipedia, team.ruf = wiki_alt, ruf_alt
+    # 12.12.: Trockenlauf brach mit NameError ab (cfg fehlte in pruefen) -> Aufrufstelle selbst testen
+    bz = remotion_echoes.pruefen({}, [{"art": "foto", "stempel": "UNGEKLÄRT"}, {"art": "foto", "stempel": "unsolved"}],
+                                 {"zeilen": ["Satz eins.", "Satz zwei."]}, "Quelle", None, {"sprache": "en"})
+    pruef([b.get("stempel") for b in bz] == ["", "UNSOLVED"], f"pruefen: deutscher Stempel auf englischem Kanal entfernt ({[b.get('stempel') for b in bz]})")
     pruef("UNGEKLÄRT" not in remotion_echoes.stempel_fuer({"sprache": "en"}) and "UNSOLVED" not in remotion_echoes.stempel_fuer({"sprache": "de"}),
           "Stempel nur in der Kanalsprache")
     import random as _rnd
