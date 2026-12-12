@@ -1,9 +1,6 @@
 {
  "geschichte": {
   "offen": [
-   "A family found their dog dead, its throat cut with surgical precision.",
-   "A man's shadow on a 1900 photo is wearing a hat he isn't.",
-   "A body found in a river had its skin removed in a perfect circle.",
    "A child's drawing from 1912 shows a plane crash that happened in 2012.",
    "A deep-sea robot found a humanoid skull on the ocean floor, untouched.",
    "A prisoner's cell was empty, but his fingerprint was on the inside of the window.",
@@ -15,7 +12,9 @@
    "Three fishermen found a 14-foot eel with a human face on its head.",
    "A mummy unwrapped in 1931 had a modern, yellow diamond ring on its finger.",
    "A soldier's arm held up a stone for 800 years, until a crowd broke it.",
-   "A worker found a boneless hand in the meat locker, palm facing up."
+   "A worker found a boneless hand in the meat locker, palm facing up.",
+   "A family found their dog dead, its throat cut with surgical precision.",
+   "A man's shadow on a 1900 photo is wearing a hat he isn't."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -62,16 +61,16 @@
    "The 1967 disappearance of Harold Holt: The Australian Prime Minister went for a swim in the ocean and simply never returned.",
    "46.5 feet of unbroken, glossy slime found oozing from a buried 1950s sink.",
    "A woman found dead in her bed, her pillow soaked in her own blood.",
-   "A frozen body in the Alps had a giant, jagged hole cut from its chest."
+   "A frozen body in the Alps had a giant, jagged hole cut from its chest.",
+   "A body found in a river had its skin removed in a perfect circle."
   ]
  },
  "ai-tricks": {
   "offen": [
-   "Nutze 'Gib mir 3 Gegenbeispiele', um echte Schwachstellen in deiner Idee zu sehen",
-   "Verzweige deine Antwort mit 'Wenn...' und 'Sonst...', für klare Entscheidungswege",
-   "Erstelle eine FAQ-Liste mit 'Welche 5 Fragen haben User zu diesem Produkt?'",
    "error",
-   "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea"
+   "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea",
+   "Nutze 'Gib mir 3 Gegenbeispiele', um echte Schwachstellen in deiner Idee zu sehen",
+   "Erstelle eine FAQ-Liste mit 'Welche 5 Fragen haben User zu diesem Produkt?'"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -99,7 +98,8 @@
    "Use this prompt to generate 10 unique character names for your D&D campaign",
    "Sag 'Kürze auf 1 Satz', um die Kernbotschaft sofort zu erkennen",
    "Nutze 'Erkläre die Logik hinter Schritt 2', um Fehler im Prozess zu finden",
-   "Sag 'Wiederhole meine Frage anders', um sicherzugehen, dass die KI dich verstanden hat"
+   "Sag 'Wiederhole meine Frage anders', um sicherzugehen, dass die KI dich verstanden hat",
+   "Verzweige deine Antwort mit 'Wenn...' und 'Sonst...', für klare Entscheidungswege"
   ]
  }
 }
