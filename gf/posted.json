@@ -350,5 +350,20 @@
    "_id": "6b1d427cfdbceed7b4e87e75",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-12_der-2-stufen-trick-f-r-schweres-wissen": {
+  "konto": "tryai",
+  "zeit": "2026-12-12T15:54",
+  "titel": "Der 2-Stufen-Trick für schweres Wissen 💡",
+  "hook": "Nie wieder ChatGPT-Textwüsten: Nutze diesen Befehl.",
+  "stil": {
+   "format": "split_explainer",
+   "theme": "creme",
+   "tracker": "brotkrumen"
+  },
+  "antwort": {
+   "_id": "6b1d6e4026cc78820fd7a385",
+   "status": "publishing"
+  }
  }
 }
