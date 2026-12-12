@@ -74,6 +74,8 @@ def cta_wort(text):
     if not m:
         return None
     rest = m.group(2)
+    if re.search(r"\b[A-ZÄÖÜ]{2,}[\"'“]?\s+(or|oder)\s+[\"'„“]?[A-ZÄÖÜ]{2,}", rest):   # Review 12.12.: "GEL or STONE" = A/B-Abstimmung
+        return None
     q = re.search(r"[\"'„“»«]\s*([^\"'„“»«\s]{2,25})\s*[\"'„“»«]", rest)
     if q:
         return q.group(1).strip(".,!?:").upper()
@@ -113,6 +115,13 @@ def hook_text(props):
         z = props["szenen"][0]
         h = (str(z.get("zeile1") or "") + " " + str(z.get("zeile2") or "")).strip() if float(z.get("s", 1)) == 0 else ""
     return str(h or "").strip()
+
+
+def laenge_pruefen(dauer, cfg):
+    """Harte Sperre Laenge schon nach der Stimme (per Bild-Umbau ohnehin nicht behebbar)."""
+    lo, hi = (cfg or {}).get("laenge", [12, 45])
+    if not lo <= round(dauer, 1) <= hi:
+        raise HarteSperre(f"Laenge {round(dauer, 1)} s ausserhalb {lo}-{hi} s")
 
 
 def sperren_fuer(ordner, script, cfg):

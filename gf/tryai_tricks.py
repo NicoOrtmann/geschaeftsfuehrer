@@ -415,7 +415,7 @@ def bauen(nische, cfg, thema):
     import kritiker_check   # S1b: Hook/Thema-Sperre schon vor dem Rendern (spart Laufbudget und Kritiker-Kontingent)
     grund = kritiker_check.aehnlich(d["zeilen"][0], thema, kritiker_check.letzte_posts(kritiker_check.konto_von(nische)))
     if grund:
-        raise RuntimeError(f"Harte Sperre vor dem Rendern: {grund}")
+        raise kritiker_check.HarteSperre(f"vor dem Rendern: {grund}")
     ht = [str(h).strip() for h in (d.get("hook_text") or []) if str(h).strip()]
     if 2 <= len(ht) <= 3 and all(len(h) <= 18 for h in ht):     # Bildschirm-Hook = gesprochene Zeile 1 (Kritik 08.12.: "LEVEL 1: LEVEL 100: SCHOCK")
         k["hook"] = ht
@@ -436,6 +436,7 @@ def bauen(nische, cfg, thema):
     (ordner / "experiment.json").write_text(json.dumps({"konzept": k, "antwort_normal": a, "antwort_trick": b}, indent=1, ensure_ascii=False), encoding="utf-8")
     woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema, skript_note=d.get("_skript_note"))
     dauer = woerter[-1][1] + 1.2
+    kritiker_check.laenge_pruefen(dauer, cfg)   # Review 12.12.: Laenge steht nach der Stimme fest -> vor dem Rendern sperren
     auto.ass(woerter, dauer, cfg["kanal"], cfg["akzent"], ordner / "sub.ass")
     starts, idx = [], 0
     for z in d["zeilen"]:
@@ -489,6 +490,7 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
     (ordner / "experiment.json").write_text(json.dumps({"konzept": k, "antwort_normal": a, "antwort_trick": b}, indent=1, ensure_ascii=False), encoding="utf-8")
     woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema, skript_note=d.get("_skript_note"))
     dauer = woerter[-1][1] + 1.2
+    kritiker_check.laenge_pruefen(dauer, cfg)   # Review 12.12.: Laenge steht nach der Stimme fest -> vor dem Rendern sperren
     auto.ass(woerter, dauer, cfg["kanal"], cfg["akzent"], ordner / "sub.ass")
     starts, idx = [], 0
     for z in d["zeilen"]:

@@ -86,6 +86,10 @@ def produziere(nische):
     state = json.loads(auto.STATE.read_text(encoding="utf-8")) if auto.STATE.exists() else {}
     bisher = state.setdefault(nische, [])
     import kritiker_check
+    if os.environ.get("GF_POSTEN", "1") == "1" and tageslimit_erreicht(nische):
+        log("video", nische=nische, post="ausgelassen (Tageslimit erreicht, nicht gebaut)", sperrt=True)
+        print(f"{nische}: Tageslimit erreicht -> nicht gebaut")
+        return
     # Wächter 11.12.: ein zweiter Versuch, statt den Slot bei LLM-Aussetzern/ungueltigem Skript zu verlieren
     for versuch in range(2):
         try:
@@ -111,8 +115,9 @@ def produziere(nische):
     d = json.loads((ordner / "script.json").read_text(encoding="utf-8"))
     eintrag = {"nische": nische, "titel": titel, "qc": q.get("ok"), "note": d.get("video_note"),
                "noten_runden": [r.get("note") for r in d.get("noten_runden") or []],
-               "umbau_sek": (d.get("noten_runden") or [{}])[-1].get("sek"), "skript_note": d.get("skript_note"),
-               "el_zeichen": d.get("el_zeichen"), "ausweichstimme": d.get("ausweichstimme"),
+               "umbau_sek": (d.get("noten_runden") or [{}])[-1].get("sek"),
+               **({} if CI else {"skript_note": d.get("skript_note"), "el_zeichen": d.get("el_zeichen")}),   # Review 12.12.: Kontodetails nicht ins oeffentliche Repo-Log
+               "ausweichstimme": d.get("ausweichstimme"),
                "note_unter_mindest": (ordner / "NOTE_UNTER_MINDEST").exists(),
                "stimme": d.get("stimme"), "experiment": auftrag.get("experiment"), "ordner": ordner.name, "sperrt": sperrt}
     if sperrt or (ordner / "SPERREN").exists():
@@ -147,6 +152,16 @@ def _archivieren(ordner, nische, gepostet):
     except Exception as e:
         print(f"  Archiv nicht geschrieben: {str(e)[:150]}")
         return None
+
+
+def tageslimit_erreicht(nische):
+    """Review 12.12.: vor dem Bauen pruefen - sonst baut der ueberzaehlige Slot ein ganzes Video (Stimme, Kritiker) und verwirft es."""
+    konten = json.loads((ROOT / "konten.json").read_text(encoding="utf-8"))
+    name, konto = next(((n, k) for n, k in konten.items() if nische in k["nischen"] and k.get("aktiv")), (None, None))
+    if not konto:
+        return False
+    posted = json.loads(post.POSTED.read_text(encoding="utf-8")) if post.POSTED.exists() else {}
+    return sum(1 for v in posted.values() if v["konto"] == name and v["zeit"].startswith(HEUTE)) >= konto.get("max_pro_tag", 3)
 
 
 def poste(nische, ordner):
@@ -388,4 +403,11 @@ if __name__ == "__main__":
         print(str(e))
         log("fehler", nische=a[1] if len(a) > 1 else a[0], fehler=str(e)[:300])
         raise SystemExit(1)
-    {"plan": plan, "bericht": bericht, "lernen": lernen}.get(a[0], lambda: produziere(a[1]))()
+    try:   # Review 12.12.: jede unerwartete Ausnahme -> Fehlerzeile im Tagesbericht + Exit 1 (nie still)
+        {"plan": plan, "bericht": bericht, "lernen": lernen}.get(a[0], lambda: produziere(a[1]))()
+    except SystemExit:
+        raise
+    except Exception as e:
+        log("fehler", nische=a[1] if len(a) > 1 else a[0], fehler=f"unerwartet: {str(e)[:300]}")
+        traceback.print_exc()
+        raise SystemExit(1)

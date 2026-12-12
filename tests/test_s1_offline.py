@@ -644,6 +644,38 @@ try:
     pruef(len(cs) == 2 and cs[0][0]["worte"] == ["COMMENT", "ORIGINS"] and cs[1][0]["worte"] == ["ORIGINS"]
           and all(e_ - s_ <= 3.0 for _, _, s_, e_ in cs) and cs[-1][3] == 32.61, "Echoes-Schluss: nur das Keyword bis zum Ende, Stuecke <= 3 s")
 
+    # ------------------------------------------------------------ Review-Funde 12.12.
+    print("\nReview-Funde: Tageslimit vor dem Bauen, A/B als CTA, Laenge nach der Stimme, Aehnlichkeit = harte Sperre")
+    heute_ = gf.HEUTE
+    POSTED.write_text(json.dumps({f"out/geschichte/x{i}": {"konto": "neu", "zeit": f"{heute_}T0{i}:00"} for i in range(3)}), encoding="utf-8")
+    pruef(gf.tageslimit_erreicht("geschichte") is True and gf.tageslimit_erreicht("ai-tricks") is False, "Tageslimit: 3/3 Echoes erreicht, Try AI frei")
+    log_alt, bauen_alt, posten_alt = gf.log, team.bauen, os.environ.get("GF_POSTEN")
+    try:
+        geloggt, gebaut = [], []
+        gf.log = lambda ereignis, **k: geloggt.append((ereignis, k))
+        team.bauen = lambda n, b: gebaut.append(n) or (_ for _ in ()).throw(AssertionError("darf nicht bauen"))
+        os.environ["GF_POSTEN"] = "1"
+        gf.produziere("geschichte")
+        pruef(not gebaut and geloggt[-1][1].get("post", "").startswith("ausgelassen (Tageslimit"), "Tageslimit erreicht -> gar nicht erst gebaut, im Log")
+    finally:
+        gf.log, team.bauen = log_alt, bauen_alt
+        os.environ["GF_POSTEN"] = posten_alt if posten_alt is not None else "1"
+        POSTED.write_bytes(SICHERUNG)
+    pruef(kritiker_check.cta_wort("Comment GEL or STONE") is None and kritiker_check.cta_wort("Kommentiere „KI“ oder „MENSCH“") is None
+          and kritiker_check.cta_wort("Comment GEL if you would have touched it") == "GEL", "'GEL or STONE' ist Abstimmung, kein Keyword-CTA")
+    try:
+        kritiker_check.laenge_pruefen(52.0, {"laenge": [20, 45]}); fehler = None
+    except kritiker_check.HarteSperre as e:
+        fehler = e
+    pruef(fehler is not None and "52.0 s" in str(fehler), "Laenge ausserhalb -> HarteSperre schon nach der Stimme")
+    kritiker_check.laenge_pruefen(33.0, {"laenge": [20, 45]})
+    for pfad_ in ("team.py", "tryai_tricks.py"):
+        q_ = (GF / pfad_).read_text(encoding="utf-8")
+        pruef("RuntimeError(f\"Harte Sperre vor dem Rendern" not in q_ and "HarteSperre(f\"vor dem Rendern" in q_ and "laenge_pruefen(dauer, cfg)" in q_,
+              f"{pfad_}: Aehnlichkeits-Sperre = HarteSperre, Laengenpruefung nach der Stimme")
+    wf_ = (GF.parent / ".github/workflows/geschaeftsfuehrer.yml").read_text(encoding="utf-8")
+    pruef("video_kritik.json" not in wf_ and "team.json" not in wf_, "keine Kritiker-Texte in Actions-Artefakten")
+
     # ------------------------------------------------------------ Repo-Groesse im Sonntagsbericht
     print("\nRepo-Groesse (Sonntagsbericht)")
     import subprocess as _sp2

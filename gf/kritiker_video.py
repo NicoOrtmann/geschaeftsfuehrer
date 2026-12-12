@@ -1,7 +1,7 @@
 """Video-Kritiker mit Augen: sieht das fertige Video als Bildraster (Pollinations-Vision mit Nicos Key),
 benennt Schnitte, die nicht passen (falsche Epoche, modernes Zeug, Text/Wasserzeichen, Bild passt nicht zum Satz),
 und gibt eine Gesamtnote. team.py ersetzt die schlechten Bilder und rendert einmal neu."""
-import base64, json, subprocess, urllib.request, pathlib
+import base64, json, os, subprocess, urllib.request, pathlib
 import auto, gehirn
 
 
@@ -188,7 +188,7 @@ def sperre_pruefen(ordner, note, mindestnote, aktiv=False, harte=None):
     aus umbau_schleife) - die sperren IMMER, unabhaengig vom Schalter."""
     if harte:
         grund = "harte Sperre nach Umbau-Runden: " + "; ".join(v["text"] for v in harte)
-        print(f"  SPERREN: {grund}")
+        print(f"  SPERREN: {grund}" if os.environ.get("GITHUB_ACTIONS") != "true" else "  SPERREN: harte Sperre")
         (ordner / "SPERREN").write_text(grund + "\n", encoding="utf-8")
         return True
     try:
@@ -196,10 +196,11 @@ def sperre_pruefen(ordner, note, mindestnote, aktiv=False, harte=None):
     except (TypeError, ValueError):
         ok = False
     if not ok and not aktiv:
-        print(f"  Note {note} < {mindestnote}, Noten-Sperre AUS (Kalibrierung trennt noch nicht) -> nur harte Sperren entscheiden")
+        if os.environ.get("GITHUB_ACTIONS") != "true":   # oeffentliche Logs: keine Noten
+            print(f"  Note {note} < {mindestnote}, Noten-Sperre AUS (Kalibrierung trennt noch nicht) -> nur harte Sperren entscheiden")
         (ordner / "NOTE_UNTER_MINDEST").write_text(f"Note {note} von {mindestnote} (Sperre aus)\n", encoding="utf-8")
         return False
     if not ok:
-        print(f"  SPERREN: Note {note} < {mindestnote} -> Video wird nicht gepostet")
+        print(f"  SPERREN: Note {note} < {mindestnote} -> Video wird nicht gepostet" if os.environ.get("GITHUB_ACTIONS") != "true" else "  SPERREN: Note zu niedrig")
         (ordner / "SPERREN").write_text(f"Note {note} von {mindestnote} nicht erreicht\n", encoding="utf-8")
     return not ok

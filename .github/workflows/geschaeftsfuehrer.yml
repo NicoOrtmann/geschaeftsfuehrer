@@ -138,12 +138,11 @@ jobs:
             gf/out/**/video.mp4
             gf/out/**/REVIEW.md
             gf/out/**/script.json
-            gf/out/**/video_kritik.json
-            gf/out/**/team.json
           retention-days: 14
           if-no-files-found: ignore
 
-      - name: Archiv nicht geposteter Videos sichern (nie ins oeffentliche Repo)
+      # Nicht im Repo, aber: Artefakte eines oeffentlichen Repos kann jeder angemeldete GitHub-Nutzer laden (30 Tage)
+      - name: Archiv nicht geposteter Videos sichern
         if: always()
         uses: actions/upload-artifact@v4
         with:

@@ -2,7 +2,7 @@
 Themen-Kritiker -> Rechercheur (Wikipedia) -> Autor (3 Varianten) -> 4 Kritiker -> Chefredakteur
 -> Faktenpruefer gegen die Quelle (bis 2 Korrekturrunden) -> Bild-Regie -> Bild-Kritiker -> Render v3.
 Protokoll jedes Schritts: team.json im Video-Ordner."""
-import json, asyncio, datetime, pathlib, random, re
+import json, asyncio, datetime, os, pathlib, random, re
 import auto, gehirn, bilder, medien, kritiker_video, stimmen, remotion_echoes
 
 ROLLEN_LOG = []
@@ -12,7 +12,7 @@ STARK = "gpt-oss-120b"      # bestes zuverlaessiges Modell in Nicos FreeLLMAPI (
 PRUEFER = "auto:smart"     # anderes Modell als der Autor -> andere blinde Flecken
 CLIPS = []
 ECHOES_STIL = ("a history/mystery channel with an intentional vintage case-file look: newspaper headlines, rubber stamps "
-               "(UNSOLVED, TRUE STORY, CLASSIFIED ...), polaroids, a map, huge slammed words and an A/B vote card at the end are PART OF THE FORMAT "
+               "(UNSOLVED, TRUE STORY, CLASSIFIED ...), polaroids, a map, huge slammed words and a keyword comment card at the end are PART OF THE FORMAT "
                "and are fine; judge image quality and fit, repetition of the same image, readability and pacing")
 
 
@@ -534,7 +534,7 @@ def _bauen(nische, bisher):
     import kritiker_check   # S1b: Hook/Thema-Sperre schon vor Bildern, Stimme und Rendern
     grund = kritiker_check.aehnlich(d["zeilen"][0], thema, kritiker_check.letzte_posts(kritiker_check.konto_von(nische)))
     if grund:
-        raise RuntimeError(f"Harte Sperre vor dem Rendern: {grund}")
+        raise kritiker_check.HarteSperre(f"vor dem Rendern: {grund}")
     d = cta_erzwingen(d, nische, cfg)
     ordner = auto.OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{auto.slug(d['titel'])}"
     if ordner.exists():
@@ -547,6 +547,7 @@ def _bauen(nische, bisher):
         raise kritiker_check.HarteSperre(f"nur {echt} echte Archivbilder (mind. {MIN_ECHTE_BILDER}, KI-Bilder aus)")
     woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema, skript_note=skript_note)
     dauer = woerter[-1][1] + 1.0
+    kritiker_check.laenge_pruefen(dauer, cfg)   # Review 12.12.: Laenge steht nach der Stimme fest -> vor dem Rendern sperren
     auto.ass(woerter, dauer, cfg["kanal"], cfg["akzent"], ordner / "sub.ass")
     starts, idx = [], 0
     for z in d["zeilen"]:
@@ -609,7 +610,8 @@ def _bauen(nische, bisher):
             rendern(schnitte)
             urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema) or urteil
     note = urteil.get("note") if urteil else None
-    print(f"  Video-Kritiker Endnote: {note}")
+    if not os.environ.get("GITHUB_ACTIONS") == "true":   # oeffentliche Logs: keine Noten
+        print(f"  Video-Kritiker Endnote: {note}")
     sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote, cfg.get("noten_sperre_aktiv", False),
                                            harte=(urteil or {}).get("harte_sperren"))
     cap = d.get("caption", "")
