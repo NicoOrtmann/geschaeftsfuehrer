@@ -324,5 +324,16 @@
    "_id": "6b1c54bb13fc784df944fa99",
    "status": "publishing"
   }
+ },
+ "out/geschichte/2026-12-12_the-signal-mystery": {
+  "konto": "neu",
+  "zeit": "2026-12-12T09:51",
+  "titel": "The Signal Mystery",
+  "hook": "Her plane vanished over the Pacific on July 2, 1937.",
+  "stil": null,
+  "antwort": {
+   "_id": "6b1d191e718af6b3324a22d9",
+   "status": "publishing"
+  }
  }
 }
