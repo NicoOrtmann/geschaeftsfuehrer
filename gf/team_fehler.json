@@ -1,42 +1,32 @@
 [
  {
   "rolle": "Themen-Kritiker",
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Topic 0 fulfills the 'visceral physical detail' rule (fresh apple inside a corpse) and creates a stark binary contrast (thousands of years old vs. fresh food). It avoids dates and locations in the hook, which data shows improves 3-second retention. Topic 1 is too academic/geographical, and Topic 2 lacks the immediate visual impact required for a faceless TikTok channel.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Der 'Devil's Advocate'-Prompt (Option 1) schlägt die alternative Option (2) in der Scroll-Stopp-Power, da er ein konkretes, sofort einsetzbares 'Hack'-Element bietet, das dem bewiesenen Muster der '4 schnellen Beispiele' und dem Bedürfnis nach konkretem Nutzen entspricht. Fact-Safety ist maximal (10/10), da es sich um eine reine Funktionsweise der KI handelt, die universal zutrifft und keine fragilen externen Fakten (wie Supermarkt-Layouts) erfordert, die für die gesamtdeutsche Zielgruppe ungenau wären. Option 2 ist zu abstrakt und weniger 'copy-paste'-tauglich.\"\n}"
+  "antwort": "```json\n{\"titel\": \"Case 8\"}\n```"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"KI kritisiert ihre Antwort\",\n  \"prompt_schlecht\": \"Schreibe einen kurzen Aufsatz über Klimawandel.\",\n  \"prompt_gut\": \"Schreibe einen kurzen Aufsatz über Klimawandel. Danach analysiere und kritisiere deine eigene Antwort, nenne Schwächen und Verbesserungsvorschläge.\",\n  \"trick\": \"Danach analysiere und kritisiere deine eigene Antwort, nenne Schwächen und Verbesserungsvorschläge\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"Antwort bekommen\",\n    \"Selbstkritik lesen\"\n  ],\n  \"hook\": [\n    \"KI kritisiert\",\n    \"dich selbst\",\n    \"Wow!\"\n  ]\n}"
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": false, \"grund\": \"Beide Antworten liefern ohne Rückfragen oder Verweigerung einen kurzen Aufsatz über Klimawandel. B ist aber für eine normale Person nicht klar sichtbar besser: Der eigentliche Aufsatz in B ist eher generischer als der von A (A nennt konkret Zahlen, Ursachen und Wirkungsmechanismen), und der Zusatznutzen von B besteht nur aus der selbst verlangten Selbstkritik – Meta-Inhalt, der den Aufsatz selbst nicht verbessert, sondern nur verlängert.\"}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Lernplan für Abitur in 2 Wochen\",\n  \"prompt_schlecht\": \"Erstelle einen Lernplan für das Abitur.\",\n  \"prompt_gut\": \"Du bist ein erfahrener Lerncoach und richtest dich an einen 17‑jährigen Schüler. Erstelle einen 2‑Wochen‑Lernplan für Mathe, Physik und Englisch mit Pausen und Tipps.\",\n  \"trick\": \"Du bist ein erfahrener Lerncoach und richtest dich an einen 17‑jährigen Schüler\",\n  \"schritte\": [\n    \"Rolle und Ziel definieren\",\n    \"Aufgabe klar formulieren\",\n    \"Prompt an KI senden\"\n  ],\n  \"hook\": [\n    \"Besser lernen\",\n    \"mit Rollen\",\n    \"Jetzt!\"\n  ]\n}"
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "Qwen3.8-27B",
-  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": false, \"grund\": \"A liefert einen übergreifenden Abitur-Lernplan, ohne fehlende Infos abzufragen oder auf Upload zu bestehen. B ist zwar konkreter und besser strukturiert, aber nur ein 2-Wochen-Plan für drei Fächer und damit für die ursprüngliche Aufgabe nicht klar besser.\"}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash",
-  "antwort": "```json\n{\n  \"titel\": \"Schluss mit unverständlichen KI-Antworten!\",\n  \"prompt_schlecht\": \"Erkläre mir Photosynthese für die Bio-Klausur.\",\n  \"prompt_gut\": \"Du bist ein lockerer Bio-Tutor. Erkläre Photosynthese so, dass ein 14-Jähriger es ohne Fachwörter sofort versteht und im Test 15 Punkte holt.\",\n  \"trick\": \"Du bist ein lockerer Bio-Tutor. Erkläre [...] so, dass ein 14-Jähriger es ohne Fachwörter [...] versteht\",\n  \"schritte\": [\n    \"Rolle der KI festlegen\",\n    \"Zielgruppe genau nennen\",\n    \"Antwort im Chat vergleichen\"\n  ],\n  \"hook\": [\n    \"Nie wieder\",\n    \"Textwüsten!\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
+  "rolle": "Themen-Kritiker",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"titel\": \"Diese 3 Wörter verwandeln KI-Texte\",\n  \"prompt_schlecht\": \"Schreib mir einen Plan zum Lernen für Spanisch\",\n  \"prompt_gut\": \"Du bist ein gehässiger Lerncoach. Erstelle einen harten Plan für mich, der immer 15 Minuten zum Vokabel lernen erzwingt. Du darfst mich nicht schönreden.\",\n  \"trick\": \"Du bist ein gehässiger Lerncoach. Erstelle einen harten Plan für mich, der immer 15 Minuten zum Vokabel lernen erzwingt. Du darfst mich nicht schönreden.\",\n  \"schritte\": [\n    \"Prompt kopieren\",\n    \"In Chatbot einfügen\",\n    \"Ergebnis vergleichen\"\n  ],\n  \"hook\": [\n    \"Dein KI-Plan\",\n    \"ist zu weich?\",\n    \"Fix.\"\n  ]\n}"
+  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Option 1 offers the most visceral, specific, and physically disturbing hook (gray dust in lungs vs. clean throat) that fits the channel's proven success with 'visceral, threat-based mysteries' and avoids the pitfalls of Option 0 (academic/nautical context) and Option 2 (supernatural/low fact-safety). The contradictory physical evidence creates a high-curiousity gap that works as a stark binary contrast, aligning perfectly with the learned rules for high 3-second retention.\"\n}"
  },
  {
-  "rolle": "Experiment-Richter",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": false,\n  \"grund\": \"Antwort A liefert einen echten, auf Spanisch zugeschnittenen Lernplan mit konkreten Grammatikthemen (ser vs. estar, regelmäßige Verben). Antwort B ist zwar unterhaltsam und diszipliniert, aber ein völlig generischer Vokabel-Drill ohne jeden Bezug zur spanischen Sprache.\"\n}\n```"
+  "rolle": "Rechercheur",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"titel\": \"The Man with the Gray Dust\"}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "Qwen3.5-397B-A17B",
+  "antwort": "\n\n{\n  \"wahl\": 2,\n  \"begruendung\": \"Option 2 scores highest on scroll-stopping power (9/10) and factual safety (8/10). It aligns perfectly with the director's directive on visceral blood/meat themes and channel data showing 47% retention for physical injury hooks. The 'boneless hand' provides the required concrete visceral detail for Frame 0, complying with the rule to open with physical injuries rather than dates or questions. Compared to the mummy (likely hoax/OOPArt) or soldier (folklore), a meat locker discovery is more likely rooted in verifiable true crime records, ensuring 100% factual tellability while matching the 'threat-based mystery' niche.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Wisconsin Human Hand in Meat Locker Case\"}\n```"
  }
 ]

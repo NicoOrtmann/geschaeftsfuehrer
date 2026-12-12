@@ -1,19 +1,14 @@
 {
  "geschichte": {
   "offen": [
-   "A mummy's stomach contained a fresh apple, impossible to explain by science.",
-   "The Oak Island Money Pit in 1795: A centuries-old booby-trapped shaft that floods with seawater whenever diggers reach a certain depth.",
-   "The James Earl Jones Phone Call: The mysterious 1990s phone call where a man claiming to be James Earl Jones warned of danger.",
    "The 1864 'Mary Celeste' sister ship 'Amazon': The vessel that inspired mystery tales was itself cursed by a series of fatal accidents.",
-   "A man's lungs filled with gray dust, but his throat was perfectly clean.",
    "Three fishermen found a 14-foot eel with a human face on its head.",
    "A mummy unwrapped in 1931 had a modern, yellow diamond ring on its finger.",
    "A soldier's arm held up a stone for 800 years, until a crowd broke it.",
-   "A worker found a boneless hand in the meat locker, palm facing up.",
    "A family found their dog dead, its throat cut with surgical precision.",
-   "A man's shadow on a 1900 photo is wearing a hat he isn't.",
    "A child's drawing from 1912 shows a plane crash that happened in 2012.",
-   "A deep-sea robot found a humanoid skull on the ocean floor, untouched."
+   "A deep-sea robot found a humanoid skull on the ocean floor, untouched.",
+   "The James Earl Jones Phone Call: The mysterious 1990s phone call where a man claiming to be James Earl Jones warned of danger."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -62,7 +57,12 @@
    "A woman found dead in her bed, her pillow soaked in her own blood.",
    "A frozen body in the Alps had a giant, jagged hole cut from its chest.",
    "A body found in a river had its skin removed in a perfect circle.",
-   "A prisoner's cell was empty, but his fingerprint was on the inside of the window."
+   "A prisoner's cell was empty, but his fingerprint was on the inside of the window.",
+   "A mummy's stomach contained a fresh apple, impossible to explain by science.",
+   "A man's lungs filled with gray dust, but his throat was perfectly clean.",
+   "A worker found a boneless hand in the meat locker, palm facing up.",
+   "A man's shadow on a 1900 photo is wearing a hat he isn't.",
+   "The Oak Island Money Pit in 1795: A centuries-old booby-trapped shaft that floods with seawater whenever diggers reach a certain depth."
   ]
  },
  "ai-tricks": {
