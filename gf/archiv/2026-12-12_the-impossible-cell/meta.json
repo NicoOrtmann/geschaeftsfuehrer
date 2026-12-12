@@ -1,0 +1,38 @@
+{
+ "nische": "geschichte",
+ "ordner": "2026-12-12_the-impossible-cell",
+ "titel": "The Impossible Cell",
+ "thema": "A prisoner's cell was empty, but his fingerprint was on the inside of the window.",
+ "hook": "A victim is found in a room locked from the inside.",
+ "frame0_hash": "907f022f095f054e00c711d61137198f945f043f07b945cf258e279f038f034f",
+ "messung": {
+  "dauer": 29.7,
+  "schnitte": 19,
+  "erster": 1.8,
+  "abstand": 1.49,
+  "stand_max": 0.0,
+  "laengste": 2.8,
+  "wechsel": [
+   1.8,
+   3.6,
+   4.2,
+   6.4,
+   7.8,
+   9.4,
+   12.2,
+   12.8,
+   14.2,
+   16.2,
+   16.8,
+   18.6,
+   20.0,
+   20.6,
+   22.6,
+   23.4,
+   25.0,
+   25.6,
+   27.6
+  ]
+ },
+ "gebaut": "2026-12-12 17:25"
+}

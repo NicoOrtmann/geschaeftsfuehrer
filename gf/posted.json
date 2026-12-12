@@ -375,6 +375,10 @@
   "thema": "A prisoner's cell was empty, but his fingerprint was on the inside of the window.",
   "quelle": "https://en.wikipedia.org/wiki/Locked-room_mystery",
   "frame0_hash": "907f022f095f054e00c711d61137198f945f043f07b945cf258e279f038f034f",
-  "status_s1": "upload_laeuft"
+  "status_s1": "gepostet",
+  "antwort": {
+   "_id": "6b1d8375fe102a650d73c8ee",
+   "status": "publishing"
+  }
  }
 }
