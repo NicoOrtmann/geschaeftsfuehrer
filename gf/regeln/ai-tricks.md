@@ -1,10 +1,8 @@
-* **Deutsch Only:** Storytelling, Game-Dev-Projekte und Englisch killen die Retention (3s-Rate oft unter 20%). Bleib bei deutschen Alltags-Hacks.
-* **Stoppe bei 30 Sekunden:** Die erfolgreichsten Videos sind 25–30s lang. Alles über 35s führt zu einem massiven Einbruch der Watchtime (oft nur 2-3s Gesamtschauzeit).
-* **Hook = Maximal konkret:** Nutze Wörter wie „Stunden sparen“, „Textwüsten“ oder „Lernplan“. Vage Begriffe wie „Output aufräumen“ oder „schneller Trick“ funktionieren deutlich schlechter.
-* **Keine Serien-Elemente:** Lass „Episode X“ oder „Teil X“ komplett weg. Ein direkter Einstieg ins Thema sichert bis zu 45 % Retention nach 3 Sekunden.
-* **Pain Point in Sekunde 0:** Benenne das Problem sofort („Schluss mit nutzlosen Antworten“, „Nie wieder Textwüsten“), um die 1s-Retention über 65 % zu halten.
-* **Sofortiger Nutzen-Ersatz:** Präsentiere eine bessere Alternative statt nur eine Anleitung (z. B. „Lass dich abfragen statt Zusammenfassungen zu lesen“).
-* **Sichtbarer Beweis:** Der fertige Prompt oder das Ergebnis muss innerhalb der ersten 3 Sekunden groß im Bild erscheinen, nicht erst am Ende.
-* **Stumme Lesbarkeit:** Der Text-Overlay im ersten Frame muss exakt das gesprochene Versprechen spiegeln, damit Zuschauer ohne Ton sofort hängen bleiben.
-* **Fokus auf Kern-Produktivität:** Recherche, Lernen und Planung sind die Gewinner. Spezielle Nischen wie „Praktikums-Lebenslauf“ ziehen deutlich weniger Masse.
-* **Klarer Prompt-CTA:** Beende jedes Video mit dem Hinweis „Prompt in den Kommentaren kopieren“ – das ist der stärkste Hebel für Interaktion bei Top-Videos.
+- **Deutsch mit konkretem Pain Point in den ersten 3 Sekunden**: „Nie wieder Textwüsten“, „Schluss mit nutzlosen Antworten“ – direkt Problem benennen, nicht fragen.
+- **Keine Serien-Bezeichnungen**: „Ep X“, „Teil Y“ oder englische Storytelling-Elemente reduzieren die 3-Sekunden-Rate auf unter 20 %.
+- **Visueller Beweis im ersten Frame**: Ergebnis oder fertiger Prompt groß im Bild zeigen, nicht erst am Ende.
+- **Maximal 30 Sekunden**: Erfolgreiche Videos sind 25–30s lang; über 35s führt zu 2–3s Durchschauzeit.
+- **Hook mit messbarer Zahl oder konkretem Nutzen**: „Stunden sparen“, „8 Wochen vs. 4 Wochen“, „Check“ – vage wie „Trick“ oder „Output aufräumen“ schlägt fehl.
+- **Keine englischen Hooks oder Game-Dev-Themen**: Deutsche Alltags-Hacks mit Produktivitäts-Fokus performen deutlich besser (3s-Rate oft 32–45 %).
+- **Starker Prompt-CTA in den Kommentaren**: „Prompt in den Kommentaren kopieren“ – erhöht Interaktionen stark.
+- **Keine langen Erklärungs-Sequenzen**: Jede Sekunde muss Wechsel (Bild, Text, Satz) bringen – kein Stehenbleiben länger als 2s.
