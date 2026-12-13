@@ -266,7 +266,12 @@ def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprac
     S = "sfx_el/tryai/"
     sfx = []
     def ton(t, n, v):
-        if (STUDIO / "public" / S / f"{n}.mp3").exists():
+        if wahl:   # S3: Klang-Signatur je Look
+            import looks
+            f = looks.ton_pfad(n, S, wahl["look"], "ai-tricks")
+            if f:
+                sfx.append({"t": round(max(0, t), 3), "f": f, "v": v})
+        elif (STUDIO / "public" / S / f"{n}.mp3").exists():
             sfx.append({"t": round(max(0, t), 3), "f": S + n + ".mp3", "v": v})
     szenen, basis = [], []
     schluss = cta_szene(d, sprache)

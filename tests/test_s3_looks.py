@@ -195,6 +195,20 @@ class CtaUndEhrlichkeit(unittest.TestCase):
             finally:
                 musik_pool.MANIFEST = alt
 
+    def test_klang_signatur_je_look(self):
+        """Jeder Look klingt anders: Tauschtabelle zeigt auf vorhandene Dateien, ohne Look bleibt der Standard."""
+        self.assertEqual(looks.ton_pfad("whoosh", "sfx_el/tryai/"), "sfx_el/tryai/whoosh.mp3")
+        pfade = {l: looks.ton_pfad("whoosh", "sfx_el/tryai/", l, "ai-tricks") for l in ("papier", "neon", "bloecke")}
+        self.assertEqual(len(set(pfade.values())), 3, pfade)
+        pfade = {l: looks.ton_pfad("whoosh", "sfx_el/echoes/", l, "geschichte") for l in ("akte", "karte", "zaehler")}
+        self.assertEqual(len(set(pfade.values())), 3, pfade)
+        for n, k in looks.registry()["kanaele"].items():
+            ordner = "sfx_el/tryai/" if n == "ai-tricks" else "sfx_el/echoes/"
+            for look, cfg in k["looks"].items():
+                for alt, neu in cfg["sfx_tausch"].items():
+                    self.assertTrue(looks.ton_pfad(alt, ordner, look, n), (look, alt, neu))
+        self.assertIsNone(looks.ton_pfad("gibtsnicht", "sfx_el/tryai/", "neon", "ai-tricks"))
+
     def test_texte_sprache(self):
         self.assertEqual(looks.texte("de")["vorher"], "VORHER")
         self.assertEqual(looks.texte("en")["kommentiere"], "COMMENT")

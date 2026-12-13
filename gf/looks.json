@@ -1,36 +1,151 @@
 {
-  "_info": "S3 (13.12.2026): Style-Registry. Je Kanal 3 Looks (eigene Remotion-Komposition), 5 Cover-Layouts, Musik-Pool in gf/musik_pool.json. Auswahl in gf/looks.py: Look nie zweimal hintereinander (am laengsten ungenutzt zuerst), Cover nicht aus den letzten 2.",
-  "aktiv": {"ai-tricks": true, "geschichte": true},
-  "kanaele": {
-    "ai-tricks": {
-      "konto_kanal": "try",
-      "looks": {
-        "papier": {"komposition": "TryPapier", "name": "Papier + Pixel-Maskottchen", "beschreibung": "Beige Papier, Terrakotta, Serifen-Kursiv-Akzent, Stempel, Pixel-Maskottchen reagiert auf die Stimme", "sfx": ["pop", "click", "ding"]},
-        "neon": {"komposition": "TryNeon", "name": "Dark-Terminal-Neon", "beschreibung": "Schwarz, Raster, Neongruen, Mono-Schrift, Cursor, Scanlines", "sfx": ["click", "glitch", "typing"]},
-        "bloecke": {"komposition": "TryBloecke", "name": "Physik-Bloecke", "beschreibung": "Beige/rote Bloecke fallen mit Federung, stapeln sich, Zahlen aus Bloecken", "sfx": ["impact", "pop", "boom"]}
-      },
-      "cover": {
-        "zahl": {"name": "Zahl gross", "braucht": "zahl"},
-        "frage": {"name": "Frage-Karte", "braucht": "frage"},
-        "split": {"name": "Vorher/Nachher-Split", "braucht": null},
-        "prompt": {"name": "Prompt-Fenster", "braucht": null},
-        "sticker": {"name": "Sticker-Headline", "braucht": null}
-      }
+ "_info": "S3 (13.12.2026): Style-Registry. Je Kanal 3 Looks (eigene Remotion-Komposition), 5 Cover-Layouts, Musik-Pool in gf/musik_pool.json. Auswahl in gf/looks.py: Look nie zweimal hintereinander (am laengsten ungenutzt zuerst), Cover nicht aus den letzten 2.",
+ "aktiv": {
+  "ai-tricks": true,
+  "geschichte": true
+ },
+ "kanaele": {
+  "ai-tricks": {
+   "konto_kanal": "try",
+   "looks": {
+    "papier": {
+     "komposition": "TryPapier",
+     "name": "Papier + Pixel-Maskottchen",
+     "beschreibung": "Beige Papier, Terrakotta, Serifen-Kursiv-Akzent, Stempel, Pixel-Maskottchen reagiert auf die Stimme",
+     "sfx": [
+      "pop",
+      "click",
+      "ding"
+     ],
+     "sfx_tausch": {
+      "whoosh": "s3:stift",
+      "swoosh": "s3:stift"
+     }
     },
-    "geschichte": {
-      "konto_kanal": "echoes",
-      "looks": {
-        "akte": {"komposition": "EchoAkte", "name": "Archiv-Akte", "beschreibung": "Akten-Papier, Schreibmaschine, Stempel ARCHIVE (nur belegbare Stempeltexte), Bueroklammer", "sfx": ["stamp", "paper", "typewriter"]},
-        "karte": {"komposition": "EchoKarte", "name": "Karten-Route", "beschreibung": "Pergament-Karte mit Gradnetz, gestrichelte Route zieht sich durchs Video, Wegpunkte je Szene", "sfx": ["whoosh", "stamp", "reveal"]},
-        "zaehler": {"komposition": "EchoZaehler", "name": "Zaehler-Doku", "beschreibung": "Dunkle Doku-Tafel, Bernstein-Ziffern, Zeitleiste mit Tick je Szene, Zaehler fuer belegte Zahlen", "sfx": ["typewriter", "hit", "heartbeat"]}
-      },
-      "cover": {
-        "zahl": {"name": "Zahl gross", "braucht": "zahl"},
-        "frage": {"name": "Fragezeichen-Karte", "braucht": "frage"},
-        "stempel": {"name": "Stempel", "braucht": null},
-        "karte": {"name": "Karte", "braucht": null},
-        "zitat": {"name": "Zitat", "braucht": null}
-      }
+    "neon": {
+     "komposition": "TryNeon",
+     "name": "Dark-Terminal-Neon",
+     "beschreibung": "Schwarz, Raster, Neongruen, Mono-Schrift, Cursor, Scanlines",
+     "sfx": [
+      "click",
+      "glitch",
+      "typing"
+     ],
+     "sfx_tausch": {
+      "whoosh": "s3:beep",
+      "swoosh": "glitch",
+      "pop": "click"
+     }
+    },
+    "bloecke": {
+     "komposition": "TryBloecke",
+     "name": "Physik-Bloecke",
+     "beschreibung": "Beige/rote Bloecke fallen mit Federung, stapeln sich, Zahlen aus Bloecken",
+     "sfx": [
+      "impact",
+      "pop",
+      "boom"
+     ],
+     "sfx_tausch": {
+      "whoosh": "s3:holz",
+      "pop": "s3:holz",
+      "impact": "s3:holz_tief",
+      "swoosh": "s3:holz"
+     }
     }
+   },
+   "cover": {
+    "zahl": {
+     "name": "Zahl gross",
+     "braucht": "zahl"
+    },
+    "frage": {
+     "name": "Frage-Karte",
+     "braucht": "frage"
+    },
+    "split": {
+     "name": "Vorher/Nachher-Split",
+     "braucht": null
+    },
+    "prompt": {
+     "name": "Prompt-Fenster",
+     "braucht": null
+    },
+    "sticker": {
+     "name": "Sticker-Headline",
+     "braucht": null
+    }
+   }
+  },
+  "geschichte": {
+   "konto_kanal": "echoes",
+   "looks": {
+    "akte": {
+     "komposition": "EchoAkte",
+     "name": "Archiv-Akte",
+     "beschreibung": "Akten-Papier, Schreibmaschine, Stempel ARCHIVE (nur belegbare Stempeltexte), Bueroklammer",
+     "sfx": [
+      "stamp",
+      "paper",
+      "typewriter"
+     ],
+     "sfx_tausch": {
+      "whoosh": "paper",
+      "whip": "paper"
+     }
+    },
+    "karte": {
+     "komposition": "EchoKarte",
+     "name": "Karten-Route",
+     "beschreibung": "Pergament-Karte mit Gradnetz, gestrichelte Route zieht sich durchs Video, Wegpunkte je Szene",
+     "sfx": [
+      "whoosh",
+      "stamp",
+      "reveal"
+     ],
+     "sfx_tausch": {
+      "whoosh": "s3:pin",
+      "hit": "s3:pin"
+     }
+    },
+    "zaehler": {
+     "komposition": "EchoZaehler",
+     "name": "Zaehler-Doku",
+     "beschreibung": "Dunkle Doku-Tafel, Bernstein-Ziffern, Zeitleiste mit Tick je Szene, Zaehler fuer belegte Zahlen",
+     "sfx": [
+      "typewriter",
+      "hit",
+      "heartbeat"
+     ],
+     "sfx_tausch": {
+      "whoosh": "s3:tick",
+      "hit": "s3:tick_tief",
+      "whip": "s3:tick"
+     }
+    }
+   },
+   "cover": {
+    "zahl": {
+     "name": "Zahl gross",
+     "braucht": "zahl"
+    },
+    "frage": {
+     "name": "Fragezeichen-Karte",
+     "braucht": "frage"
+    },
+    "stempel": {
+     "name": "Stempel",
+     "braucht": null
+    },
+    "karte": {
+     "name": "Karte",
+     "braucht": null
+    },
+    "zitat": {
+     "name": "Zitat",
+     "braucht": null
+    }
+   }
   }
+ }
 }

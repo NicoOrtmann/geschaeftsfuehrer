@@ -143,6 +143,24 @@ def cta_wort_check(wort, frueher):
     return None
 
 
+def ton_pfad(name, kanal_ordner, look=None, nische=None):
+    """S3: Klang je Look. Die Registry tauscht Standard-Klaenge ('whoosh') gegen Look-Signaturen ('s3:holz' = selbst erzeugt
+    in studio/public/sfx_s3, sonst Name im Kanal-Ordner). -> relativer Pfad unter public oder None, wenn die Datei fehlt."""
+    name0 = name
+    if look and nische:
+        name = registry()["kanaele"][nische]["looks"].get(look, {}).get("sfx_tausch", {}).get(name, name)
+    if name.startswith("s3:"):
+        import sfx_pool
+        rel = f"sfx_s3/{name[3:]}.mp3"
+        if not (STUDIO / "public" / rel).exists():
+            sfx_pool.main()
+    else:
+        rel = f"{kanal_ordner}{name}.mp3"
+    if (STUDIO / "public" / rel).exists():
+        return rel
+    return f"{kanal_ordner}{name0}.mp3" if (STUDIO / "public" / f"{kanal_ordner}{name0}.mp3").exists() else None
+
+
 def lautheit_messen(video):
     """-> (LUFS integriert, True Peak dBTP) oder (None, None)."""
     p = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(video), "-af", f"loudnorm=I={LUFS_ZIEL}:TP={TP_ZIEL}:print_format=json",

@@ -32,3 +32,4 @@ studio/_stills.mjs
 
 # S3: Musik-Pool wird deterministisch erzeugt (gf/musik_pool.py), nicht versioniert
 studio/public/musik_s3/
+studio/public/sfx_s3/

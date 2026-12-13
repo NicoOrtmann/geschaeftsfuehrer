@@ -285,7 +285,12 @@ def render(ordner, meta, schnitte, dauer, musik, wahl=None, zeilen=None, grenzen
     sfx, shakes, beats, kopiert = [], [], [], {}
 
     def ton(t, name, v):
-        if (STUDIO / "public" / S / f"{name}.mp3").exists():
+        if wahl:   # S3: Klang-Signatur je Look
+            import looks
+            f = looks.ton_pfad(name, S, wahl["look"], "geschichte")
+            if f:
+                sfx.append({"t": round(max(0.0, t), 3), "f": f, "v": v})
+        elif (STUDIO / "public" / S / f"{name}.mp3").exists():
             sfx.append({"t": round(max(0.0, t), 3), "f": S + name + ".mp3", "v": v})
 
     def kopie(pfad):
