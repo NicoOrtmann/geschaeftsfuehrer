@@ -26,7 +26,8 @@ SYNONYME = [("vanish", "disappear", "mis", "verschwand", "verschwund"),
             ("ship", "vessel", "boat", "brigantin", "schooner", "steamer", "schiff"),
             ("kil", "died", "die", "dead", "death", "slain", "slaughter", "tot", "tod"),
             ("passenger", "passagier"), ("sailor", "crew", "seam", "matros"),
-            ("child", "kid", "kinder"), ("bodi", "body", "corps", "leich")]
+            ("child", "kid", "kinder"), ("bodi", "body", "corps", "leich"),
+            ("desert", "abandon", "crewless", "unmanned", "verlassen")]
 def _syn(w):
     """Synonym-Schluessel: kurze Eintraege (< 4) nur exakt, laengere als Praefix ('disappe' -> 'disappear'-Gruppe)."""
     for g in SYNONYME:
@@ -104,7 +105,11 @@ def _ohne_titel(text, titel):
 def kernwoerter(thema, titel=""):
     """Kernwoerter der Behauptung. Codex 13.12.: Woerter, die auch im Artikelnamen stehen ('eel' bei 'Eel River'), bleiben
     Kernwoerter - sie zaehlen aber nur, wo sie ausserhalb des Artikelnamens im Quelltext stehen."""
-    woerter = [w for w in re.findall(r"[a-zäöüé]{3,}", kernaussage(thema).lower()) if w not in STOP and w not in ZAHLWORT]
+    k = kernaussage(thema).lower()
+    # Codex 13.12. (9092ffb): "found adrift without its crew" ist durch "found adrift and deserted" belegt. Fehlen der
+    # Besatzung = verlassen; als ein Kernwort, damit ein woertliches "deserted"/"abandoned" es traegt.
+    k = re.sub(r"\b(without|with no|no)\s+(its |the |a |any )?(crew|sailors|one aboard|anyone aboard)\b", " deserted ", k)
+    woerter = [w for w in re.findall(r"[a-zäöüé]{3,}", k) if w not in STOP and w not in ZAHLWORT]
     return list(dict.fromkeys(stamm(w) for w in woerter))
 
 

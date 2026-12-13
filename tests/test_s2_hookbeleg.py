@@ -137,6 +137,26 @@ class HookBelegCode(unittest.TestCase):
                                            "Historians reject the claim that the beast tore out 113 throats.")
         self.assertEqual([z for _, z in behalten], [None])
 
+    def test_codex_9092ffb_mary_celeste_ohne_crew_durch_deserted_belegt(self):
+        """Codex 9092ffb: woertliches Pruefmodell-Zitat 'found adrift and deserted' traegt 'found adrift without its crew'."""
+        text = "Mary Celeste was found adrift and deserted. The ship was in the Atlantic Ocean. The discovery was in December 1872." + " " * 850
+        hook = "Mary Celeste: The ship was found adrift without its crew."
+        r = beleg.pruefe_hook(hook, "Mary Celeste", text, pruefer=lambda k, t, x: {"belegt": True, "zitate": ["Mary Celeste was found adrift and deserted."]})
+        self.assertTrue(r["ok"], r)
+        # Kontrollfaelle: Behauptung, die das Zitat nur in einem Kernwort trifft, bleibt abgelehnt; Dementi bleibt abgelehnt
+        falsch = "Mary Celeste: Blood covered the deck when the ship drifted past Gibraltar."
+        self.assertFalse(beleg.pruefe_hook(falsch, "Mary Celeste", text, pruefer=lambda k, t, x: {"belegt": True, "zitate": ["Mary Celeste was found adrift and deserted."]})["ok"])
+        dementi = "Historians reject the story that Mary Celeste was found adrift and deserted." + " " * 850
+        self.assertFalse(beleg.pruefe_hook(hook, "Mary Celeste", dementi, pruefer=lambda k, t, x: {"belegt": True, "zitate": ["Mary Celeste was found adrift and deserted."]})["ok"])
+
+    def test_codex_9092ffb_zowada_ohne_artikelnamen_ist_kein_thema(self):
+        """Nico 13.12.: Echoes plant nur 'Artikeltitel: Hook'. Der unbetitelte Zowada-Satz erreicht die Recherche nie
+        (Themenwahl verwirft ihn); die betitelte Fassung ist belegt (Kontrollfall)."""
+        import gehirn
+        self.assertFalse(gehirn.artikel_format("A missing student's remains were recovered from a Polish river."))
+        self.assertTrue(gehirn.artikel_format(ZOWADA_TITEL))
+        self.assertTrue(beleg.pruefe_hook(ZOWADA_TITEL, ZOWADA[0], ZOWADA[1])["ok"])
+
     def test_mary_celeste_ist_belegt(self):
         self.assertTrue(beleg.pruefe_hook(MARY_HOOK, MARY[0], MARY[1])["ok"])
 
