@@ -551,7 +551,8 @@ BISHER = []
 def bauen(nische, bisher):
     BISHER[:] = [b.lower() for b in bisher]
     try:
-        return _bauen(nische, bisher)
+        # Echoes bekommt im Produktionspfad sechs Chancen bei unveränderten Quell- und Bildtoren.
+        return _bauen(nische, bisher, vorcheck_versuche=6 if nische == "geschichte" else 3)
     except Exception:
         (auto.ROOT / "team_fehler.json").write_text(json.dumps(ROLLEN_LOG, indent=1, ensure_ascii=False), encoding="utf-8")
         raise
@@ -692,7 +693,7 @@ def hook_belegen(d, quelle, nische, cfg, runden=2):
     raise kritiker_check.HarteSperre(f"Hook-Zeile ohne Beleg in '{QUELL_TITEL}': {d['zeilen'][0][:80]}")
 
 
-def _bauen(nische, bisher):
+def _bauen(nische, bisher, *, vorcheck_versuche=3):
     import kritiker_check
 
     ROLLEN_LOG.clear()
@@ -712,13 +713,11 @@ def _bauen(nische, bisher):
         schon = [x.lower() for x in json.loads(auto.STATE.read_text(encoding="utf-8")).get(f"{nische}_quellen", [])[-60:]]
     except Exception:
         schon = []
-    # Waechter 13.12.: 3 von 4 Echoes-Slots scheiterten am Bild-Vorcheck nach 3 Themen -> 6 Themen probieren (Regel S2 bleibt)
-    VORCHECK_VERSUCHE = 6
-    for versuch in range(VORCHECK_VERSUCHE):     # Kritik 08.12.: Tylenol-Video hatte nur 2 Bilder im Wechsel -> Themen mit zu wenig Archivbildern meiden
+    for versuch in range(vorcheck_versuche):
         thema, url, quelle = recherche_mit_ersatz(thema, nische, cfg)
         tor(thema, "quelle_neu", QUELL_TITEL.lower() not in schon, QUELL_TITEL)
         if QUELL_TITEL.lower() in schon:
-            if versuch == VORCHECK_VERSUCHE - 1:
+            if versuch == vorcheck_versuche - 1:
                 raise kritiker_check.HarteSperre(f"Quelle schon benutzt: '{QUELL_TITEL}'")
             print(f"  '{QUELL_TITEL}' gab es schon -> anderes Thema")
             thema = themen_wahl(nische, cfg)
@@ -737,8 +736,8 @@ def _bauen(nische, bisher):
             break
         print(f"  Bild-Vorcheck: nur {passend} zeitlich passende von {n} Bildern zu '{QUELL_TITEL}' "
               f"(Ereignisjahr {EREIGNIS_JAHR[0]}, mind. {MIN_ECHTE_BILDER}) -> anderes Thema")
-        if versuch == VORCHECK_VERSUCHE - 1:
-            raise kritiker_check.HarteSperre(f"Bild-Vorcheck: {VORCHECK_VERSUCHE} Themen ohne genug zeitlich passende Bilder (zuletzt '{QUELL_TITEL}')")
+        if versuch == vorcheck_versuche - 1:
+            raise kritiker_check.HarteSperre(f"Bild-Vorcheck: {vorcheck_versuche} Themen ohne genug zeitlich passende Bilder (zuletzt '{QUELL_TITEL}')")
         BISHER.append(thema.lower())
         thema = themen_wahl(nische, cfg)
     varianten = autor(thema, quelle, nische, cfg)
