@@ -1,14 +1,11 @@
 {
  "geschichte": {
   "offen": [
-   "Max Headroom signal hijacking: A masked man hijacked a TV signal twice.",
-   "The 1864 'Mary Celeste' sister ship 'Amazon': The vessel that inspired mystery tales was itself cursed by a series of fatal accidents.",
    "The James Earl Jones Phone Call: The mysterious 1990s phone call where a man claiming to be James Earl Jones warned of danger.",
    "Lake Nyos disaster: 1,746 people died silently in their sleep overnight.",
-   "Death of Gloria Ramirez: Doctors fainted when her blood turned to toxic crystals.",
    "Boy in the Box (Philadelphia): A bruised boy found inside a bassinet box.",
-   "Mad Gasser of Mattoon: Families smelled sweet gas, then their legs went numb.",
-   "Greyfriars Kirkyard: Visitors leave this tomb with fresh, unexplained scratches."
+   "Greyfriars Kirkyard: Visitors leave this tomb with fresh, unexplained scratches.",
+   "The 1864 'Mary Celeste' sister ship 'Amazon': The vessel that inspired mystery tales was itself cursed by a series of fatal accidents."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -77,7 +74,10 @@
    "Death of Joyce Vincent: A skeleton sat watching TV for three whole years.",
    "Hinterkaifeck murders: Six people killed, yet the murderer lived among them.",
    "Overtoun Bridge: 600 dogs jumped off this bridge for no reason.",
-   "Sodder children disappearance: Five children vanished during a fire with no remains."
+   "Sodder children disappearance: Five children vanished during a fire with no remains.",
+   "Max Headroom signal hijacking: A masked man hijacked a TV signal twice.",
+   "Death of Gloria Ramirez: Doctors fainted when her blood turned to toxic crystals.",
+   "Mad Gasser of Mattoon: Families smelled sweet gas, then their legs went numb."
   ]
  },
  "ai-tricks": {
