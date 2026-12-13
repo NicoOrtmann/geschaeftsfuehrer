@@ -414,5 +414,20 @@
    "_id": "6b1e55ac0efe3ae70010c1b6",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-13_sag-chatgpt-endlich-was-es-nicht-tun-sol": {
+  "konto": "tryai",
+  "zeit": "2026-12-13T10:03",
+  "titel": "Sag ChatGPT endlich, was es NICHT tun soll",
+  "hook": "Dieser 8-Wort-Trick macht jede Erklärung sofort verständlich.",
+  "stil": {
+   "format": "kinetic_canvas",
+   "theme": "slate",
+   "tracker": "zeitleiste"
+  },
+  "thema": "tell it what NOT to do",
+  "quelle": "",
+  "frame0_hash": "48e833a33323005f02bf429d38770c7f096b024b009d002c0000000000000000",
+  "status_s1": "upload_laeuft"
  }
 }
