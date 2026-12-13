@@ -2,6 +2,29 @@
 
 Format: **Fehler → Ursache → neue Regel → wo umgesetzt**. Neueste oben. Vor Code-Änderungen die neuesten 15 Einträge lesen.
 
+## 13.12.2026 – S3 Looks (Claude Opus 5.5, Branch `s3-looks`)
+
+| # | Fehler | Ursache | Neue Regel | Wo umgesetzt |
+|---|---|---|---|---|
+| 37 | Erste Echoes-Cover: Hook in Schreibmaschinenschrift direkt über unruhigem Archivbild kaum lesbar; Zahl-Cover zeigte „6“ (Tag) statt „2,000“. | Layout am leeren Hintergrund gedacht, nicht am echten Bild; „erste Zahl“ statt „wichtigste Zahl“. | Cover immer mit echtem Bild als Standbild in Handygröße (390 px) prüfen; Text über Fotos nur auf fester Fläche; größte Ziffernfolge wählen. | `Look.tsx Cover`, `_tmp/kontakt_cover_390.png` |
+| 38 | Erste Echoes-Looks unterschieden sich nur am Rand, die Szenen blieben braun/rot. | Szenenfarben waren in `Echoes2.tsx` fest verdrahtet. | Look = Palette bis in jede Szene; Kontaktbogen aller Looks nebeneinander, bevor ein Look als „eigen“ gilt. | `Echoes2.tsx LOOK_FARBEN` (MITTEL/TIEF/KARTE_BG/LAND) |
+| 40 | Eigener Fehler: neue Ehrlichkeitsregel sperrte zuerst wahre Zeilen (Apostroph als Zitat, „in 30 Sekunden“), die Nachbesserung erneut („Es gibt 100 Prozent…“, loses „nur“). | Regeln gegen den Fehlerfall geschrieben, nicht gegen typische wahre Sprechertexte; Auslöserwörter zu häufig. | Jede neue Sperrregel braucht neben dem Fehlerfall mehrere wahre Gegenbeispiele im Test; Auslöser nur aus eindeutigen Wörtern; Nachbesserung wieder unabhängig prüfen lassen. | `looks.skript_ehrlich`, `tests/test_s3_looks.py` |
+| 39 | Erzeugte Musik (23 MB) hätte das öffentliche Repo aufgebläht. | Binärdateien wie Code behandelt. | Selbst erzeugte Medien deterministisch (Seed) und nur das Rezept versionieren; Bytegleichheit nach Neuerzeugung prüfen. | `musik_pool.py`, `looks.musik_sicherstellen`, `.gitignore` |
+
+## 13.12.2026 – S2-Rest (Claude Opus 5.5, Branch `s2-rest`)
+
+| # | Fehler | Ursache | Neue Regel | Wo umgesetzt |
+|---|---|---|---|---|
+| 28 | Titel-Trick: „Eel River (California): … 14-foot eel with a human face“ bestand Themenbezug und Faktenblatt. | Geprüft wurde nur, ob der Artikel zum Namen passt und ≥ 3 Fakten liefert, nicht ob die Kernaussage in der Quelle steht. | Kernaussage (nach dem Doppelpunkt) braucht eine Belegstelle vor dem Autor: Code-Fenster mit allen Zahlen + Kernwörtern, sonst wörtliches Zitat vom Prüfmodell, das Code im Quelltext wiederfindet. Live-Probe 15 Themen: Aal abgelehnt, auch „600 Hunde“ (Overtoun) und „80 Mio. Bäume“ (nicht im genutzten Text). | `gf/beleg.py`, `team.recherche()`, `tests/test_s2_hookbeleg.py` |
+| 29 | LLM-Aufruf lief 492 s bei 420 s Budget; HTTP 413 wurde 7× identisch wiederholt. | Timeout fest 75 s ohne Restzeit; jeder Fehler gleich behandelt. | Timeout = Restzeit, Timeout/429 → Modell überspringen, 413 → einmal gekürzt (Faktenblatt bleibt), sonst Abbruch mit Ursache. | `gf/auto.py llm()`, `tests/test_s2_llm_budget.py` |
+| 30 | Lokal hingen `auto`/`auto:smart` je 75 s, `gpt-oss-120b` antwortete in 0,3 s. | Router-Verhalten von FreeLLMAPI (lokal), nicht im Code sichtbar. | Vor Läufen alle Kettenmodelle einzeln messen; ausdrückliches Modell als letzter FreeLLM-Versuch. Router-Einstellung bleibt Nicos Entscheidung. | `auto.RUECKFALL_MODELL` |
+| 31 | Lernschleife ordnete 0 von 32 eigenen Posts zu. | Analytics liefern die Post-ID als `latePostId`, verglichen wurde `_id` (Analytics-ID). | API-Felder an der Doku prüfen (Zernio docs_search), Zuordnungsquote in `gewinner.json` mitschreiben. | `lernen.py`, `tests/test_s2_serie.py` |
+| 32 | Feste Beispiel-Hooks im Prompt wurden wörtlich kopiert („Hör auf, ChatGPT so zu fragen“ 3×). | Prompt-Beispiele wirken als Vorlage. | Keine festen Beispiel-Hooks; Hook-Typ aus der Rotation mit Strukturvorlage, Mechanismus per Code geprüft. | `gf/serie.py`, `tryai_tricks._hook_regel`, `team.hook_erzwingen` |
+| 36 | Codex (49dcf18): „The report rejects the story that 113 victims had their throats torn out“ belegte genau diese Behauptung; ein erfundener vierter Fakt (Rubinkette) kam ins Autorenbriefing, weil drei andere belegt waren. | Wortüberschneidung ohne Polarität; die Schwelle „≥ 3 belegt“ wurde als Freigabe für alle Fakten gelesen. | Dementi/Zweifel im Belegfenster → Code entscheidet nie positiv, Prüfmodell urteilt, seine Zitate dürfen nicht aus einem Dementi-Satz stammen. Ins Briefing nur Aussagen mit Belegstelle (Fakten und „offen“). | `gf/beleg.py` `DEMENTI`/`polaritaet_passt`, `team.recherche`, `tests/test_s2_hookbeleg.py` |
+| 34 | Eigener Fehler: Live-Belegprobe und Entwürfe liefen lokal während eines Produktions-Slots; der Cloud-Lauf 13:37 bekam schon beim ersten Aufruf `gpt-oss-120b` 429 und scheiterte. | Lokale Desktop-App und Cloud-Container nutzen vermutlich dieselben Gratis-Provider-Schlüssel; Kontingente wurden nicht als geteilt behandelt. | LLM-lastige lokale Läufe (Proben, Entwürfe) nur außerhalb der Slot-Fenster, sequentiell, Gemini-TTS im Entwurf aus. Vorher Slot-Plan prüfen. | `_tmp/runner/entwurf_lauf.py`, `CLAUDE-S2.md` Entscheidungen |
+| 35 | Entwurf Try AI: Richter und Bildmodell (9/10) ließen eine Schein-Demo durch (86 vs. 68 Zeichen, Vorher englisch/Nachher deutsch, Skript beschreibt Antworten falsch). | Nur LLM-Urteile, keine messbare Mindestanforderung an die Demo. | Messbares zuerst per Code: Länge, Ähnlichkeit, gleiche Sprache (`demo_sichtbar`); unabhängige `video-qc` vor jeder Freigabe. | `tryai_tricks.demo_sichtbar`, `tests/test_s2_serie.py` |
+| 33 | Eigener Fehler: neue Mechanismus-Sperre am Upload-Tor ließ einen S1-Test scheitern (Test-Hooks „Hook v1…v6“ = Typ „zahl“). | Neue Sperre auf Altbestand ohne S2-Felder angewendet. | Neue Sperren nur auf Daten anwenden, die das neue Feld tragen; S1-Regression nach jeder Tor-Änderung. | `gf.serie_sperre()` |
+
 ## 12.12.2026 – S2-Bildvorcheck
 
 | # | Fehler | Ursache | Neue Regel | Wo umgesetzt |

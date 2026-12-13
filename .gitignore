@@ -25,3 +25,11 @@ gf/log/anstoss.log
 _tmp/
 gf/log/anstoss.lock
 review.diff
+
+# S2: lokales Entwurfs-Gedaechtnis (nur GF_POSTEN=0), nie committen
+gf/entwuerfe.json
+studio/_stills.mjs
+
+# S3: Musik-Pool wird deterministisch erzeugt (gf/musik_pool.py), nicht versioniert
+studio/public/musik_s3/
+studio/public/sfx_s3/

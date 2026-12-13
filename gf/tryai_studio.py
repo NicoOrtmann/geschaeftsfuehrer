@@ -258,7 +258,7 @@ def cta_szene(d, sprache):
     return {"art": "wort", "worte": ["KOMMENTIERE" if sprache == "de" else "COMMENT", w], "cta": True} if w else None
 
 
-def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprache="de"):
+def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprache="de", wahl=None):
     job = re.sub(r"[^a-z0-9-]", "", ordner.name.lower())[:60]
     ziel = STUDIO / "public" / "jobs" / job
     ziel.mkdir(parents=True, exist_ok=True)
@@ -266,7 +266,12 @@ def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprac
     S = "sfx_el/tryai/"
     sfx = []
     def ton(t, n, v):
-        if (STUDIO / "public" / S / f"{n}.mp3").exists():
+        if wahl:   # S3: Klang-Signatur je Look
+            import looks
+            f = looks.ton_pfad(n, S, wahl["look"], "ai-tricks")
+            if f:
+                sfx.append({"t": round(max(0, t), 3), "f": f, "v": v})
+        elif (STUDIO / "public" / S / f"{n}.mp3").exists():
             sfx.append({"t": round(max(0, t), 3), "f": S + n + ".mp3", "v": v})
     szenen, basis = [], []
     schluss = cta_szene(d, sprache)
@@ -298,11 +303,34 @@ def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprac
              "dauer": round(dauer, 2), "woerter": [{"s": s, "e": e, "t": w} for s, e, w in woerter], "szenen": szenen, "sfx": sfx,
              "cta": cta if isinstance(cta, dict) and "s" in cta else None, "theme": plan["theme"], "tracker": plan["tracker"],
              "serie": serie, "sprache": sprache}
+    komp = "TryStudio"
+    if wahl:   # S3: Look-Komposition (60 fps), Cover = Frame 0 mit gesprochenem Hook, Keyword-CTA als Schlussbild
+        import kritiker_check, looks
+        komp = wahl["komposition"]
+        props["look"] = wahl["look"]
+        if wahl.get("musik"):
+            props["musik"] = wahl["musik"]
+        else:   # Review: Pool leer -> tatsaechlich genutzte Datei ins Gedaechtnis
+            wahl["musik"] = props["musik"]
+        props["cover"] = {"layout": wahl["cover"], "e": round(grenzen[1] if len(grenzen) > 2 else 1.6, 3), "hook": str(d["zeilen"][0])}
+        wort = kritiker_check.cta_wort(d["zeilen"][-1])
+        if wort:
+            props["kw"] = {"s": round(grenzen[-2], 3), "wort": wort, "label": looks.texte(sprache)["kommentiere"]}
+        for z in props["szenen"]:   # Beschriftungen in Kanalsprache (Video-QC: Sprache)
+            if z.get("art") == "vorher_nachher":
+                z.setdefault("label_v", looks.texte(sprache)["vorher"]); z.setdefault("label_n", looks.texte(sprache)["nachher"])
+            if z.get("art") == "balken":
+                z.update(a_label=looks.texte(sprache)["mit"], b_label=looks.texte(sprache)["ohne"])
     (ordner / "props.json").write_text(json.dumps(props, indent=1, ensure_ascii=False), encoding="utf-8")
     npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
-    p = subprocess.run([npx, "remotion", "render", "src/index.ts", "TryStudio", str((ordner / "video.mp4").resolve()),
+    p = subprocess.run([npx, "remotion", "render", "src/index.ts", komp, str((ordner / "video.mp4").resolve()),
                         f"--props={(ordner / 'props.json').resolve()}", "--log=error", "--concurrency=50%", "--crf=20"],
                        cwd=STUDIO, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if p.returncode:
-        raise RuntimeError("Remotion TryStudio: " + (p.stderr or p.stdout)[-800:])
-    print(f"  TryStudio: {len(szenen)} Szenen, Theme {plan['theme']}, Tracker {plan['tracker']['art']}, {len(sfx)} Toene")
+        raise RuntimeError(f"Remotion {komp}: " + (p.stderr or p.stdout)[-800:])
+    if wahl:
+        import looks
+        vor, nach, tp = looks.lautheit_normalisieren(ordner / "video.mp4")
+        if vor is not None:
+            print(f"  Lautheit: {vor:.1f} -> {nach:.1f} LUFS, True Peak {tp:.1f} dBTP")
+    print(f"  {komp}: {len(szenen)} Szenen, Theme {plan['theme']}, Tracker {plan['tracker']['art']}, {len(sfx)} Toene")

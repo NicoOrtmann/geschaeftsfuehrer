@@ -2,7 +2,7 @@
 und rendert ihn mit der Vorlage studio/src/Echoes.tsx."""
 import json, os, pathlib, re, shutil, subprocess, urllib.parse, wave
 import numpy as np
-import auto, gehirn, medien
+import auto, beleg, gehirn, medien
 
 STUDIO = pathlib.Path(__file__).parent.parent / "studio"
 STEMPEL_EN = ["UNSOLVED", "TRUE STORY", "LEGEND", "DEBUNKED", "CLASSIFIED", "CONFIRMED", "MYSTERY"]
@@ -37,7 +37,7 @@ def regie(d, quelle, cfg, nische, kritik=None):
         "'ort' (place, max 3 words), 'fall' (case label, max 3 words, e.g. 'STRASBOURG 1518'), "
         "'cta' = {'frage': short question viewers argue about (max 6 words), 'a': answer A (max 6 words), 'b': answer B (max 6 words)}.\n\n"
         + (f"THE VIDEO CRITIC REJECTED THE LAST CUT FOR: {kritik}\nFix exactly these points with different beat choices.\n\n" if kritik else "")
-        + f"{quelle[:3500]}\n\nLINES:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"])) +
+        + f"{beleg.quelle_teil(quelle, 3500)}\n\nLINES:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"])) +
         '\n\nReturn ONLY JSON: {"hook": "", "jahr": 0, "ort": "", "fall": "", "cta": {"frage": "", "a": "", "b": ""}, '
         '"beats": [{"art": "foto", "titel": "", "unter": "", "stempel": "", "zahl": "", "zahlKlein": "", "zitat": "", "quelle": "", "worte": [], "hl": []}]}')
     r = {}
@@ -272,7 +272,7 @@ def _masse(pfad):
         return (0, 0)
 
 
-def render(ordner, meta, schnitte, dauer, musik):
+def render(ordner, meta, schnitte, dauer, musik, wahl=None, zeilen=None, grenzen=None):
     import datetime
     job = re.sub(r"[^a-z0-9-]", "", ordner.name.lower())[:60]
     ziel = STUDIO / "public" / "jobs" / job
@@ -285,7 +285,12 @@ def render(ordner, meta, schnitte, dauer, musik):
     sfx, shakes, beats, kopiert = [], [], [], {}
 
     def ton(t, name, v):
-        if (STUDIO / "public" / S / f"{name}.mp3").exists():
+        if wahl:   # S3: Klang-Signatur je Look
+            import looks
+            f = looks.ton_pfad(name, S, wahl["look"], "geschichte")
+            if f:
+                sfx.append({"t": round(max(0.0, t), 3), "f": f, "v": v})
+        elif (STUDIO / "public" / S / f"{name}.mp3").exists():
             sfx.append({"t": round(max(0.0, t), 3), "f": S + name + ".mp3", "v": v})
 
     def kopie(pfad):
@@ -368,12 +373,34 @@ def render(ordner, meta, schnitte, dauer, musik):
              "beats": beats, "hook": r.get("hook") or " ".join(str((meta.get("saetze") or [""])[0]).split()[:6]), "held": kopie(held) if held else None, "jahr": r.get("jahr"),
              "ort": r.get("ort", ""), "fall": str(r.get("fall") or "").upper()[:30], "cta": cta, "sfx": sfx,
              "shakes": sorted(set(round(x, 3) for x in shakes)), "sprache": meta.get("sprache", "en")}
+    komp = "Echoes2"
+    if wahl:   # S3: Look-Komposition (60 fps), Cover = Frame 0 mit gesprochenem Hook, Keyword-CTA statt A/B-Karte
+        import kritiker_check, looks
+        zeilen = zeilen or meta.get("saetze") or [""]
+        komp = wahl["komposition"]
+        props["look"] = wahl["look"]
+        if wahl.get("musik"):
+            props["musik"] = wahl["musik"]
+        else:   # Review: Pool leer -> tatsaechlich genutzte Datei ins Gedaechtnis
+            wahl["musik"] = props["musik"]
+        ende = round(min(2.0, grenzen[1]) if grenzen and len(grenzen) > 2 else 1.8, 3)
+        props["cover"] = {"layout": wahl["cover"], "e": ende, "hook": str(zeilen[0])}
+        wort = kritiker_check.cta_wort(zeilen[-1])
+        if wort:
+            props["kw"] = {"s": round(grenzen[-2] if grenzen and len(grenzen) > 2 else max(0, dauer - 3.4), 3), "wort": wort,
+                           "label": looks.texte(meta.get("sprache", "en"))["kommentiere"]}
+            props["cta"] = None
     (ordner / "props.json").write_text(json.dumps(props, indent=1, ensure_ascii=False), encoding="utf-8")
     npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
-    cmd = [npx, "remotion", "render", "src/index.ts", "Echoes2", str((ordner / "video.mp4").resolve()),
+    cmd = [npx, "remotion", "render", "src/index.ts", komp, str((ordner / "video.mp4").resolve()),
            f"--props={(ordner / 'props.json').resolve()}", "--log=error", "--concurrency=50%", "--crf=20"]
     p = subprocess.run(cmd, cwd=STUDIO, capture_output=True, text=True, encoding="utf-8", errors="replace")
     shutil.rmtree(ziel, ignore_errors=True)
     if p.returncode:
         raise RuntimeError("Remotion: " + (p.stderr or p.stdout)[-800:])
-    print(f"  Remotion Echoes2: {len(beats)} Beats, {len(sfx)} Toene, Musik {musik_pfad}")
+    if wahl:
+        import looks
+        vor, nach, tp = looks.lautheit_normalisieren(ordner / "video.mp4")
+        if vor is not None:
+            print(f"  Lautheit: {vor:.1f} -> {nach:.1f} LUFS, True Peak {tp:.1f} dBTP")
+    print(f"  Remotion {komp}: {len(beats)} Beats, {len(sfx)} Toene, Musik {props['musik']}")

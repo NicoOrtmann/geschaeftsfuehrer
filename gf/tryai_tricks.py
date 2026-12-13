@@ -71,7 +71,8 @@ def _de(cfg):
     return DE if cfg.get("sprache") == "de" else ""
 
 
-def konzept(thema, nische, cfg):
+def konzept(thema, nische, cfg, gesperrte_domaenen=(), bisher_titel=()):
+    import serie
     for v in range(3):
         r = _ruf("Ideen-Chef",
                  "You run 'Try AI', a TikTok channel that shows ONE practical AI-chatbot trick per video that a beginner can copy today.\n" + _de(cfg) +
@@ -83,6 +84,10 @@ def konzept(thema, nische, cfg):
                  "The trick must visibly change the answer (more specific, more personal, better structured, more honest).\n"
                  "The task must be SELF-CONTAINED: everything the AI needs is inside the prompt. Never refer to a file, PDF, document, "
                  "photo, link, 'this text' or 'my notes' that is not pasted in the prompt.\n"
+                 + (f"The channel just covered these task areas, pick a task from a DIFFERENT area: {', '.join(gesperrte_domaenen)} "
+                    f"(areas: {', '.join(serie.DOMAENEN)}).\n" if gesperrte_domaenen else "")
+                 + (f"Recent videos of the channel (do NOT repeat their trick or task): {'; '.join(bisher_titel)}\n"
+                    if bisher_titel else "") +
                  'Return ONLY JSON: {"titel": "max 50 chars", "prompt_schlecht": "max 90 chars", '
                  '"prompt_gut": "max 170 chars, the same task WITH the trick", "trick": "the exact words of prompt_gut that ARE the trick", '
                  '"schritte": ["3 steps, max 5 words each"], "hook": ["2-3 short lines, max 14 characters each, max 5 words total; the last line is the punch"]}',
@@ -111,9 +116,9 @@ def _autor(k, a, b, nische, cfg, kritik="", erzaehlung="klassisch"):
                 "Write the voiceover for a 25-35 second TikTok on 'Try AI'. Host: friendly, curious, honest, talks like a friend.\n" + _de(cfg) +
                 f"NORMAL PROMPT: {k['prompt_schlecht']}\nITS REAL ANSWER: {_kurz(a, 900)}\n\n"
                 f"TRICK PROMPT: {k['prompt_gut']}\nITS REAL ANSWER: {_kurz(b, 900)}\n\nTHE TRICK: {k['trick']}\n\n"
-                "Rules: 7 to 10 spoken lines, 65 to 90 words in total. Line 1 = hook, max 8 words, spoken in under 2.5 seconds: state the "
-                "surprising RESULT, a bold concrete claim or a WARNING (proven patterns from breakout German AI TikToks: 'Sag das NIEMALS zu ChatGPT', "
-                "'Diese eine Zeile macht ChatGPT zehnmal besser', 'Hoer auf, so zu fragen'). Never open with a topic label like 'Der Unterschied zwischen...', 'Heute zeige ich', 'So nutzt du'. No greeting, no "
+                "Rules: 7 to 10 spoken lines, 65 to 90 words in total. Line 1 = hook, max 8 words, spoken in under 2.5 seconds. "
+                + _hook_regel(cfg) +
+                " Never open with a topic label like 'Der Unterschied zwischen...', 'Heute zeige ich', 'So nutzt du'. No greeting, no "
                 "'hold on', no 'wait for it', no vague teaser. "
                 "Describe the two answers ONLY as they really are (you can read them above). Plain spoken language, no hype words. "
                 "The last line is a keyword comment CTA with ONE keyword in capitals as a reaction or vote, e.g. 'Kommentiere „PROMPT“, wenn du es ausprobierst' / "
@@ -131,6 +136,13 @@ def _autor(k, a, b, nische, cfg, kritik="", erzaehlung="klassisch"):
                   '"hook_text": ["2-3 screen lines, max 14 characters each, the SAME message as spoken line 1, the punch word last"], '
                   '"cta": {"frage": "max 6 words", "a": "max 3 words", "b": "max 3 words"}, "caption": "max 120 chars, no hashtags"}',
                 nische, cfg, key="zeilen")
+
+
+def _hook_regel(cfg):
+    """S2: Hook-Typ aus der Rotation (team.HOOK_PLAN) statt fester Beispiel-Hooks - die wurden 10.-13.12. woertlich kopiert
+    ('Hoer auf, ChatGPT so zu fragen' 3x, 'Dieser Prompt/Zusatz ...' 4x)."""
+    import serie, team
+    return serie.hook_anweisung((team.HOOK_PLAN[0] or ["ergebnis"])[:1], cfg.get("sprache", "en"))
 
 
 def _gueltig(d):
@@ -381,8 +393,40 @@ FREMD = re.compile(r"\b(pdf|attach\w*|upload\w*|this (file|document|text|photo)|
                    r"lade\w* hoch|dieses? (dokument|foto|bild|text)|meine[nmr]? (notizen|datei|dokument))\b", re.I)
 
 
+MIN_VORHER_ZEICHEN = 200     # S2-Entwurf 13.12.: 86 vs. 68 Zeichen ("Photosynthese ...") ist keine sichtbare Demo
+MAX_AEHNLICHKEIT = 0.7
+
+
+def _sprache(t):
+    """Grobe Sprache per Funktionswoertern: 'de', 'en' oder '?'."""
+    w = re.findall(r"[a-zäöüß]+", str(t).lower())
+    de = sum(x in {"der", "die", "das", "und", "ist", "nicht", "mit", "ein", "eine", "du", "dein", "zu", "für", "auf", "den", "von"} for x in w)
+    en = sum(x in {"the", "and", "is", "not", "with", "a", "an", "you", "your", "to", "for", "on", "of", "it", "this"} for x in w)
+    return "de" if de > en else "en" if en > de else "?"
+
+
+def demo_sichtbar(a, b):
+    """Code-Vorpruefung: echte Vorher/Nachher-Demo nur, wenn die normale Antwort Substanz hat und B sichtbar anders ist."""
+    import difflib
+    a, b = str(a or "").strip(), str(b or "").strip()
+    if len(a) < MIN_VORHER_ZEICHEN:
+        return False, f"normale Antwort nur {len(a)} Zeichen (mind. {MIN_VORHER_ZEICHEN})"
+    if len(b) < 60:
+        return False, f"Trick-Antwort nur {len(b)} Zeichen"
+    if "?" not in (_sprache(a), _sprache(b)) and _sprache(a) != _sprache(b):   # Video-QC 13.12.: Vorher englisch, Nachher deutsch -> Unterschied kam von der Sprache
+        return False, f"Sprachen verschieden (vorher {_sprache(a)}, nachher {_sprache(b)})"
+    r = difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio()
+    if r > MAX_AEHNLICHKEIT:
+        return False, f"Antworten zu aehnlich ({r:.2f})"
+    return True, f"Vorher {len(a)} / Nachher {len(b)} Zeichen, Aehnlichkeit {r:.2f}"
+
+
 def richter(k, a, b, nische, cfg):
     """Gewinnt die Trick-Antwort wirklich? Nur dann lohnt sich das Video."""
+    ok_code, warum = demo_sichtbar(a, b)
+    if not ok_code:
+        print(f"  Experiment-Richter (Code): verworfen - {warum}")
+        return False
     r = _ruf("Experiment-Richter",
              "Two answers to the same task. Answer B used a prompting trick. Judge strictly: did BOTH actually do the task "
              "(no refusal, no 'please upload', no request for missing info), and is B clearly and visibly better for a normal person?\n"
@@ -399,11 +443,19 @@ def bauen(nische, cfg, thema):
     if not thema or len(str(thema)) < 8:
         thema = random.choice(IDEEN)
         print(f"  Kein Thema aus der Planung -> Ersatzidee: {thema}")
+    import serie, kritiker_check
+    frueher = serie.gedaechtnis(kritiker_check.konto_von(nische))
+    dom_gesperrt = sorted({e["domaene"] for e in frueher[-serie.SPERRE_DOMAENE:] if e.get("domaene")})
     for versuch in range(3):
-        k = konzept(thema, nische, cfg)
+        k = konzept(thema, nische, cfg, dom_gesperrt, [e["titel"] for e in frueher[-8:] if e.get("titel")])
         print(f"  Trick: {k['titel']} | {k['trick']}")
         if FREMD.search(k["prompt_schlecht"] + " " + k["prompt_gut"]):
             print("  Konzept braucht eine Datei/einen Anhang -> neues Konzept"); continue
+        k["domaene"] = serie.domaene_konzept(k)
+        if k["domaene"] in dom_gesperrt:   # S2: gleiche Aufgaben-Domaene wie einer der letzten 5 -> neues Konzept
+            print(f"  Aufgaben-Domaene '{k['domaene']}' gerade gesperrt {dom_gesperrt} -> neues Konzept")
+            thema = random.choice(IDEEN)
+            continue
         a, b = ausfuehren(k)
         if richter(k, a, b, nische, cfg):
             break
@@ -412,10 +464,13 @@ def bauen(nische, cfg, thema):
         raise RuntimeError("kein Trick-Experiment mit klarem Gewinner")
     stil = stil_waehlen()
     d = skript(k, a, b, nische, cfg, erz=stil["erzaehlung"])
-    import kritiker_check   # S1b: Hook/Thema-Sperre schon vor dem Rendern (spart Laufbudget und Kritiker-Kontingent)
-    grund = kritiker_check.aehnlich(d["zeilen"][0], thema, kritiker_check.letzte_posts(kritiker_check.konto_von(nische)))
-    if grund:
-        raise kritiker_check.HarteSperre(f"vor dem Rendern: {grund}")
+    d = team.hook_erzwingen(d, nische, cfg)
+    d["domaene"] = k["domaene"]
+    # S1b/S2: Hook/Thema, Mechanismus, Domaene schon vor dem Rendern sperren (spart Laufbudget und Kritiker-Kontingent)
+    gruende = serie.sperren(nische, {"hook": d["zeilen"][0], "thema": thema, "mechanismus": d["mechanismus"],
+                                     "domaene": d["domaene"]}, frueher)
+    if gruende:
+        raise kritiker_check.HarteSperre(f"vor dem Rendern: {'; '.join(gruende)}")
     ht = [str(h).strip() for h in (d.get("hook_text") or []) if str(h).strip()]
     if 2 <= len(ht) <= 3 and all(len(h) <= 18 for h in ht):     # Bildschirm-Hook = gesprochene Zeile 1 (Kritik 08.12.: "LEVEL 1: LEVEL 100: SCHOCK")
         k["hook"] = ht
@@ -423,11 +478,21 @@ def bauen(nische, cfg, thema):
     if c and (len(str(c.get("frage", "")).split()) > 7 or len(str(c.get("a", ""))) > 22 or len(str(c.get("b", ""))) > 22):
         d["cta"] = ({"frage": "Welche Antwort ist besser?", "a": "Normal", "b": "Mit Trick"} if cfg.get("sprache") == "de"
                     else {"frage": "Which answer wins?", "a": "Normal", "b": "With the trick"})
-    import tryai_studio
+    import tryai_studio, looks
     fmt = tryai_studio.format_waehlen()
+    wahl = None
+    if looks.aktiv(nische):
+        # S3: Video-QC 13.12. (Sprecher beschrieb die Antworten falsch) -> messbare Aussagen muessen in den Antworten stehen
+        befunde = looks.skript_ehrlich(d["zeilen"], a, b, (k.get("prompt_schlecht", ""), k.get("prompt_gut", "")))
+        if befunde:
+            raise kritiker_check.HarteSperre("Sprechertext nicht durch die Antworten belegt: " + "; ".join(befunde[:3]))
+        wahl = looks.waehlen(nische, frueher, d["zeilen"][0])
+        print(f"  Look: {wahl['look']} ({wahl['komposition']}), Cover {wahl['cover']}, Musik {wahl['musik']}")
+        if fmt == "neon_klassik":   # Looks laufen ueber den Szenen-Baukasten; das alte Neon-Format ist jetzt ein Look
+            fmt = random.choice([f for f in tryai_studio.FORMATE if f != "neon_klassik"])
     print(f"  Format: {fmt}")
     if fmt != "neon_klassik":
-        return _studio_bauen(fmt, k, a, b, d, nische, cfg, thema)
+        return _studio_bauen(fmt, k, a, b, d, nische, cfg, thema, wahl)
     beats = beats_pruefen(d, k)
     ordner = auto.OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{auto.slug(k['titel'])}"
     if ordner.exists():
@@ -479,7 +544,7 @@ def bauen(nische, cfg, thema):
     return k["titel"], q, sperrt
 
 
-def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
+def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema, wahl=None):
     """Kreativ-Motor: Direktor entwirft Szenen, Pruefer erzwingt Ehrlichkeit, Kritik geht an den Direktor zurueck; unter Mindestnote gesperrt (S1)."""
     import shutil, team, tryai_studio
     sprache = cfg.get("sprache", "en")
@@ -500,7 +565,7 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
         starts[1] = min(starts[1], tryai_studio.HOOK_MAX)   # Nico 12.12.: erster Bildwechsel spaetestens 2,0 s (vorher 2,2 s)
     grenzen = starts + [dauer]
     plan = tryai_studio.pruefen(tryai_studio.direktor(fmt, k, a, b, d, nische, cfg), fmt, k, a, b, d)
-    tryai_studio.render(ordner, plan, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache)
+    tryai_studio.render(ordner, plan, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache, wahl=wahl)
     # S1: Umbau-Schleife: Kritik geht an den Direktor (Autor) zurueck, bis Note >= Mindestnote (max. 4 Runden / 45 Min.)
     plaene = {1: plan}
 
@@ -510,7 +575,7 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
         zaehler[0] += 1
         plan2 = tryai_studio.pruefen(tryai_studio.direktor(fmt, k, a, b, d, nische, cfg, kritik=probleme), fmt, k, a, b, d)
         plaene[zaehler[0]] = plan2
-        tryai_studio.render(ordner, plan2, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache)
+        tryai_studio.render(ordner, plan2, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache, wahl=wahl)
 
     mindestnote = cfg.get("mindestnote", 8)
     urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema, nische=nische, hook=d["zeilen"][0]), neu_bauen, mindestnote,
@@ -522,6 +587,9 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
     hinweis = " | Antworten: echte Ausgaben eines kostenlosen KI-Modells" if sprache == "de" else " | Answers: real outputs of a free AI model"
     (ordner / "caption.txt").write_text(cap + hinweis + "\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")
     stil = {"format": fmt, "theme": plan["theme"], "tracker": plan["tracker"]["art"]}
+    if wahl:
+        stil["look"] = wahl["look"]
+        d.update(look=wahl["look"], cover=wahl["cover"], musik=wahl["musik"], cta_wort=kritiker_check.cta_wort(d["zeilen"][-1]))
     d.update(stil=stil, titel=k["titel"], thema=thema, stimme=art, stimm_kritik=stimm_kritik, video_note=note, szenen=plan["szenen"],
              noten_runden=protokoll, **stimmen.LETZTE_INFO)
     (ordner / "script.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
