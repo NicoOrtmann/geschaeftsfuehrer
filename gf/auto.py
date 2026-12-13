@@ -70,11 +70,11 @@ def env_key(name):
     return k
 
 
-def _chat(url, prompt, headers, model, system=None):
+def _chat(url, prompt, headers, model, system=None, timeout=75):
     msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
     body = json.dumps({"model": model, "temperature": 0.9, "messages": msgs}).encode()
     req = urllib.request.Request(url, body, {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0", **headers})
-    with urllib.request.urlopen(req, timeout=75) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         j = json.load(r)
     # S1: echtes Modell merken (FreeLLM "auto" routet auf wechselnde Modelle) -> Kritiker != Autor pruefbar
     LETZTES_MODELL[0] = str(j.get("model") or model)
@@ -87,40 +87,164 @@ GENUTZTE_MODELLE = set()   # alle Text-Modelle, die am aktuellen Video geschrieb
 
 
 _GESPERRT = {}
+MIN_ANFRAGE_S = 8          # S2 13.12.: unter dieser Restzeit keine neue Anfrage mehr starten
+SPERRE_TIMEOUT_S = 300     # Modell, das in den Timeout lief, 5 Min. ueberspringen (lokal 13.12.: "auto" hing zeitweise 75 s)
+SPERRE_429_S = 60          # Entwurf 13.12.: Gratis-Limits erholen sich meist binnen einer Minute
+MAX_WARTEN_S = 60          # sind alle Modelle gesperrt: so lange hoechstens auf das zuerst frei werdende warten
+_POLL_TOT = [False]        # Pollinations hat 401/402/403 geantwortet -> fuer diesen Prozess nicht mehr fragen
+# S2 13.12.: lokal antwortete "gpt-oss-120b" in 0,3 s, "auto"/"auto:smart" liefen in 75-s-Timeouts -> ausdrueckliches Modell
+# als letzter FreeLLMAPI-Versuch vor Pollinations (Router-Einstellungen in FreeLLMAPI selbst bleiben unberuehrt)
+RUECKFALL_MODELL = os.environ.get("GF_RUECKFALL_MODELL", "gpt-oss-120b")
 
 
-def llm(prompt, versuche=7, system=None, model="auto"):
-    """1. FreeLLMAPI (lokal, model=auto, Key FREELLMAPI_KEY)  2. Fallback Pollinations ohne Key."""
+class LLMZuGross(RuntimeError):
+    """HTTP 413: der unveraenderte Request ist zu gross. Nie identisch wiederholen (Codex 13.12.: 7x derselbe 413)."""
+
+
+def _http_code(e):
+    c = getattr(e, "code", None)
+    if isinstance(c, int):
+        return c
+    m = re.search(r"HTTP Error (\d{3})", str(e))
+    return int(m.group(1)) if m else None
+
+
+def _zu_gross(e):
+    """413 oder ein 400/500, dessen Text 'zu gross / context length' meldet (Review 13.12.: manche Router melden so)."""
+    code = _http_code(e)
+    if code == 413:
+        return True
+    if code in (400, 422, 500):
+        try:
+            text = e.read().decode(errors="replace")[:400].lower() if hasattr(e, "read") else ""
+        except Exception:
+            text = ""
+        return any(w in text + str(e).lower() for w in ("context length", "too large", "too long", "maximum context", "token limit"))
+    return False
+
+
+def _ist_timeout(e):
+    return isinstance(e, TimeoutError) or "timed out" in str(e).lower() or "timeout" in type(e).__name__.lower()
+
+
+def kurz_system(system, je=900):
+    """Kuerzt den System-Prompt (Skills, Vorbilder, Zahlen) je Abschnitt; Regeln und Kopf bleiben vorne erhalten."""
+    if not system:
+        return system
+    teile = system.split("\n\n### ")
+    # Review 13.12.: gelernte Regeln ("highest priority") bleiben ganz
+    return "\n\n### ".join([teile[0][:1500]] + [t if t.startswith("YOUR OWN LEARNED RULES") else t[:je] for t in teile[1:]])
+
+
+def ohne_quelltext(prompt):
+    """Entfernt den rohen Quelltext (<<QUELLTEXT>> ... <</QUELLTEXT>>). Faktenblatt und Belegstellen stehen davor und bleiben."""
+    return re.sub(r"<<QUELLTEXT>>.*?<</QUELLTEXT>>", "(raw source text omitted: request too large; use ONLY the fact sheet "
+                  "and the quoted evidence above)", prompt, flags=re.S)
+
+
+def standard_kuerzen(prompt, system):
+    return ohne_quelltext(prompt), kurz_system(system)
+
+
+def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen):
+    """1. FreeLLMAPI (lokal/Cloud-Docker, Key FREELLMAPI_KEY)  2. Rueckfall Pollinations ohne Key.
+    S2 13.12. (Codex-Abnahme: 492 s bei 420 s Budget, 7 identische 413-Versuche):
+    - jede Anfrage bekommt hoechstens die Restzeit als Timeout, Pausen werden auf die Restzeit gekappt,
+      unter MIN_ANFRAGE_S Rest startet keine neue Anfrage
+    - Timeout/429 -> dieses Modell fuer diesen Lauf eine Weile ueberspringen, sofort naechstes Modell
+    - 413 -> nie derselbe Request nochmal: einmal gekuerzt (Quelltext weg, Faktenblatt + Belege bleiben), sonst Abbruch
+      mit Ursache (LLMZuGross)."""
     ende = time.time() + LLM_BUDGET_S
+    ursache = []
 
-    def pause(sek):   # nie ueber das Zeitbudget hinaus warten
-        if time.time() + sek > ende:
-            raise RuntimeError(f"LLM nicht erreichbar (Zeitbudget {LLM_BUDGET_S} s erschoepft)")
+    def rest():
+        return ende - time.time()
+
+    def abbruch():
+        raise RuntimeError(f"LLM nicht erreichbar (Zeitbudget {LLM_BUDGET_S} s erschoepft; zuletzt: {ursache[-1] if ursache else '-'})")
+
+    def pause(sek):
+        if rest() - sek < MIN_ANFRAGE_S:
+            abbruch()
         time.sleep(sek)
+
+    gekuerzt = [False]
+    p_s = [prompt, system]
+
+    def bei_413(wo):
+        ursache.append(f"{wo}: HTTP 413 (Prompt {len(p_s[0])} + System {len(p_s[1] or '')} Zeichen)")
+        if gekuerzt[0] or not kuerzen:
+            return False
+        neu_p, neu_s = kuerzen(p_s[0], p_s[1])
+        if (neu_p, neu_s) == (p_s[0], p_s[1]):
+            return False
+        gekuerzt[0] = True
+        print(f"  {wo}: HTTP 413 -> gekuerzt {len(p_s[0]) + len(p_s[1] or '')} -> {len(neu_p) + len(neu_s or '')} Zeichen")
+        p_s[0], p_s[1] = neu_p, neu_s
+        return True
+
     k = env_key("FREELLMAPI_KEY")
     if k:
-        kette = list(dict.fromkeys([model, "auto:smart", "auto"]))
-        kette = [m for m in kette if _GESPERRT.get(m, 0) < time.time()] or ["auto"]
-        for m in kette:
-            for i in range(2):
+        kette = list(dict.fromkeys([model, "auto:smart", "auto", RUECKFALL_MODELL]))
+        frei = [m for m in kette if _GESPERRT.get(m, 0) < time.time()]
+        if not frei:   # alle gerade gesperrt: kurz auf das erste freie warten, sonst Rueckfall
+            m0 = min(kette, key=lambda m: _GESPERRT.get(m, 0))
+            warte = _GESPERRT[m0] - time.time()
+            if warte <= MAX_WARTEN_S and rest() - warte > MIN_ANFRAGE_S + 5:
+                print(f"  FreeLLMAPI: alle Modelle gesperrt -> warte {warte:.0f} s auf {m0}")
+                time.sleep(max(warte, 0))
+                frei = [m0]
+            else:
+                print("  FreeLLMAPI: alle Modelle gerade gesperrt -> Rueckfall Pollinations")
+        for m in frei:
+            i = 0
+            while i < 2:
+                if rest() < MIN_ANFRAGE_S:
+                    abbruch()
                 try:
-                    return _chat(FREELLM_URL, prompt, {"Authorization": "Bearer " + k}, m, system)
+                    return _chat(FREELLM_URL, p_s[0], {"Authorization": "Bearer " + k}, m, p_s[1], timeout=min(75, rest()))
                 except Exception as e:
-                    print(f"  FreeLLMAPI {m} Fehler {i+1}/2: {e}")
-                    if "429" in str(e) and m != "auto":
-                        _GESPERRT[m] = time.time() + 300   # Limit erreicht: 5 Min. direkt das naechste Modell
+                    code = _http_code(e)
+                    print(f"  FreeLLMAPI {m} Fehler {i+1}/2: {str(e)[:120]}")
+                    if _zu_gross(e):
+                        if bei_413(f"FreeLLMAPI {m}"):
+                            continue          # gekuerzter (anderer) Request, gleicher Versuch
+                        break                 # derselbe Request nicht nochmal -> naechstes Modell
+                    ursache.append(f"FreeLLMAPI {m}: {str(e)[:80]}")
+                    if code == 429:
+                        _GESPERRT[m] = time.time() + SPERRE_429_S
                         break
-                    pause(6 * (i + 1))
+                    if _ist_timeout(e):
+                        _GESPERRT[m] = time.time() + SPERRE_TIMEOUT_S
+                        break
+                    i += 1
+                    if i < 2:
+                        pause(6)
     else:
         print("  FREELLMAPI_KEY fehlt -> Fallback Pollinations")
-    for i in range(versuche):
+    if _POLL_TOT[0]:
+        raise RuntimeError(f"LLM nicht erreichbar (FreeLLMAPI: {ursache[-1] if ursache else 'alle gesperrt'}; "
+                           "Pollinations lehnt in diesem Lauf ab)")
+    i = 0
+    while i < versuche:
+        if rest() < MIN_ANFRAGE_S:
+            abbruch()
         try:
-            return _chat(LLM_URL, prompt, {}, "openai", system)
+            return _chat(LLM_URL, p_s[0], {}, "openai", p_s[1], timeout=min(75, rest()))
         except Exception as e:
-            print(f"  Pollinations-Fehler {i+1}/{versuche}: {e}")
-            if i < versuche - 1:
-                pause(20 * (i + 1))
-    raise RuntimeError("LLM nicht erreichbar")
+            print(f"  Pollinations-Fehler {i+1}/{versuche}: {str(e)[:120]}")
+            if _zu_gross(e):
+                if bei_413("Pollinations"):
+                    continue
+                raise LLMZuGross(f"LLM lehnt den Request ab: {ursache[-1]} - unveraendert nicht wiederholt")
+            ursache.append(f"Pollinations: {str(e)[:80]}")
+            if _http_code(e) in (401, 402, 403):   # Entwurf 13.12.: 402 Payment Required -> Wiederholen sinnlos, nichts bezahlen
+                _POLL_TOT[0] = True
+                raise RuntimeError(f"LLM nicht erreichbar: Pollinations lehnt ab ({ursache[-1]}) - nicht wiederholt")
+            i += 1
+            if i < versuche:
+                pause(min(20 * i, max(rest() - MIN_ANFRAGE_S - 1, 0)))
+    raise RuntimeError(f"LLM nicht erreichbar (zuletzt: {ursache[-1] if ursache else '-'})")
 
 
 GEWINNER = ROOT / "gewinner.json"
