@@ -1,32 +1,52 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Topic 0 fulfills the 'visceral physical detail' rule (fresh apple inside a corpse) and creates a stark binary contrast (thousands of years old vs. fresh food). It avoids dates and locations in the hook, which data shows improves 3-second retention. Topic 1 is too academic/geographical, and Topic 2 lacks the immediate visual impact required for a faceless TikTok channel.\"\n}"
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\"wahl\": 1, \"begruendung\": \"Der Mathe-Lernplan (Index 1) hat das höchste virale Potenzial, da er ein universelles, schmerzhaftes Problem ('Mathe-Angst/Stress') direkt löst. Er ist faktisch sicher, da er auf bewährten Lernmethoden (Micro-Learning) basiert. Die Einkaufslisten-Idee ist zwar ein netter Gimmick, hat aber eine geringere Relevanz für die Zielgruppe und ist in der Umsetzung (Supermarkt-Mapping) technologisch fehleranfälliger für den Nutzer.\"}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "```json\n{\"titel\": \"Case 8\"}\n```"
+  "rolle": "Ideen-Chef",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"7‑Tage‑Lernplan: 15 Min täglich\",\n  \"prompt_schlecht\": \"Erstelle einen Lernplan für 7 Tage, nur 15 Minuten pro Tag.\",\n  \"prompt_gut\": \"Erstelle einen 7‑Tage‑Lernplan, maximal 15 Minuten pro Tag, als tabellarische Übersicht mit Spalten: Tag, Thema, Lernziel, Mini‑Aufgabe (max 5 Minuten).\",\n  \"trick\": \"als tabellarische Übersicht mit Spalten: Tag, Thema, Lernziel, Mini‑Aufgabe (max 5 Minuten)\",\n  \"schritte\": [\n    \"Prompt formulieren\",\n    \"Tabelle anfordern\",\n    \"Plan umsetzen\"\n  ],\n  \"hook\": [\n    \"15 Min pro Tag\",\n    \"7‑Tage‑Plan jetzt\",\n    \"Schnell starten!\"\n  ]\n}"
  },
  {
-  "rolle": "Themen-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Option 1 offers the most visceral, specific, and physically disturbing hook (gray dust in lungs vs. clean throat) that fits the channel's proven success with 'visceral, threat-based mysteries' and avoids the pitfalls of Option 0 (academic/nautical context) and Option 2 (supernatural/low fact-safety). The contradictory physical evidence creates a high-curiousity gap that works as a stark binary contrast, aligning perfectly with the learned rules for high 3-second retention.\"\n}"
+  "rolle": "Experiment-Richter",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "```json\n{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": true,\n  \"grund\": \"Beide Antworten erledigen die Aufgabe. Antwort A ist sehr detailliert mit konkreten Minutenplänen, aber wenig Flexibilität für unterschiedliche Lernziele. Antwort B ist kompakter, nutzt die 80/20-Regel und bleibt themenübergreifend anwendbar – für einen normalen Nutzer, der schnell einen flexiblen Plan braucht, ist B klar besser und leichter umsetzbar.\"\n}\n```"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Autor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"zeilen\": [\n    \"Nie wieder 15‑Min‑Plan, nix klappt!\",\n    \"ChatGPT spuckt eine lange Tabelle aus, aber kaum praktisch.\",\n    \"Stell die Frage so: 7‑Tage‑Plan, max 15 Min, Tabellen‑Format, Mini‑Aufgabe.\",\n    \"Jetzt liefert die KI einen klaren 7‑Tage‑Plan mit Tag, Thema, Lernziel und Mini‑Aufgabe – alles in 5 Minuten pro Tag.\",\n    \"Kopier die Zeile „Mini‑Aufgabe (max 5 Min)“ und füll deine Themen ein.\",\n    \"Sie lässt dich sofort loslegen, ohne extra Recherche.\",\n    \"Kommentiere „PROMPT“, wenn du das sofort testest.\"\n  ],\n  \"beats\": [\n    { \"art\": \"hook\", \"hl\": [] },\n    { \"art\": \"chat_schlecht\", \"hl\": [] },\n    { \"art\": \"prompt\", \"hl\": [] },\n    { \"art\": \"chat_gut\", \"hl\": [] },\n    { \"art\": \"schritte\", \"hl\": [] },\n    { \"art\": \"vergleich\", \"hl\": [] },\n    { \"art\": \"wort\", \"hl\": [\"PROMPT\"] }\n  ],\n  \"hook_text\": [\n    \"Nie wieder\",\n    \"15‑Min‑Plan,\",\n    \"nix klappt!\"\n  ],\n  \"cta\": {\n    \"frage\": \"Probierst du’s?\",\n    \"a\": \"JA\",\n    \"b\": \"NEIN\"\n  },\n  \"caption\": \"Mit dem richtigen Prompt bekommst du in 15 Min täglich einen fertigen Lernplan. Teste ihn jetzt!\"\n}"
+ },
+ {
+  "rolle": "Kritiker",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "antwort": "{\"note\": 3, \"fixes\": [\"Frame 0: Zeige den fertigen 7-Tage-Plan (Tabelle mit Spalten Tag/Thema/Lernziel/Mini-Aufgabe) groß im Bild – das ist der Payoff, kein Text darüber.\", \"Sekunde 0–1: Blende den exakten Prompt als riesigen Overlay-Text ein (kopierbar, einzeilig): „Erstelle einen 7-Tage-Lernplan, max 15 Min/Tag, Tabelle: Tag | Thema | Lernziel | Mini-Aufgabe (max 5 Min)“ – kein Fluff davor.\", \"Schneide alles raus außer: 1) schlechte KI-Antwort (rot markiert, 0,5 s) → 2) guter Plan (grün, 1 s) → 3) Prompt-Overlay (2 s) → 4) CTA „PROMPT in Kommentaren kopieren“. Ziel: 20 s, 4 Cuts, null Erklär-Sätze.\"]}"
+ },
+ {
+  "rolle": "Autor",
   "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"titel\": \"The Man with the Gray Dust\"}\n```"
+  "antwort": "```json\n{\n  \"zeilen\": [\n    \"Schluss mit nutzlosen Lernplänen!\",\n    \"Der Standard-Prompt liefert dir nur vage Texte.\",\n    \"Mit dieser exakten Struktur sieht das völlig anders aus:\",\n    \"Füge einfach Spalten für Tag, Thema und Mini-Aufgaben ein.\",\n    \"So wird aus ungenauem Chaos ein echter 7-Tage-Plan.\",\n    \"Kopiere den Prompt und teste ihn sofort.\",\n    \"Kommentiere „LERNEN“, um den Prompt zu kopieren.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Schluss\", \"Lernplänen\"],\n      \"sticker\": [\"STOPP\", \"SCHLECHTER PLAN\"],\n      \"stempel\": \"NAJA\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Standard-Prompt\", \"vage Texte\"],\n      \"sticker\": [\"NORMAL\", \"PROMPT\"],\n      \"zahl\": \"7\",\n      \"zahlKlein\": \"Tage\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Struktur\", \"anders\"],\n      \"sticker\": [\"DER TRICK\", \"TABELLE\"],\n      \"stempel\": \"BESSER\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Spalten\", \"Mini-Aufgaben\"],\n      \"sticker\": [\"EXAKT\", \"KOPIEREN\"]\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"Chaos\", \"7-Tage-Plan\"],\n      \"sticker\": [\"ERGEBNIS\", \"FERTIG\"],\n      \"stempel\": \"TOP\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"Prompt\", \"testen\"]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\"LERNEN\", \"JETZT\"],\n      \"hl\": [\"Kommentiere\", \"LERNEN\"]\n    }\n  ],\n  \"hook_text\": [\n    \"SCHLUSS\",\n    \"MIT\",\n    \"LERNPLAN-CHAOS\"\n  ],\n  \"cta\": {\n    \"frage\": \"Prompt direkt kopieren?\",\n    \"a\": \"Prompt kopieren\",\n    \"b\": \"Ausprobieren\"\n  },\n  \"caption\": \"Schluss mit nutzlosen KI-Antworten. So baust du dir in Sekunden einen echten 7-Tage-Lernplan.\"\n}\n```"
  },
  {
-  "rolle": "Themen-Kritiker",
-  "model": "Qwen3.5-397B-A17B",
-  "antwort": "\n\n{\n  \"wahl\": 2,\n  \"begruendung\": \"Option 2 scores highest on scroll-stopping power (9/10) and factual safety (8/10). It aligns perfectly with the director's directive on visceral blood/meat themes and channel data showing 47% retention for physical injury hooks. The 'boneless hand' provides the required concrete visceral detail for Frame 0, complying with the rule to open with physical injuries rather than dates or questions. Compared to the mummy (likely hoax/OOPArt) or soldier (folklore), a meat locker discovery is more likely rooted in verifiable true crime records, ensuring 100% factual tellability while matching the 'threat-based mystery' niche.\"\n}"
+  "rolle": "Kritiker",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\"note\": 4, \"fixes\": [\"Hook ist zu allgemein – 'nutzlose Lernpläne' klingt nach Vorsicht, nicht nach Affekt/Neugier; ersetze durch konkrete Zufriedenheit oder Warnung (z. B. 'Dein Lernplan ist komplett nutzlos – dieser Prompt rettet ihn')\", \"Kein greifbarer Beweis im ersten Frame: Es fehlt ein Vergleich (vorher/nachher) oder konkrete Ergebnisansicht; zeige sofort einen Mini-Lernplan als Tabelle oder Screenshot\", \"Der Trick ist zu wechselflowig – 'Füge einfach Spalten ein' ist zu vage; warte nicht bis 3 Sekunden, sondern öffne mit dem fertigen Prompt als Copy-Paste-Lösung (z. B. 'Kopier diesen Prompt...')\"]}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Wisconsin Human Hand in Meat Locker Case\"}\n```"
+  "rolle": "Ehrlichkeits-Pruefer",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\n  \"probleme\": [\n    {\n      \"zeile\": 1,\n      \"warum\": \"Die 'NORMAL ANSWER' liefert bereits eine strukturierte Tabelle und keinen vagen Text.\"\n    },\n    {\n      \"zeile\": 4,\n      \"warum\": \"Die erste Antwort ist bereits ein vollständiger, strukturierter 7-Tage-Plan und kein ungenaues Chaos.\"\n    }\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Autor",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\n  \"zeilen\": [\n    \"Hör auf, ChatGPT so zu fragen!\",\n    \"Wenn du einfach nur einen Lernplan willst, bekommst du viel zu viel Text.\",\n    \"Das ist unübersichtlich und kostet Zeit.\",\n    \"Füge stattdessen diese eine Spalten-Vorgabe hinzu.\",\n    \"Jetzt bekommst du eine klare Tabelle mit Mini-Aufgaben.\",\n    \"So bleibst du fokussiert und verlierst nicht den Überblick.\",\n    \"Kopiere einfach den Prompt aus den Kommentaren.\",\n    \"Welches Thema lernst du als Nächstes?\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Hör auf\", \"so zu fragen\"],\n      \"stempel\": \"STOPP\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Lernplan\"],\n      \"stempel\": \"NAJA\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"unübersichtlich\"]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Spalten-Vorgabe\"],\n      \"worte\": [\"tabellarische Übersicht\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"klare Tabelle\"],\n      \"stempel\": \"VIEL BESSER\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"fokussiert\"]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Kommentaren\"]\n    },\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Welches Thema\"]\n    }\n  ],\n  \"hook_text\": [\n    \"STOPP!\",\n    \"DEINE PROMPTS\",\n    \"SIND FALSCH\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welches Thema lernst du?\",\n    \"a\": \"PROMPT\",\n    \"b\": \"jetzt\"\n  },\n  \"caption\": \"Schluss mit Textwüsten! Mit diesem Zusatz in deinem Prompt erhältst du sofort eine übersichtliche Tabelle. Prompt in den Kommentaren!\"\n}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\"zeile\": \"Kommentiere „TABELLE“, um den Prompt direkt zu kopieren.\"}"
  }
 ]
