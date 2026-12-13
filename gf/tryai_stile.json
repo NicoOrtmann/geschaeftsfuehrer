@@ -1,14 +1,6 @@
 [
  {
   "erzaehlung": "mythos",
-  "palette": "sunset",
-  "hook": "stapel",
-  "uebergang": "wischer",
-  "chat": "dunkel",
-  "muster": "punkte"
- },
- {
-  "erzaehlung": "mythos",
   "palette": "ocean",
   "hook": "tippen",
   "uebergang": "zoom",
@@ -158,5 +150,13 @@
   "chat": "terminal",
   "muster": "gitter",
   "erzaehlung": "klassisch"
+ },
+ {
+  "palette": "ocean",
+  "hook": "stapel",
+  "uebergang": "wischer",
+  "chat": "hell",
+  "muster": "punkte",
+  "erzaehlung": "mythos"
  }
 ]
