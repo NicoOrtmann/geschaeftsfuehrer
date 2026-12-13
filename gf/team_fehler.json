@@ -1,47 +1,27 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\n  \"wahl\": 0,\n  \"begruendung\": \"The Max Headroom hijack has immense scroll-stopping power due to the eerie, actual footage and audio that can be shown immediately, combined with the fact that it is a 100% documented, real-world unresolved mystery.\"\n}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Max Headroom broadcast intrusion\"}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.1-flash-lite-preview",
-  "antwort": "{\n  \"fakten\": [\n    \"The 'Max Headroom incident' occurred in 1987.\",\n    \"The incident involved an American local television broadcast signal being hijacked.\",\n    \"The hijacker wore a Headroom mask.\",\n    \"The hijacker's identity remains unknown.\",\n    \"The character Max Headroom was created by George Stone, Annabel Jankel, and Rocky Morton.\",\n    \"Max Headroom debuted in April 1985 on Channel 4.\",\n    \"The character was played by actor Matt Frewer.\",\n    \"Max was advertised as 'computer-generated' but was actually Frewer in prosthetic makeup and a suit.\",\n    \"The name 'Max Headroom' was inspired by UK parking garage clearance signs reading 'Max. headroom 2.3 metres'.\",\n    \"Max Headroom appeared as a global spokesperson for New Coke with the catchphrase 'Catch the wave!'.\"\n  ],\n  \"offen\": [\n    \"The specific identity of the person who committed the 1987 signal hijacking is unknown.\",\n    \"The source does not specify the exact location in America where the signal hijacking took place beyond 'American local television'.\"\n  ]\n}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"wahl\": 1,\n\"begruendung\": \"Although the provided data suggests fact-based visceral hooks perform best, the 'Gloria Ramirez blood crystals' topic (Index 1) is a known mythologized exaggeration of a rare, complex medical case and fails the strict '100% factually from well-documented sources' constraint in a way that risks credibility loss. The 'Boy in the Box' (Index 2) is also strong but less 'visceral' in terms of immediate threat/injury. The Chupacabra topic (Index -1, implied by the text '150 Tiere entblutet...') aligns perfectly with the 'visceral, threat-based mysteries' rule and the specific directive from the managing director. However, looking at the JSON indices provided in the prompt: 0 is Lake Nyos, 1 is Gloria Ramirez, 2 is Boy in the Box. The prompt text *before* the list mentions '150 Tiere entblutet – Chupacabra-Mythos...'. This appears to be the *topic* I should select, but it isn't in the indexed list. Wait, the prompt says 'Return ONLY JSON: {\\\"wahl\\\": <index>...}'. The indices are 0, 1, 2. The text above the list is 'Today's direction...'. It seems the 'direction' IS the topic to be evaluated against the list, or perhaps it's a distractor. Let's re-read carefully. 'Today's direction from the managing director: 150 Tiere entblutet – Chupacabra-Mythos...'. Then '0. Lake Nyos... 1. Gloria... 2. Boy in the Box'. The prompt asks to pick the topic with the best chance to go viral AND be 100% factual. The Chupacabra story involves confirmed cases where dogs/cats were killed by coyotes or similar, often misattributed. It is 'well-documented' that the Chupacabra is likely a mange-ridden coyote. It fits the 'visceral' rule. But I must choose an index from the list provided (0, 1, 2). If I must choose from the list, which is best? \\n\\nIndex 0 (Lake Nyos): Highly factual, 1,746 dead. Very strong visceral hook (silently in sleep). Fits 'concrete, visceral physical detail'.\\nIndex 1 (Gloria Ramirez): Scientifically dubious/mythologized. 'Blood turned to toxic crystals' is not accurate documentation of the case (it was a rare genetic disorder involving exosomes/VBP, but 'crystals' is sensationalist). Fails fact safety.\\nIndex 2 (Boy in the Box): Factual mystery, but the identity is still unknown. 'Bruised boy' is visceral. However, it's a cold case, less immediate 'threat'.\\n\\nComparing 0 and 2: Lake Nyos has a specific, shocking, verifiable number (1,746) and a specific, horrifying mechanism (silent death during sleep). This fits the 'concrete number' and 'visceral detail' rules perfectly. It is 100% fact-based. The 'Boy in the Box' is a mystery, which is good, but Lake Nyos is a documented disaster with clear facts that create a 'gap' (how did they not wake up?). \\n\\nHowever, the 'Managing Director's Direction' explicitly names the Chupacabra. Is the Chupacabra one of the options? No, it's not indexed 0, 1, or 2. The prompt says 'Return ONLY JSON: {\\\"wahl\\\": <index>...}'. This implies I must pick 0, 1, or 2. The mention of Chupacabra might be context or a red herring, or perhaps I am expected to reject all if none fit? No, I must pick one. \\n\\nLet's re-evaluate Index 0 (Lake Nyos). Hook: \\\"1,746 people died in their sleep.\\\" Concrete number. Visceral. Factual. High scroll-stop. \\nIndex 2 (Boy in the Box). Hook: \\\"A bruised boy found in a box.\\\" Visceral. Factual. \\n\\nWhich is better for 'ECHOES OF THE PAST'? History. Both are history. Lake Nyos is 1986 (very recent history). Boy in the Box is 1990s. \\n\\nLet's look at the 'Weaknesses' of previous videos. 'Question-based hooks' were weak. 'Fact-based' were better. Index 0 is a pure fact statement. Index 1 is a sensationalized fact (risky). Index 2 is a fact statement. \\n\\nLake Nyos is arguably more 'shocking' due to the scale and the silence. \\n\\nHowever, there is a risk: The prompt *explicitly* lists 'Today's direction... Chupacabra'. If I pick Lake Nyos, I ignore the direction. If the direction IS one of the options, maybe I'm misidentifying them? No, the texts are dist"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\"titel\": \"Gloria Ramirez\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n\"Gloria Ramirez (January 11, 1963 – February 19, 1994) died of kidney failure related to late-stage cervical cancer at Riverside General Hospital in Riverside, California.\",\n\"Paramedics brought her in at about 8:15 p.m. on February 19, 1994, and she was pronounced dead at 8:50 p.m. after 45 minutes of CPR.\",\n\"Three hospital workers initially fainted, and a total of twenty-three people in her vicinity became ill, with five being hospitalized.\",\n\"Medical staff observed an oily sheen covering Ramirez's body and a fruity, garlic-like odor coming from her mouth.\",\n\"Registered nurse Susan Kane noticed an ammonia-like smell coming from the blood tube she drew from Ramirez.\",\n\"Medical resident Julie Gorchynski observed manila-colored (yellow-brown) crystallized particles floating in the blood.\",\n\"Gorchynski spent two weeks in the intensive care unit post-exposure and developed hepatitis and avascular necrosis in her knees.\",\n\"An investigation by Lawrence Livermore National Laboratory suggested Ramirez had been self-administering dimethyl sulfoxide (DMSO) for pain.\",\n\"Livermore theorists postulated that oxygen from paramedic masks combined with DMSO to form dimethyl sulfone (DMSO2), which crystallized at room temperature.\",\n\"A total of 27 of the 37 staff members present in the emergency room that night reported feeling some type of symptom.\"\n],\n\"offen\": [\n\"It is disputed whether the incident was mass hysteria or caused by toxic chemicals, as health officials initially concluded it was mass hysteria based on staff demographics and normal blood tests.\",\n\"Many organic chemists dismiss the Livermore theory that DMSO converted to dimethyl sulfate, citing that the human body is not warm enough for the reaction and the required time is too long.\",\n\"The exact mechanism of how dimethyl sulfate (DMS) was created and released—specifically whether defibrillation electric shocks or temperature changes from 98.6 °F to 64 °F caused the conversion—remains a theoretical postulation rather than a proven fact.\"\n]\n}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"wahl\": 0,\n\"begruendung\": \"The 'Mad Gasser' option is the safest and most effective choice. It involves a specific physical symptom (numb legs) and a sensory trigger (sweet gas) that creates an immediate visceral curiosity without relying on debunked monsters or unexplained curses. The underlying facts (the 1893-1907 series of incidents in Mattoon, Illinois, where victims reported numbing sensations and dizziness, often following a strange smell) are well-documented in historical records and news archives of the era, allowing for a 100% factual narration. While the Chupacabra direction suggests a 'monster vs. reality' angle, the previous data shows that question-based or myth-heavy hooks had lower retention than concrete physical facts. The Mad Gasser topic allows for a strong, concrete hook ('Your legs go numb after smelling this gas') that fits the channel's high-performing 'visceral physical detail' strategy.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
   "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"titel\": \"Mad Gasser of Mattoon\"}\n```"
+  "antwort": "```json\n{\n  \"wahl\": 0,\n  \"begruendung\": \"Der Mathe-Lernplan-Prompt trifft genau die bewährte und performante Nische von Lern- und Produktivitäts-Hacks ('Lernplan', Stunden sparen), die auf dem Kanal bereits mit bis zu 45% 3-Sekunden-Retention funktioniert haben. Er bietet ein sofortsehbares, extrem konkretes Problem für Schüler und Studenten in Deutschland und liefert einen echten, direkt kopierbaren Nutzen, ohne die auf dem Kanal schwächelnden Gaming- oder Storytelling-Formate zu bedienen.\"\n}\n```"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.1-flash-lite-preview",
-  "antwort": "{\n  \"fakten\": [\n    \"In September 1944, a series of alleged gas attacks occurred in Mattoon, Illinois.\",\n    \"Victims reported smelling strange odors followed by paralysis of the legs, coughing, nausea, and vomiting.\",\n    \"More than two dozen separate cases were reported to the police over two weeks.\",\n    \"No one died or suffered serious medical consequences from the gas attacks.\",\n    \"Bert Kearney described the assailant as a tall, thin man in dark clothing and a tight-fitting cap.\",\n    \"One report described the gasser as being a female dressed as a man.\",\n    \"Some witnesses reported the gasser carried a flit gun, an agricultural tool for spraying pesticide.\",\n    \"Beulah Cordes became violently ill after smelling a piece of white cloth found on her porch.\",\n    \"Authorities analyzed the white cloth found at the Cordes home and found no chemicals to explain the reaction.\",\n    \"The FBI became involved as public concern regarding the alleged gassings rose.\"\n  ],\n  \"offen\": [\n    \"It is widely accepted that the reports were a case of mass hysteria, but others maintain that a Mad Gasser actually existed.\",\n    \"Police remained skeptical of the accounts, suggesting many reports had simple explanations like spilled nail polish or odors from local factories.\"\n  ]\n}"
+  "rolle": "Ideen-Chef",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\n  \"titel\": \"FAQ in 5 Sekunden statt 30 Min\",\n  \"prompt_schlecht\": \"Erstell eine FAQ für meine Kaffeemaschine\",\n  \"prompt_gut\": \"Erstell eine FAQ für meine Kaffeemaschine. Welche 5 Fragen haben User zu diesem Produkt?\",\n  \"trick\": \"Welche 5 Fragen haben User zu diesem Produkt?\",\n  \"schritte\": [\n    \"Produkt nennen\",\n    \"Frage anhängen\",\n    \"FAQ kopieren\"\n  ],\n  \"hook\": [\n    \"FAQ schreiben?\",\n    \"Nie wieder raten\",\n    \"Ein Satz reicht\"\n  ]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": false, \"grund\": \"Answer B halluziniert ein spezifisches Modell (Philips LatteGo), das im Prompt nie genannt wurde. Für Nutzer mit anderer Maschine ist die Antwort wertlos. Answer A liefert ehrlich ein universelles Template mit Platzhaltern.\"}"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\"titel\": \"Lass AI dich fragen, bevor sie antwortet\", \"prompt_schlecht\": \"Schreibe einen Vorschlag für meinen Lieblingsberuf\", \"prompt_gut\": \"Fragt mir zuerst 3 Fragen, bevor ihr einen Vorschlag für meinen Lieblingsberuf schreibt\", \"trick\": \"Fragt mir zuerst 3 Fragen, bevor ihr\", \"schritte\": [\"Schlechter Prompt\", \"Guter Prompt einsetzen\", \"Klarere Antwort\"], \"hook\": [\"Bist du bereit?\", \"Fühlt sich an?\", \"Endlich richtig!\"]}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"beide_erledigt\": false, \"b_klar_besser\": false, \"grund\": \"Antwort A weigert sich (Info-Frage statt Ausführung). Antwort B fragt ebenfalls nur nach und liefert keinen Vorschlag, erfüllt die Aufgabe also nicht. Beide scheitern an der Kern-Aufgabe.\"}"
  }
 ]
