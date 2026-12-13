@@ -77,8 +77,9 @@ def konzept(thema, nische, cfg, gesperrte_domaenen=(), bisher_titel=()):
         r = _ruf("Ideen-Chef",
                  "You run 'Try AI', a TikTok channel that shows ONE practical AI-chatbot trick per video that a beginner can copy today.\n" + _de(cfg) +
                  f"Topic idea: {thema}\n"
-                 "Design a small real experiment: an everyday task viewers relate to, the NORMAL lazy prompt people usually type, and the "
-                 "SAME task with the trick applied. The trick must work with any chatbot. No claims about model versions, prices or features.\n"
+                 "Design a small real experiment: one everyday task viewers relate to, the complete NORMAL prompt and one extra "
+                 "instruction that can be appended to that exact prompt. Do not rewrite or replace the task. The trick must work with "
+                 "any chatbot. No claims about model versions, prices or features.\n"
                  "The task MUST be a pure TEXT task (writing, planning, learning, explaining, deciding, summarizing, practicing), because we run "
                  "both prompts live in a text chatbot and show the real answers. NO image, video, audio, file or web-browsing tasks. "
                  "The trick must visibly change the answer (more specific, more personal, better structured, more honest).\n"
@@ -89,13 +90,19 @@ def konzept(thema, nische, cfg, gesperrte_domaenen=(), bisher_titel=()):
                  + (f"Recent videos of the channel (do NOT repeat their trick or task): {'; '.join(bisher_titel)}\n"
                     if bisher_titel else "") +
                  'Return ONLY JSON: {"titel": "max 50 chars", "prompt_schlecht": "max 90 chars", '
-                 '"prompt_gut": "max 170 chars, the same task WITH the trick", "trick": "the exact words of prompt_gut that ARE the trick", '
+                 '"trick": "one self-contained instruction to append, max 120 chars", '
                  '"schritte": ["3 steps, max 5 words each"], "hook": ["2-3 short lines, max 14 characters each, max 5 words total; the last line is the punch"]}',
-                 nische, cfg, key="prompt_gut")
-        ok = (r.get("prompt_gut") and r.get("prompt_schlecht") and r.get("trick")
-              and str(r["trick"]).lower() in str(r["prompt_gut"]).lower() and len(r["prompt_gut"]) <= 220
+                 nische, cfg, key="trick")
+        normal, trick = r.get("prompt_schlecht"), r.get("trick")
+        if isinstance(normal, str) and isinstance(trick, str):
+            normal, trick = normal.strip(), trick.strip()
+        ok = (isinstance(normal, str) and isinstance(trick, str) and normal and trick
+              and normal.casefold() != trick.casefold() and len(normal) + 2 + len(trick) <= 220
               and isinstance(r.get("hook"), list) and 2 <= len(r["hook"]) <= 4)
         if ok:
+            r["prompt_schlecht"] = normal
+            r["trick"] = trick
+            r["prompt_gut"] = f"{normal}\n\n{trick}"
             r["hook"] = [str(h).strip()[:16] for h in r["hook"]][:3]
             r["schritte"] = [str(s).strip()[:34] for s in (r.get("schritte") or [])][:3]
             return r
