@@ -312,7 +312,7 @@ def _vision(text, bild, warten):
 def letzte_frame0(nische, ausser=None, n=8):
     """S2.3: Frame-0-Bilder der letzten n Videos des Kanals: gepostete aus dem Archiv, im Trockenlauf (GF_POSTEN=0) auch
     die lokalen Entwuerfe (<Videoordner>/archiv/frame0.jpg). Aelteste zuerst."""
-    import os
+    import datetime, os
     kand = []
     for meta in ARCHIV.glob("*/meta.json"):
         try:
@@ -322,8 +322,8 @@ def letzte_frame0(nische, ausser=None, n=8):
         if m.get("nische") == nische and (meta.parent / "frame0.jpg").exists():
             kand.append((str(m.get("gebaut", "")), meta.parent / "frame0.jpg"))
     if os.environ.get("GF_POSTEN", "1") != "1":
-        for f in (auto.OUT / nische).glob("*/archiv/frame0.jpg"):
-            kand.append((f"{f.stat().st_mtime:.0f}", f))
+        for f in (auto.OUT / nische).glob("*/archiv/frame0.jpg"):   # Codex 13.12.: gleiches Format wie 'gebaut', sonst falsche Reihenfolge
+            kand.append((f"{datetime.datetime.fromtimestamp(f.stat().st_mtime):%Y-%m-%d %H:%M}", f))
     kand = [k for k in kand if not (ausser and pathlib.Path(ausser) in k[1].parents)]
     return [f for _, f in sorted(kand, key=lambda k: k[0])][-n:]
 

@@ -107,6 +107,11 @@ class HookBelegCode(unittest.TestCase):
             r = beleg.pruefe_hook(AAL_BENANNT, EEL_RIVER[0], EEL_RIVER[1], pruefer=lambda k, t, x: {"belegt": True, "zitate": [z]})
             self.assertFalse(r["ok"], (z, r))
 
+    def test_codex_boot_mit_aufgemaltem_gesicht_traegt_keinen_aal(self):
+        boot = ("Eel River (California)", "The Eel River is a river in California. A 14-foot boat with a human face painted "
+                "on its bow was found on the Eel River. " * 6 + "The river floods each winter. " * 20, "u")
+        self.assertFalse(beleg.pruefe_hook(AAL_BENANNT, boot[0], boot[1])["ok"])
+
     def test_mary_celeste_ist_belegt(self):
         self.assertTrue(beleg.pruefe_hook(MARY_HOOK, MARY[0], MARY[1])["ok"])
 
@@ -152,6 +157,12 @@ class RechercheTore(unittest.TestCase):
         self.assertNotIn("roher", auto.ohne_quelltext(kurz))
         self.assertNotIn("SOURCE TEXT", auto.ohne_quelltext(quelle))
         self.assertIn("Beleg-Pruefer", log + ["Beleg-Pruefer"])   # Pruefer nur bei Bedarf
+
+    def test_codex_erfundene_fakten_ohne_belegstelle(self):
+        erfunden = {"fakten": ["The captain kept a secret diary.", "A ghost was seen on deck.", "The cook hid gold."], "offen": []}
+        r, log = self.recherche(MARY_HOOK, MARY, erfunden)
+        self.assertIsInstance(r, RuntimeError)
+        self.assertIn("keine belastbare Quelle", str(r))
 
     def test_fehlende_quelle(self):
         with patch.object(team.medien, "wikipedia", return_value=None), \

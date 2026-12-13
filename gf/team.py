@@ -204,9 +204,10 @@ def recherche(thema, nische, cfg):
     if verworfen:
         print(f"  Faktenblatt: {len(verworfen)} Fakt(en) mit Zahlen, die nicht in der Quelle stehen, verworfen")
     print(f"  Rechercheur: {len(belegt)} Fakten aus '{titel}' ({sum(1 for _, z in belegt if z)} mit Belegstelle)")
-    tor(thema, "fakten", len(belegt) >= 3, f"{len(belegt)} belegt, {len(verworfen)} verworfen")
-    if len(belegt) < 3:   # 12.12.: 0 Fakten aus Ortsartikel -> erfundene Details
-        raise RuntimeError(f"keine belastbare Quelle fuer: {thema} (nur {len(belegt)} Fakten in '{titel}')")
+    mit_stelle = sum(1 for _, z in belegt if z)   # Codex 13.12.: drei erfundene Fakten ohne Zahlen kamen ohne Belegstelle durch
+    tor(thema, "fakten", mit_stelle >= 3, f"{mit_stelle} mit Belegstelle, {len(belegt)} behalten, {len(verworfen)} verworfen")
+    if mit_stelle < 3:   # 12.12.: 0 Fakten aus Ortsartikel -> erfundene Details
+        raise RuntimeError(f"keine belastbare Quelle fuer: {thema} (nur {mit_stelle} Fakten in '{titel}')")
     return url, quelle_bauen(titel, url, hb["belege"], belegt, blatt.get("offen") or [], text)
 
 

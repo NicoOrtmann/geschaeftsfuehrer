@@ -119,6 +119,16 @@ class Gedaechtnis(unittest.TestCase):
                                            "domaene": "kreativ"}, frueher)
         self.assertEqual(frei, [])
 
+    def test_codex_gleicher_hook_beim_neuntjuengsten_post(self):
+        hooks = ["Gleicher Einstieg mit Lernplan"] + [f"POV: voellig anderer Einstieg Nummer {w}" for w in
+                                                       ("eins", "zwei", "drei", "vier", "fuenf", "sechs", "sieben", "acht")]
+        self.schreibe(posted_aus(hooks, "tryai", ["thema alt"] + [f"anders {i}" for i in range(8)]))
+        frueher = serie.gedaechtnis("tryai")
+        self.assertEqual(frueher[-9]["hook"], "Gleicher Einstieg mit Lernplan")
+        g = serie.sperren("ai-tricks", {"hook": "Gleicher Einstieg mit Lernplan", "thema": "neu", "domaene": "kreativ",
+                                        "mechanismus": "ergebnis"}, frueher)
+        self.assertTrue(any("Jaccard" in x for x in g), g)
+
     def test_domaene_letzte_fuenf_und_familie_letzte_zwei(self):
         self.schreibe(posted_aus(TRYAI_ALT, "tryai", ["lernplan"] * 8) | posted_aus(ECHOES_ALT, "neu"))
         g = serie.sperren("ai-tricks", {"hook": "POV: x", "thema": "y", "domaene": "lernen"}, serie.gedaechtnis("tryai"))
@@ -181,6 +191,12 @@ class Frame0Vielfalt(unittest.TestCase):
         o.mkdir()
         shutil.copy(ECHT[0], o / "video.mp4")
         self.assertEqual(len(kritiker_check.letzte_frame0("ai-tricks")), 3)
+        # Codex 13.12.: Entwurf (Datei-Zeit) und Archiv ('gebaut') gemeinsam chronologisch - neuester Entwurf zuletzt
+        e = d / "out" / "ai-tricks" / "entwurf" / "archiv"
+        e.mkdir(parents=True)
+        shutil.copy(d / "archiv" / "2026-12-10_x0" / "frame0.jpg", e / "frame0.jpg")
+        with patch.object(auto, "OUT", d / "out"), patch.dict(os.environ, {"GF_POSTEN": "0"}):
+            self.assertEqual(kritiker_check.letzte_frame0("ai-tricks")[-1], e / "frame0.jpg")
         with patch.object(kritiker_check, "_vision", return_value=({"wiederholung": True, "aehnlich_zu": 1, "warum": "gleiches Bild"}, "m")):
             v = kritiker_check.vielfalt(o, "ai-tricks")
         self.assertTrue(v["wiederholung"])

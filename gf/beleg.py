@@ -73,11 +73,17 @@ def _ganz(text):
     return z
 
 
+def _ohne_titel(text, titel):
+    """Den Artikelnamen als Wortgruppe aus einem Text entfernen ('Eel River' zaehlt nie als Beleg fuer 'eel')."""
+    name = re.sub(r"\s*\(.*?\)", "", str(titel or "")).strip()
+    return re.sub(r"(?i)\b" + re.escape(name) + r"\b", " ", str(text)) if name else str(text)
+
+
 def kernwoerter(thema, titel=""):
-    name = re.sub(r"\s*\(.*?\)", "", str(titel or "")).lower()
-    name_staemme = {stamm(w) for w in re.findall(r"[a-z]{3,}", name)}
+    """Kernwoerter der Behauptung. Codex 13.12.: Woerter, die auch im Artikelnamen stehen ('eel' bei 'Eel River'), bleiben
+    Kernwoerter - sie zaehlen aber nur, wo sie ausserhalb des Artikelnamens im Quelltext stehen."""
     woerter = [w for w in re.findall(r"[a-zäöüé]{3,}", kernaussage(thema).lower()) if w not in STOP and w not in ZAHLWORT]
-    return list(dict.fromkeys(stamm(w) for w in woerter if stamm(w) not in name_staemme))
+    return list(dict.fromkeys(stamm(w) for w in woerter))
 
 
 def saetze(text):
@@ -96,7 +102,7 @@ def belegstellen(thema, titel, text, n=3):
     raus = []
     for i in range(len(s)):
         fenster = " ".join(s[i:i + 2])
-        st = _staemme(fenster)
+        st = _staemme(_ohne_titel(fenster, titel))
         treffer = [k for k in kern if k in st]
         raus.append({"zitat": fenster, "treffer": treffer, "kern": kern,
                      "zahlen_ok": soll <= _ganz(fenster)})
@@ -105,7 +111,9 @@ def belegstellen(thema, titel, text, n=3):
 
 
 def mindest_treffer(kern):
-    return max(2, -(-len(kern) // 2)) if len(kern) >= 2 else len(kern)
+    """Codex 13.12.: 'foot, human, fac' (3 von 5) trugen eine Aal-Behauptung an einem Satz ueber ein Boot mit aufgemaltem
+    Gesicht -> Code-Pfad braucht 2/3 der Kernwoerter (mind. 2); knappere Faelle gehen ueber woertliche Zitate."""
+    return max(2, -(-2 * len(kern) // 3)) if len(kern) >= 2 else len(kern)
 
 
 def _norm(t):
@@ -126,7 +134,7 @@ def zitat_gueltig(zitat, thema, titel, text, einzeln=True):
     if einzeln and not _ganz(kernaussage(thema)) <= _ganz(zitat):
         return False, f"Zahlen {sorted(_ganz(kernaussage(thema)) - _ganz(zitat))} fehlen im Zitat"
     kern = kernwoerter(thema, titel)
-    if kern and not (set(kern) & _staemme(zitat)):
+    if kern and not (set(kern) & _staemme(_ohne_titel(zitat, titel))):
         return False, "kein Kernwort der Behauptung im Zitat"
     return True, ""
 
@@ -153,8 +161,8 @@ def pruefe_hook(thema, titel, text, pruefer=None):
         (gut if ok else abgelehnt).append(z if ok else f"{z[:60]}... ({warum})")
     # gemeinsam: jede Zahl der Behauptung steht in einem gueltigen Zitat MIT Kernwort, zusammen >= 2 Kernwoerter (bzw. alle)
     soll = _ganz(kernaussage(thema))
-    zahlen_da = set().union(*[_ganz(z) for z in gut if set(kern) & _staemme(z)]) if gut else set()
-    kern_da = set(kern) & set().union(*[_staemme(z) for z in gut]) if gut else set()
+    zahlen_da = set().union(*[_ganz(z) for z in gut if set(kern) & _staemme(_ohne_titel(z, titel))]) if gut else set()
+    kern_da = set(kern) & set().union(*[_staemme(_ohne_titel(z, titel)) for z in gut]) if gut else set()
     gemeinsam = soll <= zahlen_da and len(kern_da) >= min(2, len(kern))
     if isinstance(r, dict) and r.get("belegt") is True and gut and gemeinsam:
         return {"ok": True, "methode": "pruefer+code", "grund": f"woertliche Zitate geprueft, Kernwoerter {sorted(kern_da)}",

@@ -176,7 +176,7 @@ def sperren(nische, kandidat, frueher):
     """Harte Gedaechtnis-Sperren fuer einen Kandidaten {hook, thema, quelle, domaene, familie}. -> Liste von Gruenden (leer = frei)."""
     import kritiker_check
     gruende = []
-    a = kritiker_check.aehnlich(kandidat.get("hook", ""), kandidat.get("thema", ""), frueher[-8:])
+    a = kritiker_check.aehnlich(kandidat.get("hook", ""), kandidat.get("thema", ""), frueher)   # alle 15 (Codex 13.12.)
     if a:
         gruende.append(a)
     q = _norm(kandidat.get("quelle")).lower()

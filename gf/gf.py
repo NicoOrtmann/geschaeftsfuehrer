@@ -133,6 +133,8 @@ def produziere(nische):
             log("fehler", nische=nische, fehler=f"Posten: {str(e)[:400]}", ordner=ordner.name)
             traceback.print_exc()
             raise SystemExit(1)
+    if "gesperrt" in str(eintrag.get("post", "")).lower():   # Codex 13.12.: Sperre am letzten Tor auch im Feld 'sperrt'
+        eintrag["sperrt"] = True
     eintrag["archiv"] = _archivieren(ordner, nische, str(eintrag.get("post", "")).startswith("gepostet"))
     log("video", **eintrag)
     print(json.dumps(eintrag, ensure_ascii=False) if not CI else f"{nische}: {str(eintrag.get('post'))[:40]}")   # oeffentliche Logs
