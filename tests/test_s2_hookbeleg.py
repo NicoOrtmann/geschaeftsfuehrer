@@ -149,6 +149,17 @@ class HookBelegCode(unittest.TestCase):
         dementi = "Historians reject the story that Mary Celeste was found adrift and deserted." + " " * 850
         self.assertFalse(beleg.pruefe_hook(hook, "Mary Celeste", dementi, pruefer=lambda k, t, x: {"belegt": True, "zitate": ["Mary Celeste was found adrift and deserted."]})["ok"])
 
+    def test_ersatzpruefung_d1e8ad1_keine_falsch_positiven_im_code_pfad(self):
+        """Ersatz-Pruefung 13.12.: Wueste, Deserteur, 'abandonment', 'no sailors survived' duerfen ohne Pruefmodell nicht belegen."""
+        pad = " " * 850
+        faelle = [("Mary Celeste: The ship was found adrift without its crew.", "The ship was found in the Sahara desert near the coast. Sailors walked the desert." + pad),
+                  ("Mary Celeste: The ship was found adrift without its crew.", "Two sailors were deserters from the navy. The ship was found adrift by a fisherman." + pad),
+                  ("Mary Celeste: The ship was found with no crew aboard.", "The abandonment of the contract delayed the ship. The ship was found in the harbour." + pad),
+                  ("Mary Celeste: The ship sank and no sailors survived.", "The captain abandoned the ship and sailors rowed ashore, many survived." + pad)]
+        for hook, text in faelle:
+            with self.subTest(text=text[:40]):
+                self.assertFalse(beleg.pruefe_hook(hook, "Mary Celeste", text)["ok"])
+
     def test_codex_9092ffb_zowada_ohne_artikelnamen_ist_kein_thema(self):
         """Nico 13.12.: Echoes plant nur 'Artikeltitel: Hook'. Der unbetitelte Zowada-Satz erreicht die Recherche nie
         (Themenwahl verwirft ihn); die betitelte Fassung ist belegt (Kontrollfall)."""

@@ -26,8 +26,7 @@ SYNONYME = [("vanish", "disappear", "mis", "verschwand", "verschwund"),
             ("ship", "vessel", "boat", "brigantin", "schooner", "steamer", "schiff"),
             ("kil", "died", "die", "dead", "death", "slain", "slaughter", "tot", "tod"),
             ("passenger", "passagier"), ("sailor", "crew", "seam", "matros"),
-            ("child", "kid", "kinder"), ("bodi", "body", "corps", "leich"),
-            ("desert", "abandon", "crewless", "unmanned", "verlassen")]
+            ("child", "kid", "kinder"), ("bodi", "body", "corps", "leich")]
 def _syn(w):
     """Synonym-Schluessel: kurze Eintraege (< 4) nur exakt, laengere als Praefix ('disappe' -> 'disappear'-Gruppe)."""
     for g in SYNONYME:
@@ -102,13 +101,23 @@ def _ohne_titel(text, titel):
     return re.sub(r"(?i)\b" + re.escape(name) + r"\b", " ", str(text)) if name else str(text)
 
 
-def kernwoerter(thema, titel=""):
+OHNE_CREW_ROH = "zzohnecrew"   # Marker: nur die Woerter unten im Zitat tragen ihn (nicht 'desert' = Wueste, 'deserter')
+OHNE_CREW_WORT = re.compile(r"\b(deserted|abandoned|unmanned|crewless)\b", re.I)
+
+
+def _staemme_z(zitat, titel):
+    return _staemme(_ohne_titel(zitat, titel)) | ({stamm(OHNE_CREW_ROH)} if OHNE_CREW_WORT.search(str(zitat)) else set())
+
+
+def kernwoerter(thema, titel="", zitatpfad=False):
     """Kernwoerter der Behauptung. Codex 13.12.: Woerter, die auch im Artikelnamen stehen ('eel' bei 'Eel River'), bleiben
     Kernwoerter - sie zaehlen aber nur, wo sie ausserhalb des Artikelnamens im Quelltext stehen."""
     k = kernaussage(thema).lower()
-    # Codex 13.12. (9092ffb): "found adrift without its crew" ist durch "found adrift and deserted" belegt. Fehlen der
-    # Besatzung = verlassen; als ein Kernwort, damit ein woertliches "deserted"/"abandoned" es traegt.
-    k = re.sub(r"\b(without|with no|no)\s+(its |the |a |any )?(crew|sailors|one aboard|anyone aboard)\b", " deserted ", k)
+    # Codex 13.12. (9092ffb): "found adrift without its crew" ist durch das woertliche Zitat "found adrift and deserted"
+    # belegt. Ersatz-Pruefung 13.12. (d1e8ad1): die Umdeutung erzeugte im reinen Code-Pfad Falsch-Positive (Wueste,
+    # Deserteur, "no sailors survived") -> nur im Zitat-Pfad (Pruefmodell + woertliches Zitat), nur fuer "crew".
+    if zitatpfad:
+        k = re.sub(r"\b(without|with no)\s+(its |the |a |any )?crew\b|\bno crew( aboard)?\b", f" {OHNE_CREW_ROH} ", k)
     woerter = [w for w in re.findall(r"[a-zäöüé]{3,}", k) if w not in STOP and w not in ZAHLWORT]
     return list(dict.fromkeys(stamm(w) for w in woerter))
 
@@ -160,8 +169,8 @@ def zitat_gueltig(zitat, thema, titel, text, einzeln=True):
         return False, "Zitat steht nicht woertlich in der Quelle"
     if einzeln and not _ganz(kernaussage(thema)) <= _ganz(zitat):
         return False, f"Zahlen {sorted(_ganz(kernaussage(thema)) - _ganz(zitat))} fehlen im Zitat"
-    kern = kernwoerter(thema, titel)
-    if kern and not (set(kern) & _staemme(_ohne_titel(zitat, titel))):
+    kern = kernwoerter(thema, titel, zitatpfad=True)
+    if kern and not (set(kern) & _staemme_z(zitat, titel)):
         return False, "kein Kernwort der Behauptung im Zitat"
     return True, ""
 
@@ -171,7 +180,12 @@ def pruefe_hook(thema, titel, text, pruefer=None):
     kern = kernwoerter(thema, titel)
     best = belegstellen(thema, titel, text, n=3)
     behauptung = kernaussage(thema)
-    if best and best[0]["zahlen_ok"] and kern and len(best[0]["treffer"]) >= mindest_treffer(kern):
+    # Ersatz-Pruefung 13.12. (d1e8ad1): Wortueberschneidung kennt keine Verneinung ("without its crew" traf "sailors",
+    # "no sailors survived" traf "many survived") -> verneinte Behauptung entscheidet nie der Code allein, das Pruefmodell urteilt
+    verneint = bool(re.search(r"\b(without|no|not|never|none|nobody|nothing|nowhere)\b", behauptung, re.I))
+    if best and best[0]["zahlen_ok"] and kern and len(best[0]["treffer"]) >= mindest_treffer(kern) and verneint:
+        grund = "Behauptung mit Verneinung -> Pruefmodell urteilt"
+    elif best and best[0]["zahlen_ok"] and kern and len(best[0]["treffer"]) >= mindest_treffer(kern):
         if polaritaet_passt(behauptung, best[0]["zitat"]):
             return {"ok": True, "methode": "code", "grund": f"Kernwoerter {best[0]['treffer']} von {kern}",
                     "belege": [best[0]["zitat"]]}
@@ -194,9 +208,12 @@ def pruefe_hook(thema, titel, text, pruefer=None):
         (gut if ok else abgelehnt).append(z if ok else f"{z[:60]}... ({warum})")
     # gemeinsam: jede Zahl der Behauptung steht in einem gueltigen Zitat MIT Kernwort, zusammen >= 2 Kernwoerter (bzw. alle)
     soll = _ganz(kernaussage(thema))
-    zahlen_da = set().union(*[_ganz(z) for z in gut if set(kern) & _staemme(_ohne_titel(z, titel))]) if gut else set()
-    kern_da = set(kern) & set().union(*[_staemme(_ohne_titel(z, titel)) for z in gut]) if gut else set()
+    kern = kernwoerter(thema, titel, zitatpfad=True)
+    zahlen_da = set().union(*[_ganz(z) for z in gut if set(kern) & _staemme_z(z, titel)]) if gut else set()
+    kern_da = set(kern) & set().union(*[_staemme_z(z, titel) for z in gut]) if gut else set()
     gemeinsam = soll <= zahlen_da and len(kern_da) >= min(2, len(kern))
+    if stamm(OHNE_CREW_ROH) in kern:   # die verneinte Aussage selbst muss belegt sein, nicht nur Schiff + adrift
+        gemeinsam = gemeinsam and stamm(OHNE_CREW_ROH) in kern_da
     if isinstance(r, dict) and r.get("belegt") is True and gut and gemeinsam:
         return {"ok": True, "methode": "pruefer+code", "grund": f"woertliche Zitate geprueft, Kernwoerter {sorted(kern_da)}",
                 "belege": gut}
