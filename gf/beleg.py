@@ -105,6 +105,10 @@ OHNE_CREW_ROH = "zzohnecrew"   # Marker: nur die Woerter unten im Zitat tragen i
 OHNE_CREW_WORT = re.compile(r"\b(deserted|abandoned|unmanned|crewless)\b", re.I)
 
 
+ZITAT_VERNEINT = re.compile(r"\b(without|no|not|never|none|nobody|nothing|nowhere|unsolved|unknown|unexplained|unidentified|"
+                            r"missing|vanished|disappeared|n't)\b|n't\b", re.I)
+
+
 def _staemme_z(zitat, titel):
     return _staemme(_ohne_titel(zitat, titel)) | ({stamm(OHNE_CREW_ROH)} if OHNE_CREW_WORT.search(str(zitat)) else set())
 
@@ -214,6 +218,8 @@ def pruefe_hook(thema, titel, text, pruefer=None):
     gemeinsam = soll <= zahlen_da and len(kern_da) >= min(2, len(kern))
     if stamm(OHNE_CREW_ROH) in kern:   # die verneinte Aussage selbst muss belegt sein, nicht nur Schiff + adrift
         gemeinsam = gemeinsam and stamm(OHNE_CREW_ROH) in kern_da
+    elif verneint:   # Ersatz-Pruefung 29e008c: verneinte Behauptung braucht ein Zitat, das selbst verneint
+        gemeinsam = gemeinsam and any(ZITAT_VERNEINT.search(z) for z in gut)
     if isinstance(r, dict) and r.get("belegt") is True and gut and gemeinsam:
         return {"ok": True, "methode": "pruefer+code", "grund": f"woertliche Zitate geprueft, Kernwoerter {sorted(kern_da)}",
                 "belege": gut}

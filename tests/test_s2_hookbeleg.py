@@ -160,6 +160,18 @@ class HookBelegCode(unittest.TestCase):
             with self.subTest(text=text[:40]):
                 self.assertFalse(beleg.pruefe_hook(hook, "Mary Celeste", text)["ok"])
 
+    def test_ersatzpruefung_29e008c_verneinung_braucht_verneinendes_zitat(self):
+        pad = " " * 850
+        text = ("In 2020 a team solved the Zodiac cipher Z340. No one has ever solved the Zodiac cipher in full before 2020. "
+                "The bodies were found in the river." + pad)
+        luege = lambda z: (lambda k, t, x: {"belegt": True, "zitate": [z]})
+        self.assertFalse(beleg.pruefe_hook("Zodiac Killer: No one has ever solved the Zodiac cipher.", "Zodiac Killer", text,
+                                           pruefer=luege("In 2020 a team solved the Zodiac cipher Z340."))["ok"])
+        self.assertFalse(beleg.pruefe_hook("Zodiac Killer: The bodies were not found.", "Zodiac Killer", text,
+                                           pruefer=luege("The bodies were found in the river."))["ok"])
+        self.assertTrue(beleg.pruefe_hook("Zodiac Killer: No one has ever solved the Zodiac cipher.", "Zodiac Killer", text,
+                                          pruefer=luege("No one has ever solved the Zodiac cipher in full before 2020."))["ok"])
+
     def test_codex_9092ffb_zowada_ohne_artikelnamen_ist_kein_thema(self):
         """Nico 13.12.: Echoes plant nur 'Artikeltitel: Hook'. Der unbetitelte Zowada-Satz erreicht die Recherche nie
         (Themenwahl verwirft ihn); die betitelte Fassung ist belegt (Kontrollfall)."""
