@@ -93,6 +93,14 @@ class HookBelegCode(unittest.TestCase):
         r = beleg.pruefe_hook(ZOWADA_PARA, ZOWADA[0], ZOWADA[1], pruefer=lambda k, t, x: {"belegt": True, "zitate": [erfunden]})
         self.assertFalse(r["ok"], r)
 
+    def test_zitat_mit_auslassung_nur_wenn_teile_woertlich(self):
+        ok = "In January 1999 the crew of a boat on the Vistula ... found a large fragment of human skin caught in the propeller."
+        self.assertTrue(beleg.zitat_gueltig(ok, ZOWADA_PARA, ZOWADA[0], ZOWADA[1], einzeln=False)[0])
+        falsch = "In January 1999 the crew of a boat on the Vistula ... pulled the student's skin out of the river."
+        self.assertFalse(beleg.zitat_gueltig(falsch, ZOWADA_PARA, ZOWADA[0], ZOWADA[1], einzeln=False)[0])
+        kurz = "In January 1999 the crew of a boat ... skin ... propeller."
+        self.assertFalse(beleg.zitat_gueltig(kurz, ZOWADA_PARA, ZOWADA[0], ZOWADA[1], einzeln=False)[0])
+
     def test_aal_pruefer_halluziniert_oder_zitiert_hintergrund(self):
         for z in ("Fishermen near the canyon found a 14-foot eel with a human face.",
                   "Native fishermen caught salmon and lamprey here for thousands of years."):
@@ -150,6 +158,44 @@ class RechercheTore(unittest.TestCase):
                 patch.object(team, "ruf", side_effect=ruf_fake({"Rechercheur": {"titel": "X"}})):
             with self.assertRaisesRegex(RuntimeError, "keine belastbare Quelle"):
                 team.recherche("Nowhere Event: nothing documented", "geschichte", {"quelle": "wikipedia"})
+
+
+GEVAUDAN = ("Beast of Gévaudan",
+            "The Beast of Gévaudan is the historical name for a man-eating animal in the former province of Gévaudan, France, "
+            "between 1764 and 1767. The attacks killed an estimated 113 people and injured 49 others. " * 6,
+            "https://en.wikipedia.org/wiki/Beast_of_G%C3%A9vaudan")
+
+
+class HookZeileBeleg(unittest.TestCase):
+    """Gesprochene Zeile 1 (nicht nur das Thema) braucht eine Belegstelle - Produktionsfall 13.12. '113 throats'."""
+
+    def setUp(self):
+        team.QUELL_TITEL = GEVAUDAN[0]
+        self.quelle = team.quelle_bauen(GEVAUDAN[0], GEVAUDAN[2], ["The attacks killed an estimated 113 people"],
+                                        [("The attacks killed an estimated 113 people.", None)], [], GEVAUDAN[1])
+        team.TORE.clear()
+
+    def test_unbelegte_zeile_wird_umgebaut(self):
+        antworten = {"Beleg-Pruefer": {"belegt": False, "zitate": []},
+                     "Korrektor": {"zeile": "A beast killed an estimated 113 people in France."}}
+        with patch.object(team, "ruf", side_effect=ruf_fake(antworten)) as r:
+            d = team.hook_belegen({"zeilen": ["113 throats were ripped out by a forest beast.", "b", "c"]},
+                                  self.quelle, "geschichte", {"sprache": "en"})
+        self.assertEqual(d["zeilen"][0], "A beast killed an estimated 113 people in France.")
+        self.assertEqual([t["ok"] for t in team.TORE if t["tor"] == "hook_zeile_beleg"], [False, True])
+
+    def test_bleibt_unbelegt_harte_sperre(self):
+        antworten = {"Beleg-Pruefer": {"belegt": False, "zitate": []},
+                     "Korrektor": {"zeile": "113 throats were torn open in one night."}}
+        with patch.object(team, "ruf", side_effect=ruf_fake(antworten)):
+            with self.assertRaisesRegex(kritiker_check.HarteSperre, "Hook-Zeile ohne Beleg"):
+                team.hook_belegen({"zeilen": ["113 throats were ripped out by a forest beast.", "b"]},
+                                  self.quelle, "geschichte", {"sprache": "en"})
+
+    def test_quelltext_enthaelt_keine_llm_fakten(self):
+        q = team.quelle_bauen("T", "u", ["Wortlich belegter Satz aus der Quelle hier."], [("LLM-Fakt mit 999 Toten.", None)], [], "Roh.")
+        self.assertNotIn("999", beleg.quelltext(q))
+        self.assertIn("Wortlich belegter Satz", beleg.quelltext(q))
 
 
 class Ablauf(unittest.TestCase):

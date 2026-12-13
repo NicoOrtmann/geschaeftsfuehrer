@@ -115,8 +115,14 @@ def _norm(t):
 def zitat_gueltig(zitat, thema, titel, text, einzeln=True):
     """Zitat steht woertlich im Quelltext und trifft mindestens ein Kernwort; einzeln=True: enthaelt zusaetzlich alle Zahlen."""
     z = _norm(zitat)
-    if len(z) < 30 or z not in _norm(text):
-        return False, "Zitat steht nicht woertlich in der Quelle" if len(z) >= 30 else "Zitat zu kurz"
+    quelle = _norm(text)
+    # Modelle kuerzen Zitate mit '...' (Entwurf 13.12., Max Headroom): jedes Teilstueck >= 15 Zeichen muss woertlich drinstehen
+    teile = [_norm(t) for t in re.split(r"\s*(?:\.\.\.|…|\[\.\.\.\])\s*", str(zitat))]
+    teile = [t for t in teile if t]
+    if len(z) < 30:
+        return False, "Zitat zu kurz"
+    if not teile or any(len(t) < 15 or t not in quelle for t in teile):
+        return False, "Zitat steht nicht woertlich in der Quelle"
     if einzeln and not _ganz(kernaussage(thema)) <= _ganz(zitat):
         return False, f"Zahlen {sorted(_ganz(kernaussage(thema)) - _ganz(zitat))} fehlen im Zitat"
     kern = kernwoerter(thema, titel)
@@ -189,3 +195,12 @@ def quelle_teil(quelle, n):
     koerper = rest.split("<</QUELLTEXT>>")[0]
     platz = max(n - len(kopf) - 30, 0)
     return kopf + "<<QUELLTEXT>>" + koerper[:platz] + "\n<</QUELLTEXT>>"
+
+
+def quelltext(quelle):
+    """Belegbarer Text aus einer quelle_bauen()-Quelle: roher Quelltext + woertliche Hook-Belege (keine LLM-Fakten)."""
+    roh = quelle.split("<<QUELLTEXT>>", 1)[1].split("<</QUELLTEXT>>")[0] if "<<QUELLTEXT>>" in quelle else quelle
+    roh = roh.replace("SOURCE TEXT:", " ")
+    belege = re.findall(r'^- "(.*)"$', quelle.split("FACT SHEET:")[0], flags=re.M) if "HOOK EVIDENCE" in quelle else []
+    return roh + " " + " ".join(belege)
+

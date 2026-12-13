@@ -642,6 +642,34 @@ def hook_erzwingen(d, nische, cfg, quelle="", runden=3):
                                      f"{serie.SPERRE_MECHANISMUS} Posts, auch nach {runden} Umbau-Runden")
 
 
+def hook_belegen(d, quelle, nische, cfg, runden=2):
+    """S2 13.12. (Codex: produktives Gevaudan-Video sagte '113 throats were ripped out', die Quelle nennt 113 Tote):
+    auch die GESPROCHENE Zeile 1 braucht eine Belegstelle im Quelltext. Sonst NUR Zeile 1 neu, eng am Beleg, hoechstens
+    `runden` Mal; danach HarteSperre (Slot vor Stimme und Render auslassen)."""
+    import kritiker_check
+    text = beleg.quelltext(quelle)
+    for runde in range(runden + 1):
+        r = beleg.pruefe_hook(f"{QUELL_TITEL}: {d['zeilen'][0]}", QUELL_TITEL, text,
+                              pruefer=lambda kern, t, txt: beleg_pruefer(kern, t, txt, nische, cfg))
+        tor(d["zeilen"][0], "hook_zeile_beleg", r["ok"], r["grund"])
+        if r["ok"]:
+            d["hook_zeile_beleg"] = r["belege"][:1]
+            return d
+        if runde == runden:
+            break
+        print(f"  Hook-Zeile nicht belegt ({r['grund'][:120]}) -> Zeile 1 neu (Runde {runde + 1}/{runden})")
+        neu = ruf("Korrektor", "The opening line of this TikTok script claims something the source does not state. Rewrite ONLY "
+                  "line 1 (max 10 words) so it states exactly what the source says (same numbers, no added details like body "
+                  "parts, causes or feelings), still as a strong hook. "
+                  + serie.hook_anweisung([d.get("mechanismus") or serie.mechanismus(d["zeilen"][0])], cfg.get("sprache", "en"))
+                  + f"\n\n{quelle_teil(quelle, 3000)}\n\nSCRIPT:\n" + "\n".join(d["zeilen"])
+                  + '\nReturn ONLY JSON: {"zeile": "..."}', nische, cfg, model=STARK, key="zeile", mit_skills=False)
+        z = str(neu.get("zeile") or "").strip()
+        if z:
+            d["zeilen"] = [z] + list(d["zeilen"][1:])
+    raise kritiker_check.HarteSperre(f"Hook-Zeile ohne Beleg in '{QUELL_TITEL}': {d['zeilen'][0][:80]}")
+
+
 def _bauen(nische, bisher):
     import kritiker_check
 
@@ -705,7 +733,8 @@ def _bauen(nische, bisher):
         if runde == 4:
             raise RuntimeError("Fakten nach 5 Runden nicht sauber -> verworfen")
         d = korrektor(d, quelle, nische, cfg, probleme)
-    d["mechanismus"] = serie.mechanismus(d["zeilen"][0])   # Korrektor/Notschnitt koennen Zeile 1 geaendert haben
+    d = hook_belegen(d, quelle, nische, cfg)
+    d["mechanismus"] = serie.mechanismus(d["zeilen"][0])   # Korrektor/Notschnitt/Beleg-Umbau koennen Zeile 1 geaendert haben
     d["familie"] = serie.familie(thema, d.get("titel", ""))
     gruende = serie.sperren(nische, {"hook": d["zeilen"][0], "thema": thema, "quelle": url, "mechanismus": d["mechanismus"],
                                      "familie": d["familie"]}, frueher)
