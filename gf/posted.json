@@ -399,5 +399,16 @@
    "_id": "6b1d9eafc8eed0b2cd804ed9",
    "status": "publishing"
   }
+ },
+ "out/geschichte/2026-12-13_the-beast-of-g-vaudan-113-throats": {
+  "konto": "neu",
+  "zeit": "2026-12-13T08:21",
+  "titel": "The Beast of Gévaudan: 113 Throats",
+  "hook": "113 throats were ripped out by a forest beast.",
+  "stil": null,
+  "thema": "Beast of Gévaudan: 113 people slaughtered by a beast that bullets missed.",
+  "quelle": "https://en.wikipedia.org/wiki/Beast_of_G%C3%A9vaudan",
+  "frame0_hash": "013f00e6039d1f3d31290023085608b612671377137906c33647126342da02bf",
+  "status_s1": "upload_laeuft"
  }
 }
