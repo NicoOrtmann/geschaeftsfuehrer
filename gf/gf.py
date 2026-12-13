@@ -164,9 +164,33 @@ def tageslimit_erreicht(nische):
     return sum(1 for v in posted.values() if v["konto"] == name and v["zeit"].startswith(HEUTE)) >= konto.get("max_pro_tag", 3)
 
 
+def serie_felder(s):
+    """S2: Gedaechtnis-Felder fuer posted.json / entwuerfe.json aus script.json."""
+    import serie
+    hook = (s.get("zeilen") or [""])[0]
+    stil = s.get("stil") if isinstance(s.get("stil"), dict) else {}
+    return {"mechanismus": s.get("mechanismus") or serie.mechanismus(hook),
+            "familie": s.get("familie") or serie.familie(s.get("thema", ""), s.get("titel", "")),
+            "domaene": s.get("domaene") or serie.domaene(s.get("thema", ""), s.get("titel", ""), hook),
+            "lizenzen": s.get("lizenzen") or [], "format": stil.get("format"), "look": stil.get("theme"),
+            "musik": s.get("musik"), "stimme": s.get("stimme")}
+
+
+def serie_sperre(nische, name, ordner, s):
+    """S2: harte Gedaechtnis-Sperren am letzten Tor vor dem Upload (auch im Trockenlauf). -> (Grund oder None, frame0_hash)."""
+    import kritiker_check, serie
+    frueher = serie.gedaechtnis(name)
+    hook = (s.get("zeilen") or [""])[0]
+    sperre, f0 = kritiker_check.harte_sperren(ordner / "video.mp4", hook, s.get("thema", ""), frueher[-8:])
+    if sperre or not s.get("mechanismus"):   # nur S2-gebaute Videos tragen Mechanismus/Domaene/Familie (Altbestand: S1-Tore)
+        return sperre, f0
+    g = serie.sperren(nische, dict(serie_felder(s), hook=hook, thema=s.get("thema", ""), quelle=s.get("quelle", "")), frueher)
+    return ("; ".join(g) if g else None), f0
+
+
 def poste(nische, ordner):
     if os.environ.get("GF_POSTEN", "1") != "1":
-        return "Posten aus (GF_POSTEN=0)"
+        return entwurf_merken(nische, ordner)
     konten = json.loads((ROOT / "konten.json").read_text(encoding="utf-8"))
     name, konto = next(((n, k) for n, k in konten.items() if nische in k["nischen"] and k.get("aktiv")), (None, None))
     if not konto:
@@ -183,6 +207,8 @@ def poste(nische, ordner):
     import kritiker_check
     sperre, f0 = kritiker_check.harte_sperren(ordner / "video.mp4", (s.get("zeilen") or [""])[0], s.get("thema", ""),
                                               kritiker_check.letzte_posts(name))
+    if not sperre:
+        sperre, f0 = serie_sperre(nische, name, ordner, s)
     if sperre:
         log("duplikat", nische=nische, grund=sperre, ordner=ordner.name)
         return f"Gesperrt (hart): {sperre}"
@@ -191,7 +217,7 @@ def poste(nische, ordner):
     _posted_setzen(schluessel, {"konto": name, "zeit": datetime.datetime.now().isoformat(timespec="minutes"),
                                 "titel": s.get("titel"), "hook": (s.get("zeilen") or [""])[0], "stil": s.get("stil"),
                                 "thema": s.get("thema", ""), "quelle": s.get("quelle", ""), "frame0_hash": f0,
-                                "status_s1": "upload_laeuft"})
+                                **serie_felder(s), "status_s1": "upload_laeuft"})
     try:
         zustand_sichern(f"GF: Duplikat-Kennzeichen {ordner.name}")
     except Exception:
@@ -218,6 +244,22 @@ def poste(nische, ordner):
                                 "antwort": {k: v for k, v in {**d, **(d.get("post") or {})}.items() if k in ("_id", "id", "status")}},
                    ergaenzen=True)
     return f"gepostet ({name})"
+
+
+def entwurf_merken(nische, ordner):
+    """S2 Trockenlauf (GF_POSTEN=0): dieselben harten Sperren wie vor dem Upload, dann Entwurf ins lokale Gedaechtnis
+    (entwuerfe.json) statt posted.json. Kein Upload, kein Commit."""
+    import serie
+    konten = json.loads((ROOT / "konten.json").read_text(encoding="utf-8"))
+    name = next((n for n, k in konten.items() if nische in k["nischen"] and k.get("aktiv")), None)
+    s = json.loads((ordner / "script.json").read_text(encoding="utf-8")) if (ordner / "script.json").exists() else {}
+    sperre, f0 = serie_sperre(nische, name, ordner, s)
+    if sperre:
+        return f"Posten aus (GF_POSTEN=0), Entwurf gesperrt (hart): {sperre}"
+    serie.entwurf_merken(ordner.name, {"konto": name, "zeit": datetime.datetime.now().isoformat(timespec="seconds"),
+                                       "titel": s.get("titel"), "hook": (s.get("zeilen") or [""])[0], "thema": s.get("thema", ""),
+                                       "quelle": s.get("quelle", ""), "frame0_hash": f0, **serie_felder(s), "entwurf": True})
+    return "Posten aus (GF_POSTEN=0), Entwurf gemerkt"
 
 
 def _posted_setzen(schluessel, wert, ergaenzen=False):

@@ -309,6 +309,65 @@ def _vision(text, bild, warten):
     return None, None
 
 
+def letzte_frame0(nische, ausser=None, n=8):
+    """S2.3: Frame-0-Bilder der letzten n Videos des Kanals: gepostete aus dem Archiv, im Trockenlauf (GF_POSTEN=0) auch
+    die lokalen Entwuerfe (<Videoordner>/archiv/frame0.jpg). Aelteste zuerst."""
+    import os
+    kand = []
+    for meta in ARCHIV.glob("*/meta.json"):
+        try:
+            m = json.loads(meta.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        if m.get("nische") == nische and (meta.parent / "frame0.jpg").exists():
+            kand.append((str(m.get("gebaut", "")), meta.parent / "frame0.jpg"))
+    if os.environ.get("GF_POSTEN", "1") != "1":
+        for f in (auto.OUT / nische).glob("*/archiv/frame0.jpg"):
+            kand.append((f"{f.stat().st_mtime:.0f}", f))
+    kand = [k for k in kand if not (ausser and pathlib.Path(ausser) in k[1].parents)]
+    return [f for _, f in sorted(kand, key=lambda k: k[0])][-n:]
+
+
+def frame0_bogen(video, frueher, ziel):
+    """Kontaktbogen 3x3: oben links Frame 0 des neuen Videos (gelb umrandet, 'NEW'), daneben bis zu 8 fruehere Frame 0."""
+    from PIL import Image, ImageDraw
+    png = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"],
+                         capture_output=True).stdout
+    bilder = [Image.open(io.BytesIO(png)).convert("RGB")] + [Image.open(f).convert("RGB") for f in frueher[-8:]]
+    w, h = 270, 480
+    bogen = Image.new("RGB", (3 * w, 3 * h), "black")
+    for i, b in enumerate(bilder):
+        x, y = (i % 3) * w, (i // 3) * h
+        bogen.paste(b.resize((w, h)), (x, y))
+        d = ImageDraw.Draw(bogen)
+        d.rectangle([x, y, x + 60, y + 24], fill="yellow" if i == 0 else "white")
+        d.text((x + 6, y + 6), "NEW" if i == 0 else str(i), fill="black")
+        if i == 0:
+            d.rectangle([x, y, x + w - 1, y + h - 1], outline="yellow", width=6)
+    bogen.save(ziel, quality=80)
+    return ziel
+
+
+def vielfalt(ordner, nische, warten=True):
+    """S2.3 Vielfalts-Kritiker: wirkt Frame 0 wie eine Wiederholung eines der letzten 8? Nur Hinweis fuer den Umbau
+    (Note bleibt unberuehrt, harte Sperre ist der Frame-0-Hash). -> {wiederholung, aehnlich_zu, warum, verglichen} oder None."""
+    video = ordner / "video.mp4"
+    frueher = letzte_frame0(nische, ausser=ordner)
+    if not video.exists() or not frueher:
+        return None
+    bogen = frame0_bogen(video, frueher, ordner / "_frame0_bogen.jpg")
+    t = ("Contact sheet of TikTok first frames of ONE channel. Tile 'NEW' (yellow, top left) is the new video; tiles 1-"
+         f"{len(frueher)} are the channel's previous videos. Would a follower think NEW is a repeat: same layout, same headline "
+         "wording or style, same main picture? Different topic alone is not enough to count as different.\n"
+         'Return ONLY JSON: {"wiederholung": true|false, "aehnlich_zu": <tile number or 0>, "warum": "one sentence"}')
+    u, modell = _vision(t, bogen, warten)
+    if not u:
+        return None
+    w = u.get("wiederholung") is True or str(u.get("wiederholung")).lower() in ("true", "yes", "ja")
+    return {"wiederholung": w, "aehnlich_zu": u.get("aehnlich_zu"), "warum": str(u.get("warum", ""))[:160],
+            "verglichen": len(frueher), "kritiker": modell}
+
+
 # ------------------------------------------------------------------ Gesamturteil
 def pruefen(ordner, thema, hook, nische, stil=None, frueher=None, referenz_ausser=None, warten=True):
     """Liefert {note, punkte{P1..P10: {ok, warum}}, vergleich, probleme[...]} oder None (Kritiker nicht erreichbar)."""
@@ -358,15 +417,19 @@ def pruefen(ordner, thema, hook, nische, stil=None, frueher=None, referenz_ausse
         v, _ = _vision(t2, _bild_paar(ordner / "raster.jpg", ref, ordner), warten)
         if v and str(v.get("urteil", "")).lower() in ("besser", "gleich", "schlechter"):
             vergleich = {"urteil": str(v["urteil"]).lower(), "warum": str(v.get("warum", ""))[:160], "gegen": ref_info.get("titel")}
+    viel = vielfalt(ordner, nische, warten) if not archiv else None
     bestanden = sum(1 for p in punkte.values() if p["ok"])
     note = 10 * bestanden / len(PUNKTE) + {"besser": 1, "gleich": 0, "schlechter": -1}.get((vergleich or {}).get("urteil"), 0)
     note = round(min(10.0, max(0.0, note)), 1)
     probleme = [f"{k} {PUNKTE[k]}: {p['warum']}" for k, p in punkte.items() if not p["ok"]]
     if vergleich and vergleich["urteil"] == "schlechter":
         probleme.append(f"schwaecher als Top-Video: {vergleich['warum']}")
+    if viel and viel["wiederholung"]:   # S2.3: Hinweis an den Umbau, Note unveraendert
+        probleme.append(f"Frame 0 wirkt wie eine Wiederholung von Video {viel['aehnlich_zu']} der letzten {viel['verglichen']}: "
+                        f"{viel['warum']} -> anderes Layout, anderes Hauptbild, andere Hook-Optik")
     kritiker_video.LETZTES_MODELL[0] = modell
     u = {"note": note, "bestanden": bestanden, "punkte": punkte, "vergleich": vergleich, "messung": m, "probleme": probleme,
-         "kritiker": modell}
+         "kritiker": modell, "vielfalt": viel}
     (ordner / "video_kritik.json").write_text(json.dumps(u, indent=1, ensure_ascii=False), encoding="utf-8")
     import os
     if os.environ.get("GITHUB_ACTIONS") != "true":   # oeffentliche Logs: keine Noten

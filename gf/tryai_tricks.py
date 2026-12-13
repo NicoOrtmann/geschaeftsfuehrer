@@ -71,7 +71,8 @@ def _de(cfg):
     return DE if cfg.get("sprache") == "de" else ""
 
 
-def konzept(thema, nische, cfg):
+def konzept(thema, nische, cfg, gesperrte_domaenen=()):
+    import serie
     for v in range(3):
         r = _ruf("Ideen-Chef",
                  "You run 'Try AI', a TikTok channel that shows ONE practical AI-chatbot trick per video that a beginner can copy today.\n" + _de(cfg) +
@@ -83,6 +84,8 @@ def konzept(thema, nische, cfg):
                  "The trick must visibly change the answer (more specific, more personal, better structured, more honest).\n"
                  "The task must be SELF-CONTAINED: everything the AI needs is inside the prompt. Never refer to a file, PDF, document, "
                  "photo, link, 'this text' or 'my notes' that is not pasted in the prompt.\n"
+                 + (f"The channel just covered these task areas, pick a task from a DIFFERENT area: {', '.join(gesperrte_domaenen)} "
+                    f"(areas: {', '.join(serie.DOMAENEN)}).\n" if gesperrte_domaenen else "") +
                  'Return ONLY JSON: {"titel": "max 50 chars", "prompt_schlecht": "max 90 chars", '
                  '"prompt_gut": "max 170 chars, the same task WITH the trick", "trick": "the exact words of prompt_gut that ARE the trick", '
                  '"schritte": ["3 steps, max 5 words each"], "hook": ["2-3 short lines, max 14 characters each, max 5 words total; the last line is the punch"]}',
@@ -111,9 +114,9 @@ def _autor(k, a, b, nische, cfg, kritik="", erzaehlung="klassisch"):
                 "Write the voiceover for a 25-35 second TikTok on 'Try AI'. Host: friendly, curious, honest, talks like a friend.\n" + _de(cfg) +
                 f"NORMAL PROMPT: {k['prompt_schlecht']}\nITS REAL ANSWER: {_kurz(a, 900)}\n\n"
                 f"TRICK PROMPT: {k['prompt_gut']}\nITS REAL ANSWER: {_kurz(b, 900)}\n\nTHE TRICK: {k['trick']}\n\n"
-                "Rules: 7 to 10 spoken lines, 65 to 90 words in total. Line 1 = hook, max 8 words, spoken in under 2.5 seconds: state the "
-                "surprising RESULT, a bold concrete claim or a WARNING (proven patterns from breakout German AI TikToks: 'Sag das NIEMALS zu ChatGPT', "
-                "'Diese eine Zeile macht ChatGPT zehnmal besser', 'Hoer auf, so zu fragen'). Never open with a topic label like 'Der Unterschied zwischen...', 'Heute zeige ich', 'So nutzt du'. No greeting, no "
+                "Rules: 7 to 10 spoken lines, 65 to 90 words in total. Line 1 = hook, max 8 words, spoken in under 2.5 seconds. "
+                + _hook_regel(cfg) +
+                " Never open with a topic label like 'Der Unterschied zwischen...', 'Heute zeige ich', 'So nutzt du'. No greeting, no "
                 "'hold on', no 'wait for it', no vague teaser. "
                 "Describe the two answers ONLY as they really are (you can read them above). Plain spoken language, no hype words. "
                 "The last line is a keyword comment CTA with ONE keyword in capitals as a reaction or vote, e.g. 'Kommentiere „PROMPT“, wenn du es ausprobierst' / "
@@ -131,6 +134,13 @@ def _autor(k, a, b, nische, cfg, kritik="", erzaehlung="klassisch"):
                   '"hook_text": ["2-3 screen lines, max 14 characters each, the SAME message as spoken line 1, the punch word last"], '
                   '"cta": {"frage": "max 6 words", "a": "max 3 words", "b": "max 3 words"}, "caption": "max 120 chars, no hashtags"}',
                 nische, cfg, key="zeilen")
+
+
+def _hook_regel(cfg):
+    """S2: Hook-Typ aus der Rotation (team.HOOK_PLAN) statt fester Beispiel-Hooks - die wurden 10.-13.12. woertlich kopiert
+    ('Hoer auf, ChatGPT so zu fragen' 3x, 'Dieser Prompt/Zusatz ...' 4x)."""
+    import serie, team
+    return serie.hook_anweisung((team.HOOK_PLAN[0] or ["ergebnis"])[:1], cfg.get("sprache", "en"))
 
 
 def _gueltig(d):
@@ -399,11 +409,19 @@ def bauen(nische, cfg, thema):
     if not thema or len(str(thema)) < 8:
         thema = random.choice(IDEEN)
         print(f"  Kein Thema aus der Planung -> Ersatzidee: {thema}")
+    import serie, kritiker_check
+    frueher = serie.gedaechtnis(kritiker_check.konto_von(nische))
+    dom_gesperrt = sorted({e["domaene"] for e in frueher[-serie.SPERRE_DOMAENE:] if e.get("domaene")})
     for versuch in range(3):
-        k = konzept(thema, nische, cfg)
+        k = konzept(thema, nische, cfg, dom_gesperrt)
         print(f"  Trick: {k['titel']} | {k['trick']}")
         if FREMD.search(k["prompt_schlecht"] + " " + k["prompt_gut"]):
             print("  Konzept braucht eine Datei/einen Anhang -> neues Konzept"); continue
+        k["domaene"] = serie.domaene(k["titel"], k["prompt_schlecht"], k["prompt_gut"])
+        if k["domaene"] in dom_gesperrt:   # S2: gleiche Aufgaben-Domaene wie einer der letzten 5 -> neues Konzept
+            print(f"  Aufgaben-Domaene '{k['domaene']}' gerade gesperrt {dom_gesperrt} -> neues Konzept")
+            thema = random.choice(IDEEN)
+            continue
         a, b = ausfuehren(k)
         if richter(k, a, b, nische, cfg):
             break
@@ -412,10 +430,13 @@ def bauen(nische, cfg, thema):
         raise RuntimeError("kein Trick-Experiment mit klarem Gewinner")
     stil = stil_waehlen()
     d = skript(k, a, b, nische, cfg, erz=stil["erzaehlung"])
-    import kritiker_check   # S1b: Hook/Thema-Sperre schon vor dem Rendern (spart Laufbudget und Kritiker-Kontingent)
-    grund = kritiker_check.aehnlich(d["zeilen"][0], thema, kritiker_check.letzte_posts(kritiker_check.konto_von(nische)))
-    if grund:
-        raise kritiker_check.HarteSperre(f"vor dem Rendern: {grund}")
+    d = team.hook_erzwingen(d, nische, cfg)
+    d["domaene"] = k["domaene"]
+    # S1b/S2: Hook/Thema, Mechanismus, Domaene schon vor dem Rendern sperren (spart Laufbudget und Kritiker-Kontingent)
+    gruende = serie.sperren(nische, {"hook": d["zeilen"][0], "thema": thema, "mechanismus": d["mechanismus"],
+                                     "domaene": d["domaene"]}, frueher)
+    if gruende:
+        raise kritiker_check.HarteSperre(f"vor dem Rendern: {'; '.join(gruende)}")
     ht = [str(h).strip() for h in (d.get("hook_text") or []) if str(h).strip()]
     if 2 <= len(ht) <= 3 and all(len(h) <= 18 for h in ht):     # Bildschirm-Hook = gesprochene Zeile 1 (Kritik 08.12.: "LEVEL 1: LEVEL 100: SCHOCK")
         k["hook"] = ht

@@ -28,8 +28,8 @@ def regeln(nische):
     return f.read_text(encoding="utf-8").strip() if f.exists() else ""
 
 
-def zahlen(nische):
-    """Lagebild aus lernen.py (echte Views, Halte-Quoten, Likes) + beste/schwaechste Hooks."""
+def zahlen(nische, vorbilder=True):
+    """Lagebild aus lernen.py (echte Views, Halte-Quoten, Likes) + beste/schwaechste Hooks (nur mit vorbilder=True)."""
     f = ROOT / "gewinner.json"
     if not f.exists():
         return ""
@@ -38,14 +38,17 @@ def zahlen(nische):
     except ValueError:
         return ""
     t = g.get("lage") or ""
-    if g.get("top"):
+    if vorbilder and g.get("top"):
         t += "\nBest videos so far (learn from their opening): " + " || ".join(g["top"])
-    if g.get("flop"):
+    if vorbilder and g.get("flop"):
         t += "\nWeakest videos (avoid their opening): " + " || ".join(g["flop"])
     return t.strip()
 
 
-def system_prompt(nische, cfg):
+VORBILD_ROLLEN = {"Themen-Kritiker", "Autor", "Ideen-Chef", "Themenplanung"}   # S2: nur diese sehen Top/Flop-Hooks
+
+
+def system_prompt(nische, cfg, vorbilder=False):
     skills = [skill_text(s) for s in cfg.get("skills", STANDARD_SKILLS)]
     teile = [f"You are the autonomous content worker for the TikTok channel '{cfg['kanal']}'. "
              "You plan, write and check short videos alone, nobody edits after you. "
@@ -59,7 +62,7 @@ def system_prompt(nische, cfg):
     v = REGELN.parent / "vorbilder" / f"{nische}.md"
     if v.exists():
         teile.append("### WHAT WORKS FOR SUCCESSFUL CHANNELS IN THIS NICHE (studied breakout videos)\n" + v.read_text(encoding="utf-8").strip()[:1500])
-    z = zahlen(nische)
+    z = zahlen(nische, vorbilder)
     if z:
         teile.append("### YOUR CHANNEL'S REAL TIKTOK NUMBERS (updated daily, they decide what works)\n" + z)
     r = regeln(nische)
@@ -118,7 +121,7 @@ def naechstes_thema(nische, cfg, llm):
                   + (f"Learned rules to respect:\n{regeln(nische)}\n" if regeln(nische) else "")
                   + 'Return ONLY a JSON array of strings.')
         try:
-            neu = [str(x).strip() for x in _json(llm(prompt, system=system_prompt(nische, cfg))) if str(x).strip()]
+            neu = [str(x).strip() for x in _json(llm(prompt, system=system_prompt(nische, cfg, vorbilder=True))) if str(x).strip()]
             gut = [x for x in neu if artikel_format(x)] if beleg else neu
             b["offen"] += [x for x in gut if x not in b["erledigt"] and x not in b["offen"]]
             print(f"  Themenplanung: +{len(gut)} Themen" + (f" ({len(neu) - len(gut)} ohne Artikelnamen verworfen)" if len(gut) < len(neu) else ""))

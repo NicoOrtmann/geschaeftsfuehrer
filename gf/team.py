@@ -3,13 +3,19 @@ Themen-Kritiker -> Rechercheur (Wikipedia) -> Autor (3 Varianten) -> 4 Kritiker 
 -> Faktenpruefer gegen die Quelle (bis 2 Korrekturrunden) -> Bild-Regie -> Bild-Kritiker -> Render v3.
 Protokoll jedes Schritts: team.json im Video-Ordner."""
 import json, asyncio, datetime, os, pathlib, random, re
-import auto, gehirn, bilder, medien, kritiker_video, stimmen, remotion_echoes
+import auto, beleg, gehirn, bilder, medien, kritiker_video, serie, stimmen, remotion_echoes
 
 ROLLEN_LOG = []
 NACHWEISE = []   # Urheber von CC-BY/BY-SA-Fotos -> Caption
 THEMEN_POOL = []
 EREIGNIS_JAHR = [None]   # S2: Jahr des Ereignisses (aus Thema/Faktenblatt) -> nur zeitlich passende Bilder
 BILDJAHRE = []           # S2: Beleg je genutztem Bild {datei, titel, jahr}
+TORE = []                # S2 13.12.: jedes Themen-Tor einzeln {thema, tor, ok, grund} -> team.json / Bericht
+
+
+def tor(thema, name, ok, grund=""):
+    TORE.append({"thema": str(thema)[:120], "tor": name, "ok": bool(ok), "grund": str(grund)[:200]})
+    return ok
 
 
 def ereignis_jahr(thema, quelle=""):
@@ -55,7 +61,7 @@ def _als_objekt(obj, key=None):
 
 
 def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True):
-    system = gehirn.system_prompt(nische, cfg) if mit_skills else None
+    system = gehirn.system_prompt(nische, cfg, vorbilder=rolle in gehirn.VORBILD_ROLLEN) if mit_skills else None
     modelle = [model] + [m for m in ("auto:smart", "auto") if m != model]
     for v, mod in enumerate(modelle):
         auto.LETZTES_MODELL[0] = None
@@ -71,7 +77,7 @@ def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True):
 
 def themen_wahl(nische, cfg):
     """3 Kandidaten aus dem Backlog, ein Kritiker waehlt den staerksten; die anderen gehen zurueck."""
-    kand = []
+    kand, zurueck = [], []
     for _ in range(6):
         if len(kand) == 3:
             break
@@ -82,7 +88,21 @@ def themen_wahl(nische, cfg):
         if any(name and name in b for b in BISHER):
             print(f"  Thema schon gemacht, uebersprungen: {t.split(':')[0]}")
             continue
+        fam = serie.familie(t) if cfg.get("quelle") == "wikipedia" else None
+        if fam and fam in FAMILIEN_GESPERRT:   # S2: Themenfamilien rotieren (nicht wie einer der letzten 2 Posts)
+            print(f"  Themenfamilie '{fam}' gerade gesperrt -> spaeter: {t.split(':')[0]}")
+            zurueck.append(t)
+            continue
         kand.append(t)
+    if zurueck:   # familien-gesperrte Themen bleiben im Backlog (hinten)
+        tj = json.loads(gehirn.THEMEN.read_text(encoding="utf-8"))
+        tb = tj[nische]
+        for k in zurueck:
+            if k in tb["erledigt"]:
+                tb["erledigt"].remove(k)
+            if k not in tb["offen"]:
+                tb["offen"].append(k)
+        gehirn.THEMEN.write_text(json.dumps(tj, indent=1, ensure_ascii=False), encoding="utf-8")
     if len(kand) < 2:
         return kand[0] if kand else None
     r = ruf("Themen-Kritiker",
@@ -144,7 +164,7 @@ def recherche(thema, nische, cfg):
     such = thema.split(":")[0].strip()
     vorschlag = ruf("Rechercheur", f"Give the exact English Wikipedia article title for this topic: {thema}\n"
                     'Return ONLY JSON: {"titel": "..."}', nische, cfg, key="titel", mit_skills=False).get("titel", "")
-    q = None
+    q = k = None
     for s in dict.fromkeys(x for x in (vorschlag, such) if x):
         k = medien.wikipedia(s)
         if k and len(k[1]) >= 800 and _passt(thema, k):
@@ -152,21 +172,61 @@ def recherche(thema, nische, cfg):
         if k:
             print(f"  Rechercheur: Artikel '{k[0]}' passt nicht zu '{such}' -> verworfen")
     if not q:
+        tor(thema, "themenbezug", False, "kein passender Artikel" if k else "kein Artikel gefunden")
         raise RuntimeError(f"keine belastbare Quelle fuer: {thema}")
+    tor(thema, "themenbezug", True, q[0])
     titel, text, url = q
     global QUELL_TITEL
     QUELL_TITEL = titel
+    # S2 13.12. (Codex: Titel-Trick): Kernaussage des Themas braucht eine konkrete Belegstelle im Quelltext - vor dem Faktenblatt
+    hb = beleg.pruefe_hook(thema, titel, text, pruefer=lambda kern, t, txt: beleg_pruefer(kern, t, txt, nische, cfg))
+    HOOK_BELEG.clear(); HOOK_BELEG.update(hb, thema=thema, titel=titel)
+    tor(thema, "hook_beleg", hb["ok"], hb["grund"])
+    if not hb["ok"]:
+        print(f"  Hook-Beleg: Kernaussage nicht im Artikel '{titel}' belegt ({hb['grund']})")
+        raise RuntimeError(f"keine belastbare Quelle fuer: {thema} (Kernaussage nicht belegt in '{titel}')")
+    print(f"  Hook-Beleg ({hb['methode']}): {hb['belege'][0][:120]}")
     blatt = ruf("Rechercheur",
                 f"Source article '{titel}' (Wikipedia):\n{text}\n\nTopic: {thema}\n\nWrite a fact sheet for a 35-second video: "
                 "the 10 most gripping facts that are EXPLICITLY stated in the source (with year/place/number exactly as in the "
                 "source), plus what is unknown or disputed. Nothing that is not in the source.\n"
                 'Return ONLY JSON: {"fakten": ["..."], "offen": ["..."]}', nische, cfg, model="auto:smart", key="fakten",
                 mit_skills=False)
-    print(f"  Rechercheur: {len(blatt.get('fakten', []))} Fakten aus '{titel}'")
-    if len([f for f in (blatt.get("fakten") or []) if str(f).strip()]) < 3:   # 12.12.: 0 Fakten aus Ortsartikel -> erfundene Details
-        raise RuntimeError(f"keine belastbare Quelle fuer: {thema} (nur {len(blatt.get('fakten') or [])} Fakten in '{titel}')")
-    return url, f"SOURCE: {titel}\n{text[:5000]}\n\nFACT SHEET:\n" + "\n".join("- " + f for f in blatt.get("fakten", [])) \
-        + "\nUNKNOWN/DISPUTED:\n" + "\n".join("- " + f for f in blatt.get("offen", []))
+    belegt, verworfen = beleg.fakten_belegen(blatt.get("fakten") or [], text)
+    if verworfen:
+        print(f"  Faktenblatt: {len(verworfen)} Fakt(en) mit Zahlen, die nicht in der Quelle stehen, verworfen")
+    print(f"  Rechercheur: {len(belegt)} Fakten aus '{titel}' ({sum(1 for _, z in belegt if z)} mit Belegstelle)")
+    tor(thema, "fakten", len(belegt) >= 3, f"{len(belegt)} belegt, {len(verworfen)} verworfen")
+    if len(belegt) < 3:   # 12.12.: 0 Fakten aus Ortsartikel -> erfundene Details
+        raise RuntimeError(f"keine belastbare Quelle fuer: {thema} (nur {len(belegt)} Fakten in '{titel}')")
+    return url, quelle_bauen(titel, url, hb["belege"], belegt, blatt.get("offen") or [], text)
+
+
+HOOK_BELEG = {}
+HOOK_PLAN = [None, []]       # S2: [erlaubte Hook-Mechanismen (Rotation), gesperrte]
+FAMILIEN_GESPERRT = set()    # S2: Themenfamilien der letzten 2 Posts
+
+
+def beleg_pruefer(kern, titel, text, nische, cfg):
+    """LLM nennt woertliche Zitate fuer eine umschriebene Kernaussage; beleg.zitat_gueltig prueft sie per Code."""
+    return ruf("Beleg-Pruefer",
+               f"CLAIM: {kern}\n\nSOURCE ARTICLE '{titel}':\n{text[:9000]}\n\nIs the CLAIM explicitly supported by the source? "
+               "Quote up to 3 passages WORD FOR WORD (copy exactly, 1-2 sentences each) that state it. If the source does not "
+               "state the claim itself (only related background), answer belegt=false and no quotes.\n"
+               'Return ONLY JSON: {"belegt": true|false, "zitate": ["..."]}', nische, cfg, model="auto:smart", key="belegt",
+               mit_skills=False)
+
+
+def quelle_bauen(titel, url, hook_belege, fakten, offen, text):
+    """Faktenblatt + Belege zuerst, roher Quelltext zuletzt zwischen Markern (auto.ohne_quelltext kann ihn bei 413 entfernen)."""
+    return (f"SOURCE: {titel} ({url})\nHOOK EVIDENCE (verbatim from the source, supports the topic's central claim):\n"
+            + "\n".join(f'- "{z[:400]}"' for z in hook_belege)
+            + "\n\nFACT SHEET:\n" + "\n".join("- " + f + (f' [source: "{z[:220]}"]' if z else "") for f, z in fakten)
+            + "\nUNKNOWN/DISPUTED:\n" + "\n".join("- " + str(f) for f in offen)
+            + f"\n\n<<QUELLTEXT>>\nSOURCE TEXT:\n{text[:5000]}\n<</QUELLTEXT>>")
+
+
+quelle_teil = beleg.quelle_teil
 
 
 def recherche_mit_ersatz(thema, nische, cfg, versuche=3):
@@ -219,8 +279,8 @@ def _autor_einmal(thema, quelle, nische, cfg, versuch):
     r = ruf("Autor",
             f"{cfg['auftrag']}\n\nTOPIC: {thema}\n\n{quelle}\n\n"
             + (f"TODAY'S EXPERIMENT FROM THE MANAGING DIRECTOR (apply it): {cfg.get('experiment')}\n\n" if cfg.get("experiment") else "")
-            + f"Write 3 DIFFERENT script variants, each with a different hook "
-            f"mechanism from the hook skill (e.g. result first, open loop, concrete number, question). Format per variant: {FORMAT} "
+            + "Write 3 DIFFERENT script variants. " + serie.hook_anweisung(HOOK_PLAN[0] or list(serie.HOOKS), cfg.get("sprache", "en"), n=3)
+            + f"\nPut the mechanism name you used into 'mechanismus'. Format per variant: {FORMAT} "
             "Use only facts from the source/fact sheet if one is given.\n"
             'Return ONLY JSON: {"varianten": [{"mechanismus": "...", "titel": "...", "zeilen": ["..."], "caption": "max 120 chars"}]}' + zusatz,
             nische, cfg, model=STARK, key="varianten")
@@ -241,7 +301,7 @@ def kritiker_runde(varianten, quelle, nische, cfg):
     urteile = {}
     for name, auftrag in KRITIKER.items():
         try:
-            r = ruf(name, f"You are the {name} of a TikTok editorial team. {auftrag}\n\n{quelle[:3500]}\n\nVARIANTS:\n"
+            r = ruf(name, f"You are the {name} of a TikTok editorial team. {auftrag}\n\n{quelle_teil(quelle, 3500)}\n\nVARIANTS:\n"
                     + json.dumps([{"nr": i, "zeilen": v["zeilen"]} for i, v in enumerate(varianten)], ensure_ascii=False)
                     + '\nReturn ONLY JSON: {"scores": [one 1-10 score per variant], "kritik": ["one concrete fix per variant"]}',
                     nische, cfg, model="auto:smart" if name == "Fakten-Kritiker" else "auto", key="scores")
@@ -292,7 +352,7 @@ def chefredakteur(variante, urteile, quelle, nische, cfg, probleme=None):
     for versuch in range(3):
       r = ruf("Chefredakteur",
             "You are the editor-in-chief. Produce the FINAL script: take the chosen variant, apply every valid critique, "
-            f"keep it {FORMAT}\n\n{quelle[:4000]}\n\nCHOSEN VARIANT:\n{json.dumps(variante, ensure_ascii=False)}\n\n"
+            f"keep it {FORMAT}\n\n{quelle_teil(quelle, 4000)}\n\nCHOSEN VARIANT:\n{json.dumps(variante, ensure_ascii=False)}\n\n"
             f"CRITIQUES:\n{kritik}\n"
             + (f"\nTHE FACT-CHECKER REJECTED THE LAST VERSION FOR: {probleme}\nFix exactly these points.\n" if probleme else "")
             + hinweis + '\nReturn ONLY JSON: {"titel": "...", "zeilen": ["..."], "caption": "max 120 chars, no hashtags"}',
@@ -317,7 +377,7 @@ def faktenpruefer(d, quelle, nische, cfg):
                "presented as proven fact.\n"
                "- \"ungenau\": correct in substance but wording is a bit loose or dramatic.\n"
                "Never flag questions to the viewer or the call-to-action at the end.\n\n"
-               f"{quelle[:5500]}\n\nSCRIPT:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"]))
+               f"{quelle_teil(quelle, 5500)}\n\nSCRIPT:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"]))
                + '\nReturn ONLY JSON: {"probleme": [{"zeile": <line number>, "art": "falsch|ungenau", "warum": "..."}]} '
                '(empty list if everything is supported).')
     r = ruf("Faktenpruefer", auftrag, nische, cfg, model="auto:smart", key="probleme", mit_skills=False)
@@ -340,7 +400,7 @@ def korrektor(d, quelle, nische, cfg, probleme):
     r = ruf("Korrektor",
             "Fix ONLY the flagged lines of this script. Rewrite each flagged line so it says only what the source states "
             "(keep it short, punchy, spoken English). Do not add any new claim. Keep all other lines word for word.\n\n"
-            f"{quelle[:5000]}\n\nSCRIPT:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"]))
+            f"{quelle_teil(quelle, 5000)}\n\nSCRIPT:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"]))
             + f"\n\nFLAGGED: {json.dumps(probleme, ensure_ascii=False)}\n"
             '\nReturn ONLY JSON: {"neu": {"<line number>": "new text", ...}}', nische, cfg, model=STARK, key="neu",
             mit_skills=False)
@@ -419,7 +479,8 @@ def bildregie(d, nische, cfg, ordner):
             ziel = ordner / f"b{i:02d}_{len(bilder_i)}.jpg"
             if medien.laden(k["url"], ziel):
                 benutzt.add(k["url"]); bilder_i.append(ziel); echt += 1
-                BILDJAHRE.append({"datei": ziel.name, "titel": k["titel"], "jahr": k.get("jahr")})
+                BILDJAHRE.append({"datei": ziel.name, "titel": k["titel"], "jahr": k.get("jahr"), "lizenz": k.get("lizenz"),
+                                  "art": k.get("art"), "autor": k.get("autor"), "url": k["url"]})
                 if k.get("art") == "nennung":
                     NACHWEISE.append(f"{k.get('autor', 'unknown')} ({k.get('lizenz')})")
         if len(bilder_i) < 2 and regie[i].get("pexels") and cfg.get("pexels", True):
@@ -440,7 +501,8 @@ def bildregie(d, nische, cfg, ordner):
                 ziel = ordner / f"b{i:02d}_{len(bilder_i)}.jpg"
                 if medien.laden(k["url"], ziel):
                     benutzt.add(k["url"]); bilder_i.append(ziel); echt += 1
-                    BILDJAHRE.append({"datei": ziel.name, "titel": k["titel"], "jahr": k.get("jahr")})
+                    BILDJAHRE.append({"datei": ziel.name, "titel": k["titel"], "jahr": k.get("jahr"), "lizenz": k.get("lizenz"),
+                                      "art": k.get("art"), "autor": k.get("autor"), "url": k["url"]})
                     if k.get("art") == "nennung":
                         NACHWEISE.append(f"{k.get('autor', 'unknown')} ({k.get('lizenz')})")
                     print(f"  Zeile {i}: Themenfoto statt KI ({k['titel'][:50]})")
@@ -534,16 +596,64 @@ def cta_erzwingen(d, nische, cfg, runden=4):
     raise kritiker_check.HarteSperre(f"kein Keyword-CTA nach {runden} Umbau-Runden")
 
 
+def gedaechtnis_laden(nische):
+    """S2: Serien-Gedaechtnis des Kontos -> Hook-Rotation und Familien-Sperre fuer diesen Lauf setzen."""
+    import kritiker_check
+    frueher = serie.gedaechtnis(kritiker_check.konto_von(nische))
+    erlaubt, gesperrt = serie.mechanismus_plan(nische, frueher)
+    HOOK_PLAN[0], HOOK_PLAN[1] = erlaubt, gesperrt
+    FAMILIEN_GESPERRT.clear()
+    FAMILIEN_GESPERRT.update(e["familie"] for e in frueher[-serie.SPERRE_FAMILIE:] if e.get("familie"))
+    print(f"  Serien-Gedaechtnis: {len(frueher)} Posts | Hook-Rotation {erlaubt[:3]} (gesperrt {gesperrt})"
+          + (f" | Familien gesperrt {sorted(FAMILIEN_GESPERRT)}" if cfg_quelle(nische) else ""))
+    return frueher
+
+
+def cfg_quelle(nische):
+    return auto.NICHEN.get(nische, {}).get("quelle") == "wikipedia"
+
+
+def hook_erzwingen(d, nische, cfg, quelle="", runden=3):
+    """S2: Hook-Mechanismus von Zeile 1 per Code bestimmen. Gesperrt (wie einer der letzten 3)? -> NUR Zeile 1 neu mit dem
+    naechsten erlaubten Mechanismus, hoechstens `runden` Mal, sonst HarteSperre. Setzt d['mechanismus']."""
+    import kritiker_check
+    erlaubt, gesperrt = HOOK_PLAN[0] or [], set(HOOK_PLAN[1] or [])
+    for runde in range(runden + 1):
+        m = serie.mechanismus(d["zeilen"][0])
+        if m not in gesperrt:
+            d["mechanismus"] = m
+            if runde:
+                print(f"  Hook-Sperre: nach {runde} Runde(n) Mechanismus '{m}'")
+            return d
+        if runde == runden or not erlaubt:
+            break
+        ziel = erlaubt[runde % len(erlaubt)]
+        print(f"  Hook-Sperre: Zeile 1 ist '{m}' (gesperrt {sorted(gesperrt)}) -> neu als '{ziel}' (Runde {runde + 1}/{runden})")
+        r = ruf("Autor", "HARD RULE: the opening line of this TikTok script repeats a hook mechanism the channel used in its last "
+                f"posts ('{m}'). Rewrite ONLY line 1 (the hook), max 10 words, "
+                + ("in casual German (du). " if cfg.get("sprache") == "de" else "in English. ")
+                + serie.hook_anweisung([ziel], cfg.get("sprache", "en"))
+                + ("\nUse only facts from this source:\n" + quelle_teil(quelle, 2500) if quelle else "")
+                + "\n\nSCRIPT:\n" + "\n".join(d["zeilen"]) + '\nReturn ONLY JSON: {"zeile": "..."}', nische, cfg, key="zeile")
+        neu = str(r.get("zeile") or "").strip()
+        if neu:
+            d["zeilen"] = [neu] + list(d["zeilen"][1:])
+    raise kritiker_check.HarteSperre(f"Hook-Mechanismus '{serie.mechanismus(d['zeilen'][0])}' wie in den letzten "
+                                     f"{serie.SPERRE_MECHANISMUS} Posts, auch nach {runden} Umbau-Runden")
+
+
 def _bauen(nische, bisher):
     import kritiker_check
 
     ROLLEN_LOG.clear()
+    TORE.clear()
     auto.GENUTZTE_MODELLE.clear()   # S1: Video-Kritiker darf keines dieser Modelle sein
     NACHWEISE.clear()
     CLIPS.clear()
     BILDJAHRE.clear()
     EREIGNIS_JAHR[0] = None
     cfg = dict(auto.NICHEN[nische], _nische=nische)
+    frueher = gedaechtnis_laden(nische)
     thema = themen_wahl(nische, cfg)
     if cfg.get("render") == "tryai":
         import tryai_tricks
@@ -554,6 +664,7 @@ def _bauen(nische, bisher):
         schon = []
     for versuch in range(3):     # Kritik 08.12.: Tylenol-Video hatte nur 2 Bilder im Wechsel -> Themen mit zu wenig Archivbildern meiden
         thema, url, quelle = recherche_mit_ersatz(thema, nische, cfg)
+        tor(thema, "quelle_neu", QUELL_TITEL.lower() not in schon, QUELL_TITEL)
         if QUELL_TITEL.lower() in schon:
             if versuch == 2:
                 raise kritiker_check.HarteSperre(f"Quelle schon benutzt: '{QUELL_TITEL}'")
@@ -567,6 +678,8 @@ def _bauen(nische, bisher):
         n = len({k["url"] for k in alle})
         passend = len({k["url"] for k in zeit_bilder(alle, EREIGNIS_JAHR[0])})
         # S2 (Nico 12.12.): Bild-Vorcheck VOR dem Skript - Thema nur mit genug zeitlich passenden echten Bildern
+        tor(thema, "bildfreigabe", n >= 8 and (ki_bilder_erlaubt(cfg) or passend >= MIN_ECHTE_BILDER),
+            f"{passend} von {n} zeitlich passend")
         if n >= 8 and (ki_bilder_erlaubt(cfg) or passend >= MIN_ECHTE_BILDER):
             print(f"  Bild-Vorcheck: {passend} von {n} Bildern passen zum Ereignisjahr {EREIGNIS_JAHR[0]} -> Thema bleibt")
             break
@@ -579,6 +692,7 @@ def _bauen(nische, bisher):
     varianten = autor(thema, quelle, nische, cfg)
     best, urteile, skript_note = kritiker_runde(varianten, quelle, nische, cfg)
     d = chefredakteur(varianten[best], urteile, quelle, nische, cfg)
+    d = hook_erzwingen(d, nische, cfg, quelle)
     for runde in range(5):
         ok, probleme = faktenpruefer(d, quelle, nische, cfg)
         if ok:
@@ -591,9 +705,12 @@ def _bauen(nische, bisher):
         if runde == 4:
             raise RuntimeError("Fakten nach 5 Runden nicht sauber -> verworfen")
         d = korrektor(d, quelle, nische, cfg, probleme)
-    grund = kritiker_check.aehnlich(d["zeilen"][0], thema, kritiker_check.letzte_posts(kritiker_check.konto_von(nische)))
-    if grund:
-        raise kritiker_check.HarteSperre(f"vor dem Rendern: {grund}")
+    d["mechanismus"] = serie.mechanismus(d["zeilen"][0])   # Korrektor/Notschnitt koennen Zeile 1 geaendert haben
+    d["familie"] = serie.familie(thema, d.get("titel", ""))
+    gruende = serie.sperren(nische, {"hook": d["zeilen"][0], "thema": thema, "quelle": url, "mechanismus": d["mechanismus"],
+                                     "familie": d["familie"]}, frueher)
+    if gruende:
+        raise kritiker_check.HarteSperre(f"vor dem Rendern: {'; '.join(gruende)}")
     d = cta_erzwingen(d, nische, cfg)
     ordner = auto.OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{auto.slug(d['titel'])}"
     if ordner.exists():
@@ -679,7 +796,10 @@ def _bauen(nische, bisher):
         cap += " | Video: Pixabay/Pexels"
     (ordner / "caption.txt").write_text(cap + "\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")
     d.update(thema=thema, quelle=url, stimme=art, stimm_kritik=stimm_kritik, schnitte=len(schnitte), echte_bilder=echt,
-             video_note_vorher=note_vorher, video_note=note, noten_runden=protokoll, **stimmen.LETZTE_INFO)
+             video_note_vorher=note_vorher, video_note=note, noten_runden=protokoll, tore=list(TORE),
+             hook_beleg=HOOK_BELEG.get("belege", [])[:2],
+             lizenzen=sorted({str(b.get("lizenz")) for b in BILDJAHRE if b.get("lizenz")}),
+             bildquellen=[{k: b.get(k) for k in ("titel", "lizenz", "autor", "jahr")} for b in BILDJAHRE], **stimmen.LETZTE_INFO)
     (ordner / "script.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
     (ordner / "team.json").write_text(json.dumps(ROLLEN_LOG, indent=1, ensure_ascii=False), encoding="utf-8")
     q = auto.qc(ordner)

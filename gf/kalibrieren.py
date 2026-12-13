@@ -1,5 +1,5 @@
 """S1 Kalibrierung: Video-Kritiker an den 5 besten und 5 schlechtesten Videos JE KANAL aus zahlen.json neu laufen lassen.
-Rang = Views, bei Gleichstand Sehdauer (gleiche Sortierung wie lernen.rang). Die besten muessen im Schnitt um >= 1,5 Punkte (Nico 12.12.)
+Rang = lernen.rang (S2 13.12.: Views + Abschluss je zur Haelfte). Die besten muessen im Schnitt um >= 1,5 Punkte (Nico 12.12.)
 hoeher liegen, sonst Kritiker-Prompt nachschaerfen. Woechentlich im Sonntagslauf (Workflow bericht+lernen).
 Bilder: aus gf/archiv/<datum>_<slug>/ (Frame 0, Raster, Messwerte; schreibt gf.produziere beim Bauen jedes Videos), Zuordnung
 ueber den Hook. Kein Download von TikTok (Nico 12.12.). Liegt das Video noch lokal in gf/out, wird es nachtraeglich archiviert.
@@ -49,7 +49,7 @@ def referenz_bauen(videos, posted):
     kritiker_check.REFERENZ.mkdir(exist_ok=True)
     meta = {}
     for konto in sorted({v["konto"] for v in videos}):
-        for v in sorted((v for v in videos if v["konto"] == konto), key=lernen.rang, reverse=True):
+        for v in lernen.sortiert([v for v in videos if v["konto"] == konto]):
             if len(meta.get(v["nische"], [])) >= 2:
                 break
             eintrag, _ = archiv_eintrag(v, posted)
@@ -99,7 +99,7 @@ def main():
     for konto in sorted({v["konto"] for v in videos}):
         if nur and nur not in konto:
             continue
-        liste = sorted((v for v in videos if v["konto"] == konto), key=lernen.rang, reverse=True)
+        liste = lernen.sortiert([v for v in videos if v["konto"] == konto])
         if len(liste) < 10:
             print(f"{konto}: nur {len(liste)} Videos - braucht >= 10")
             gesamt_ok = False

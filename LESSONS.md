@@ -2,6 +2,17 @@
 
 Format: **Fehler → Ursache → neue Regel → wo umgesetzt**. Neueste oben. Vor Code-Änderungen die neuesten 15 Einträge lesen.
 
+## 13.12.2026 – S2-Rest (Claude Opus 5.5, Branch `s2-rest`)
+
+| # | Fehler | Ursache | Neue Regel | Wo umgesetzt |
+|---|---|---|---|---|
+| 28 | Titel-Trick: „Eel River (California): … 14-foot eel with a human face“ bestand Themenbezug und Faktenblatt. | Geprüft wurde nur, ob der Artikel zum Namen passt und ≥ 3 Fakten liefert, nicht ob die Kernaussage in der Quelle steht. | Kernaussage (nach dem Doppelpunkt) braucht eine Belegstelle vor dem Autor: Code-Fenster mit allen Zahlen + Kernwörtern, sonst wörtliches Zitat vom Prüfmodell, das Code im Quelltext wiederfindet. Live-Probe 15 Themen: Aal abgelehnt, auch „600 Hunde“ (Overtoun) und „80 Mio. Bäume“ (nicht im genutzten Text). | `gf/beleg.py`, `team.recherche()`, `tests/test_s2_hookbeleg.py` |
+| 29 | LLM-Aufruf lief 492 s bei 420 s Budget; HTTP 413 wurde 7× identisch wiederholt. | Timeout fest 75 s ohne Restzeit; jeder Fehler gleich behandelt. | Timeout = Restzeit, Timeout/429 → Modell überspringen, 413 → einmal gekürzt (Faktenblatt bleibt), sonst Abbruch mit Ursache. | `gf/auto.py llm()`, `tests/test_s2_llm_budget.py` |
+| 30 | Lokal hingen `auto`/`auto:smart` je 75 s, `gpt-oss-120b` antwortete in 0,3 s. | Router-Verhalten von FreeLLMAPI (lokal), nicht im Code sichtbar. | Vor Läufen alle Kettenmodelle einzeln messen; ausdrückliches Modell als letzter FreeLLM-Versuch. Router-Einstellung bleibt Nicos Entscheidung. | `auto.RUECKFALL_MODELL` |
+| 31 | Lernschleife ordnete 0 von 32 eigenen Posts zu. | Analytics liefern die Post-ID als `latePostId`, verglichen wurde `_id` (Analytics-ID). | API-Felder an der Doku prüfen (Zernio docs_search), Zuordnungsquote in `gewinner.json` mitschreiben. | `lernen.py`, `tests/test_s2_serie.py` |
+| 32 | Feste Beispiel-Hooks im Prompt wurden wörtlich kopiert („Hör auf, ChatGPT so zu fragen“ 3×). | Prompt-Beispiele wirken als Vorlage. | Keine festen Beispiel-Hooks; Hook-Typ aus der Rotation mit Strukturvorlage, Mechanismus per Code geprüft. | `gf/serie.py`, `tryai_tricks._hook_regel`, `team.hook_erzwingen` |
+| 33 | Eigener Fehler: neue Mechanismus-Sperre am Upload-Tor ließ einen S1-Test scheitern (Test-Hooks „Hook v1…v6“ = Typ „zahl“). | Neue Sperre auf Altbestand ohne S2-Felder angewendet. | Neue Sperren nur auf Daten anwenden, die das neue Feld tragen; S1-Regression nach jeder Tor-Änderung. | `gf.serie_sperre()` |
+
 ## 12.12.2026 – S2-Bildvorcheck
 
 | # | Fehler | Ursache | Neue Regel | Wo umgesetzt |

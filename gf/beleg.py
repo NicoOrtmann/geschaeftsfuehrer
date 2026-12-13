@@ -1,0 +1,191 @@
+"""S2 13.12. (Codex-Abnahme, Titel-Trick): Die zentrale Behauptung eines Themas ('Artikeltitel: Hook') muss im Quelltext
+an einer konkreten Stelle stehen - vor dem Autor. Ein richtiger Artikeltitel plus drei allgemeine Fakten zum Ort reichen nicht
+('Eel River (California): ... 14-foot eel with a human face').
+
+Ablauf: 1. Code sucht Belegstellen (Satzfenster) mit den Kernwoertern und ALLEN Zahlen der Behauptung, Woerter des Artikelnamens
+zaehlen nicht. 2. Reicht das nicht (Umschreibung), darf ein Pruef-Modell woertliche Zitate nennen; Code prueft, dass jedes Zitat
+wirklich im Quelltext steht, alle Zahlen der Behauptung enthaelt und mindestens ein Kernwort trifft. Sonst: nicht belegt.
+Dazu: Faktenblatt-Eintraege mit Zahlen, die nicht im Quelltext stehen, fliegen raus; jeder Fakt bekommt seine Belegstelle."""
+import re
+
+STOP = {"the", "and", "for", "with", "from", "that", "this", "these", "those", "their", "there", "where", "when", "which",
+        "what", "who", "whom", "why", "how", "into", "onto", "over", "under", "after", "before", "about", "were", "was", "are",
+        "is", "been", "being", "have", "has", "had", "they", "them", "then", "than", "its", "his", "her", "him", "she", "he",
+        "but", "not", "yet", "all", "any", "one", "only", "just", "also", "very", "more", "most", "some", "such", "out", "off",
+        "our", "your", "you", "can", "could", "would", "should", "will", "did", "does", "made", "make", "got", "get", "like",
+        "still", "ever", "never", "even", "every", "each", "while", "until", "because", "though", "nobody", "someone", "something",
+        "thing", "things", "people", "man", "men", "woman", "women", "found", "find", "year", "years", "day", "days", "time",
+        "times", "way", "real", "true", "story", "strange", "mystery", "mysterious", "secret", "shocking", "insane", "creepy",
+        "weird", "really", "actually", "inside", "near", "next", "first", "last", "here", "through", "across", "around"}
+ZAHLWORT = {"two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9",
+            "ten": "10", "eleven": "11", "twelve": "12", "twenty": "20", "hundred": "100", "thousand": "1000"}
+
+
+# Live-Probe 13.12. (MV Joyita: 'vanished' vs. 'disappeared'): wenige Synonymgruppen, Stamm -> gemeinsamer Schluessel
+SYNONYME = [("vanish", "disappear", "missing", "verschwand", "verschwund"),
+            ("ship", "vessel", "boat", "brigantin", "schooner", "steamer", "schiff"),
+            ("kil", "died", "die", "dead", "death", "slain", "slaughter", "tot", "tod"),
+            ("passenger", "crew", "sailor", "passagier"),
+            ("child", "kid", "kinder"), ("bodi", "corps", "remain", "leich")]
+def _syn(w):
+    """Synonym-Schluessel: kurze Eintraege (< 4) nur exakt, laengere als Praefix ('disappe' -> 'disappear'-Gruppe)."""
+    for g in SYNONYME:
+        for s in g:
+            if w == s or (len(s) >= 4 and (w.startswith(s) or (len(w) >= 6 and s.startswith(w)))):
+                return g[0]
+    return w
+
+
+def kernaussage(thema):
+    """Teil nach dem ersten Doppelpunkt ('Artikeltitel: Hook'), sonst das ganze Thema."""
+    name, sep, hook = str(thema or "").partition(":")
+    return hook.strip() if sep and hook.strip() else str(thema or "").strip()
+
+
+def stamm(w):
+    w = w.lower()
+    for s in ("ings", "ing", "edly", "ed", "es", "ly", "s"):
+        if len(w) - len(s) >= 3 and w.endswith(s):
+            w = w[: -len(s)]
+            break
+    if len(w) >= 4 and w[-1] == w[-2] and w[-1] not in "aeiou":
+        w = w[:-1]
+    if len(w) >= 4 and w.endswith("e"):
+        w = w[:-1]
+    return _syn(w[:7])
+
+
+def zahlen(text):
+    """Zahlen als Ziffernfolge ohne Tausendertrenner ('1,600' -> '1600', '14-foot' -> '14'); Jahreszahlen eingeschlossen.
+    Ausgeschriebene kleine Zahlen nur, wenn sie allein stehen (nicht 'one of')."""
+    t = str(text or "")
+    raus = {re.sub(r"[,.](?=\d{3}\b)", "", m) for m in re.findall(r"\d[\d,.]*\d|\d", t)}
+    raus = {z.rstrip(".,") for z in raus if z.rstrip(".,")}
+    return raus
+
+
+def _ganz(text):
+    """Zahlen inkl. ausgeschriebener ('fourteen' bleibt aussen vor, nur haeufige)."""
+    z = zahlen(text)
+    for w, d in ZAHLWORT.items():
+        if re.search(r"\b" + w + r"\b", str(text).lower()):
+            z.add(d)
+    return z
+
+
+def kernwoerter(thema, titel=""):
+    name = re.sub(r"\s*\(.*?\)", "", str(titel or "")).lower()
+    name_staemme = {stamm(w) for w in re.findall(r"[a-z]{3,}", name)}
+    woerter = [w for w in re.findall(r"[a-zäöüé]{3,}", kernaussage(thema).lower()) if w not in STOP and w not in ZAHLWORT]
+    return list(dict.fromkeys(stamm(w) for w in woerter if stamm(w) not in name_staemme))
+
+
+def saetze(text):
+    t = re.sub(r"\s+", " ", str(text or "")).strip()
+    return [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])", t) if s]
+
+
+def _staemme(text):
+    return {stamm(w) for w in re.findall(r"[a-zäöüé]{3,}", str(text).lower())}
+
+
+def belegstellen(thema, titel, text, n=3):
+    """Beste Satzfenster (1-2 Saetze) fuer die Kernaussage: [{zitat, treffer, kern, zahlen_ok}] absteigend."""
+    kern, soll = kernwoerter(thema, titel), _ganz(kernaussage(thema))
+    s = saetze(text)
+    raus = []
+    for i in range(len(s)):
+        fenster = " ".join(s[i:i + 2])
+        st = _staemme(fenster)
+        treffer = [k for k in kern if k in st]
+        raus.append({"zitat": fenster, "treffer": treffer, "kern": kern,
+                     "zahlen_ok": soll <= _ganz(fenster)})
+    raus.sort(key=lambda r: (r["zahlen_ok"], len(r["treffer"])), reverse=True)
+    return raus[:n]
+
+
+def mindest_treffer(kern):
+    return max(2, -(-len(kern) // 2)) if len(kern) >= 2 else len(kern)
+
+
+def _norm(t):
+    return re.sub(r"[^a-z0-9]+", " ", str(t).lower()).strip()
+
+
+def zitat_gueltig(zitat, thema, titel, text, einzeln=True):
+    """Zitat steht woertlich im Quelltext und trifft mindestens ein Kernwort; einzeln=True: enthaelt zusaetzlich alle Zahlen."""
+    z = _norm(zitat)
+    if len(z) < 30 or z not in _norm(text):
+        return False, "Zitat steht nicht woertlich in der Quelle" if len(z) >= 30 else "Zitat zu kurz"
+    if einzeln and not _ganz(kernaussage(thema)) <= _ganz(zitat):
+        return False, f"Zahlen {sorted(_ganz(kernaussage(thema)) - _ganz(zitat))} fehlen im Zitat"
+    kern = kernwoerter(thema, titel)
+    if kern and not (set(kern) & _staemme(zitat)):
+        return False, "kein Kernwort der Behauptung im Zitat"
+    return True, ""
+
+
+def pruefe_hook(thema, titel, text, pruefer=None):
+    """-> {ok, methode, grund, belege: [zitat]}. pruefer(kern, titel, text) -> {"belegt": bool, "zitate": [...]} (LLM, optional)."""
+    kern = kernwoerter(thema, titel)
+    best = belegstellen(thema, titel, text, n=3)
+    if best and best[0]["zahlen_ok"] and kern and len(best[0]["treffer"]) >= mindest_treffer(kern):
+        return {"ok": True, "methode": "code", "grund": f"Kernwoerter {best[0]['treffer']} von {kern}",
+                "belege": [best[0]["zitat"]]}
+    grund = (f"keine Stelle mit Kernwoertern {kern} und Zahlen {sorted(_ganz(kernaussage(thema)))}" if kern
+             else "Behauptung ohne eigene Kernwoerter (nur Artikelname)")
+    if not pruefer or not kern:
+        return {"ok": False, "methode": "code", "grund": grund, "belege": []}
+    try:
+        r = pruefer(kernaussage(thema), titel, text) or {}
+    except Exception as e:
+        return {"ok": False, "methode": "pruefer", "grund": f"{grund}; Pruefer ausgefallen: {str(e)[:80]}", "belege": []}
+    zitate = [str(z) for z in (r.get("zitate") or []) if str(z).strip()] if isinstance(r, dict) else []
+    gut, abgelehnt = [], []
+    for z in zitate[:4]:
+        ok, warum = zitat_gueltig(z, thema, titel, text, einzeln=False)
+        (gut if ok else abgelehnt).append(z if ok else f"{z[:60]}... ({warum})")
+    # gemeinsam: jede Zahl der Behauptung steht in einem gueltigen Zitat MIT Kernwort, zusammen >= 2 Kernwoerter (bzw. alle)
+    soll = _ganz(kernaussage(thema))
+    zahlen_da = set().union(*[_ganz(z) for z in gut if set(kern) & _staemme(z)]) if gut else set()
+    kern_da = set(kern) & set().union(*[_staemme(z) for z in gut]) if gut else set()
+    gemeinsam = soll <= zahlen_da and len(kern_da) >= min(2, len(kern))
+    if isinstance(r, dict) and r.get("belegt") is True and gut and gemeinsam:
+        return {"ok": True, "methode": "pruefer+code", "grund": f"woertliche Zitate geprueft, Kernwoerter {sorted(kern_da)}",
+                "belege": gut}
+    if gut and not gemeinsam:
+        abgelehnt.append(f"Zitate zusammen: Zahlen {sorted(soll - zahlen_da)} fehlen oder nur Kernwoerter {sorted(kern_da)}")
+    return {"ok": False, "methode": "pruefer+code",
+            "grund": f"{grund}; Pruefer: belegt={r.get('belegt') if isinstance(r, dict) else None}, "
+                     f"Zitate ungueltig: {abgelehnt[:2]}", "belege": []}
+
+
+def fakten_belegen(fakten, text):
+    """Fakten mit Zahlen, die nicht im Quelltext stehen, fallen weg; jeder Fakt bekommt seine beste Belegstelle (oder None).
+    -> (behalten [(fakt, zitat|None)], verworfen [fakt])."""
+    quell_zahlen = _ganz(text)
+    s = saetze(text)
+    behalten, weg = [], []
+    for f in fakten:
+        f = str(f).strip()
+        if not f:
+            continue
+        if not zahlen(f) <= quell_zahlen:
+            weg.append(f)
+            continue
+        st = _staemme(f) - {stamm(w) for w in STOP}
+        bester = max(s, key=lambda x: (zahlen(f) <= _ganz(x), len(st & _staemme(x))), default=None)
+        noetig = 1 if zahlen(f) else 2   # Zahl im selben Satz ist schon ein starker Anker
+        ok = bester is not None and len(st & _staemme(bester)) >= noetig and zahlen(f) <= _ganz(bester)
+        behalten.append((f, bester if ok else None))
+    return behalten, weg
+
+
+def quelle_teil(quelle, n):
+    """Wie quelle[:n], aber Faktenblatt und Belege bleiben ganz; gekuerzt wird nur der Quelltext (Marker bleiben intakt)."""
+    if len(quelle) <= n or "<<QUELLTEXT>>" not in quelle:
+        return quelle[:n] if "<<QUELLTEXT>>" not in quelle else quelle
+    kopf, _, rest = quelle.partition("<<QUELLTEXT>>")
+    koerper = rest.split("<</QUELLTEXT>>")[0]
+    platz = max(n - len(kopf) - 30, 0)
+    return kopf + "<<QUELLTEXT>>" + koerper[:platz] + "\n<</QUELLTEXT>>"

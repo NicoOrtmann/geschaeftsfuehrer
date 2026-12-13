@@ -25,3 +25,6 @@ gf/log/anstoss.log
 _tmp/
 gf/log/anstoss.lock
 review.diff
+
+# S2: lokales Entwurfs-Gedaechtnis (nur GF_POSTEN=0), nie committen
+gf/entwuerfe.json

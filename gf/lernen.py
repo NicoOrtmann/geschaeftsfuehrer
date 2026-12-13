@@ -13,6 +13,8 @@ ROOT = pathlib.Path(__file__).parent
 KONTEN = json.loads((ROOT / "konten.json").read_text(encoding="utf-8"))
 KONTO_NISCHE = {k["accountId"]: k["nischen"][0] for k in KONTEN.values()}
 MIN_VIEWS = 50          # darunter ist ein Video noch zu frisch/zu klein fuer ein Urteil
+MIN_REIF = 8            # S2 13.12.: Regeln und Top/Flop erst ab 8 reifen Videos je Abteilung (vorher 4 bzw. 6)
+REIF_TAGE = 2           # S2: ein Video gilt erst nach 2 Tagen als reif (Views laufen in den ersten Tagen noch hoch)
 
 
 def _kurve(r, s):
@@ -42,7 +44,8 @@ def holen(tage=60):
 
 
 def unsere_posts():
-    """Zernio-Post-ID -> Ordner unserer Pipeline (fuer Titel, Hook, Stil)."""
+    """Zernio-Post-ID -> Ordner unserer Pipeline (fuer Titel, Hook, Stil). posted.json speichert die Post-ID aus POST /posts;
+    die Analytics liefern sie als 'latePostId' (ihr '_id' ist eine eigene Analytics-ID). S2 13.12.: vorher 0 von 32 zugeordnet."""
     posted = json.loads(post.POSTED.read_text(encoding="utf-8")) if post.POSTED.exists() else {}
     return {(v.get("antwort") or {}).get("_id"): (ROOT / o, v) for o, v in posted.items() if (v.get("antwort") or {}).get("_id")}
 
@@ -55,7 +58,7 @@ def zeilen():
         plat = (p.get("platforms") or [{}])[0]
         konto = plat.get("accountId")
         views = a.get("views") or 0
-        o, info = ordner_von.get(p.get("_id")) or (None, {})
+        o, info = ordner_von.get(p.get("latePostId")) or ordner_von.get(p.get("_id")) or (None, {})
         s = {"titel": info.get("titel"), "zeilen": [info.get("hook")] if info.get("hook") else [], "stil": info.get("stil")}
         if o and (o / "script.json").exists():
             s = json.loads((o / "script.json").read_text(encoding="utf-8"))
@@ -72,6 +75,8 @@ def zeilen():
             "like_quote": round((a.get("likes") or 0) / views, 4) if views else None,
             "halt_1s": _kurve(r, 1), "halt_3s": _kurve(r, 3),
             "halt_ende": _kurve(r, max(dauer - 1, 0)) if dauer else None,
+            "abschluss": a.get("completionRate"), "post_id": p.get("latePostId"),
+            "mechanismus": info.get("mechanismus"),
             "sehdauer_s": round((a.get("igReelsAvgWatchTime") or 0) / 1000, 1), "dauer_s": round(dauer, 1),
             "anteil_de": ((a.get("audienceCountries") or {}).get("DE")),
             "url": p.get("platformPostUrl"),
@@ -84,9 +89,48 @@ def punkte(z):
     return (z["halt_3s"] or 0) * 0.6 + min((z["like_quote"] or 0) * 10, 1) * 0.3 + min(z["sehdauer_s"] / max(z["dauer_s"], 1), 1) * 0.1
 
 
+def abschluss(z):
+    """Anteil, der bis zum Ende schaut: completionRate (Zernio), sonst Retention am Ende, sonst Sehdauer/Dauer."""
+    for w in (z.get("abschluss"), z.get("halt_ende")):
+        if isinstance(w, (int, float)):
+            return max(0.0, min(float(w), 1.0))
+    d = z.get("dauer_s") or 0
+    return max(0.0, min((z.get("sehdauer_s") or 0) / d, 1.0)) if d else 0.0
+
+
+def wert(z, max_views):
+    """S2 13.12.: Gewichtung Views + Abschluss je zur Haelfte (Views logarithmisch auf das beste Video der Abteilung normiert)."""
+    import math
+    v = math.log10(1 + (z.get("views") or 0)) / math.log10(1 + max(max_views, 1))
+    return round(0.5 * v + 0.5 * abschluss(z), 4)
+
+
 def rang(z):
-    """S1: Top/Flop nach VIEWS, bei Gleichstand nach Sehdauer (gleiche Sortierung wie kalibrieren.py)."""
-    return (z.get("views") or 0, z.get("sehdauer_s") or 0)
+    """Top/Flop-Sortierung (auch kalibrieren.py). S2: Views + Abschluss statt nur Views; max_views kommt aus z['_max'], sonst Views."""
+    return (wert(z, z.get("_max") or z.get("views") or 1), z.get("views") or 0)
+
+
+def sortiert(liste):
+    """Beste zuerst nach rang(); '_max' = beste Views dieser Liste (Kopien, Eingabe bleibt unveraendert)."""
+    m = max([z.get("views") or 0 for z in liste] or [1])
+    return sorted((dict(z, _max=m) for z in liste), key=rang, reverse=True)
+
+
+def reif(liste, heute=None):
+    """Reif = genug Views und aelter als REIF_TAGE; setzt '_max' (beste Views der Liste) fuer rang()."""
+    heute = heute or datetime.date.today()
+    raus = []
+    for z in liste:
+        try:
+            alt = (heute - datetime.date.fromisoformat(z.get("datum") or "")).days >= REIF_TAGE
+        except ValueError:
+            alt = True
+        if (z.get("views") or 0) >= MIN_VIEWS and alt:
+            raus.append(z)
+    m = max([z.get("views") or 0 for z in raus] or [1])
+    for z in raus:
+        z["_max"] = m
+    return raus
 
 
 def med(werte):
@@ -143,10 +187,13 @@ def main():
             daten.setdefault(z["nische"], []).append(z)
     gewinner = {}
     for nische, liste in daten.items():
-        reif = sorted((z for z in liste if z["views"] >= MIN_VIEWS), key=rang, reverse=True)
-        fmt = lambda z: f"{z['titel']} | hook: {z['hook']} | {z['views']} views, kept after 3 s: {round((z['halt_3s'] or 0) * 100)}%"
-        gewinner[nische] = {"lage": lagebild(liste), "top": [fmt(z) for z in reif[:3]],
-                            "flop": [fmt(z) for z in reif[-3:]] if len(reif) >= 6 else [],
+        reif_l = sorted(reif(liste), key=rang, reverse=True)
+        fmt = lambda z: (f"{z['titel']} | hook: {z['hook']} | {z['views']} views, watched to the end: "
+                         f"{round(abschluss(z) * 100)}%, kept after 3 s: {round((z['halt_3s'] or 0) * 100)}%")
+        genug = len(reif_l) >= MIN_REIF
+        gewinner[nische] = {"lage": lagebild(liste), "top": [fmt(z) for z in reif_l[:3]] if genug else [],
+                            "flop": [fmt(z) for z in reif_l[-3:]] if genug else [],
+                            "reif": len(reif_l), "zugeordnet": sum(1 for z in liste if z.get("eigen")),
                             "median_views": med(z["views"] for z in liste), "anzahl": len(liste), "stil": stil_wertung(liste)}
         print(f"[{nische}] {len(liste)} Videos | {gewinner[nische]['lage'][:300]}")
     (ROOT / "gewinner.json").write_text(json.dumps(gewinner, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -158,13 +205,14 @@ def regeln_neu(daten):
     import auto, gehirn
     (ROOT / "regeln").mkdir(exist_ok=True)
     for nische, liste in daten.items():
-        reif = [z for z in liste if z["views"] >= MIN_VIEWS]
-        if len(reif) < 4 or nische not in auto.NICHEN:
+        reif_l = reif(liste)
+        if len(reif_l) < MIN_REIF or nische not in auto.NICHEN:
+            print(f"[{nische}] Regeln unveraendert: {len(reif_l)} reife Videos (mind. {MIN_REIF})")
             continue
         alt = gehirn.regeln(nische)
         tabelle = "\n".join(f"{z['views']} views | likes {z['likes']} | kept 1s {round((z['halt_1s'] or 0) * 100)}% | "
                             f"kept 3s {round((z['halt_3s'] or 0) * 100)}% | watched {z['sehdauer_s']}s of {z['dauer_s']}s | "
-                            f"{z['titel']} | hook: {z['hook']}" for z in sorted(reif, key=rang, reverse=True))
+                            f"{z['titel']} | hook: {z['hook']}" for z in sorted(reif_l, key=rang, reverse=True))
         prompt = ("You run this TikTok channel alone. Below are your videos with their REAL numbers, best first. "
                   "Compare the best and the worst: what do the winners do differently in the first seconds (hook type, wording, "
                   "topic, length)? Rewrite your rule list: max 10 short, concrete, testable rules for the next videos. "

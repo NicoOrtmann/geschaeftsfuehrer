@@ -2,7 +2,7 @@
 und rendert ihn mit der Vorlage studio/src/Echoes.tsx."""
 import json, os, pathlib, re, shutil, subprocess, urllib.parse, wave
 import numpy as np
-import auto, gehirn, medien
+import auto, beleg, gehirn, medien
 
 STUDIO = pathlib.Path(__file__).parent.parent / "studio"
 STEMPEL_EN = ["UNSOLVED", "TRUE STORY", "LEGEND", "DEBUNKED", "CLASSIFIED", "CONFIRMED", "MYSTERY"]
@@ -37,7 +37,7 @@ def regie(d, quelle, cfg, nische, kritik=None):
         "'ort' (place, max 3 words), 'fall' (case label, max 3 words, e.g. 'STRASBOURG 1518'), "
         "'cta' = {'frage': short question viewers argue about (max 6 words), 'a': answer A (max 6 words), 'b': answer B (max 6 words)}.\n\n"
         + (f"THE VIDEO CRITIC REJECTED THE LAST CUT FOR: {kritik}\nFix exactly these points with different beat choices.\n\n" if kritik else "")
-        + f"{quelle[:3500]}\n\nLINES:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"])) +
+        + f"{beleg.quelle_teil(quelle, 3500)}\n\nLINES:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"])) +
         '\n\nReturn ONLY JSON: {"hook": "", "jahr": 0, "ort": "", "fall": "", "cta": {"frage": "", "a": "", "b": ""}, '
         '"beats": [{"art": "foto", "titel": "", "unter": "", "stempel": "", "zahl": "", "zahlKlein": "", "zitat": "", "quelle": "", "worte": [], "hl": []}]}')
     r = {}

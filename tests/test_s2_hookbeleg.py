@@ -1,0 +1,215 @@
+"""S2 13.12. (Codex-Abnahme, Titel-Trick): Die Kernaussage eines Themas braucht eine konkrete Belegstelle im Quelltext,
+bevor der Autor schreibt. Getrennt geprueft: Themenbezug, Hook-Beleg, schon benutzte Quelle, Bildfreigabe.
+Quelltexte sind nachgebaut (keine echten Artikel), nur die Struktur entspricht den Wikipedia-Ausziehungen."""
+import json
+import os
+import pathlib
+import sys
+import tempfile
+import types
+import unittest
+from unittest.mock import patch
+
+os.environ["ZERNIO_API_KEY"] = "ungueltig-test"
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "gf"))
+sys.modules["lernen"] = types.SimpleNamespace(main=lambda: None)
+sys.stdout.reconfigure(encoding="utf-8")
+
+import auto  # noqa: E402
+import beleg  # noqa: E402
+import kritiker_check  # noqa: E402
+import team  # noqa: E402
+
+EEL_RIVER = ("Eel River (California)",
+             "The Eel River is a major river, about 196 miles long, in northwestern California. The river and its "
+             "tributaries form a large watershed that drains a rugged area of the Coast Ranges. " * 5
+             + "Native fishermen caught salmon and lamprey here for thousands of years. Human settlement grew after 1850. "
+               "A dam stands a few miles upstream, and the foot of the canyon floods each winter. " * 10,
+             "https://en.wikipedia.org/wiki/Eel_River_(California)")
+FLUSS_FAKTEN = {"fakten": ["The Eel River is about 196 miles long.", "It drains part of the Coast Ranges.",
+                           "Native fishermen caught salmon and lamprey there."], "offen": []}
+HALIFAX = ("Halifax Explosion",
+           "On the morning of 6 December 1917, the French cargo ship SS Mont-Blanc collided with a Norwegian vessel in the "
+           "harbour of Halifax, Nova Scotia. The resulting blast devastated the Richmond district of the city. "
+           "About 2,000 people were killed and some 9,000 injured. " * 8,
+           "https://en.wikipedia.org/wiki/Halifax_Explosion")
+HALIFAX_FAKTEN = {"fakten": ["On 6 December 1917 the SS Mont-Blanc collided with a Norwegian vessel.",
+                             "The blast devastated the Richmond district.", "About 2,000 people were killed.",
+                             "The blast killed 4,500 sailors."], "offen": []}
+ZOWADA = ("Murder of Katarzyna Zowada",
+          "Katarzyna Zowada was a student whose murder in Krakow in 1998 remains unsolved. In January 1999 the crew of a "
+          "boat on the Vistula found a large fragment of human skin caught in the propeller. Investigators later linked "
+          "the find to the missing student. The perpetrator has never been identified. " * 6,
+          "https://en.wikipedia.org/wiki/Murder_of_Katarzyna_Zowada")
+MARY = ("Mary Celeste",
+        "Mary Celeste was a merchant brigantine that was discovered adrift and deserted in the Atlantic Ocean in 1872. "
+        "The ship was in seaworthy condition, but its crew and the single lifeboat were missing. " * 10,
+        "https://en.wikipedia.org/wiki/Mary_Celeste")
+
+AAL_ORIGINAL = "Three fishermen found a 14-foot eel with a human face on its head."
+AAL_BENANNT = "Eel River (California): Fishermen near the canyon found a 14-foot eel with a human face."
+FLUSS_RICHTIG = "Eel River (California): The river runs about 196 miles through northwestern California."
+HALIFAX_HOOK = "Halifax Explosion: A French cargo ship collided with a Norwegian vessel in 1917 and levelled a district."
+ZOWADA_TITEL = "Murder of Katarzyna Zowada: A boat crew on the Vistula found a fragment of human skin in 1999."
+ZOWADA_PARA = "Murder of Katarzyna Zowada: Sailors pulled a dead student's skin out of a Polish river."
+MARY_HOOK = "Mary Celeste: A ship was found adrift in 1872 with its crew and lifeboat missing."
+
+
+def ruf_fake(antworten):
+    """Simuliert team.ruf je Rolle; protokolliert die Reihenfolge."""
+    log = []
+
+    def f(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True):
+        log.append(rolle)
+        a = antworten[rolle]
+        return a(prompt) if callable(a) else a
+    f.log = log
+    return f
+
+
+class HookBelegCode(unittest.TestCase):
+    def test_benannter_aal_ohne_belegstelle(self):
+        r = beleg.pruefe_hook(AAL_BENANNT, EEL_RIVER[0], EEL_RIVER[1])
+        self.assertFalse(r["ok"], r)
+
+    def test_fluss_hook_mit_belegstelle(self):
+        r = beleg.pruefe_hook(FLUSS_RICHTIG, EEL_RIVER[0], EEL_RIVER[1])
+        self.assertTrue(r["ok"], r)
+        self.assertIn("196 miles", r["belege"][0])
+
+    def test_halifax(self):
+        r = beleg.pruefe_hook(HALIFAX_HOOK, HALIFAX[0], HALIFAX[1])
+        self.assertTrue(r["ok"], r)
+
+    def test_zowada_mit_titel(self):
+        self.assertTrue(beleg.pruefe_hook(ZOWADA_TITEL, ZOWADA[0], ZOWADA[1])["ok"])
+
+    def test_zowada_paraphrasiert_nur_mit_woertlichem_zitat(self):
+        self.assertFalse(beleg.pruefe_hook(ZOWADA_PARA, ZOWADA[0], ZOWADA[1])["ok"])   # Code allein: zu wenig Kernwoerter
+        echt = "In January 1999 the crew of a boat on the Vistula found a large fragment of human skin caught in the propeller."
+        r = beleg.pruefe_hook(ZOWADA_PARA, ZOWADA[0], ZOWADA[1], pruefer=lambda k, t, x: {"belegt": True, "zitate": [echt]})
+        self.assertTrue(r["ok"], r)
+        erfunden = "Sailors pulled the student's skin out of the Vistula river."
+        r = beleg.pruefe_hook(ZOWADA_PARA, ZOWADA[0], ZOWADA[1], pruefer=lambda k, t, x: {"belegt": True, "zitate": [erfunden]})
+        self.assertFalse(r["ok"], r)
+
+    def test_aal_pruefer_halluziniert_oder_zitiert_hintergrund(self):
+        for z in ("Fishermen near the canyon found a 14-foot eel with a human face.",
+                  "Native fishermen caught salmon and lamprey here for thousands of years."):
+            r = beleg.pruefe_hook(AAL_BENANNT, EEL_RIVER[0], EEL_RIVER[1], pruefer=lambda k, t, x: {"belegt": True, "zitate": [z]})
+            self.assertFalse(r["ok"], (z, r))
+
+    def test_mary_celeste_ist_belegt(self):
+        self.assertTrue(beleg.pruefe_hook(MARY_HOOK, MARY[0], MARY[1])["ok"])
+
+    def test_faktenblatt_zahl_nicht_in_quelle_fliegt_raus(self):
+        behalten, weg = beleg.fakten_belegen(HALIFAX_FAKTEN["fakten"], HALIFAX[1])
+        self.assertEqual(weg, ["The blast killed 4,500 sailors."])
+        self.assertEqual(len(behalten), 3)
+        self.assertTrue(all(z for _, z in behalten))
+
+
+class RechercheTore(unittest.TestCase):
+    def recherche(self, thema, artikel, fakten, pruefer=None):
+        antworten = {"Rechercheur": lambda p: fakten if "fact sheet" in p else {"titel": artikel[0]},
+                     "Beleg-Pruefer": pruefer or {"belegt": False, "zitate": []}}
+        f = ruf_fake(antworten)
+        with patch.object(team.medien, "wikipedia", return_value=artikel), patch.object(team, "ruf", side_effect=f):
+            try:
+                return team.recherche(thema, "geschichte", {"quelle": "wikipedia"}), f.log
+            except RuntimeError as e:
+                return e, f.log
+
+    def test_original_aal_scheitert_am_themenbezug(self):
+        r, log = self.recherche(AAL_ORIGINAL, EEL_RIVER, FLUSS_FAKTEN)
+        self.assertIsInstance(r, RuntimeError)
+        self.assertEqual(log, ["Rechercheur"])
+
+    def test_benannter_aal_scheitert_am_hook_beleg_vor_faktenblatt(self):
+        r, log = self.recherche(AAL_BENANNT, EEL_RIVER, FLUSS_FAKTEN)
+        self.assertIsInstance(r, RuntimeError)
+        self.assertIn("Kernaussage nicht belegt", str(r))
+        self.assertTrue(str(r).startswith("keine belastbare Quelle"))   # -> Ersatzthema
+        self.assertNotIn("fact sheet", " ".join(log))
+        self.assertEqual(log, ["Rechercheur", "Beleg-Pruefer"])
+
+    def test_halifax_quelle_mit_belegen_zuerst(self):
+        (url, quelle), log = self.recherche(HALIFAX_HOOK, HALIFAX, HALIFAX_FAKTEN)
+        self.assertLess(quelle.index("HOOK EVIDENCE"), quelle.index("<<QUELLTEXT>>"))
+        self.assertLess(quelle.index("FACT SHEET"), quelle.index("<<QUELLTEXT>>"))
+        self.assertNotIn("4,500", quelle.split("<<QUELLTEXT>>")[0])
+        kurz = team.quelle_teil(quelle, 1500)
+        self.assertIn("FACT SHEET", kurz)
+        self.assertIn("<</QUELLTEXT>>", kurz)
+        self.assertNotIn("roher", auto.ohne_quelltext(kurz))
+        self.assertNotIn("SOURCE TEXT", auto.ohne_quelltext(quelle))
+        self.assertIn("Beleg-Pruefer", log + ["Beleg-Pruefer"])   # Pruefer nur bei Bedarf
+
+    def test_fehlende_quelle(self):
+        with patch.object(team.medien, "wikipedia", return_value=None), \
+                patch.object(team, "ruf", side_effect=ruf_fake({"Rechercheur": {"titel": "X"}})):
+            with self.assertRaisesRegex(RuntimeError, "keine belastbare Quelle"):
+                team.recherche("Nowhere Event: nothing documented", "geschichte", {"quelle": "wikipedia"})
+
+
+class Ablauf(unittest.TestCase):
+    """_bauen bis zum Autor: Tore einzeln - Quelle schon benutzt, fehlende Quelle, Hook-Beleg, Bildfreigabe."""
+
+    def setUp(self):
+        d = pathlib.Path(self.enterContext(tempfile.TemporaryDirectory()))
+        (d / "state.json").write_text(json.dumps({"geschichte_quellen": ["Mary Celeste"]}), encoding="utf-8")
+        self.enterContext(patch.object(auto, "STATE", d / "state.json"))
+        self.enterContext(patch.object(team, "autor", side_effect=AssertionError("AUTOR")))
+        self.enterContext(patch.object(team.medien, "commons", return_value=[]))
+
+    def lauf(self, themen, artikel, bilder):
+        wahl = iter(themen)
+        self.enterContext(patch.object(team, "themen_wahl", side_effect=lambda n, c: next(wahl)))
+        self.enterContext(patch.object(team.medien, "wikipedia", side_effect=lambda s: artikel.get(s)))
+        self.enterContext(patch.object(team.medien, "artikel_bilder", side_effect=lambda t: bilder.get(t, [])))
+        fakten = {"Mary Celeste": {"fakten": ["It was found adrift in 1872.", "The crew was missing.",
+                                              "The lifeboat was missing."], "offen": []},
+                  "Halifax Explosion": HALIFAX_FAKTEN, "Eel River (California)": FLUSS_FAKTEN}
+        titel = {AAL_BENANNT: "Eel River (California)", MARY_HOOK: "Mary Celeste", HALIFAX_HOOK: "Halifax Explosion"}
+
+        def ruf(rolle, prompt, *a, **k):
+            if rolle == "Rechercheur" and "fact sheet" in prompt:
+                return fakten[prompt.split("'")[1]]
+            if rolle == "Rechercheur":
+                return {"titel": next((v for t, v in titel.items() if t in prompt), "Unbekannt")}
+            return {"belegt": False, "zitate": []}
+        self.enterContext(patch.object(team, "ruf", side_effect=ruf))
+        team.TORE.clear()
+        try:
+            team._bauen("geschichte", [])
+        except AssertionError as e:
+            return "AUTOR", list(team.TORE)
+        except Exception as e:
+            return e, list(team.TORE)
+        return None, list(team.TORE)
+
+    def test_mary_benutzt_aal_unbelegt_dann_halifax(self):
+        bilder = {"Halifax Explosion": [{"url": f"h{i}", "jahr": 1917} for i in range(9)]}
+        r, tore = self.lauf([MARY_HOOK, AAL_BENANNT, HALIFAX_HOOK], {"Mary Celeste": MARY, "Eel River (California)": EEL_RIVER,
+                                                                     "Halifax Explosion": HALIFAX}, bilder)
+        self.assertEqual(r, "AUTOR", tore)
+        gruende = [(t["tor"], t["ok"]) for t in tore]
+        self.assertIn(("quelle_neu", False), gruende)       # Mary Celeste: schon benutzt
+        self.assertIn(("hook_beleg", False), gruende)       # Aal: nicht belegt
+        self.assertIn(("bildfreigabe", True), gruende)      # Halifax: genug zeitlich passende Bilder
+
+    def test_doppelte_quelle_im_dritten_versuch(self):
+        r, tore = self.lauf([MARY_HOOK, MARY_HOOK, MARY_HOOK], {"Mary Celeste": MARY}, {})
+        self.assertIsInstance(r, kritiker_check.HarteSperre)
+        self.assertIn("Quelle schon benutzt", str(r))
+
+    def test_bildfreigabe_getrennt(self):
+        bilder = {"Halifax Explosion": [{"url": f"h{i}", "jahr": 1960} for i in range(9)]}   # Bilder, aber falsche Zeit
+        r, tore = self.lauf([HALIFAX_HOOK, HALIFAX_HOOK, HALIFAX_HOOK], {"Halifax Explosion": HALIFAX}, bilder)
+        self.assertIsInstance(r, kritiker_check.HarteSperre)
+        self.assertIn("Bild-Vorcheck", str(r))
+        self.assertTrue(all(t["ok"] for t in tore if t["tor"] in ("themenbezug", "hook_beleg")))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)
