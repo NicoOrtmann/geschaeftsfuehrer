@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13 01:45",
+ "stand": "2026-12-13 08:08",
  "videos": [
   {
    "id": "6b1d8acf7c0e3f79ae8ebe0d",
@@ -34,7 +34,7 @@
    "hook": "So erklärt dir ChatGPT Schulthemen viel anschaulicher. Welches Beispiel bleibt b",
    "stil": null,
    "eigen": false,
-   "views": 622,
+   "views": 626,
    "likes": 4,
    "kommentare": 0,
    "shares": 0,
@@ -730,7 +730,7 @@
    "hook": "Add start and end minutes to your prompts for a complete timetable. | Answers: r",
    "stil": null,
    "eigen": false,
-   "views": 647,
+   "views": 648,
    "likes": 4,
    "kommentare": 0,
    "shares": 0,
@@ -742,7 +742,7 @@
    "halt_ende": 0.014209999999999993,
    "sehdauer_s": 4.5,
    "dauer_s": 33.6,
-   "anteil_de": 0.311,
+   "anteil_de": 0.31,
    "url": "https://www.tiktok.com/@tryai.nico/video/7716856491218586913?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {
@@ -764,9 +764,9 @@
    "halt_1s": 0.6,
    "halt_3s": 0.26,
    "halt_ende": 0.02,
-   "sehdauer_s": 3.9,
+   "sehdauer_s": 3.8,
    "dauer_s": 28.9,
-   "anteil_de": 0.489,
+   "anteil_de": 0.488,
    "url": "https://www.tiktok.com/@tryai.nico/video/7716847658236726561?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {

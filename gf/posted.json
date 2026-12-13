@@ -409,6 +409,10 @@
   "thema": "Beast of Gévaudan: 113 people slaughtered by a beast that bullets missed.",
   "quelle": "https://en.wikipedia.org/wiki/Beast_of_G%C3%A9vaudan",
   "frame0_hash": "013f00e6039d1f3d31290023085608b612671377137906c33647126342da02bf",
-  "status_s1": "upload_laeuft"
+  "status_s1": "gepostet",
+  "antwort": {
+   "_id": "6b1e55ac0efe3ae70010c1b6",
+   "status": "publishing"
+  }
  }
 }
