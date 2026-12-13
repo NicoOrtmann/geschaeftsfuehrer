@@ -19,6 +19,13 @@ def _lizenz(meta):
     return None, l
 
 
+def _jahr(meta):
+    """S2 (Nico 12.12.): Aufnahme-/Entstehungsjahr aus den Commons-Metadaten (DateTimeOriginal), sonst None (undatiert)."""
+    d = re.sub("<.*?>", " ", meta.get("DateTimeOriginal", {}).get("value", ""))
+    m = re.search(r"(?<!\d)(1[0-9]{3}|20[0-9]{2})(?!\d)", d)
+    return int(m.group(1)) if m else None
+
+
 def _autor(meta):
     a = re.sub("<.*?>", "", meta.get("Artist", {}).get("value", "")).strip()
     return re.sub(r"\s+", " ", a)[:40] or "unknown"
@@ -90,7 +97,7 @@ def commons(suche, n=8):
             continue
         beschr = re.sub("<.*?>", "", meta.get("ImageDescription", {}).get("value", ""))[:200]
         out.append({"titel": p["title"], "beschreibung": beschr, "url": ii.get("thumburl") or ii.get("url"), "lizenz": lizenz,
-                    "art": art, "autor": _autor(meta)})
+                    "art": art, "autor": _autor(meta), "jahr": _jahr(meta)})
     return out
 
 
@@ -117,7 +124,7 @@ def artikel_bilder(titel, n=40):
             continue
         beschr = re.sub("<.*?>", "", meta.get("ImageDescription", {}).get("value", ""))[:200]
         out.append({"titel": p["title"], "beschreibung": beschr, "url": ii.get("thumburl") or ii.get("url"), "lizenz": lizenz,
-                    "art": art, "autor": _autor(meta)})
+                    "art": art, "autor": _autor(meta), "jahr": _jahr(meta)})
     return out
 
 

@@ -87,20 +87,41 @@ def _json(txt, key=None):
     return max(treffer, key=lambda o: len(json.dumps(o))) if key is None else treffer[-1]
 
 
+def artikel_format(thema):
+    """'Artikeltitel: Hook' - vor dem Doppelpunkt ein kurzer Name (1-8 Woerter), kein anonymer Satz ('A man ...')."""
+    name, sep, hook = str(thema).partition(":")
+    name = name.strip()
+    woerter = name.split()
+    return bool(sep and hook.strip() and 1 <= len(woerter) <= 8
+                and not re.match(r"(a|an|one|someone|nobody|the strangest|the most)\b", name, re.I))
+
+
 def naechstes_thema(nische, cfg, llm):
     """FreeLLMAPI fuehrt einen Themen-Backlog und fuellt ihn selbst auf."""
     t = json.loads(THEMEN.read_text(encoding="utf-8")) if THEMEN.exists() else {}
     b = t.setdefault(nische, {"offen": [], "erledigt": []})
+    beleg = cfg.get("quelle") == "wikipedia"   # Nico 13.12.: Echoes nur dokumentierte Ereignisse mit eigenem Artikel
+    if beleg:   # alte Einzeiler ohne Artikelnamen fanden nie eine Quelle (Trockenlauf 12./13.12.: 7 von 9) -> ueberspringen
+        weg = [x for x in b["offen"] if not artikel_format(x)]
+        if weg:
+            b["offen"] = [x for x in b["offen"] if artikel_format(x)]
+            b["erledigt"] += [x for x in weg if x not in b["erledigt"]]
+            print(f"  Themen-Backlog: {len(weg)} Themen ohne Artikelnamen uebersprungen")
     if len(b["offen"]) < 3:
         prompt = (f"Channel brief: {cfg['auftrag']}\n\nPlan 15 NEW video topics for this channel. Each topic one short line, "
                   "concrete (a specific event/trick/case, not a category), varied, likely to stop the scroll. "
+                  + ("Every topic MUST be a real, well-documented event that has its OWN English Wikipedia article. Write each "
+                     "topic as '<exact English Wikipedia article title>: <one-line hook>'. The title before the colon is only "
+                     "used for research, the rules below apply to the hook after it. No invented, unverifiable or anonymous "
+                     "cases ('a man', 'a family', 'a worker'). " if beleg else "")
                   + (f"Already done, do not repeat: {b['erledigt'][-60:]}\n" if b["erledigt"] else "")
                   + (f"Learned rules to respect:\n{regeln(nische)}\n" if regeln(nische) else "")
                   + 'Return ONLY a JSON array of strings.')
         try:
             neu = [str(x).strip() for x in _json(llm(prompt, system=system_prompt(nische, cfg))) if str(x).strip()]
-            b["offen"] += [x for x in neu if x not in b["erledigt"] and x not in b["offen"]]
-            print(f"  Themenplanung: +{len(neu)} Themen")
+            gut = [x for x in neu if artikel_format(x)] if beleg else neu
+            b["offen"] += [x for x in gut if x not in b["erledigt"] and x not in b["offen"]]
+            print(f"  Themenplanung: +{len(gut)} Themen" + (f" ({len(neu) - len(gut)} ohne Artikelnamen verworfen)" if len(gut) < len(neu) else ""))
         except Exception as e:
             print(f"  Themenplanung fehlgeschlagen: {e}")
     thema = b["offen"].pop(0) if b["offen"] else None
