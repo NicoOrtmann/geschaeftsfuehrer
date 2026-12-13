@@ -1,0 +1,34 @@
+{
+ "nische": "ai-tricks",
+ "ordner": "2026-12-13_deutsch-abitur-lernplan-in-4-wochen",
+ "titel": "Deutsch‑Abitur Lernplan in 4 Wochen",
+ "thema": "paste an example of the style you want",
+ "hook": "Besserer Lernplan in 1 Sekunde",
+ "frame0_hash": "06003700fe00ecc0fb005b21a210b5407160ce00fc0018000000000000000000",
+ "messung": {
+  "dauer": 42.3,
+  "schnitte": 15,
+  "erster": 1.6,
+  "abstand": 2.64,
+  "stand_max": 0.0,
+  "laengste": 3.6,
+  "wechsel": [
+   1.6,
+   5.2,
+   8.2,
+   11.4,
+   14.6,
+   17.8,
+   20.4,
+   23.4,
+   24.4,
+   27.4,
+   30.8,
+   31.8,
+   34.8,
+   37.6,
+   40.0
+  ]
+ },
+ "gebaut": "2026-12-13 18:20"
+}

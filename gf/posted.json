@@ -447,6 +447,10 @@
   "thema": "paste an example of the style you want",
   "quelle": "",
   "frame0_hash": "06003700fe00ecc0fb005b21a210b5407160ce00fc0018000000000000000000",
-  "status_s1": "upload_laeuft"
+  "status_s1": "gepostet",
+  "antwort": {
+   "_id": "6b1ee1e74dacdc24dd9659ba",
+   "status": "publishing"
+  }
  }
 }

@@ -1,13 +1,5 @@
 [
  {
-  "erzaehlung": "mythos",
-  "palette": "ocean",
-  "hook": "tippen",
-  "uebergang": "zoom",
-  "chat": "terminal",
-  "muster": "kreise"
- },
- {
   "palette": "lime",
   "hook": "zoom",
   "uebergang": "pixel",
@@ -158,5 +150,13 @@
   "chat": "hell",
   "muster": "punkte",
   "erzaehlung": "mythos"
+ },
+ {
+  "palette": "candy",
+  "hook": "tippen",
+  "uebergang": "zoom",
+  "chat": "dunkel",
+  "muster": "kreise",
+  "erzaehlung": "klassisch"
  }
 ]
