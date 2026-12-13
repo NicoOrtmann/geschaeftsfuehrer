@@ -478,11 +478,21 @@ def bauen(nische, cfg, thema):
     if c and (len(str(c.get("frage", "")).split()) > 7 or len(str(c.get("a", ""))) > 22 or len(str(c.get("b", ""))) > 22):
         d["cta"] = ({"frage": "Welche Antwort ist besser?", "a": "Normal", "b": "Mit Trick"} if cfg.get("sprache") == "de"
                     else {"frage": "Which answer wins?", "a": "Normal", "b": "With the trick"})
-    import tryai_studio
+    import tryai_studio, looks
     fmt = tryai_studio.format_waehlen()
+    wahl = None
+    if looks.aktiv(nische):
+        # S3: Video-QC 13.12. (Sprecher beschrieb die Antworten falsch) -> messbare Aussagen muessen in den Antworten stehen
+        befunde = looks.skript_ehrlich(d["zeilen"], a, b, (k.get("prompt_schlecht", ""), k.get("prompt_gut", "")))
+        if befunde:
+            raise kritiker_check.HarteSperre("Sprechertext nicht durch die Antworten belegt: " + "; ".join(befunde[:3]))
+        wahl = looks.waehlen(nische, frueher, d["zeilen"][0])
+        print(f"  Look: {wahl['look']} ({wahl['komposition']}), Cover {wahl['cover']}, Musik {wahl['musik']}")
+        if fmt == "neon_klassik":   # Looks laufen ueber den Szenen-Baukasten; das alte Neon-Format ist jetzt ein Look
+            fmt = random.choice([f for f in tryai_studio.FORMATE if f != "neon_klassik"])
     print(f"  Format: {fmt}")
     if fmt != "neon_klassik":
-        return _studio_bauen(fmt, k, a, b, d, nische, cfg, thema)
+        return _studio_bauen(fmt, k, a, b, d, nische, cfg, thema, wahl)
     beats = beats_pruefen(d, k)
     ordner = auto.OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{auto.slug(k['titel'])}"
     if ordner.exists():
@@ -534,7 +544,7 @@ def bauen(nische, cfg, thema):
     return k["titel"], q, sperrt
 
 
-def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
+def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema, wahl=None):
     """Kreativ-Motor: Direktor entwirft Szenen, Pruefer erzwingt Ehrlichkeit, Kritik geht an den Direktor zurueck; unter Mindestnote gesperrt (S1)."""
     import shutil, team, tryai_studio
     sprache = cfg.get("sprache", "en")
@@ -555,7 +565,7 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
         starts[1] = min(starts[1], tryai_studio.HOOK_MAX)   # Nico 12.12.: erster Bildwechsel spaetestens 2,0 s (vorher 2,2 s)
     grenzen = starts + [dauer]
     plan = tryai_studio.pruefen(tryai_studio.direktor(fmt, k, a, b, d, nische, cfg), fmt, k, a, b, d)
-    tryai_studio.render(ordner, plan, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache)
+    tryai_studio.render(ordner, plan, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache, wahl=wahl)
     # S1: Umbau-Schleife: Kritik geht an den Direktor (Autor) zurueck, bis Note >= Mindestnote (max. 4 Runden / 45 Min.)
     plaene = {1: plan}
 
@@ -565,7 +575,7 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
         zaehler[0] += 1
         plan2 = tryai_studio.pruefen(tryai_studio.direktor(fmt, k, a, b, d, nische, cfg, kritik=probleme), fmt, k, a, b, d)
         plaene[zaehler[0]] = plan2
-        tryai_studio.render(ordner, plan2, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache)
+        tryai_studio.render(ordner, plan2, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache, wahl=wahl)
 
     mindestnote = cfg.get("mindestnote", 8)
     urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema, nische=nische, hook=d["zeilen"][0]), neu_bauen, mindestnote,
@@ -577,6 +587,9 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema):
     hinweis = " | Antworten: echte Ausgaben eines kostenlosen KI-Modells" if sprache == "de" else " | Answers: real outputs of a free AI model"
     (ordner / "caption.txt").write_text(cap + hinweis + "\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")
     stil = {"format": fmt, "theme": plan["theme"], "tracker": plan["tracker"]["art"]}
+    if wahl:
+        stil["look"] = wahl["look"]
+        d.update(look=wahl["look"], cover=wahl["cover"], musik=wahl["musik"], cta_wort=kritiker_check.cta_wort(d["zeilen"][-1]))
     d.update(stil=stil, titel=k["titel"], thema=thema, stimme=art, stimm_kritik=stimm_kritik, video_note=note, szenen=plan["szenen"],
              noten_runden=protokoll, **stimmen.LETZTE_INFO)
     (ordner / "script.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")

@@ -588,18 +588,23 @@ def ki_bilder_erlaubt(cfg):
 def cta_erzwingen(d, nische, cfg, runden=4):
     """Nico 12.12.: Keyword-CTA ist harte Sperre. Fehlt er, schreibt der Autor NUR die letzte Zeile neu - mit genau diesem Fehler
     als Auftrag, hoechstens `runden` Mal, vor Stimme und Rendern (kostet kein ElevenLabs). Danach HarteSperre -> Slot auslassen."""
-    import kritiker_check
+    import kritiker_check, looks
     de = cfg.get("sprache") == "de"
+    # S3: passender Keyword-CTA - nicht dasselbe Wort wie in den letzten 2 Videos des Kontos
+    alt = serie.gedaechtnis(kritiker_check.konto_von(nische)) if looks.aktiv(nische) else []
     for runde in range(runden + 1):
         letzte = str((d.get("zeilen") or [""])[-1])
-        if kritiker_check.cta_ok(letzte):
+        doppelt = looks.cta_wort_check(kritiker_check.cta_wort(letzte), alt) if alt and kritiker_check.cta_wort(letzte) else None
+        if kritiker_check.cta_ok(letzte) and not doppelt:
             if runde:
                 print(f"  CTA-Sperre: nach {runde} Umbau-Runde(n) behoben")
             return d
         if runde == runden:
             break
         print(f"  CTA-Sperre: letzte Zeile ohne Keyword-CTA -> Umbau Runde {runde + 1}/{runden}")
-        grund = (f"it promises something the channel cannot deliver ('{kritiker_check.cta_verspricht(letzte)}')"
+        grund = (f"the keyword was already used in one of the last 2 videos ({doppelt}); pick a different keyword that fits THIS topic"
+                 if doppelt and kritiker_check.cta_ok(letzte) else
+                 f"it promises something the channel cannot deliver ('{kritiker_check.cta_verspricht(letzte)}')"
                  if kritiker_check.cta_wort(letzte) else "it is not a keyword comment CTA")
         r = ruf("Autor", f"HARD RULE VIOLATED: the last spoken line of this TikTok script is invalid: {grund}.\n"
                 + "\n".join(d["zeilen"]) + "\n\nRewrite ONLY the last line as a keyword comment CTA, max 12 words, "
@@ -775,10 +780,14 @@ def _bauen(nische, bisher):
     starts[0] = 0.0
     grenzen = starts + [dauer]
     mus = medien.musik(cfg.get("musik", "geschichte"), auto.ROOT / "musik" / f"{nische}.wav", seed=len(nische))
+    import looks
+    wahl = looks.waehlen(nische, frueher, d["zeilen"][0]) if looks.aktiv(nische) and cfg.get("render") == "remotion" else None
+    if wahl:   # S3: Look, Cover und Musik je Video per Code aus Gedaechtnis + Registry
+        print(f"  Look: {wahl['look']} ({wahl['komposition']}), Cover {wahl['cover']}, Musik {wahl['musik']}")
     if cfg.get("render") == "remotion":
         meta = remotion_echoes.vorbereiten(d, woerter, grenzen, plan, regie, cfg, nische, url, quelle, thema)
         schnitte, saetze, prompt_je_schnitt = meta["schnitte"], meta["saetze"], meta["prompts"]
-        rendern = lambda sch: remotion_echoes.render(ordner, meta, sch, dauer, mus)
+        rendern = lambda sch: remotion_echoes.render(ordner, meta, sch, dauer, mus, wahl=wahl, zeilen=d["zeilen"], grenzen=grenzen)
     else:
         schnitte, saetze, prompt_je_schnitt = [], [], []
         for i, bl in enumerate(plan):
@@ -800,7 +809,7 @@ def _bauen(nische, bisher):
 
         def neu_bauen(probleme):   # S1: Kritik geht an die Bild-Regie (Autor des Schnitts) zurueck
             m = remotion_echoes.vorbereiten(d, woerter, grenzen, plan, regie, cfg, nische, url, quelle, thema, kritik=probleme)
-            remotion_echoes.render(ordner, m, m["schnitte"], dauer, mus)
+            remotion_echoes.render(ordner, m, m["schnitte"], dauer, mus, wahl=wahl, zeilen=d["zeilen"], grenzen=grenzen)
             schnitte[:] = m["schnitte"]
 
         urteil, protokoll = kritiker_video.umbau_schleife(ordner, krit, neu_bauen, mindestnote,
@@ -845,6 +854,9 @@ def _bauen(nische, bisher):
              hook_beleg=HOOK_BELEG.get("belege", [])[:2],
              lizenzen=sorted({str(b.get("lizenz")) for b in BILDJAHRE if b.get("lizenz")}),
              bildquellen=[{k: b.get(k) for k in ("titel", "lizenz", "autor", "jahr")} for b in BILDJAHRE], **stimmen.LETZTE_INFO)
+    if wahl:
+        import kritiker_check as _kc
+        d.update(look=wahl["look"], cover=wahl["cover"], musik=wahl["musik"], cta_wort=_kc.cta_wort((d.get("zeilen") or [""])[-1]))
     (ordner / "script.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
     (ordner / "team.json").write_text(json.dumps(ROLLEN_LOG, indent=1, ensure_ascii=False), encoding="utf-8")
     q = auto.qc(ordner)

@@ -1,0 +1,36 @@
+{
+  "_info": "S3 (13.12.2026): Style-Registry. Je Kanal 3 Looks (eigene Remotion-Komposition), 5 Cover-Layouts, Musik-Pool in gf/musik_pool.json. Auswahl in gf/looks.py: Look nie zweimal hintereinander (am laengsten ungenutzt zuerst), Cover nicht aus den letzten 2.",
+  "aktiv": {"ai-tricks": true, "geschichte": true},
+  "kanaele": {
+    "ai-tricks": {
+      "konto_kanal": "try",
+      "looks": {
+        "papier": {"komposition": "TryPapier", "name": "Papier + Pixel-Maskottchen", "beschreibung": "Beige Papier, Terrakotta, Serifen-Kursiv-Akzent, Stempel, Pixel-Maskottchen reagiert auf die Stimme", "sfx": ["pop", "click", "ding"]},
+        "neon": {"komposition": "TryNeon", "name": "Dark-Terminal-Neon", "beschreibung": "Schwarz, Raster, Neongruen, Mono-Schrift, Cursor, Scanlines", "sfx": ["click", "glitch", "typing"]},
+        "bloecke": {"komposition": "TryBloecke", "name": "Physik-Bloecke", "beschreibung": "Beige/rote Bloecke fallen mit Federung, stapeln sich, Zahlen aus Bloecken", "sfx": ["impact", "pop", "boom"]}
+      },
+      "cover": {
+        "zahl": {"name": "Zahl gross", "braucht": "zahl"},
+        "frage": {"name": "Frage-Karte", "braucht": "frage"},
+        "split": {"name": "Vorher/Nachher-Split", "braucht": null},
+        "prompt": {"name": "Prompt-Fenster", "braucht": null},
+        "sticker": {"name": "Sticker-Headline", "braucht": null}
+      }
+    },
+    "geschichte": {
+      "konto_kanal": "echoes",
+      "looks": {
+        "akte": {"komposition": "EchoAkte", "name": "Archiv-Akte", "beschreibung": "Akten-Papier, Schreibmaschine, Stempel UNGELOEST/ORIGINALQUELLE, Bueroklammer", "sfx": ["stamp", "paper", "typewriter"]},
+        "karte": {"komposition": "EchoKarte", "name": "Karten-Route", "beschreibung": "Pergament-Karte mit Gradnetz, gestrichelte Route zieht sich durchs Video, Wegpunkte je Szene", "sfx": ["whoosh", "stamp", "reveal"]},
+        "zaehler": {"komposition": "EchoZaehler", "name": "Zaehler-Doku", "beschreibung": "Dunkle Doku-Tafel, Bernstein-Ziffern, Zeitleiste mit Tick je Szene, Zaehler fuer belegte Zahlen", "sfx": ["typewriter", "hit", "heartbeat"]}
+      },
+      "cover": {
+        "zahl": {"name": "Zahl gross", "braucht": "zahl"},
+        "frage": {"name": "Fragezeichen-Karte", "braucht": null},
+        "stempel": {"name": "Stempel", "braucht": null},
+        "karte": {"name": "Karte", "braucht": null},
+        "zitat": {"name": "Zitat", "braucht": null}
+      }
+    }
+  }
+}

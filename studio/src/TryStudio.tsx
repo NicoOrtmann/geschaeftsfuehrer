@@ -3,6 +3,7 @@
 // Day-Sprint-Zeitleiste, F1-Ampeln, Socratic-Dialog zweier Maskottchen, Kinetic-Canvas mit gestrichelten Feldern, Glas-OS.
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Cover, CoverProps, KeywordCta, KwCta, LOOKS, passend, LookCaptions, LookDeko, LookFonts, LookGrund} from './Look';
 
 type Wort = {s: number; e: number; t: string; hl?: boolean};
 type Szene = {s: number; e: number; art: string; tag?: string; schritt?: number; [k: string]: any};
@@ -11,6 +12,7 @@ type Ton = {t: number; f: string; v: number};
 export type StudioProps = {
   audio: string; musik?: string | null; dauer: number; woerter: Wort[]; szenen: Szene[]; sfx: Ton[]; cta: Cta;
   theme?: string; tracker?: {art: string; labels?: string[]} | null; serie?: string; sprache?: string;
+  look?: string | null; cover?: CoverProps | null; kw?: KwCta;   // S3
 };
 
 type Th = {bg: string; bg2: string; ink: string; mute: string; karte: string; rand: string; a1: string; a2: string; ok: string; bad: string; dunkel: boolean; glow: string};
@@ -21,7 +23,9 @@ const THEMES: Record<string, Th> = {
   papier: {bg: '#FBF7EF', bg2: '#F1E9DA', ink: '#1B1A17', mute: '#7A6F60', karte: '#FFFDF8', rand: 'rgba(27,26,23,0.12)', a1: '#2F5BEA', a2: '#FFE066', ok: '#16A34A', bad: '#DC2626', dunkel: false, glow: 'rgba(47,91,234,0.14)'},
 };
 let T: Th = THEMES.creme;
-const SANS = '"Inter", system-ui, sans-serif', KOPF = '"Archivo Black", "Inter", sans-serif', MONO = '"JetBrains Mono", monospace';
+const SANS = '"Inter", system-ui, sans-serif', MONO = '"JetBrains Mono", monospace';
+const KOPF_STANDARD = '"Archivo Black", "Inter", sans-serif';
+let KOPF = KOPF_STANDARD;   // S3: Look setzt die Kopfschrift
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const outE = Easing.out(Easing.cubic);
 const fit = (s: string, max: number, breite = 960, r = 0.6) => Math.min(max, Math.floor(breite / (Math.max(1, s.length) * r)));
@@ -104,7 +108,8 @@ const Titel: React.FC<{z: Szene; lt: number}> = ({z, lt}) => {
     <div style={{position: 'absolute', left: 70, right: 70, top: 470, textAlign: 'center', transform: `translateY(${(1 - k) * 60}px)`, opacity: k}}>
       {z.icon ? <div style={{margin: '0 auto 34px', width: 150, height: 150, borderRadius: 38, background: T.dunkel ? T.karte : T.ink, color: T.dunkel ? T.a1 : T.bg,
         border: `2px solid ${T.rand}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: KOPF, fontSize: 70, transform: `scale(${0.6 + 0.4 * k})`}}>{String(z.icon).slice(0, 3)}</div> : null}
-      <div style={{fontFamily: KOPF, fontSize: z1.length <= 12 ? 140 : z1.length <= 20 ? 116 : z1.length <= 30 ? 96 : 82, lineHeight: 1.04, color: T.ink, letterSpacing: -1, overflowWrap: 'break-word'}}>{z1}</div>
+      {/* S3 (Video-QC 13.12.: Grossschrift zerfiel mitten im Wort): Groesse so, dass jedes Wort ganz in die Zeile passt */}
+      <div style={{fontFamily: KOPF, fontSize: passend(z1, 900, z1.length <= 12 ? 140 : z1.length <= 20 ? 116 : 96, 48, KOPF === KOPF_STANDARD ? 0.66 : 0.6, 3), lineHeight: 1.04, color: T.ink, letterSpacing: -1, wordBreak: 'keep-all', overflowWrap: 'normal'}}>{z1}</div>
       {z2 ? <div style={{marginTop: 22, display: 'inline-block', position: 'relative', fontFamily: SANS, fontWeight: 800, fontSize: z2.length <= 22 ? 70 : 58, color: T.ink, lineHeight: 1.25}}>
         <span style={{position: 'absolute', left: -8, right: -8, bottom: 6, height: '44%', background: T.a2, opacity: T.dunkel ? 0.85 : 1, clipPath: `inset(0 ${100 - m}% 0 0)`, zIndex: 0}} />
         <span style={{position: 'relative', color: T.dunkel ? '#111' : T.ink, mixBlendMode: T.dunkel ? 'normal' : 'multiply'}}>{z2}</span></div> : null}
@@ -347,11 +352,15 @@ const Abstimmung: React.FC<{c: NonNullable<Cta>; t: number; sprache?: string}> =
 
 // ---------------------------------------------------------------- Komposition
 export const TryStudio: React.FC<StudioProps> = (p) => {
-  T = THEMES[p.theme || 'creme'] || THEMES.creme;
+  const L = p.look ? LOOKS[p.look] || null : null;
+  T = L ? L.pal : THEMES[p.theme || 'creme'] || THEMES.creme;
+  KOPF = L ? L.kopf : KOPF_STANDARD;
   const f = useCurrentFrame(), {fps} = useVideoConfig(), t = f / fps;
   const idx = p.szenen.findIndex((z) => t >= z.s && t < z.e);
   const z = idx >= 0 ? p.szenen[idx] : null;
   const ctaAn = !!(p.cta && t >= p.cta.s);
+  const kwAn = !!(L && p.kw && t >= p.kw.s);
+  const coverAn = !!(L && p.cover && t < p.cover.e);   // S3: Frame 0 = Cover mit vollem Hook
   // Nico 12.12.: geteilte Szene -> Inhalt laeuft ueber die Originalzeit (basis_s/basis_e) weiter, kein Neustart der Animation
   const zb = z && z.basis_s != null ? {...z, s: z.basis_s, e: z.basis_e ?? z.e} : z;
   const lt0 = z ? t - z.s : 0;
@@ -361,7 +370,9 @@ export const TryStudio: React.FC<StudioProps> = (p) => {
   const start0 = idx === 0 ? 1 : 0;
   const ein = z ? (weiter || start0 ? 1 : interpolate(lt0, [0, 0.1], [0, 1], {...clamp, easing: outE})) : 1;
   // Punch-in: schneller Zoom mit Ueberschwingen auf das Detail, kurzer Blitz, danach langsames Nachziehen
-  const zk = z && z.zoom ? interpolate(lt0, [0, 0.12, 0.24], [1, z.zoom.k * 1.06, z.zoom.k], {...clamp, easing: outE}) * (1 + 0.02 * Math.min(1, lt0 / Math.max(0.5, z.e - z.s))) : 1;
+  // S3 (Video-QC 13.12.: Chatfenster links angeschnitten): im Look Grundskalierung 1,0 und Punch-in hoechstens 1,08 -> max. 1,10 < 1080/960
+  const zKl = z && z.zoom ? (L ? Math.min(1.08, z.zoom.k) : z.zoom.k) : 1;
+  const zk = z && z.zoom ? interpolate(lt0, [0, 0.12, 0.24], [1, zKl * (L ? 1.0 : 1.06), zKl], {...clamp, easing: outE}) * (1 + (L ? 0.005 : 0.02) * Math.min(1, lt0 / Math.max(0.5, z.e - z.s))) : 1;
   const blitz = z && z.zoom ? interpolate(lt0, [0, 0.12], [0.35, 0], clamp) : 0;
   const sprichtAn = p.woerter.some((w) => t >= w.s - 0.05 && t <= w.e + 0.1);
   const inhalt = (s: Szene) => {
@@ -380,22 +391,28 @@ export const TryStudio: React.FC<StudioProps> = (p) => {
       default: return <Wort z={s} lt={lt} />;
     }
   };
+  const basis = L ? 1.0 + 0.015 * Math.min(1, lt / Math.max(d, 0.5)) : 1.05 + 0.03 * Math.min(1, lt / Math.max(d, 0.5));
+  const szeneAn = !ctaAn && !coverAn && !!z;
   return (
     <AbsoluteFill style={{background: T.bg}}>
       <Fonts />
-      <Grund t={t} />
-      {p.serie && idx === 0 ? <div style={{position: 'absolute', top: 120, width: '100%', textAlign: 'center'}}>
+      {L ? <LookFonts /> : null}
+      {L ? <LookGrund L={L} t={t} /> : <Grund t={t} />}
+      {p.serie && idx === 0 && !coverAn ? <div style={{position: 'absolute', top: 120, width: '100%', textAlign: 'center'}}>
         <span style={{fontFamily: MONO, fontWeight: 700, fontSize: 30, letterSpacing: 4, color: T.mute, border: `2px solid ${T.rand}`, padding: '10px 26px', borderRadius: 999}}>{p.serie}</span></div> : null}
-      {!ctaAn ? <Tracker tr={p.tracker} szenen={p.szenen} t={t} tag={z?.tag} /> : null}
-      {!ctaAn && z ? <AbsoluteFill style={z.zoom ? {transform: `scale(${zk})`, transformOrigin: `${z.zoom.x}% ${z.zoom.y}%`} : undefined}>
-        <AbsoluteFill style={{opacity: ein, transform: `translateY(${(1 - ein) * 30 + (z.art === 'dialog' ? 0 : 90)}px) scale(${1.05 + 0.03 * Math.min(1, lt / Math.max(d, 0.5))})`, transformOrigin: '50% 40%'}}>{inhalt(z)}</AbsoluteFill>
+      {!ctaAn && !coverAn ? <Tracker tr={p.tracker} szenen={p.szenen} t={t} tag={z?.tag} /> : null}
+      {szeneAn && z ? <AbsoluteFill style={z.zoom ? {transform: `scale(${zk})`, transformOrigin: `${z.zoom.x}% ${z.zoom.y}%`} : undefined}>
+        <AbsoluteFill style={{opacity: ein, transform: `translateY(${(1 - ein) * 30 + (z.art === 'dialog' ? 0 : 90)}px) scale(${basis})`, transformOrigin: '50% 40%'}}>{inhalt(z)}</AbsoluteFill>
       </AbsoluteFill> : null}
-      {blitz > 0 ? <AbsoluteFill style={{background: '#FFFFFF', opacity: blitz}} /> : null}
-      {!ctaAn && z && z.zoom ? <AbsoluteFill style={{pointerEvents: 'none', opacity: interpolate(lt0, [0, 0.1], [0, 1], clamp),
+      {coverAn && L ? <Cover L={L} c={p.cover!} t={t} sprache={p.sprache} /> : null}
+      {blitz > 0 && szeneAn ? <AbsoluteFill style={{background: '#FFFFFF', opacity: blitz}} /> : null}
+      {szeneAn && z && z.zoom ? <AbsoluteFill style={{pointerEvents: 'none', opacity: interpolate(lt0, [0, 0.1], [0, 1], clamp),
         background: `radial-gradient(ellipse 62% 30% at ${z.zoom.x}% ${z.zoom.y}%, transparent 55%, ${T.dunkel ? 'rgba(0,0,0,0.7)' : 'rgba(20,20,20,0.62)'} 100%)`}} /> : null}
-      {!ctaAn && z && idx > 0 && !weiter ? <Wisch lt={lt0} i={idx} /> : null}
+      {szeneAn && z && idx > 0 && !weiter ? <Wisch lt={lt0} i={idx} /> : null}
+      {L ? <LookDeko L={L} t={t} dauer={p.dauer} spricht={sprichtAn} szenen={p.szenen} ctaAn={kwAn} idx={Math.max(0, idx)} /> : null}
       {ctaAn ? <Abstimmung c={p.cta!} t={t} sprache={p.sprache} /> : null}
-      {!ctaAn && z && z.art !== 'dialog' ? <Untertitel woerter={p.woerter} t={t} /> : null}
+      {szeneAn && z && z.art !== 'dialog' && !kwAn ? (L ? <LookCaptions L={L} woerter={p.woerter} t={t} /> : <Untertitel woerter={p.woerter} t={t} />) : null}
+      {kwAn && L ? <KeywordCta L={L} c={p.kw!} t={t} /> : null}
       <Audio src={staticFile(p.audio)} />
       {p.musik ? <Audio src={staticFile(p.musik)} loop volume={(fr) => (sprichtAn ? 0.08 : 0.16) * interpolate(fr / fps, [p.dauer - 1.2, p.dauer], [1, 0], clamp)} /> : null}
       {(p.sfx || []).map((s, i) => (

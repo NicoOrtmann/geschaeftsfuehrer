@@ -2,6 +2,14 @@
 
 Format: **Fehler → Ursache → neue Regel → wo umgesetzt**. Neueste oben. Vor Code-Änderungen die neuesten 15 Einträge lesen.
 
+## 13.12.2026 – S3 Looks (Claude Opus 5.5, Branch `s3-looks`)
+
+| # | Fehler | Ursache | Neue Regel | Wo umgesetzt |
+|---|---|---|---|---|
+| 37 | Erste Echoes-Cover: Hook in Schreibmaschinenschrift direkt über unruhigem Archivbild kaum lesbar; Zahl-Cover zeigte „6“ (Tag) statt „2,000“. | Layout am leeren Hintergrund gedacht, nicht am echten Bild; „erste Zahl“ statt „wichtigste Zahl“. | Cover immer mit echtem Bild als Standbild in Handygröße (390 px) prüfen; Text über Fotos nur auf fester Fläche; größte Ziffernfolge wählen. | `Look.tsx Cover`, `_tmp/kontakt_cover_390.png` |
+| 38 | Erste Echoes-Looks unterschieden sich nur am Rand, die Szenen blieben braun/rot. | Szenenfarben waren in `Echoes2.tsx` fest verdrahtet. | Look = Palette bis in jede Szene; Kontaktbogen aller Looks nebeneinander, bevor ein Look als „eigen“ gilt. | `Echoes2.tsx LOOK_FARBEN` (MITTEL/TIEF/KARTE_BG/LAND) |
+| 39 | Erzeugte Musik (23 MB) hätte das öffentliche Repo aufgebläht. | Binärdateien wie Code behandelt. | Selbst erzeugte Medien deterministisch (Seed) und nur das Rezept versionieren; Bytegleichheit nach Neuerzeugung prüfen. | `musik_pool.py`, `looks.musik_sicherstellen`, `.gitignore` |
+
 ## 13.12.2026 – S2-Rest (Claude Opus 5.5, Branch `s2-rest`)
 
 | # | Fehler | Ursache | Neue Regel | Wo umgesetzt |

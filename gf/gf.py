@@ -176,8 +176,8 @@ def serie_felder(s):
     return {"mechanismus": s.get("mechanismus") or serie.mechanismus(hook),
             "familie": s["familie"] if "familie" in s else serie.familie(s.get("thema", "")),
             "domaene": s["domaene"] if "domaene" in s else serie.domaene(s.get("thema", ""), s.get("titel", ""), hook),
-            "lizenzen": s.get("lizenzen") or [], "format": stil.get("format"), "look": stil.get("theme"),
-            "musik": s.get("musik"), "stimme": s.get("stimme")}
+            "lizenzen": s.get("lizenzen") or [], "format": stil.get("format"), "look": s.get("look") or stil.get("theme"),
+            "cover": s.get("cover"), "cta_wort": s.get("cta_wort"), "musik": s.get("musik"), "stimme": s.get("stimme")}
 
 
 def serie_sperre(nische, name, ordner, s):

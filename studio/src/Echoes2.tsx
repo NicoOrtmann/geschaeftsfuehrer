@@ -4,6 +4,7 @@
 // Stille vor der Aufloesung; kein Dauer-Logo; nicht fast-schwarz.
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender} from 'remotion';
+import {Cover, CoverProps, KeywordCta, KwCta, LOOKS, LookCaptions, LookDeko, LookFonts, LookGrund} from './Look';
 
 export type Wort = {s: number; e: number; t: string; hl?: boolean};
 export type Beat = {
@@ -18,9 +19,17 @@ export type Echoes2Props = {
   hook?: string; held?: string | null; jahr?: number | null; ort?: string; fall?: string; sprache?: string;
   cta?: {s: number; frage: string; a: string; b: string} | null;
   sfx?: {t: number; f: string; v: number}[]; shakes?: number[];
+  look?: string | null; cover?: CoverProps | null; kw?: KwCta;   // S3
 };
 
-const PAPIER = '#F1E6CC', TINTE = '#1B130B', GOLD = '#F2B53A', ROT = '#D2322A', DUNKEL = '#120C07';
+// S3: Farben je Look (Komponenten lesen diese Variablen beim Rendern, wie T in TryStudio)
+const STANDARD = {PAPIER: '#F1E6CC', TINTE: '#1B130B', GOLD: '#F2B53A', ROT: '#D2322A', DUNKEL: '#120C07', MITTEL: '#6E4E2A', TIEF: '#2A1C0E', KARTE_BG: '#CDB78C', LAND: '#8E6B3C'};
+const LOOK_FARBEN: Record<string, typeof STANDARD> = {
+  akte: {PAPIER: '#F4E9CF', TINTE: '#2A1F12', GOLD: '#E2B53E', ROT: '#A3271F', DUNKEL: '#1C140C', MITTEL: '#B89B66', TIEF: '#5B4527', KARTE_BG: '#D9C49A', LAND: '#9C7A45'},
+  karte: {PAPIER: '#F3E8CC', TINTE: '#1F2A36', GOLD: '#E0B04A', ROT: '#B5442E', DUNKEL: '#16202B', MITTEL: '#3E5A74', TIEF: '#16202B', KARTE_BG: '#E6D7B0', LAND: '#7E9A6A'},
+  zaehler: {PAPIER: '#F2E9D8', TINTE: '#101418', GOLD: '#FFB000', ROT: '#E5484D', DUNKEL: '#0B0E11', MITTEL: '#232B33', TIEF: '#0B0E11', KARTE_BG: '#1E252C', LAND: '#3A4652'},
+};
+let {PAPIER, TINTE, GOLD, ROT, DUNKEL, MITTEL, TIEF, KARTE_BG, LAND} = STANDARD;
 const KOPF = 'Anton, Impact, sans-serif';
 const SERIF = '"Playfair Display", Georgia, serif';
 const MASCH = '"Courier Prime", "Courier New", monospace';
@@ -263,7 +272,7 @@ const Zeitung: React.FC<{b: Beat; t: number}> = ({b, t}) => {
   const p = interpolate(lt, [0, 0.5], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
   const drift = interpolate(lt, [0.5, d], [1, 1.06], clamp);
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(circle, #6E4E2A 0%, #2A1C0E 100%)'}}>
+    <AbsoluteFill style={{background: `radial-gradient(circle, ${MITTEL} 0%, ${TIEF} 100%)`}}>
       <div style={{position: 'absolute', left: 70, width: 940, top: 380, transform: `rotate(${(1 - p) * 720 - 2}deg) scale(${(0.05 + 0.95 * p) * drift})`,
         background: PAPIER, padding: '40px 46px 50px', boxShadow: '20px 24px 0 rgba(0,0,0,0.55)'}}>
         <div style={{fontFamily: MASCH, fontWeight: 700, fontSize: 28, color: '#6B5437', borderBottom: `5px double ${TINTE}`, paddingBottom: 10, display: 'flex', justifyContent: 'space-between'}}>
@@ -292,7 +301,7 @@ const Zahl: React.FC<{b: Beat; t: number}> = ({b, t}) => {
   const schlag = interpolate(lt, [0.85, 0.95, 1.2], [1, 1.18, 1], clamp);
   const glow = interpolate(lt, [0.85, 1.4], [1, 0.3], clamp);
   return (
-    <AbsoluteFill style={{background: `radial-gradient(circle at 50% 42%, rgba(242,181,58,${0.55 * glow}) 0%, #3A2610 45%, #1A1008 100%)`}}>
+    <AbsoluteFill style={{background: `radial-gradient(circle at 50% 42%, rgba(242,181,58,${0.55 * glow}) 0%, ${MITTEL} 45%, ${TIEF} 100%)`}}>
       {Array.from({length: 16}).map((_, i) => (
         <div key={i} style={{position: 'absolute', left: 540, top: 800, width: 1400, height: 14, background: 'rgba(255,220,150,0.08)', transformOrigin: '0 50%',
           transform: `rotate(${i * 22.5 + lt * 12}deg)`}} />
@@ -330,12 +339,12 @@ const Karte: React.FC<{b: Beat; t: number; land: Land | null}> = ({b, t, land}) 
   }, [land]);
   const nadel = interpolate(lt, [Math.min(d, 1.8) - 0.15, Math.min(d, 1.8) + 0.12], [0, 1], {...clamp, easing: back});
   return (
-    <AbsoluteFill style={{background: '#CDB78C'}}>
+    <AbsoluteFill style={{background: KARTE_BG}}>
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         <g transform={`translate(${W / 2} ${H / 2 - 100}) scale(${zoom}) translate(${-px} ${-py})`}>
           {Array.from({length: 13}).map((_, i) => <line key={'a' + i} x1={i * W / 12} y1={0} x2={i * W / 12} y2={W / 2} stroke="#7A6240" strokeWidth={1.2 / zoom} opacity={0.5} />)}
           {Array.from({length: 7}).map((_, i) => <line key={'b' + i} x1={0} y1={i * W / 12} x2={W} y2={i * W / 12} stroke="#7A6240" strokeWidth={1.2 / zoom} opacity={0.5} />)}
-          {pfade.map((p, i) => <path key={i} d={p} fill="#8E6B3C" stroke="#3E2D1A" strokeWidth={2.5 / zoom} />)}
+          {pfade.map((p, i) => <path key={i} d={p} fill={LAND} stroke="#3E2D1A" strokeWidth={2.5 / zoom} />)}
           <circle cx={px} cy={py} r={(22 + 14 * Math.sin(lt * 7)) / zoom} fill="none" stroke={ROT} strokeWidth={5 / zoom} opacity={nadel} />
         </g>
       </svg>
@@ -356,7 +365,7 @@ const Zitat: React.FC<{b: Beat; t: number}> = ({b, t}) => {
   const z = b.zitat || '';
   const n = Math.round(interpolate(lt, [0.15, Math.max(0.6, d * 0.65)], [0, z.length], clamp));
   return (
-    <AbsoluteFill style={{background: 'radial-gradient(circle, #7A5A34 0%, #2A1C0E 100%)'}}>
+    <AbsoluteFill style={{background: `radial-gradient(circle, ${MITTEL} 0%, ${TIEF} 100%)`}}>
       <div style={{position: 'absolute', left: 80, width: 920, top: 360, background: PAPIER, padding: '56px 58px', boxShadow: '18px 22px 0 rgba(0,0,0,0.55)', transform: 'rotate(-1.5deg)'}}>
         <div style={{fontFamily: SERIF, fontSize: 160, color: ROT, lineHeight: 0.5, height: 70}}>“</div>
         <div style={{fontFamily: MASCH, fontWeight: 700, fontSize: 56, color: TINTE, lineHeight: 1.28, minHeight: 320}}>{z.slice(0, n)}<span style={{opacity: Math.sin(lt * 12) > 0 ? 1 : 0}}>▌</span></div>
@@ -483,16 +492,21 @@ let LX = TEXTE_E.en;
 // ---------------------------------------------------------------- Komposition
 export const Echoes2: React.FC<Echoes2Props> = (p) => {
   LX = p.sprache === 'de' ? TEXTE_E.de : TEXTE_E.en;
+  const L = p.look ? LOOKS[p.look] || null : null;
+  ({PAPIER, TINTE, GOLD, ROT, DUNKEL, MITTEL, TIEF, KARTE_BG, LAND} = (L && LOOK_FARBEN[L.id]) || STANDARD);
   const f = useCurrentFrame(), {fps} = useVideoConfig();
   const t = f / fps;
   const land = useLand();
   const idx = p.beats.findIndex((b) => t >= b.s && t < b.e);
   const b = idx >= 0 ? p.beats[idx] : null;
-  const intro = t < 1.95;
+  const coverAn = !!(L && p.cover && t < p.cover.e);   // S3: Frame 0 = Cover mit vollem Hook statt Einstieg
+  const intro = L && p.cover ? coverAn : t < 1.95;
+  const kwAn = !!(L && p.kw && t >= p.kw.s);
+  const karteBeat = p.beats.find((x) => x.lat != null);
   const stoss = (p.shakes || []).reduce((a, s) => {const d = t - s; return d >= 0 && d < 0.3 ? Math.max(a, (1 - d / 0.3) * 22) : a;}, 0);
   const sx = stoss * Math.sin(t * 95), sy = stoss * Math.cos(t * 77) * 0.7;
   const wortBeat = b && b.art === 'wort';
-  const ctaAn = p.cta && t >= p.cta.s;
+  const ctaAn = (p.cta && t >= p.cta.s && !(L && p.kw)) || kwAn;
   const spricht = React.useMemo(() => {
     const n = Math.ceil(p.dauer * fps) + 2, a = new Array(n).fill(false);
     for (const w of p.woerter) for (let k = Math.floor((w.s - 0.1) * fps); k <= Math.ceil((w.e + 0.2) * fps); k++) if (k >= 0 && k < n) a[k] = true;
@@ -509,7 +523,8 @@ export const Echoes2: React.FC<Echoes2Props> = (p) => {
   return (
     <AbsoluteFill style={{background: DUNKEL}}>
       <Fonts />
-      <Grund t={t} puls={stoss / 22} />
+      {L ? <LookFonts /> : null}
+      {L ? <LookGrund L={L} t={t} /> : <Grund t={t} puls={stoss / 22} />}
       <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px) scale(${1 + stoss / 900})`}}>
         {!intro && b && !ctaAn ? (
           <Eingang b={b} t={t}>
@@ -527,11 +542,14 @@ export const Echoes2: React.FC<Echoes2Props> = (p) => {
           </Eingang>
         ) : null}
         {!ctaAn ? p.beats.filter((x) => x.stempel).map((x, i) => <Stempel key={i} text={x.stempel!} s={Math.max(x.s, 1.95) + 0.3} e={x.e} t={t} />) : null}
-        <Einstieg p={p} t={t} />
-        {ctaAn ? <Abstimmung c={p.cta!} t={t} /> : null}
+        {L && p.cover ? (coverAn ? <Cover L={L} c={{...p.cover, bild: p.cover.bild ?? p.held, jahr: p.cover.jahr ?? p.jahr, ort: p.cover.ort ?? p.ort}} t={t} sprache={p.sprache} /> : null) : <Einstieg p={p} t={t} />}
+        {ctaAn && !kwAn && p.cta ? <Abstimmung c={p.cta} t={t} /> : null}
       </AbsoluteFill>
-      <Staub t={t} f={f} />
-      {!intro && !wortBeat ? <Untertitel woerter={p.woerter} t={t} /> : null}
+      {!L || L.id === 'akte' ? <Staub t={t} f={f} /> : null}
+      {L ? <LookDeko L={L} t={t} dauer={p.dauer} spricht={spricht[f] || false} szenen={p.beats} ctaAn={kwAn} idx={Math.max(0, idx)} fall={p.fall} ort={p.ort}
+        lat={karteBeat?.lat ?? null} lon={karteBeat?.lon ?? null} /> : null}
+      {!intro && !wortBeat && !kwAn ? (L ? <LookCaptions L={L} woerter={p.woerter} t={t} /> : <Untertitel woerter={p.woerter} t={t} />) : null}
+      {kwAn && L ? <KeywordCta L={L} c={p.kw!} t={t} /> : null}
       <Uebergang beats={p.beats} t={t} />
       <Audio src={staticFile(p.audio)} />
       {p.musik ? <Audio src={staticFile(p.musik)} loop volume={musikVol} /> : null}

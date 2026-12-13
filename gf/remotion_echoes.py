@@ -272,7 +272,7 @@ def _masse(pfad):
         return (0, 0)
 
 
-def render(ordner, meta, schnitte, dauer, musik):
+def render(ordner, meta, schnitte, dauer, musik, wahl=None, zeilen=None, grenzen=None):
     import datetime
     job = re.sub(r"[^a-z0-9-]", "", ordner.name.lower())[:60]
     ziel = STUDIO / "public" / "jobs" / job
@@ -368,12 +368,31 @@ def render(ordner, meta, schnitte, dauer, musik):
              "beats": beats, "hook": r.get("hook") or " ".join(str((meta.get("saetze") or [""])[0]).split()[:6]), "held": kopie(held) if held else None, "jahr": r.get("jahr"),
              "ort": r.get("ort", ""), "fall": str(r.get("fall") or "").upper()[:30], "cta": cta, "sfx": sfx,
              "shakes": sorted(set(round(x, 3) for x in shakes)), "sprache": meta.get("sprache", "en")}
+    komp = "Echoes2"
+    if wahl:   # S3: Look-Komposition (60 fps), Cover = Frame 0 mit gesprochenem Hook, Keyword-CTA statt A/B-Karte
+        import kritiker_check, looks
+        zeilen = zeilen or meta.get("saetze") or [""]
+        komp = wahl["komposition"]
+        props["look"] = wahl["look"]
+        if wahl.get("musik"):
+            props["musik"] = wahl["musik"]
+        ende = round(min(2.0, grenzen[1]) if grenzen and len(grenzen) > 2 else 1.8, 3)
+        props["cover"] = {"layout": wahl["cover"], "e": ende, "hook": str(zeilen[0])}
+        wort = kritiker_check.cta_wort(zeilen[-1])
+        if wort:
+            props["kw"] = {"s": round(grenzen[-2] if grenzen and len(grenzen) > 2 else max(0, dauer - 3.4), 3), "wort": wort,
+                           "label": looks.texte(meta.get("sprache", "en"))["kommentiere"]}
+            props["cta"] = None
     (ordner / "props.json").write_text(json.dumps(props, indent=1, ensure_ascii=False), encoding="utf-8")
     npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
-    cmd = [npx, "remotion", "render", "src/index.ts", "Echoes2", str((ordner / "video.mp4").resolve()),
+    cmd = [npx, "remotion", "render", "src/index.ts", komp, str((ordner / "video.mp4").resolve()),
            f"--props={(ordner / 'props.json').resolve()}", "--log=error", "--concurrency=50%", "--crf=20"]
     p = subprocess.run(cmd, cwd=STUDIO, capture_output=True, text=True, encoding="utf-8", errors="replace")
     shutil.rmtree(ziel, ignore_errors=True)
     if p.returncode:
         raise RuntimeError("Remotion: " + (p.stderr or p.stdout)[-800:])
-    print(f"  Remotion Echoes2: {len(beats)} Beats, {len(sfx)} Toene, Musik {musik_pfad}")
+    if wahl:
+        import looks
+        vor, nach, tp = looks.lautheit_normalisieren(ordner / "video.mp4")
+        print(f"  Lautheit: {vor:.1f} -> {nach:.1f} LUFS, True Peak {tp:.1f} dBTP")
+    print(f"  Remotion {komp}: {len(beats)} Beats, {len(sfx)} Toene, Musik {props['musik']}")

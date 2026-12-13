@@ -1,0 +1,173 @@
+{
+ "ai-tricks": [
+  {
+   "datei": "musik_s3/tryai_0_lofi_kreide.mp3",
+   "titel": "lofi_kreide",
+   "lizenz": "eigen",
+   "looks": [
+    "papier"
+   ],
+   "bpm": 84,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1000, reine numpy-Synthese ohne Samples"
+  },
+  {
+   "datei": "musik_s3/tryai_1_synth_arp.mp3",
+   "titel": "synth_arp",
+   "lizenz": "eigen",
+   "looks": [
+    "neon"
+   ],
+   "bpm": 112,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1001, reine numpy-Synthese ohne Samples"
+  },
+  {
+   "datei": "musik_s3/tryai_2_chip_pixel.mp3",
+   "titel": "chip_pixel",
+   "lizenz": "eigen",
+   "looks": [
+    "papier",
+    "bloecke"
+   ],
+   "bpm": 128,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1002, reine numpy-Synthese ohne Samples"
+  },
+  {
+   "datei": "musik_s3/tryai_3_pluck_pop.mp3",
+   "titel": "pluck_pop",
+   "lizenz": "eigen",
+   "looks": [
+    "bloecke"
+   ],
+   "bpm": 104,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1003, reine numpy-Synthese ohne Samples"
+  },
+  {
+   "datei": "musik_s3/tryai_4_minimal_tech.mp3",
+   "titel": "minimal_tech",
+   "lizenz": "eigen",
+   "looks": [
+    "neon"
+   ],
+   "bpm": 122,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1004, reine numpy-Synthese ohne Samples"
+  },
+  {
+   "datei": "musik_s3/tryai_5_marimba_denk.mp3",
+   "titel": "marimba_denk",
+   "lizenz": "eigen",
+   "looks": [
+    "papier",
+    "bloecke"
+   ],
+   "bpm": 96,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1005, reine numpy-Synthese ohne Samples"
+  },
+  {
+   "datei": "musik_s3/tryai_6_bounce_klatsch.mp3",
+   "titel": "bounce_klatsch",
+   "lizenz": "eigen",
+   "looks": [
+    "bloecke"
+   ],
+   "bpm": 116,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1006, reine numpy-Synthese ohne Samples"
+  },
+  {
+   "datei": "musik_s3/tryai_7_glas_ambient.mp3",
+   "titel": "glas_ambient",
+   "lizenz": "eigen",
+   "looks": [
+    "neon",
+    "papier"
+   ],
+   "bpm": 90,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1007, reine numpy-Synthese ohne Samples"
+  }
+ ],
+ "geschichte": [
+  {
+   "datei": "musik_s3/echoes_0_archiv_drone.mp3",
+   "titel": "archiv_drone",
+   "lizenz": "eigen",
+   "looks": [
+    "akte",
+    "zaehler"
+   ],
+   "bpm": 60,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2000, reine numpy-Synthese ohne Samples"
+  },
+  {
+   "datei": "musik_s3/echoes_1_spannung_streicher.mp3",
+   "titel": "spannung_streicher",
+   "lizenz": "eigen",
+   "looks": [
+    "akte"
+   ],
+   "bpm": 72,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2001, reine numpy-Synthese ohne Samples"
+  },
+  {
+   "datei": "musik_s3/echoes_2_uhr_tick.mp3",
+   "titel": "uhr_tick",
+   "lizenz": "eigen",
+   "looks": [
+    "zaehler"
+   ],
+   "bpm": 80,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2002, reine numpy-Synthese ohne Samples"
+  },
+  {
+   "datei": "musik_s3/echoes_3_spieluhr_moll.mp3",
+   "titel": "spieluhr_moll",
+   "lizenz": "eigen",
+   "looks": [
+    "akte",
+    "karte"
+   ],
+   "bpm": 76,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2003, reine numpy-Synthese ohne Samples"
+  },
+  {
+   "datei": "musik_s3/echoes_4_herzschlag_puls.mp3",
+   "titel": "herzschlag_puls",
+   "lizenz": "eigen",
+   "looks": [
+    "zaehler"
+   ],
+   "bpm": 66,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2004, reine numpy-Synthese ohne Samples"
+  },
+  {
+   "datei": "musik_s3/echoes_5_klavier_tief.mp3",
+   "titel": "klavier_tief",
+   "lizenz": "eigen",
+   "looks": [
+    "akte",
+    "karte"
+   ],
+   "bpm": 70,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2005, reine numpy-Synthese ohne Samples"
+  },
+  {
+   "datei": "musik_s3/echoes_6_reise_puls.mp3",
+   "titel": "reise_puls",
+   "lizenz": "eigen",
+   "looks": [
+    "karte"
+   ],
+   "bpm": 88,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2006, reine numpy-Synthese ohne Samples"
+  },
+  {
+   "datei": "musik_s3/echoes_7_noir_akkorde.mp3",
+   "titel": "noir_akkorde",
+   "lizenz": "eigen",
+   "looks": [
+    "akte",
+    "karte"
+   ],
+   "bpm": 78,
+   "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2007, reine numpy-Synthese ohne Samples"
+  }
+ ]
+}

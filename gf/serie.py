@@ -133,7 +133,7 @@ def eintrag(v):
         "domaene": v.get("domaene") or domaene(thema, titel, hook),
         "quelle": v.get("quelle") or "", "lizenzen": v.get("lizenzen") or [],
         "format": v.get("format") or stil.get("format"), "look": v.get("look") or stil.get("theme"),
-        "cover": v.get("cover"), "musik": v.get("musik"), "stimme": v.get("stimme"),
+        "cover": v.get("cover"), "musik": v.get("musik"), "stimme": v.get("stimme"), "cta_wort": v.get("cta_wort"),
         "frame0_hash": v.get("frame0_hash"), "nachklassifiziert": not v.get("mechanismus"),
     }
 

@@ -1,0 +1,168 @@
+"""S3: Look-/Cover-/Musik-Auswahl mit festen Testdaten, Neustart, leerer Historie; Keyword-CTA; Ehrlichkeit; Lautheit.
+    py -B tests/test_s3_looks.py
+"""
+import json, os, pathlib, random, shutil, subprocess, sys, tempfile, unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "gf"))
+os.environ.setdefault("GF_POSTEN", "0")
+import looks, serie  # noqa: E402
+
+KANAELE = {"ai-tricks": "try", "geschichte": "echoes"}
+
+
+def simuliere(nische, n, seed=7, start=None, hooks=None):
+    """n Videos nacheinander waehlen, jedes als posted.json-Eintrag ins Gedaechtnis -> Liste der Wahlen."""
+    rng = random.Random(seed)
+    posted = dict(start or {})
+    wahlen = []
+    for i in range(n):
+        frueher = serie.gedaechtnis(KANAELE[nische], posted=posted)
+        hook = (hooks or ["Warum 3 Prompts besser sind?", "Niemand prüft das", "Das passierte 1917"])[i % 3]
+        w = looks.waehlen(nische, frueher, hook, rng)
+        wahlen.append(w)
+        posted[f"v{len(posted):03d}"] = {"konto": KANAELE[nische], "zeit": f"2026-12-{14 + i // 4:02d}T{8 + i % 4:02d}:00",
+                                         "hook": hook, "thema": f"t{i}", "look": w["look"], "cover": w["cover"], "musik": w["musik"]}
+    return wahlen, posted
+
+
+class Registry(unittest.TestCase):
+    def test_je_kanal_drei_looks_fuenf_cover_eigene_kompositionen(self):
+        r = looks.registry()["kanaele"]
+        komp = set()
+        for n in KANAELE:
+            self.assertEqual(len(r[n]["looks"]), 3, n)
+            self.assertEqual(len(r[n]["cover"]), 5, n)
+            komp |= {x["komposition"] for x in r[n]["looks"].values()}
+        self.assertEqual(len(komp), 6)
+        # Remotion selbst fragen, welche Kompositionen es gibt (60 fps)
+        npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
+        out = subprocess.run([npx, "remotion", "compositions", "src/index.ts"], cwd=ROOT / "studio", capture_output=True, text=True,
+                             encoding="utf-8", errors="replace").stdout
+        for k in komp:
+            zeile = next((z for z in out.splitlines() if z.split()[:1] == [k]), "")
+            self.assertTrue(zeile, f"Komposition {k} fehlt in Remotion")
+            self.assertEqual(zeile.split()[1], "60", zeile)
+
+    def test_musik_pool_mind_8_belegbar_je_kanal(self):
+        for n in KANAELE:
+            ok, luecken = looks.pool(n)
+            self.assertGreaterEqual(len(ok), 8, f"{n}: nur {len(ok)} nutzbare Stuecke, Luecken {luecken}")
+            self.assertTrue(all(m["lizenz"] == "eigen" and m["herkunft"] for m in ok))
+
+    def test_pool_meldet_luecken(self):
+        alt = looks.POOL
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "pool.json"
+            p.write_text(json.dumps({"ai-tricks": [{"datei": "musik_s3/gibtsnicht.mp3", "lizenz": "eigen", "herkunft": "x"},
+                                                   {"datei": "musik_el/tryai_0.mp3", "lizenz": "unbekannt", "herkunft": "ElevenLabs"},
+                                                   {"datei": "musik_s3/tryai_0_lofi_kreide.mp3", "lizenz": "eigen", "herkunft": ""}]}), encoding="utf-8")
+            looks.POOL = p
+            try:
+                ok, luecken = looks.pool("ai-tricks")
+            finally:
+                looks.POOL = alt
+        self.assertEqual(ok, [])
+        self.assertEqual([g.split()[0] for _, g in luecken], ["Datei", "Lizenz", "Herkunft"])
+
+
+class Rotation(unittest.TestCase):
+    def test_leere_historie(self):
+        for n in KANAELE:
+            w = looks.waehlen(n, [], "Warum?", random.Random(1))
+            self.assertIn(w["look"], looks.registry()["kanaele"][n]["looks"])
+            self.assertTrue(w["musik"])
+
+    def test_zwoelf_videos_regeln(self):
+        for n in KANAELE:
+            for seed in range(5):
+                wahlen, _ = simuliere(n, 12, seed)
+                lk = [w["look"] for w in wahlen]
+                self.assertTrue(all(a != b for a, b in zip(lk, lk[1:])), f"{n} Look doppelt: {lk}")
+                for i in range(len(lk) - 2):
+                    self.assertEqual(len(set(lk[i:i + 3])), 3, f"{n}: Fenster {i} hat nicht alle 3 Looks: {lk}")
+                cv = [w["cover"] for w in wahlen]
+                for i in range(2, len(cv)):
+                    self.assertNotIn(cv[i], cv[i - 2:i], f"{n}: Cover {cv[i]} aus den letzten 2: {cv}")
+                mu = [w["musik"] for w in wahlen]
+                for i in range(4, len(mu)):
+                    self.assertNotIn(mu[i], mu[i - 4:i], f"{n}: Musik wiederholt: {mu}")
+
+    def test_vier_videos_alle_drei_looks(self):
+        for n in KANAELE:
+            for seed in range(10):
+                wahlen, _ = simuliere(n, 4, seed)
+                self.assertEqual(len({w["look"] for w in wahlen}), 3)
+
+    def test_neustart_gleiches_ergebnis(self):
+        """Gedaechtnis kommt aus posted.json: nach 'Neustart' (Datei neu gelesen) dieselbe Sperrlage."""
+        for n in KANAELE:
+            _, posted = simuliere(n, 5, 3)
+            with tempfile.TemporaryDirectory() as d:
+                p = pathlib.Path(d) / "posted.json"
+                p.write_text(json.dumps(posted), encoding="utf-8")
+                neu = json.loads(p.read_text(encoding="utf-8"))
+            vorher = serie.gedaechtnis(KANAELE[n], posted=posted)
+            nachher = serie.gedaechtnis(KANAELE[n], posted=neu)
+            self.assertEqual(vorher, nachher)
+            a = looks.waehlen(n, vorher, "x", random.Random(99))
+            b = looks.waehlen(n, nachher, "x", random.Random(99))
+            self.assertEqual(a, b)
+            self.assertNotEqual(a["look"], vorher[-1]["look"])
+
+    def test_altbestand_ohne_s3_felder(self):
+        """S2-Eintraege tragen theme 'creme' im stil statt look: sperren nichts, Wahl laeuft."""
+        alt = {f"a{i}": {"konto": "try", "zeit": f"2026-12-1{i}T10:00", "hook": "h", "stil": {"theme": "creme"}} for i in range(3)}
+        frueher = serie.gedaechtnis("try", posted=alt)
+        w = looks.waehlen("ai-tricks", frueher, "h", random.Random(1))
+        self.assertIn(w["look"], ("papier", "neon", "bloecke"))
+
+    def test_cover_passt_zum_hook(self):
+        rng = random.Random(4)
+        for _ in range(30):
+            c = looks.cover_waehlen("ai-tricks", [], "Niemand prüft das", rng)
+            self.assertNotIn(c, ("zahl", "frage"))
+        self.assertIn(looks.cover_waehlen("ai-tricks", [{"cover": "split"}, {"cover": "prompt"}, {"cover": "sticker"}], "3 Tricks?", rng),
+                      ("zahl", "frage"))
+
+
+class CtaUndEhrlichkeit(unittest.TestCase):
+    def test_cta_wort(self):
+        self.assertIsNone(looks.cta_wort_check("PROMPT", []))
+        self.assertIn("letzten 2", looks.cta_wort_check("PROMPT", [{"cta_wort": "LISTE"}, {"cta_wort": "prompt"}]))
+        self.assertIsNone(looks.cta_wort_check("PROMPT", [{"cta_wort": "PROMPT"}, {"cta_wort": "A"}, {"cta_wort": "B"}]))
+        self.assertIn("3-14", looks.cta_wort_check("", []))
+
+    def test_skript_ehrlich(self):
+        a = "Ein Rezept: Mehl, Zucker, Eier und Butter mischen, 25 Minuten backen."
+        b = "1. Mehl sieben 2. Zucker und Butter schaumig 3. Eier einzeln 4. 180 Grad, 25 Minuten"
+        ok = ["Normal fragst du so.", "Die Antwort nennt 25 Minuten.", "Kommentiere „BACKEN“"]
+        self.assertEqual(looks.skript_ehrlich(ok, a, b), [])
+        falsch = ["Die normale Antwort sagt „nur Zucker“.", "Und das dauert 90 Minuten.", "Kommentiere „BACKEN“"]
+        bef = looks.skript_ehrlich(falsch, a, b)
+        self.assertEqual(len(bef), 2, bef)
+
+    def test_texte_sprache(self):
+        self.assertEqual(looks.texte("de")["vorher"], "VORHER")
+        self.assertEqual(looks.texte("en")["kommentiere"], "COMMENT")
+
+
+class Lautheit(unittest.TestCase):
+    def test_normalisieren_auf_minus_14(self):
+        quelle = next((ROOT.parent / "gf-s2c-wt" / "gf" / "out").rglob("video.mp4"), None)
+        if not quelle:
+            self.skipTest("kein Referenzvideo")
+        with tempfile.TemporaryDirectory() as d:
+            v = pathlib.Path(d) / "video.mp4"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(quelle), "-t", "8", "-c", "copy", str(v)], check=True)
+            vor, nach, tp = looks.lautheit_normalisieren(v)
+            self.assertLessEqual(abs(nach - looks.LUFS_ZIEL), 1.0, (vor, nach))
+            self.assertLessEqual(tp, -1.0)
+            # Bildspur unveraendert kopiert
+            p = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(v)],
+                               capture_output=True, text=True)
+            self.assertEqual(p.stdout.strip().strip(",").split(",")[:2], ["1080", "1920"])
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)
