@@ -2,6 +2,14 @@
 
 Format: **Fehler → Ursache → neue Regel → wo umgesetzt**. Neueste oben. Vor Code-Änderungen die neuesten 15 Einträge lesen.
 
+## 12.12.2026 – S2-Bildvorcheck
+
+| # | Fehler | Ursache | Neue Regel | Wo umgesetzt |
+|---|---|---|---|---|
+| 24 | Echoes akzeptierte im dritten Versuch eine schon verwendete Quelle. | Die Duplikatprüfung galt nur für die ersten beiden Versuche. | Auch der letzte Versuch muss alle Eingangssperren bestehen. Nach drei Duplikaten den Slot vor dem Skript auslassen. | `gf/team.py` und `tests/test_s2_quellensperre.py` |
+| 26 | Trockenlauf 12.12.: Thema „14-Fuß-Aal mit Menschengesicht“ bekam den Artikel „Eel River (California)“ und bestand Quellen- und Bildvorcheck (20/20). | `_passt` zählte Teilwörter im ganzen Artikel („eel“ aus dem Flussnamen, „head“ in „headwaters“), der Bildvorcheck prüft nur Jahre. | Der Artikelname zählt nicht als Beleg. Entweder steht der Artikelname im Thema, oder die ersten 700 Zeichen enthalten mind. 2 ganze Themenwörter. Lieber ein echtes Thema verwerfen als falsche Belege zeigen. | `gf/team.py` `_leitbezug()` und `tests/test_s2_themenbezug.py` |
+| 25 | Die isolierte S1-Prüfung scheiterte zuletzt an fehlenden Render-Props. | `gf/out` verweist im S2-Worktree auf den Hauptcheckout. Nur die MP4s wurden kopiert, der Test liest für das Spanisch-Video auch `props.json`. | Gemeinsame Ausgabepfade vor Tests prüfen. Im isolierten Testbaum die vorhandenen MP4s und benötigten Begleitdateien gemeinsam vorab prüfen. | Isolierter Testbaum unter `_tmp/`, weiterer S1-Lauf in `QUESTIONS.md` festgehalten |
+
 ## 12.12.2026 – Session S1c (Abschluss vor Merge, Claude Opus 5.5)
 
 | # | Fehler | Ursache | Neue Regel | Wo umgesetzt |

@@ -118,7 +118,24 @@ def _passt(thema, q):
     name = {w for w in _re.findall(r"[a-z]{4,}", thema.split(":")[0].lower()) if w not in stop | generisch}
     kopf = (q[0] + " " + q[1][:1500]).lower()
     name_ok = not name or any(w in kopf for w in name)
-    return name_ok and treffer >= min(4, max(2, len(toks) // 2))
+    return name_ok and treffer >= min(4, max(2, len(toks) // 2)) and _leitbezug(thema, q[0], q[1])
+
+
+def _leitbezug(thema, titel, text):
+    """Trockenlauf 12.12.: 'Aal mit Menschengesicht' bekam 'Eel River (California)' - Wortzaehlung traf nur den Flussnamen
+    und Woerter tief im Artikel. Entweder steht der Artikelname im Thema, oder die Einleitung handelt vom Thema:
+    mind. 2 ganze Themenwoerter in den ersten 700 Zeichen, der Artikelname selbst zaehlt nicht."""
+    import re as _re
+    name = _re.sub(r"\s*\(.*?\)", "", titel).strip().lower()
+    if name and _re.search(r"\b" + _re.escape(name) + r"\b", thema.lower()):
+        return True
+    lead = _re.sub(r"\b" + _re.escape(name) + r"\b", " ", text[:700].lower()) if name else text[:700].lower()
+    stop = {"when", "that", "with", "from", "their", "this", "after", "before", "about", "which", "what", "into", "were",
+            "have", "been", "they", "them", "than", "then", "there", "where", "who", "why", "how", "its", "had", "his", "her",
+            "but", "was", "the", "and", "for", "one", "two", "three", "found", "inside", "year", "years"}
+    toks = {w for w in _re.findall(r"[a-z]{3,}", thema.lower()) if w not in stop}
+    treffer = {w for w in toks if _re.search(r"\b" + w + (r"[a-z]*" if len(w) >= 4 else r"(s|es)?") + r"\b", lead)}
+    return len(treffer) >= 2
 
 
 def recherche(thema, nische, cfg):
@@ -518,6 +535,8 @@ def cta_erzwingen(d, nische, cfg, runden=4):
 
 
 def _bauen(nische, bisher):
+    import kritiker_check
+
     ROLLEN_LOG.clear()
     auto.GENUTZTE_MODELLE.clear()   # S1: Video-Kritiker darf keines dieser Modelle sein
     NACHWEISE.clear()
@@ -535,7 +554,9 @@ def _bauen(nische, bisher):
         schon = []
     for versuch in range(3):     # Kritik 08.12.: Tylenol-Video hatte nur 2 Bilder im Wechsel -> Themen mit zu wenig Archivbildern meiden
         thema, url, quelle = recherche_mit_ersatz(thema, nische, cfg)
-        if QUELL_TITEL.lower() in schon and versuch < 2:   # Nico 08.12.: Chupacabra 2x an einem Tag -> gleiche Quelle nie doppelt
+        if QUELL_TITEL.lower() in schon:
+            if versuch == 2:
+                raise kritiker_check.HarteSperre(f"Quelle schon benutzt: '{QUELL_TITEL}'")
             print(f"  '{QUELL_TITEL}' gab es schon -> anderes Thema")
             thema = themen_wahl(nische, cfg)
             continue
@@ -552,7 +573,6 @@ def _bauen(nische, bisher):
         print(f"  Bild-Vorcheck: nur {passend} zeitlich passende von {n} Bildern zu '{QUELL_TITEL}' "
               f"(Ereignisjahr {EREIGNIS_JAHR[0]}, mind. {MIN_ECHTE_BILDER}) -> anderes Thema")
         if versuch == 2:
-            import kritiker_check   # lokal in _bauen (siehe unten) -> hier vor der Nutzung importieren
             raise kritiker_check.HarteSperre(f"Bild-Vorcheck: 3 Themen ohne genug zeitlich passende Bilder (zuletzt '{QUELL_TITEL}')")
         BISHER.append(thema.lower())
         thema = themen_wahl(nische, cfg)
@@ -571,7 +591,6 @@ def _bauen(nische, bisher):
         if runde == 4:
             raise RuntimeError("Fakten nach 5 Runden nicht sauber -> verworfen")
         d = korrektor(d, quelle, nische, cfg, probleme)
-    import kritiker_check   # S1b: Hook/Thema-Sperre schon vor Bildern, Stimme und Rendern
     grund = kritiker_check.aehnlich(d["zeilen"][0], thema, kritiker_check.letzte_posts(kritiker_check.konto_von(nische)))
     if grund:
         raise kritiker_check.HarteSperre(f"vor dem Rendern: {grund}")
@@ -582,7 +601,6 @@ def _bauen(nische, bisher):
     ordner.mkdir(parents=True)
     text = " ".join(d["zeilen"])
     plan, echt, regie = bildregie(d, nische, cfg, ordner)
-    import kritiker_check
     if not ki_bilder_erlaubt(cfg) and echt < MIN_ECHTE_BILDER:   # 12.12.: 4 Fotos fuer 9 Zeilen -> Wortkarten-Film
         raise kritiker_check.HarteSperre(f"nur {echt} echte Archivbilder (mind. {MIN_ECHTE_BILDER}, KI-Bilder aus)")
     woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema, skript_note=skript_note)
