@@ -82,12 +82,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "Nie wieder unübersichtliche Notizen: 'Sortiere diese Gedanken nach Dringlichkeit und Aufwand in eine 2x2-Matrix'",
-   "Besseres Verständnis ohne Fachchinesisch: 'Erkläre mir dieses Konzept anhand einer Analogie aus dem Fußball'",
-   "Meeting-Chaos aufräumen: 'Filtere aus diesem Protokoll nur To-Dos, Deadlines und Verantwortliche heraus'",
-   "Fakten-Check in Sekunden: 'Markiere jede Behauptung in diesem Text, die unbelegt oder spekulativ ist'",
-   "Schneller Entscheidungen treffen: 'Erstelle eine Pro-Contra-Tabelle mit einer Wichtigkeits-Skala von 1 bis 10'",
-   "Heikle E-Mails entschärfen: 'Formuliere diese Absage so diplomatisch, dass kein böses Blut entsteht'",
    "Kopiere deinen Text und sag: 'Kürze jedes Füllwort und behalte nur Sätze mit echtem Informationswert'",
    "Praxis-Check für Pläne: 'Nenne mir zu jedem vorgeschlagenen Schritt die größte Hürde in der echten Umsetzung'",
    "Komplexe PDF-Auszüge scannen: 'Extrahiere die 5 wichtigsten Zahlen und ihre exakte Bedeutung'",
@@ -97,7 +91,11 @@
    "Erstelle eine FAQ-Liste mit 'Welche 5 Fragen haben User zu diesem Produkt?'",
    "Erstelle ein 5-Fragen-Quiz zu deinem Stoff: 'Prüfe mich ab und korrigiere falsche Antworten'",
    "Schluss mit langen Recherchen: 'Gib mir 2 Spalten: Was Anfänger glauben vs. Was Experten tun'",
-   "Lass KI deine Argumente testen: 'Finde die 3 schwächsten Stellen in meinem Text und schlage Ersatz vor'"
+   "Lass KI deine Argumente testen: 'Finde die 3 schwächsten Stellen in meinem Text und schlage Ersatz vor'",
+   "Besseres Verständnis ohne Fachchinesisch: 'Erkläre mir dieses Konzept anhand einer Analogie aus dem Fußball'",
+   "Meeting-Chaos aufräumen: 'Filtere aus diesem Protokoll nur To-Dos, Deadlines und Verantwortliche heraus'",
+   "Schneller Entscheidungen treffen: 'Erstelle eine Pro-Contra-Tabelle mit einer Wichtigkeits-Skala von 1 bis 10'",
+   "Heikle E-Mails entschärfen: 'Formuliere diese Absage so diplomatisch, dass kein böses Blut entsteht'"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -129,7 +127,9 @@
    "Verzweige deine Antwort mit 'Wenn...' und 'Sonst...', für klare Entscheidungswege",
    "error",
    "Sag 'Stell mir 3 gezielte Rückfragen, bevor du antwortest', um halbgare Antworten zu stoppen",
-   "Stunden sparen beim Lernen: 'Erstelle einen 7-Tage-Plan mit maximal 15 Minuten Lernzeit pro Tag'"
+   "Stunden sparen beim Lernen: 'Erstelle einen 7-Tage-Plan mit maximal 15 Minuten Lernzeit pro Tag'",
+   "Nie wieder unübersichtliche Notizen: 'Sortiere diese Gedanken nach Dringlichkeit und Aufwand in eine 2x2-Matrix'",
+   "Fakten-Check in Sekunden: 'Markiere jede Behauptung in diesem Text, die unbelegt oder spekulativ ist'"
   ]
  }
 }

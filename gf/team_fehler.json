@@ -1,52 +1,37 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "gemini-3.1-flash-lite-preview",
-  "antwort": "{\"wahl\": 1, \"begruendung\": \"Der Mathe-Lernplan (Index 1) hat das höchste virale Potenzial, da er ein universelles, schmerzhaftes Problem ('Mathe-Angst/Stress') direkt löst. Er ist faktisch sicher, da er auf bewährten Lernmethoden (Micro-Learning) basiert. Die Einkaufslisten-Idee ist zwar ein netter Gimmick, hat aber eine geringere Relevanz für die Zielgruppe und ist in der Umsetzung (Supermarkt-Mapping) technologisch fehleranfälliger für den Nutzer.\"}"
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\"wahl\": \"Mathe-Lernplan\", \"begruendung\": \"Das Thema 'Lernen' ist laut Kanal-Statistiken unser stärkster Hebel (Vermeidung von Textwüsten, konkrete Planung). Ein Mathe-Lernplan adressiert einen massiven Pain Point der Zielgruppe (Schüler/Studenten) und bietet durch die 4-Wochen-Struktur extrem konkreten Nutzwert. Score: Scroll-Stopping 9/10, Fact-Safety 10/10.\"}"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Nie wieder Notizen-Chaos: 2x2 Matrix\",\n  \"prompt_schlecht\": \"Notizen: Hausaufgaben, Zocken, Freund anrufen. Sortiere nach Dringlichkeit und Aufwand.\",\n  \"prompt_gut\": \"Erstelle eine 2x2-Matrix mit den Kategorien Dringlichkeit und Aufwand und ordne folgende Notizen zu: Hausaufgaben, Zocken, Freund anrufen.\",\n  \"trick\": \"2x2-Matrix mit den Kategorien Dringlichkeit und Aufwand\",\n  \"schritte\": [\"Notizen auflisten\", \"Matrix anfordern\", \"Ergebnis kopieren\"],\n  \"hook\": [\"Chaos im Kopf?\", \"Jetzt ordnen!\", \"Endlich klar!\"]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"beide_erledigt\": true,\n\"b_klar_besser\": false,\n\"grund\": \"Beide Antworten lösen die Aufgabe korrekt, ohne zu verweigern oder weitere Infos zu verlangen. Antwort A bietet eine klare, priorisierte To-do-Liste (Reihenfolge), die für die praktische Umsetzung oft nützlicher ist. Antwort B nutzt zwar die 2x2-Matrix besser visuell, ist aber textlich länger und belehrend, ohne den klaren 'Was mache ich zuerst?'-Vorteil von A zu überbieten. Der Unterschied ist nicht enorm genug für ein klares 'better' bei einem Normalanwender, da A die Dringlichkeit logischer auflöst.\"\n}"
  },
  {
   "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"7‑Tage‑Lernplan: 15 Min täglich\",\n  \"prompt_schlecht\": \"Erstelle einen Lernplan für 7 Tage, nur 15 Minuten pro Tag.\",\n  \"prompt_gut\": \"Erstelle einen 7‑Tage‑Lernplan, maximal 15 Minuten pro Tag, als tabellarische Übersicht mit Spalten: Tag, Thema, Lernziel, Mini‑Aufgabe (max 5 Minuten).\",\n  \"trick\": \"als tabellarische Übersicht mit Spalten: Tag, Thema, Lernziel, Mini‑Aufgabe (max 5 Minuten)\",\n  \"schritte\": [\n    \"Prompt formulieren\",\n    \"Tabelle anfordern\",\n    \"Plan umsetzen\"\n  ],\n  \"hook\": [\n    \"15 Min pro Tag\",\n    \"7‑Tage‑Plan jetzt\",\n    \"Schnell starten!\"\n  ]\n}"
+  "antwort": "{\n  \"titel\": \"Erklär 2x: Kind & Profi\",\n  \"prompt_schlecht\": \"Erklär mir den Klimawandel.\",\n  \"prompt_gut\": \"Erklär mir den Klimawandel: zuerst so, als wärst du 12 Jahre alt, dann erneut, aber als Experte mit Fachbegriffen und tiefer Analyse.\",\n  \"trick\": \"zuerst so, als wärst du 12 Jahre alt, dann erneut, aber als Experte\",\n  \"schritte\": [\"Prompt schreiben\", \"Antwort prüfen\", \"Beide Erklärungen nutzen\"],\n  \"hook\": [\"Erklär 2x\", \"Kind → Profi\"]\n}"
  },
  {
   "rolle": "Experiment-Richter",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "```json\n{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": true,\n  \"grund\": \"Beide Antworten erledigen die Aufgabe. Antwort A ist sehr detailliert mit konkreten Minutenplänen, aber wenig Flexibilität für unterschiedliche Lernziele. Antwort B ist kompakter, nutzt die 80/20-Regel und bleibt themenübergreifend anwendbar – für einen normalen Nutzer, der schnell einen flexiblen Plan braucht, ist B klar besser und leichter umsetzbar.\"\n}\n```"
+  "model": "gemini-flash-latest",
+  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": false, \"grund\": \"Antwort A liefert bereits eine hervorragend strukturierte, verständliche Erklärung mit Analogien. Der Trick in B bläht die Antwort nur durch zwei verschiedene Zielgruppen-Stufen auf, bietet aber für einen normalen Nutzer keinen klar besseren Mehrwert.\"}"
  },
  {
-  "rolle": "Autor",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"zeilen\": [\n    \"Nie wieder 15‑Min‑Plan, nix klappt!\",\n    \"ChatGPT spuckt eine lange Tabelle aus, aber kaum praktisch.\",\n    \"Stell die Frage so: 7‑Tage‑Plan, max 15 Min, Tabellen‑Format, Mini‑Aufgabe.\",\n    \"Jetzt liefert die KI einen klaren 7‑Tage‑Plan mit Tag, Thema, Lernziel und Mini‑Aufgabe – alles in 5 Minuten pro Tag.\",\n    \"Kopier die Zeile „Mini‑Aufgabe (max 5 Min)“ und füll deine Themen ein.\",\n    \"Sie lässt dich sofort loslegen, ohne extra Recherche.\",\n    \"Kommentiere „PROMPT“, wenn du das sofort testest.\"\n  ],\n  \"beats\": [\n    { \"art\": \"hook\", \"hl\": [] },\n    { \"art\": \"chat_schlecht\", \"hl\": [] },\n    { \"art\": \"prompt\", \"hl\": [] },\n    { \"art\": \"chat_gut\", \"hl\": [] },\n    { \"art\": \"schritte\", \"hl\": [] },\n    { \"art\": \"vergleich\", \"hl\": [] },\n    { \"art\": \"wort\", \"hl\": [\"PROMPT\"] }\n  ],\n  \"hook_text\": [\n    \"Nie wieder\",\n    \"15‑Min‑Plan,\",\n    \"nix klappt!\"\n  ],\n  \"cta\": {\n    \"frage\": \"Probierst du’s?\",\n    \"a\": \"JA\",\n    \"b\": \"NEIN\"\n  },\n  \"caption\": \"Mit dem richtigen Prompt bekommst du in 15 Min täglich einen fertigen Lernplan. Teste ihn jetzt!\"\n}"
+  "antwort": "{\n  \"titel\": \"Wie du ChatGPT zwingst, keine Floskeln zu benutzen\",\n  \"prompt_schlecht\": \"Fasse den Text zusammen\",\n  \"prompt_gut\": \"Fasse diesen Text zusammen, aber vermeide Floskeln und gib 3 Stichpunkte: 'Die Erde umkreist die Sonne, Jahreszeiten durch Erdneigung, Klima variiert.'\",\n  \"trick\": \"aber vermeide Floskeln und gib 3 Stichpunkte\",\n  \"schritte\": [\n    \"Text einfügen\",\n    \"Verbote hinzufügen\",\n    \"Prompt senden\"\n  ],\n  \"hook\": [\n    \"Nie wieder\",\n    \"langweilig\",\n    \"Prompt rockt!\"\n  ]\n}"
  },
  {
-  "rolle": "Kritiker",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "antwort": "{\"note\": 3, \"fixes\": [\"Frame 0: Zeige den fertigen 7-Tage-Plan (Tabelle mit Spalten Tag/Thema/Lernziel/Mini-Aufgabe) groß im Bild – das ist der Payoff, kein Text darüber.\", \"Sekunde 0–1: Blende den exakten Prompt als riesigen Overlay-Text ein (kopierbar, einzeilig): „Erstelle einen 7-Tage-Lernplan, max 15 Min/Tag, Tabelle: Tag | Thema | Lernziel | Mini-Aufgabe (max 5 Min)“ – kein Fluff davor.\", \"Schneide alles raus außer: 1) schlechte KI-Antwort (rot markiert, 0,5 s) → 2) guter Plan (grün, 1 s) → 3) Prompt-Overlay (2 s) → 4) CTA „PROMPT in Kommentaren kopieren“. Ziel: 20 s, 4 Cuts, null Erklär-Sätze.\"]}"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"Schluss mit nutzlosen Lernplänen!\",\n    \"Der Standard-Prompt liefert dir nur vage Texte.\",\n    \"Mit dieser exakten Struktur sieht das völlig anders aus:\",\n    \"Füge einfach Spalten für Tag, Thema und Mini-Aufgaben ein.\",\n    \"So wird aus ungenauem Chaos ein echter 7-Tage-Plan.\",\n    \"Kopiere den Prompt und teste ihn sofort.\",\n    \"Kommentiere „LERNEN“, um den Prompt zu kopieren.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Schluss\", \"Lernplänen\"],\n      \"sticker\": [\"STOPP\", \"SCHLECHTER PLAN\"],\n      \"stempel\": \"NAJA\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Standard-Prompt\", \"vage Texte\"],\n      \"sticker\": [\"NORMAL\", \"PROMPT\"],\n      \"zahl\": \"7\",\n      \"zahlKlein\": \"Tage\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Struktur\", \"anders\"],\n      \"sticker\": [\"DER TRICK\", \"TABELLE\"],\n      \"stempel\": \"BESSER\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Spalten\", \"Mini-Aufgaben\"],\n      \"sticker\": [\"EXAKT\", \"KOPIEREN\"]\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"Chaos\", \"7-Tage-Plan\"],\n      \"sticker\": [\"ERGEBNIS\", \"FERTIG\"],\n      \"stempel\": \"TOP\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"Prompt\", \"testen\"]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\"LERNEN\", \"JETZT\"],\n      \"hl\": [\"Kommentiere\", \"LERNEN\"]\n    }\n  ],\n  \"hook_text\": [\n    \"SCHLUSS\",\n    \"MIT\",\n    \"LERNPLAN-CHAOS\"\n  ],\n  \"cta\": {\n    \"frage\": \"Prompt direkt kopieren?\",\n    \"a\": \"Prompt kopieren\",\n    \"b\": \"Ausprobieren\"\n  },\n  \"caption\": \"Schluss mit nutzlosen KI-Antworten. So baust du dir in Sekunden einen echten 7-Tage-Lernplan.\"\n}\n```"
- },
- {
-  "rolle": "Kritiker",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\"note\": 4, \"fixes\": [\"Hook ist zu allgemein – 'nutzlose Lernpläne' klingt nach Vorsicht, nicht nach Affekt/Neugier; ersetze durch konkrete Zufriedenheit oder Warnung (z. B. 'Dein Lernplan ist komplett nutzlos – dieser Prompt rettet ihn')\", \"Kein greifbarer Beweis im ersten Frame: Es fehlt ein Vergleich (vorher/nachher) oder konkrete Ergebnisansicht; zeige sofort einen Mini-Lernplan als Tabelle oder Screenshot\", \"Der Trick ist zu wechselflowig – 'Füge einfach Spalten ein' ist zu vage; warte nicht bis 3 Sekunden, sondern öffne mit dem fertigen Prompt als Copy-Paste-Lösung (z. B. 'Kopier diesen Prompt...')\"]}"
- },
- {
-  "rolle": "Ehrlichkeits-Pruefer",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\n  \"probleme\": [\n    {\n      \"zeile\": 1,\n      \"warum\": \"Die 'NORMAL ANSWER' liefert bereits eine strukturierte Tabelle und keinen vagen Text.\"\n    },\n    {\n      \"zeile\": 4,\n      \"warum\": \"Die erste Antwort ist bereits ein vollständiger, strukturierter 7-Tage-Plan und kein ungenaues Chaos.\"\n    }\n  ]\n}\n```"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3.1-flash-lite-preview",
-  "antwort": "{\n  \"zeilen\": [\n    \"Hör auf, ChatGPT so zu fragen!\",\n    \"Wenn du einfach nur einen Lernplan willst, bekommst du viel zu viel Text.\",\n    \"Das ist unübersichtlich und kostet Zeit.\",\n    \"Füge stattdessen diese eine Spalten-Vorgabe hinzu.\",\n    \"Jetzt bekommst du eine klare Tabelle mit Mini-Aufgaben.\",\n    \"So bleibst du fokussiert und verlierst nicht den Überblick.\",\n    \"Kopiere einfach den Prompt aus den Kommentaren.\",\n    \"Welches Thema lernst du als Nächstes?\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Hör auf\", \"so zu fragen\"],\n      \"stempel\": \"STOPP\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Lernplan\"],\n      \"stempel\": \"NAJA\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"unübersichtlich\"]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Spalten-Vorgabe\"],\n      \"worte\": [\"tabellarische Übersicht\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"klare Tabelle\"],\n      \"stempel\": \"VIEL BESSER\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"fokussiert\"]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Kommentaren\"]\n    },\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Welches Thema\"]\n    }\n  ],\n  \"hook_text\": [\n    \"STOPP!\",\n    \"DEINE PROMPTS\",\n    \"SIND FALSCH\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welches Thema lernst du?\",\n    \"a\": \"PROMPT\",\n    \"b\": \"jetzt\"\n  },\n  \"caption\": \"Schluss mit Textwüsten! Mit diesem Zusatz in deinem Prompt erhältst du sofort eine übersichtliche Tabelle. Prompt in den Kommentaren!\"\n}"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3.1-flash-lite-preview",
-  "antwort": "{\"zeile\": \"Kommentiere „TABELLE“, um den Prompt direkt zu kopieren.\"}"
+  "rolle": "Experiment-Richter",
+  "model": "Qwen3.8-27B",
+  "antwort": "{\"beide_erledigt\": false, \"b_klar_besser\": true, \"grund\": \"A fragt nach dem fehlenden Text und erledigt die Aufgabe nicht; B liefert eine konkrete, dreipunktige Zusammenfassung und ist für einen normalen Nutzer klar besser.\"}"
  }
 ]

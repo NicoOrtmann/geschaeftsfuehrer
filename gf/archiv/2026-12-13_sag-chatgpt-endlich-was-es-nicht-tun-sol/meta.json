@@ -1,0 +1,33 @@
+{
+ "nische": "ai-tricks",
+ "ordner": "2026-12-13_sag-chatgpt-endlich-was-es-nicht-tun-sol",
+ "titel": "Sag ChatGPT endlich, was es NICHT tun soll",
+ "thema": "tell it what NOT to do",
+ "hook": "Dieser 8-Wort-Trick macht jede Erklärung sofort verständlich.",
+ "frame0_hash": "48e833a33323005f02bf429d38770c7f096b024b009d002c0000000000000000",
+ "messung": {
+  "dauer": 39.8,
+  "schnitte": 14,
+  "erster": 1.6,
+  "abstand": 2.65,
+  "stand_max": 0.0,
+  "laengste": 3.2,
+  "wechsel": [
+   1.6,
+   4.8,
+   7.8,
+   10.8,
+   13.8,
+   16.4,
+   19.2,
+   22.4,
+   23.6,
+   26.8,
+   29.2,
+   32.4,
+   34.6,
+   37.6
+  ]
+ },
+ "gebaut": "2026-12-13 10:04"
+}

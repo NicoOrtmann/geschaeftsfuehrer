@@ -428,6 +428,10 @@
   "thema": "tell it what NOT to do",
   "quelle": "",
   "frame0_hash": "48e833a33323005f02bf429d38770c7f096b024b009d002c0000000000000000",
-  "status_s1": "upload_laeuft"
+  "status_s1": "gepostet",
+  "antwort": {
+   "_id": "6b1e6d8c9becd2139045590c",
+   "status": "publishing"
+  }
  }
 }
