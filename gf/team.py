@@ -205,10 +205,16 @@ def recherche(thema, nische, cfg):
         print(f"  Faktenblatt: {len(verworfen)} Fakt(en) mit Zahlen, die nicht in der Quelle stehen, verworfen")
     print(f"  Rechercheur: {len(belegt)} Fakten aus '{titel}' ({sum(1 for _, z in belegt if z)} mit Belegstelle)")
     mit_stelle = sum(1 for _, z in belegt if z)   # Codex 13.12.: drei erfundene Fakten ohne Zahlen kamen ohne Belegstelle durch
+    ohne = [f for f, z in belegt if not z]
+    belegt = [(f, z) for f, z in belegt if z]     # Codex 13.12. (49dcf18): unbelegte Aussagen nie ins Autorenbriefing
+    offen_belegt, _ = beleg.fakten_belegen(blatt.get("offen") or [], text)
+    offen = [f for f, z in offen_belegt if z]
+    if ohne:
+        print(f"  Faktenblatt: {len(ohne)} Fakt(en) ohne Belegstelle nicht an den Autor")
     tor(thema, "fakten", mit_stelle >= 3, f"{mit_stelle} mit Belegstelle, {len(belegt)} behalten, {len(verworfen)} verworfen")
     if mit_stelle < 3:   # 12.12.: 0 Fakten aus Ortsartikel -> erfundene Details
         raise RuntimeError(f"keine belastbare Quelle fuer: {thema} (nur {mit_stelle} Fakten in '{titel}')")
-    return url, quelle_bauen(titel, url, hb["belege"], belegt, blatt.get("offen") or [], text)
+    return url, quelle_bauen(titel, url, hb["belege"], belegt, offen, text)
 
 
 HOOK_BELEG = {}
@@ -221,7 +227,8 @@ def beleg_pruefer(kern, titel, text, nische, cfg):
     return ruf("Beleg-Pruefer",
                f"CLAIM: {kern}\n\nSOURCE ARTICLE '{titel}':\n{text[:9000]}\n\nIs the CLAIM explicitly supported by the source? "
                "Quote up to 3 passages WORD FOR WORD (copy exactly, 1-2 sentences each) that state it. If the source does not "
-               "state the claim itself (only related background), answer belegt=false and no quotes.\n"
+               "state the claim itself (only related background), or if it rejects, doubts or reports the claim only as a "
+               "rumour, legend or allegation, answer belegt=false and no quotes.\n"
                'Return ONLY JSON: {"belegt": true|false, "zitate": ["..."]}', nische, cfg, model="auto:smart", key="belegt",
                mit_skills=False)
 

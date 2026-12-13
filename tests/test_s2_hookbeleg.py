@@ -112,6 +112,31 @@ class HookBelegCode(unittest.TestCase):
                 "on its bow was found on the Eel River. " * 6 + "The river floods each winter. " * 20, "u")
         self.assertFalse(beleg.pruefe_hook(AAL_BENANNT, boot[0], boot[1])["ok"])
 
+    def test_dementi_belegt_nicht_auch_nicht_ueber_zitat(self):
+        titel = "Beast of Gévaudan"
+        thema = titel + ": 113 victims had their throats torn out by the beast."
+        text = ("The report explicitly rejects the story that 113 victims had their throats torn out by the beast. "
+                "The tally describes deaths in total. ") * 3
+        self.assertFalse(beleg.pruefe_hook(thema, titel, text)["ok"])
+        zitat = "113 victims had their throats torn out by the beast."   # woertlich, aber aus dem Dementi-Satz
+        r = beleg.pruefe_hook(thema, titel, text, pruefer=lambda *_: {"belegt": True, "zitate": [zitat]})
+        self.assertFalse(r["ok"], r)
+
+    def test_dementi_woanders_stoert_nicht(self):
+        text = (HALIFAX[1] + " Some newspapers later spread a false rumour about sabotage. ")
+        self.assertTrue(beleg.pruefe_hook(HALIFAX_HOOK, HALIFAX[0], text)["ok"])
+
+    def test_behauptung_ist_selbst_ein_dementi(self):
+        titel = "Plague doctor costume"
+        text = ("The beaked plague doctor mask is a myth for the Black Death: the costume is first described in 1619. " * 3)
+        thema = titel + ": The beaked plague mask during the Black Death is a myth."
+        self.assertTrue(beleg.pruefe_hook(thema, titel, text)["ok"])
+
+    def test_dementierter_fakt_kommt_nicht_ins_briefing(self):
+        behalten, _ = beleg.fakten_belegen(["The beast tore out 113 throats."],
+                                           "Historians reject the claim that the beast tore out 113 throats.")
+        self.assertEqual([z for _, z in behalten], [None])
+
     def test_mary_celeste_ist_belegt(self):
         self.assertTrue(beleg.pruefe_hook(MARY_HOOK, MARY[0], MARY[1])["ok"])
 
@@ -163,6 +188,16 @@ class RechercheTore(unittest.TestCase):
         r, log = self.recherche(MARY_HOOK, MARY, erfunden)
         self.assertIsInstance(r, RuntimeError)
         self.assertIn("keine belastbare Quelle", str(r))
+
+    def test_codex_unbelegte_beimischung_nicht_im_briefing(self):
+        fakten = {"fakten": ["Mary Celeste was discovered adrift and deserted in the Atlantic Ocean in 1872.",
+                             "Its crew and the single lifeboat were missing.", "The ship was in seaworthy condition.",
+                             "A ruby necklace was inside a locked box."], "offen": ["A sea monster took the crew."]}
+        (url, quelle), log = self.recherche(MARY_HOOK, MARY, fakten)
+        kopf = quelle.split("<<QUELLTEXT>>")[0]
+        self.assertNotIn("ruby necklace", kopf)
+        self.assertNotIn("sea monster", kopf)
+        self.assertIn("seaworthy", kopf)
 
     def test_fehlende_quelle(self):
         with patch.object(team.medien, "wikipedia", return_value=None), \

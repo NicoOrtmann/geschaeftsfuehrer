@@ -36,6 +36,28 @@ def _syn(w):
     return w
 
 
+# Codex 13.12. (49dcf18): "The report explicitly rejects the story that 113 victims had their throats torn out" bestand das
+# Code-Tor ueber Wortueberschneidung. Dementi, Zweifel oder Geruecht im Belegfenster -> Code entscheidet nie positiv,
+# das Pruefmodell muss urteilen, und seine Zitate duerfen die Behauptung nicht ihrerseits dementieren.
+DEMENTI = re.compile(
+    r"\b(reject\w*|refut\w*|debunk\w*|den(y|ies|ied|ial)|dismiss\w*|disprov\w*|contradict\w*|false(ly)?|untrue|myths?|"
+    r"hoax\w*|fabricat\w*|unfounded|baseless|apocryphal|legend(s|ary)?|rumou?rs?|alleged(ly)?|purported(ly)?|supposed(ly)?|"
+    r"dubious|doubt\w*|disputed|unverified|unconfirmed|no (evidence|proof|record|source)|not (true|confirmed|supported|verified)|"
+    r"never (happened|occurred|existed)|there is no|is no longer believed|widerleg\w*|dementi\w*|falsch|geruecht\w*|gerücht\w*|"
+    r"angeblich\w*|legende|mythos|kein beleg|nicht belegt)\b", re.I)
+
+
+def dementi(text):
+    m = DEMENTI.search(str(text or ""))
+    return m.group(0) if m else None
+
+
+def polaritaet_passt(behauptung, stelle):
+    """Die Stelle traegt die Behauptung nur, wenn sie nicht dementiert/anzweifelt, was die Behauptung als Tatsache sagt.
+    Ist die Behauptung selbst ein Dementi ('... was a myth'), darf auch die Stelle eines enthalten."""
+    return bool(dementi(behauptung)) or not dementi(stelle)
+
+
 def kernaussage(thema):
     """Teil nach dem ersten Doppelpunkt ('Artikeltitel: Hook'), sonst das ganze Thema."""
     name, sep, hook = str(thema or "").partition(":")
@@ -143,11 +165,15 @@ def pruefe_hook(thema, titel, text, pruefer=None):
     """-> {ok, methode, grund, belege: [zitat]}. pruefer(kern, titel, text) -> {"belegt": bool, "zitate": [...]} (LLM, optional)."""
     kern = kernwoerter(thema, titel)
     best = belegstellen(thema, titel, text, n=3)
+    behauptung = kernaussage(thema)
     if best and best[0]["zahlen_ok"] and kern and len(best[0]["treffer"]) >= mindest_treffer(kern):
-        return {"ok": True, "methode": "code", "grund": f"Kernwoerter {best[0]['treffer']} von {kern}",
-                "belege": [best[0]["zitat"]]}
-    grund = (f"keine Stelle mit Kernwoertern {kern} und Zahlen {sorted(_ganz(kernaussage(thema)))}" if kern
-             else "Behauptung ohne eigene Kernwoerter (nur Artikelname)")
+        if polaritaet_passt(behauptung, best[0]["zitat"]):
+            return {"ok": True, "methode": "code", "grund": f"Kernwoerter {best[0]['treffer']} von {kern}",
+                    "belege": [best[0]["zitat"]]}
+        grund = f"Stelle mit Kernwoertern enthaelt ein Dementi/Zweifel ('{dementi(best[0]['zitat'])}') -> Pruefmodell urteilt"
+    else:
+        grund = (f"keine Stelle mit Kernwoertern {kern} und Zahlen {sorted(_ganz(behauptung))}" if kern
+                 else "Behauptung ohne eigene Kernwoerter (nur Artikelname)")
     if not pruefer or not kern:
         return {"ok": False, "methode": "code", "grund": grund, "belege": []}
     try:
@@ -158,6 +184,8 @@ def pruefe_hook(thema, titel, text, pruefer=None):
     gut, abgelehnt = [], []
     for z in zitate[:4]:
         ok, warum = zitat_gueltig(z, thema, titel, text, einzeln=False)
+        if ok and not polaritaet_passt(behauptung, _umgebung(z, text)):
+            ok, warum = False, f"Zitat/Umgebung dementiert die Behauptung ('{dementi(_umgebung(z, text))}')"
         (gut if ok else abgelehnt).append(z if ok else f"{z[:60]}... ({warum})")
     # gemeinsam: jede Zahl der Behauptung steht in einem gueltigen Zitat MIT Kernwort, zusammen >= 2 Kernwoerter (bzw. alle)
     soll = _ganz(kernaussage(thema))
@@ -172,6 +200,15 @@ def pruefe_hook(thema, titel, text, pruefer=None):
     return {"ok": False, "methode": "pruefer+code",
             "grund": f"{grund}; Pruefer: belegt={r.get('belegt') if isinstance(r, dict) else None}, "
                      f"Zitate ungueltig: {abgelehnt[:2]}", "belege": []}
+
+
+def _umgebung(zitat, text):
+    """Der Satz um ein Zitat im Quelltext (Dementi steht oft direkt davor: 'The report rejects the story that ...')."""
+    z = _norm(zitat)
+    for s in saetze(text):
+        if z[:40] and z[:40] in _norm(s):
+            return s
+    return str(zitat)
 
 
 def fakten_belegen(fakten, text):
@@ -190,7 +227,8 @@ def fakten_belegen(fakten, text):
         st = _staemme(f) - {stamm(w) for w in STOP}
         bester = max(s, key=lambda x: (zahlen(f) <= _ganz(x), len(st & _staemme(x))), default=None)
         noetig = 1 if zahlen(f) else 2   # Zahl im selben Satz ist schon ein starker Anker
-        ok = bester is not None and len(st & _staemme(bester)) >= noetig and zahlen(f) <= _ganz(bester)
+        ok = (bester is not None and len(st & _staemme(bester)) >= noetig and zahlen(f) <= _ganz(bester)
+              and polaritaet_passt(f, bester))
         behalten.append((f, bester if ok else None))
     return behalten, weg
 
@@ -211,4 +249,3 @@ def quelltext(quelle):
     roh = roh.replace("SOURCE TEXT:", " ")
     belege = re.findall(r'^- "(.*)"$', quelle.split("FACT SHEET:")[0], flags=re.M) if "HOOK EVIDENCE" in quelle else []
     return roh + " " + " ".join(belege)
-
