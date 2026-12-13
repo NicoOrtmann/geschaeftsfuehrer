@@ -20,13 +20,13 @@
     "geschichte": {
       "konto_kanal": "echoes",
       "looks": {
-        "akte": {"komposition": "EchoAkte", "name": "Archiv-Akte", "beschreibung": "Akten-Papier, Schreibmaschine, Stempel UNGELOEST/ORIGINALQUELLE, Bueroklammer", "sfx": ["stamp", "paper", "typewriter"]},
+        "akte": {"komposition": "EchoAkte", "name": "Archiv-Akte", "beschreibung": "Akten-Papier, Schreibmaschine, Stempel ARCHIVE (nur belegbare Stempeltexte), Bueroklammer", "sfx": ["stamp", "paper", "typewriter"]},
         "karte": {"komposition": "EchoKarte", "name": "Karten-Route", "beschreibung": "Pergament-Karte mit Gradnetz, gestrichelte Route zieht sich durchs Video, Wegpunkte je Szene", "sfx": ["whoosh", "stamp", "reveal"]},
         "zaehler": {"komposition": "EchoZaehler", "name": "Zaehler-Doku", "beschreibung": "Dunkle Doku-Tafel, Bernstein-Ziffern, Zeitleiste mit Tick je Szene, Zaehler fuer belegte Zahlen", "sfx": ["typewriter", "hit", "heartbeat"]}
       },
       "cover": {
         "zahl": {"name": "Zahl gross", "braucht": "zahl"},
-        "frage": {"name": "Fragezeichen-Karte", "braucht": null},
+        "frage": {"name": "Fragezeichen-Karte", "braucht": "frage"},
         "stempel": {"name": "Stempel", "braucht": null},
         "karte": {"name": "Karte", "braucht": null},
         "zitat": {"name": "Zitat", "braucht": null}

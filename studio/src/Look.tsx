@@ -16,11 +16,11 @@ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const outE = Easing.out(Easing.cubic);
 
 export const LOOKS: Record<string, LookDef> = {
-  papier: {id: 'papier', kanal: 'try', kopf: SERIF, text: SANS, akzent: SERIF, kopfR: 0.56,
+  papier: {id: 'papier', kanal: 'try', kopf: SERIF, text: SANS, akzent: SERIF, kopfR: 0.6,
     pal: {bg: '#F3EBDD', bg2: '#E9DDC7', ink: '#23201B', mute: '#7A6E5F', karte: '#FFFBF3', rand: 'rgba(35,32,27,0.16)', a1: '#C8553D', a2: '#F2C14E', ok: '#2E7D52', bad: '#B23A48', dunkel: false, glow: 'rgba(200,85,61,0.16)'}},
   neon: {id: 'neon', kanal: 'try', kopf: MONO, text: SANS, akzent: MONO, kopfR: 0.62,
     pal: {bg: '#04060A', bg2: '#08110C', ink: '#E8FFF2', mute: '#6B8F7E', karte: 'rgba(8,26,17,0.78)', rand: 'rgba(57,255,136,0.38)', a1: '#39FF88', a2: '#00E5FF', ok: '#39FF88', bad: '#FF3B6B', dunkel: true, glow: 'rgba(57,255,136,0.22)'}},
-  bloecke: {id: 'bloecke', kanal: 'try', kopf: ARCH, text: SANS, akzent: ARCH, kopfR: 0.66,
+  bloecke: {id: 'bloecke', kanal: 'try', kopf: ARCH, text: SANS, akzent: ARCH, kopfR: 0.74,
     pal: {bg: '#EFE6D6', bg2: '#E4D8C2', ink: '#1E1B16', mute: '#776B5B', karte: '#FFFFFF', rand: 'rgba(30,27,22,0.14)', a1: '#E0412F', a2: '#F5B83D', ok: '#2F9E5B', bad: '#E0412F', dunkel: false, glow: 'rgba(224,65,47,0.16)'}},
   akte: {id: 'akte', kanal: 'echoes', kopf: MASCH, text: MASCH, akzent: SERIF, kopfR: 0.6,
     pal: {bg: '#E2CFA3', bg2: '#D6C08E', ink: '#2A1F12', mute: '#6E5A3C', karte: '#F4E9CF', rand: 'rgba(42,31,18,0.25)', a1: '#A3271F', a2: '#C9A227', ok: '#2E6B3F', bad: '#A3271F', dunkel: false, glow: 'rgba(163,39,31,0.15)'}},
@@ -44,18 +44,49 @@ export const LookFonts: React.FC = () => (
 );
 
 // Schriftgroesse so waehlen, dass kein Wort umbricht (Video-QC 13.12.: zerfallende Grossschrift) und hoechstens maxZeilen entstehen.
+// Review 13.12.: Passt ein Kompositum selbst bei min nicht, nicht weiter schrumpfen, sondern weich trennen (setzen()).
+const zeilenBei = (ws: string[], proZeile: number, teilen: boolean) => {
+  let z = 1, len = 0;
+  for (const w0 of ws) {
+    const stuecke = teilen && w0.length > proZeile ? Math.ceil(w0.length / Math.max(1, proZeile - 1)) : 1;
+    const w = stuecke > 1 ? w0.slice(-((w0.length % (proZeile - 1)) || (proZeile - 1))) : w0;
+    if (stuecke > 1) {z += (len ? 1 : 0) + stuecke - 1; len = w.length; continue;}
+    if (len && len + 1 + w.length > proZeile) {z++; len = w.length;} else len += (len ? 1 : 0) + w.length;
+  }
+  return z;
+};
 export const passend = (text: string, breite: number, max: number, min: number, r: number, maxZeilen: number) => {
   const ws = (text || '').split(/\s+/).filter(Boolean);
-  for (let g = max; g >= min; g -= 2) {
+  for (let g = max; g >= min; g -= 2) {   // 1. ohne Trennung
     const proZeile = Math.floor(breite / (g * r));
     if (ws.some((w) => w.length > proZeile)) continue;
-    let z = 1, len = 0;
-    for (const w of ws) {
-      if (len && len + 1 + w.length > proZeile) {z++; len = w.length;} else len += (len ? 1 : 0) + w.length;
-    }
-    if (z <= maxZeilen) return g;
+    if (zeilenBei(ws, proZeile, false) <= maxZeilen) return g;
+  }
+  for (let g = max; g >= min; g -= 2) {   // 2. mit weicher Trennung ueberlanger Woerter
+    if (zeilenBei(ws, Math.floor(breite / (g * r)), true) <= maxZeilen + 1) return g;
   }
   return min;
+};
+// gleich lange Teile (kein Rest wie 'rn'), Trennstelle bevorzugt nach Fugen-s/-ung/-en in der Naehe
+const trenne = (w: string, n: number) => {
+  const k = Math.ceil(w.length / n), soll = Math.ceil(w.length / k), t: string[] = [];
+  let rest = w;
+  while (rest.length > n) {
+    let cut = soll;
+    for (const d of [0, 1, -1, 2, -2, 3, -3]) {
+      const c = soll + d;
+      if (c >= 3 && c <= n && c <= rest.length - 3 && /(s|ung|en|er|ts)$/i.test(rest.slice(0, c))) {cut = c; break;}
+    }
+    t.push(rest.slice(0, cut)); rest = rest.slice(cut);
+  }
+  t.push(rest);
+  return t.join('\u00AD');
+};
+// -> [Schriftgroesse, Text mit weichen Trennstellen in Woertern, die bei dieser Groesse nicht in eine Zeile passen]
+export const setzen = (text: string, breite: number, max: number, min: number, r: number, maxZeilen: number): [number, string] => {
+  const g = passend(text, breite, max, min, r, maxZeilen);
+  const proZeile = Math.max(4, Math.floor(breite / (g * r)));
+  return [g, (text || '').split(/(\s+)/).map((w) => (w.length > proZeile ? trenne(w, proZeile - 1) : w)).join('')];
 };
 const kein = {wordBreak: 'keep-all', overflowWrap: 'normal', hyphens: 'manual'} as const;
 
@@ -249,9 +280,9 @@ export const Cover: React.FC<{L: LookDef; c: CoverProps; t: number; sprache?: st
   const bereich = {position: 'absolute', left: 80, right: 160, ...kein} as React.CSSProperties;
   const hookText = (top: number, max: number, zeilen: number, farbe = P.ink, font = L.kopf, r = L.kopfR, extra: React.CSSProperties = {}) => {
     const flaeche = L.kanal === 'echoes';
-    const g = passend(hook, flaeche ? 780 : 840, max, 40, r, zeilen);
+    const [g, txt] = setzen(hook, flaeche ? 780 : 840, max, 60, r, zeilen);
     return <div style={{...bereich, top, fontFamily: font, fontWeight: 900, fontSize: g, lineHeight: 1.08, color: farbe, ...extra,
-      ...(flaeche ? {background: P.dunkel ? 'rgba(14,17,20,0.92)' : `${P.karte}F2`, padding: '30px 30px', boxShadow: `10px 10px 0 ${P.a1}`} : {})}}>{hook}</div>;
+      ...(flaeche ? {background: P.dunkel ? 'rgba(14,17,20,0.92)' : `${P.karte}F2`, padding: '30px 30px', boxShadow: `10px 10px 0 ${P.a1}`} : {})}}>{txt}</div>;
   };
   const marke = (txt: string, top: number, farbe: string, dreh = -4) => (
     <div style={{position: 'absolute', left: 80, top, transform: `rotate(${dreh}deg)`, padding: '10px 26px', border: `5px solid ${farbe}`, color: farbe,
@@ -277,7 +308,7 @@ export const Cover: React.FC<{L: LookDef; c: CoverProps; t: number; sprache?: st
     inhalt = <>
       <div style={{position: 'absolute', right: 150, top: 250, fontFamily: ARCH, fontSize: 560, color: P.a1, opacity: 0.18, lineHeight: 1}}>?</div>
       <div style={{...bereich, top: 430, padding: '50px 46px', background: P.karte, border: `4px solid ${P.ink}`, boxShadow: `14px 14px 0 ${P.a1}`, right: 170}}>
-        <div style={{fontFamily: L.kopf, fontWeight: 900, fontSize: passend(hook, 740, 92, 40, L.kopfR, 6), lineHeight: 1.1, color: P.ink, ...kein}}>{hook}</div></div>
+        {(() => {const [g, txt] = setzen(hook, 740, 92, 56, L.kopfR, 6); return <div style={{fontFamily: L.kopf, fontWeight: 900, fontSize: g, lineHeight: 1.1, color: P.ink, ...kein}}>{txt}</div>;})()}</div>
     </>;
   } else if (lay === 'split') {
     inhalt = <>
@@ -290,7 +321,7 @@ export const Cover: React.FC<{L: LookDef; c: CoverProps; t: number; sprache?: st
     inhalt = <div style={{...bereich, top: 420, right: 170}}>
       <div style={{background: P.karte, border: `3px solid ${P.rand}`, borderRadius: 30, padding: '34px 36px', boxShadow: P.dunkel ? `0 0 40px ${P.glow}` : '0 24px 60px rgba(0,0,0,0.12)'}}>
         <div style={{fontFamily: MONO, fontSize: 28, color: P.mute, marginBottom: 20}}>{de ? 'Nachricht an die KI' : 'Message the AI'}</div>
-        <div style={{fontFamily: L.kopf, fontWeight: 900, fontSize: passend(hook, 760, 86, 40, L.kopfR, 6), lineHeight: 1.12, color: P.ink, ...kein}}>{hook}</div>
+        {(() => {const [g, txt] = setzen(hook, 760, 86, 56, L.kopfR, 6); return <div style={{fontFamily: L.kopf, fontWeight: 900, fontSize: g, lineHeight: 1.12, color: P.ink, ...kein}}>{txt}</div>;})()}
         <div style={{marginTop: 26, display: 'flex', justifyContent: 'flex-end'}}><div style={{width: 84, height: 84, borderRadius: 42, background: P.a1, color: P.dunkel ? '#000' : '#fff',
           fontSize: 46, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: SANS, fontWeight: 900}}>↑</div></div>
       </div></div>;
@@ -299,8 +330,8 @@ export const Cover: React.FC<{L: LookDef; c: CoverProps; t: number; sprache?: st
     inhalt = <>
       <div style={{position: 'absolute', left: 80, top: 300, transform: 'rotate(-6deg)', background: P.a2, color: '#111', fontFamily: ARCH, fontSize: 44, padding: '14px 30px', borderRadius: 14,
         boxShadow: '6px 6px 0 rgba(0,0,0,0.25)'}}>TRY AI</div>
-      <div style={{...bereich, top: 470, fontFamily: L.kopf, fontWeight: 900, fontSize: passend(hook, 840, 112, 40, L.kopfR, 6), lineHeight: 1.08, color: P.ink}}>
-        {hook.split(/\s+/).map((x, i) => <React.Fragment key={i}><span style={x.replace(/[^\wÄÖÜäöüß-]/g, '') === w ? {background: P.a2, color: '#111', padding: '0 8px'} : undefined}>{x}</span>{' '}</React.Fragment>)}</div>
+      {(() => {const [g, txt] = setzen(hook, 820, 112, 60, L.kopfR, 6); return <div style={{...bereich, top: 470, fontFamily: L.kopf, fontWeight: 900, fontSize: g, lineHeight: 1.08, color: P.ink}}>
+        {txt.split(/\s+/).map((x, i) => <React.Fragment key={i}><span style={x.replace(/[^\wÄÖÜäöüß-]/g, '') === w ? {background: P.a2, color: '#111', padding: '0 8px'} : undefined}>{x}</span>{' '}</React.Fragment>)}</div>;})()}
     </>;
   } else if (lay === 'stempel') {
     inhalt = <>
@@ -341,7 +372,7 @@ export const KeywordCta: React.FC<{L: LookDef; c: NonNullable<KwCta>; t: number}
   const k = interpolate(lt, [0, 0.25], [0, 1], {...clamp, easing: outE});
   const pop = interpolate(lt, [0.15, 0.32, 0.45], [0.4, 1.12, 1], clamp);
   const pfeil = Math.sin(lt * 7) * 14;
-  const g = passend(c.wort, 820, 200, 80, L.kanal === 'echoes' && L.id === 'zaehler' ? 0.5 : 0.68, 1);
+  const g = passend(c.wort, 700, 200, 60, L.kanal === 'echoes' && L.id === 'zaehler' ? 0.5 : 0.68, 1);
   return (
     <AbsoluteFill style={{background: P.bg, opacity: k}}>
       <div style={{position: 'absolute', left: 80, right: 160, top: 520, textAlign: 'center', ...kein}}>

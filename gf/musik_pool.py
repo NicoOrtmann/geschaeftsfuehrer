@@ -6,7 +6,7 @@
 
 Jedes Stueck: 72 s, nahtlos loopbar genug (Fade 1,5 s), -18 LUFS-Bereich (die Mischung regelt Remotion, die Endlautheit
 looks.lautheit_normalisieren)."""
-import json, pathlib, subprocess, sys, wave
+import hashlib, json, os, pathlib, subprocess, sys, wave
 import numpy as np
 
 G = pathlib.Path(__file__).resolve().parent
@@ -184,18 +184,23 @@ def main(neu=False):
             datei = f"musik_s3/{'tryai' if kanal == 'ai-tricks' else 'echoes'}_{nr}_{name}.mp3"
             pfad = ZIEL.parent / datei
             if neu or not pfad.exists():
-                roh = pfad.with_suffix(".wav")
+                roh = pfad.with_name(pfad.stem + ".roh.wav")
+                tmp = pfad.with_name(pfad.stem + ".tmp.mp3")
                 sig = erzeugen(name, p, seed)
                 with wave.open(str(roh), "wb") as w:
                     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
                     w.writeframes((sig * 32767).astype(np.int16).tobytes())
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(roh), "-af", "lowpass=f=9000,aecho=0.8:0.8:90:0.18,loudnorm=I=-20:TP=-2:LRA=11",
-                                "-ac", "2", "-b:a", "160k", str(pfad)], check=True)
+                                "-ac", "2", "-b:a", "160k", str(tmp)], check=True)
                 roh.unlink()
+                os.replace(tmp, pfad)   # Review 13.12.: nie eine halbe Datei als "vorhanden" liegen lassen
                 print(f"  erzeugt {datei}")
             manifest[kanal].append({"datei": datei, "titel": name, "lizenz": "eigen", "looks": looks, "bpm": p["bpm"],
+                                    "bytes": pfad.stat().st_size, "sha256": hashlib.sha256(pfad.read_bytes()).hexdigest(),
                                     "herkunft": f"selbst erzeugt: gf/musik_pool.py v{VERSION}, Seed {seed}, reine numpy-Synthese ohne Samples"})
-    MANIFEST.write_text(json.dumps(manifest, indent=1, ensure_ascii=False), encoding="utf-8")
+    neu = json.dumps(manifest, indent=1, ensure_ascii=False)
+    if not MANIFEST.exists() or MANIFEST.read_text(encoding="utf-8") != neu:
+        MANIFEST.write_text(neu, encoding="utf-8")
     print(f"Manifest: {MANIFEST} ({sum(len(v) for v in manifest.values())} Stuecke)")
 
 

@@ -594,7 +594,7 @@ def cta_erzwingen(d, nische, cfg, runden=4):
     alt = serie.gedaechtnis(kritiker_check.konto_von(nische)) if looks.aktiv(nische) else []
     for runde in range(runden + 1):
         letzte = str((d.get("zeilen") or [""])[-1])
-        doppelt = looks.cta_wort_check(kritiker_check.cta_wort(letzte), alt) if alt and kritiker_check.cta_wort(letzte) else None
+        doppelt = looks.cta_wort_check(kritiker_check.cta_wort(letzte), alt) if looks.aktiv(nische) and kritiker_check.cta_wort(letzte) else None
         if kritiker_check.cta_ok(letzte) and not doppelt:
             if runde:
                 print(f"  CTA-Sperre: nach {runde} Umbau-Runde(n) behoben")
@@ -602,7 +602,8 @@ def cta_erzwingen(d, nische, cfg, runden=4):
         if runde == runden:
             break
         print(f"  CTA-Sperre: letzte Zeile ohne Keyword-CTA -> Umbau Runde {runde + 1}/{runden}")
-        grund = (f"the keyword was already used in one of the last 2 videos ({doppelt}); pick a different keyword that fits THIS topic"
+        grund = (f"the keyword must have 3-14 letters ({doppelt})" if doppelt and "(Laenge)" in doppelt and kritiker_check.cta_ok(letzte) else
+                 f"the keyword was already used in one of the last 2 videos ({doppelt}); pick a different keyword that fits THIS topic"
                  if doppelt and kritiker_check.cta_ok(letzte) else
                  f"it promises something the channel cannot deliver ('{kritiker_check.cta_verspricht(letzte)}')"
                  if kritiker_check.cta_wort(letzte) else "it is not a keyword comment CTA")

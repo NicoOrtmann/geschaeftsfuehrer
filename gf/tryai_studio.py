@@ -305,6 +305,8 @@ def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprac
         props["look"] = wahl["look"]
         if wahl.get("musik"):
             props["musik"] = wahl["musik"]
+        else:   # Review: Pool leer -> tatsaechlich genutzte Datei ins Gedaechtnis
+            wahl["musik"] = props["musik"]
         props["cover"] = {"layout": wahl["cover"], "e": round(grenzen[1] if len(grenzen) > 2 else 1.6, 3), "hook": str(d["zeilen"][0])}
         wort = kritiker_check.cta_wort(d["zeilen"][-1])
         if wort:
@@ -324,5 +326,6 @@ def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprac
     if wahl:
         import looks
         vor, nach, tp = looks.lautheit_normalisieren(ordner / "video.mp4")
-        print(f"  Lautheit: {vor:.1f} -> {nach:.1f} LUFS, True Peak {tp:.1f} dBTP")
+        if vor is not None:
+            print(f"  Lautheit: {vor:.1f} -> {nach:.1f} LUFS, True Peak {tp:.1f} dBTP")
     print(f"  {komp}: {len(szenen)} Szenen, Theme {plan['theme']}, Tracker {plan['tracker']['art']}, {len(sfx)} Toene")

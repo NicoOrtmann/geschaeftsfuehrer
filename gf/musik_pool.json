@@ -8,6 +8,8 @@
     "papier"
    ],
    "bpm": 84,
+   "bytes": 1442924,
+   "sha256": "349a6d0dadd36580a83b94b95e1b165264421f38cf5d0507e7a1fe28e7b41090",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1000, reine numpy-Synthese ohne Samples"
   },
   {
@@ -18,6 +20,8 @@
     "neon"
    ],
    "bpm": 112,
+   "bytes": 1442924,
+   "sha256": "6294f0062b07c3ab0f9b20b1be9c9bb8c011228d65f5ae43d621a00b38ead106",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1001, reine numpy-Synthese ohne Samples"
   },
   {
@@ -29,6 +33,8 @@
     "bloecke"
    ],
    "bpm": 128,
+   "bytes": 1442924,
+   "sha256": "8559675855f6526d46c702b03fabb4827fd6b62b9b7b9a7a3a236d3bea7f5eff",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1002, reine numpy-Synthese ohne Samples"
   },
   {
@@ -39,6 +45,8 @@
     "bloecke"
    ],
    "bpm": 104,
+   "bytes": 1442924,
+   "sha256": "dc398455e9073921b1aa5a3333570baa83463d5e1921547980ae5a2373afd1f8",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1003, reine numpy-Synthese ohne Samples"
   },
   {
@@ -49,6 +57,8 @@
     "neon"
    ],
    "bpm": 122,
+   "bytes": 1442924,
+   "sha256": "4423b9fb09cfdec47b49045694a89051315f721447e174a015cebe7ef7156490",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1004, reine numpy-Synthese ohne Samples"
   },
   {
@@ -60,6 +70,8 @@
     "bloecke"
    ],
    "bpm": 96,
+   "bytes": 1442924,
+   "sha256": "23f7fa9e9b2b8197f86f89d611db0ca6512538a64189c6a86b66e2e11b5540c3",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1005, reine numpy-Synthese ohne Samples"
   },
   {
@@ -70,6 +82,8 @@
     "bloecke"
    ],
    "bpm": 116,
+   "bytes": 1442924,
+   "sha256": "8d7389071e428d0d05b8fee09920da3145f59035165838f797dc9802a95ec307",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1006, reine numpy-Synthese ohne Samples"
   },
   {
@@ -81,6 +95,8 @@
     "papier"
    ],
    "bpm": 90,
+   "bytes": 1442924,
+   "sha256": "89fe446ebe1e0c9c4a0884808dc967b2f7bd553300320883ec48970747d14720",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 1007, reine numpy-Synthese ohne Samples"
   }
  ],
@@ -94,6 +110,8 @@
     "zaehler"
    ],
    "bpm": 60,
+   "bytes": 1442924,
+   "sha256": "bc9f802d3afdedfdbdcf80852fb3acfe283d3d90bb1b876770ac7d0703a77438",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2000, reine numpy-Synthese ohne Samples"
   },
   {
@@ -104,6 +122,8 @@
     "akte"
    ],
    "bpm": 72,
+   "bytes": 1442924,
+   "sha256": "83df973ef884b2006249363260ea8e6f6d1da6892b627a1b80a5a6f8d5e4de64",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2001, reine numpy-Synthese ohne Samples"
   },
   {
@@ -114,6 +134,8 @@
     "zaehler"
    ],
    "bpm": 80,
+   "bytes": 1442924,
+   "sha256": "d5e3e2f3069f8c3722eff58f41a87756fd5eb000e7d7e06172135894c3708bce",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2002, reine numpy-Synthese ohne Samples"
   },
   {
@@ -125,6 +147,8 @@
     "karte"
    ],
    "bpm": 76,
+   "bytes": 1442924,
+   "sha256": "c1900b971b30e041b23fc7d0197cfe9cc7b8afee3dc457b7c9a195375411123f",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2003, reine numpy-Synthese ohne Samples"
   },
   {
@@ -135,6 +159,8 @@
     "zaehler"
    ],
    "bpm": 66,
+   "bytes": 1442924,
+   "sha256": "0059dfa24e52bd0d8a6e82c87fc5731b6fcaf93b222bd61de4c9f82e0a373436",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2004, reine numpy-Synthese ohne Samples"
   },
   {
@@ -146,6 +172,8 @@
     "karte"
    ],
    "bpm": 70,
+   "bytes": 1442924,
+   "sha256": "88b8826d7041f9d6c900e1436608ed04f9e35fada8e97012340fb3e0355c2f74",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2005, reine numpy-Synthese ohne Samples"
   },
   {
@@ -156,6 +184,8 @@
     "karte"
    ],
    "bpm": 88,
+   "bytes": 1442924,
+   "sha256": "f1c26cd552edc390c15fa3fbbdbc81a19121526d19cc809791de7933ca0436c9",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2006, reine numpy-Synthese ohne Samples"
   },
   {
@@ -167,6 +197,8 @@
     "karte"
    ],
    "bpm": 78,
+   "bytes": 1442924,
+   "sha256": "a1b8487721a88de95dbfb2fa85818c10c4663130f09800955b3a6ae7401240cb",
    "herkunft": "selbst erzeugt: gf/musik_pool.py v1, Seed 2007, reine numpy-Synthese ohne Samples"
   }
  ]

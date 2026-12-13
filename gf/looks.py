@@ -72,13 +72,24 @@ def cover_waehlen(nische, frueher, hook, rng=None):
     return _lru(passend, _zuletzt(frueher, "cover"), rng)[0]
 
 
+def _datei_ok(m):
+    """Datei da und unversehrt (Groesse/Hash aus dem Manifest, wenn vorhanden)."""
+    import hashlib
+    f = STUDIO / "public" / m.get("datei", "")
+    if not f.exists() or f.stat().st_size == 0:
+        return False
+    if m.get("sha256"):
+        return hashlib.sha256(f.read_bytes()).hexdigest() == m["sha256"]
+    return True
+
+
 def musik_sicherstellen():
     """Die Pool-Stuecke sind selbst erzeugt und nicht im Repo (23 MB): fehlen Dateien, deterministisch neu erzeugen (~25 s)."""
     try:
         alle = [m for v in json.loads(POOL.read_text(encoding="utf-8")).values() for m in v]
     except (OSError, ValueError):
         return
-    if any(not (STUDIO / "public" / m["datei"]).exists() for m in alle):
+    if any(not _datei_ok(m) for m in alle):
         import musik_pool
         musik_pool.main()
 
@@ -93,8 +104,8 @@ def pool(nische):
     ok, luecken = [], []
     for m in alle:
         grund = None
-        if not (STUDIO / "public" / m.get("datei", "")).exists():
-            grund = "Datei fehlt"
+        if not _datei_ok(m):
+            grund = "Datei fehlt oder beschaedigt"
         elif str(m.get("lizenz", "")).lower() not in LIZENZEN_OK:
             grund = f"Lizenz '{m.get('lizenz')}' nicht ohne Auflagen"
         elif not m.get("herkunft"):
@@ -127,7 +138,7 @@ def cta_wort_check(wort, frueher):
     """Passender Keyword-CTA: Wort vorhanden, 3-14 Zeichen, nicht dasselbe wie in den letzten 2 Videos."""
     w = str(wort or "").strip().upper()
     if not (3 <= len(w) <= 14):
-        return f"CTA-Wort '{w}' fehlt oder hat nicht 3-14 Zeichen"
+        return f"CTA-Wort '{w}' fehlt oder hat nicht 3-14 Zeichen (Laenge)"
     alt = [str(e.get("cta_wort") or "").upper() for e in (frueher or [])[-2:]]
     if w in alt:
         return f"CTA-Wort '{w}' wie in einem der letzten 2 Videos"
@@ -155,6 +166,9 @@ def lautheit_normalisieren(video):
     if not m:
         raise RuntimeError("Lautheit: Messung fehlgeschlagen")
     d = json.loads(m.group(0))
+    if not re.match(r"^-?\d", str(d.get("input_i", ""))):   # stumm (-inf): nichts zu normieren, nur warnen
+        print(f"  Lautheit: Messwert {d.get('input_i')} -> uebersprungen (stumme Tonspur?)")
+        return None, None, None
     tmp = video.with_name(video.stem + ".norm.mp4")
     flt = (f"loudnorm=I={LUFS_ZIEL}:TP={TP_ZIEL}:LRA=11:measured_I={d['input_i']}:measured_TP={d['input_tp']}:"
            f"measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}:linear=true")
@@ -180,16 +194,28 @@ def texte(sprache):
 def skript_ehrlich(zeilen, antwort_normal, antwort_trick, prompts=()):
     """Try AI (Video-QC 13.12.: Sprecher sagte 'nur Zucker', die Antwort enthielt mehr). Messbare Aussagen ueber die
     Antworten muessen in ihnen stehen: Zitate in Anfuehrungszeichen und Zahlen. -> Liste von Befunden (leer = ok)."""
-    quelle = " ".join([str(antwort_normal or ""), str(antwort_trick or "")] + [str(p) for p in prompts]).lower()
-    zahlen_ok = set(re.findall(r"\d+", quelle)) | {str(len(str(antwort_normal or ""))), str(len(str(antwort_trick or "")))}
+    antworten = [str(antwort_normal or ""), str(antwort_trick or "")]
+    quelle = " ".join(antworten + [str(p) for p in prompts]).lower()
+    zahlen_ok = set(re.findall(r"\d+", quelle)) | {str(len(x)) for x in antworten}
     befunde = []
     for i, z in enumerate(zeilen or []):
         if i == len(zeilen) - 1:   # CTA-Zeile
             continue
-        for q in re.findall(r"[\"„“»«']([^\"„“»«']{3,60})[\"“”»«']", str(z)):
-            if q.lower().strip(" .,!?") not in quelle:
+        z = str(z)
+        # Review 13.12.: Apostroph (it's, didn't) ist kein Anfuehrungszeichen
+        zitate = re.findall(r"[\"„“»«”]([^\"„“»«”]{3,60})[\"“”»«]", z)
+        for q in zitate:
+            q2 = q.lower().strip(" .,!?")
+            if q2 not in quelle:
                 befunde.append(f"Zeile {i + 1}: Zitat „{q}“ steht in keiner Antwort")
-        for n in re.findall(r"\b\d+\b", str(z)):
-            if n not in zahlen_ok and len(n) > 1:
-                befunde.append(f"Zeile {i + 1}: Zahl {n} steht in keiner Antwort")
+            elif re.search(r"\b(nur|only|allein|just)\b", z, re.I):
+                # Video-QC 13.12. („nur Zucker“): eine Nur-Aussage ist falsch, wenn die Antwort deutlich mehr enthaelt
+                traeger = [x for x in antworten if q2 in x.lower()]
+                if traeger and all(len(x.strip()) > len(q2) + 25 for x in traeger):
+                    befunde.append(f"Zeile {i + 1}: „nur {q}“, die Antwort enthaelt aber mehr")
+        # Zahlen nur, wenn die Zeile ueber die Antworten spricht (Review: „in 30 Sekunden“ ist keine Antwort-Aussage)
+        if re.search(r"\b(antwort\w*|answer\w*|sagt|says|said|liefert|gibt|gives|schreibt|writes|zeichen|characters|w[oö]rter|words|nennt|lists?)\b", z, re.I):
+            for n in re.findall(r"\b\d+\b", z):
+                if n not in zahlen_ok and len(n) > 1:
+                    befunde.append(f"Zeile {i + 1}: Zahl {n} steht in keiner Antwort")
     return befunde

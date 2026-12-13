@@ -3,7 +3,7 @@
 // Day-Sprint-Zeitleiste, F1-Ampeln, Socratic-Dialog zweier Maskottchen, Kinetic-Canvas mit gestrichelten Feldern, Glas-OS.
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Cover, CoverProps, KeywordCta, KwCta, LOOKS, passend, LookCaptions, LookDeko, LookFonts, LookGrund} from './Look';
+import {Cover, CoverProps, KeywordCta, KwCta, LOOKS, setzen, LookCaptions, LookDeko, LookFonts, LookGrund} from './Look';
 
 type Wort = {s: number; e: number; t: string; hl?: boolean};
 type Szene = {s: number; e: number; art: string; tag?: string; schritt?: number; [k: string]: any};
@@ -109,7 +109,8 @@ const Titel: React.FC<{z: Szene; lt: number}> = ({z, lt}) => {
       {z.icon ? <div style={{margin: '0 auto 34px', width: 150, height: 150, borderRadius: 38, background: T.dunkel ? T.karte : T.ink, color: T.dunkel ? T.a1 : T.bg,
         border: `2px solid ${T.rand}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: KOPF, fontSize: 70, transform: `scale(${0.6 + 0.4 * k})`}}>{String(z.icon).slice(0, 3)}</div> : null}
       {/* S3 (Video-QC 13.12.: Grossschrift zerfiel mitten im Wort): Groesse so, dass jedes Wort ganz in die Zeile passt */}
-      <div style={{fontFamily: KOPF, fontSize: passend(z1, 900, z1.length <= 12 ? 140 : z1.length <= 20 ? 116 : 96, 48, KOPF === KOPF_STANDARD ? 0.66 : 0.6, 3), lineHeight: 1.04, color: T.ink, letterSpacing: -1, wordBreak: 'keep-all', overflowWrap: 'normal'}}>{z1}</div>
+      {(() => {const [g, txt] = setzen(z1, 900, z1.length <= 12 ? 140 : z1.length <= 20 ? 116 : 96, 64, KOPF === KOPF_STANDARD ? 0.74 : 0.62, 3);
+        return <div style={{fontFamily: KOPF, fontSize: g, lineHeight: 1.04, color: T.ink, letterSpacing: -1, wordBreak: 'keep-all', overflowWrap: 'normal', hyphens: 'manual'}}>{txt}</div>;})()}
       {z2 ? <div style={{marginTop: 22, display: 'inline-block', position: 'relative', fontFamily: SANS, fontWeight: 800, fontSize: z2.length <= 22 ? 70 : 58, color: T.ink, lineHeight: 1.25}}>
         <span style={{position: 'absolute', left: -8, right: -8, bottom: 6, height: '44%', background: T.a2, opacity: T.dunkel ? 0.85 : 1, clipPath: `inset(0 ${100 - m}% 0 0)`, zIndex: 0}} />
         <span style={{position: 'relative', color: T.dunkel ? '#111' : T.ink, mixBlendMode: T.dunkel ? 'normal' : 'multiply'}}>{z2}</span></div> : null}

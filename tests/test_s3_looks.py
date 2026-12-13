@@ -138,9 +138,37 @@ class CtaUndEhrlichkeit(unittest.TestCase):
         b = "1. Mehl sieben 2. Zucker und Butter schaumig 3. Eier einzeln 4. 180 Grad, 25 Minuten"
         ok = ["Normal fragst du so.", "Die Antwort nennt 25 Minuten.", "Kommentiere „BACKEN“"]
         self.assertEqual(looks.skript_ehrlich(ok, a, b), [])
-        falsch = ["Die normale Antwort sagt „nur Zucker“.", "Und das dauert 90 Minuten.", "Kommentiere „BACKEN“"]
+        falsch = ["Die normale Antwort sagt „nur Zucker“.", "Die Antwort sagt 90 Minuten.", "Kommentiere „BACKEN“"]
         bef = looks.skript_ehrlich(falsch, a, b)
         self.assertEqual(len(bef), 2, bef)
+
+    def test_review_keine_falschen_sperren(self):
+        """Review 67748d0: Apostroph ist kein Zitat, beilaeufige Zahlen ('in 30 Sekunden') sperren nicht."""
+        a, b = "Hier ist ein Plan mit vielen Zeilen.", "| Woche | Thema |"
+        zeilen = ["It's wild: ChatGPT didn't say what you'd expect", "Ich hab das in 30 Sekunden gefragt", "Comment PROMPT"]
+        self.assertEqual(looks.skript_ehrlich(zeilen, a, b), [])
+        # Zahl in einer Aussage ueber die Antwort wird weiter geprueft
+        self.assertEqual(len(looks.skript_ehrlich(["Die Antwort nennt 12 Wochen.", "Kommentiere „PLAN“"], a, b)), 1)
+
+    def test_nur_aussage_gegen_volle_antwort(self):
+        """Video-QC-Fall: 'nur „Zucker“' obwohl die Antwort mehr enthaelt -> Befund; stimmt die Nur-Aussage, kein Befund."""
+        a = "Zucker, Mehl, Eier, Butter und eine Prise Salz verruehren und 25 Minuten backen."
+        self.assertEqual(len(looks.skript_ehrlich(["Normal sagt sie nur „Zucker“.", "Kommentiere „BACKEN“"], a, "x")), 1)
+        self.assertEqual(looks.skript_ehrlich(["Normal sagt sie nur „Zucker“.", "Kommentiere „BACKEN“"], "Zucker.", "x"), [])
+
+    def test_cta_laenge_eigener_grund(self):
+        self.assertIn("(Laenge)", looks.cta_wort_check("AB", []))
+
+    def test_echoes_frage_nur_mit_fragezeichen(self):
+        rng = random.Random(2)
+        for _ in range(30):
+            self.assertNotEqual(looks.cover_waehlen("geschichte", [], "The file was never closed.", rng), "frage")
+
+    def test_musik_beschaedigt_gilt_als_luecke(self):
+        ok, _ = looks.pool("ai-tricks")
+        m = dict(ok[0], sha256="0" * 64)
+        self.assertFalse(looks._datei_ok(m))
+        self.assertTrue(looks._datei_ok(ok[0]))
 
     def test_texte_sprache(self):
         self.assertEqual(looks.texte("de")["vorher"], "VORHER")
@@ -148,6 +176,13 @@ class CtaUndEhrlichkeit(unittest.TestCase):
 
 
 class Lautheit(unittest.TestCase):
+    def test_stumm_wird_uebersprungen(self):
+        with tempfile.TemporaryDirectory() as d:
+            v = pathlib.Path(d) / "stumm.mp4"
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=black:s=108x192:d=2", "-f", "lavfi",
+                            "-i", "anullsrc=r=48000:cl=stereo", "-t", "2", "-shortest", "-c:v", "libx264", "-c:a", "aac", str(v)], check=True)
+            self.assertEqual(looks.lautheit_normalisieren(v), (None, None, None))
+
     def test_normalisieren_auf_minus_14(self):
         quelle = next((ROOT.parent / "gf-s2c-wt" / "gf" / "out").rglob("video.mp4"), None)
         if not quelle:
