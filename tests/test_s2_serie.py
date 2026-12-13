@@ -243,6 +243,12 @@ class TryAIDemo(unittest.TestCase):
         self.assertTrue(tryai_tricks.demo_sichtbar(lang, "| Tag | Zeit | Aufgabe |\n| Mo | 17:00-17:30 | 20 Vokabeln |\n"
                                                          "| Di | 17:00-17:30 | Grammatik Kapitel 3 |")[0])
 
+    def test_gleiche_sprache(self):
+        import tryai_tricks
+        en = "Here is your plan: on Monday you learn the vocabulary, on Tuesday you do the grammar and on Wednesday you listen. " * 2
+        de = "| Tag | Aufgabe |\n| Mo | Vokabeln lernen mit der App und dann eine Pause |\n| Di | Grammatik und ein kurzer Test |"
+        self.assertFalse(tryai_tricks.demo_sichtbar(en, de)[0])
+
     def test_domaene_einmal_bestimmt_und_uebernommen(self):
         import gf
         self.assertIsNone(gf.serie_felder({"domaene": None, "zeilen": ["POV: x"], "thema": "Text schreiben"})["domaene"])

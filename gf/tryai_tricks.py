@@ -397,6 +397,14 @@ MIN_VORHER_ZEICHEN = 200     # S2-Entwurf 13.12.: 86 vs. 68 Zeichen ("Photosynth
 MAX_AEHNLICHKEIT = 0.7
 
 
+def _sprache(t):
+    """Grobe Sprache per Funktionswoertern: 'de', 'en' oder '?'."""
+    w = re.findall(r"[a-zäöüß]+", str(t).lower())
+    de = sum(x in {"der", "die", "das", "und", "ist", "nicht", "mit", "ein", "eine", "du", "dein", "zu", "für", "auf", "den", "von"} for x in w)
+    en = sum(x in {"the", "and", "is", "not", "with", "a", "an", "you", "your", "to", "for", "on", "of", "it", "this"} for x in w)
+    return "de" if de > en else "en" if en > de else "?"
+
+
 def demo_sichtbar(a, b):
     """Code-Vorpruefung: echte Vorher/Nachher-Demo nur, wenn die normale Antwort Substanz hat und B sichtbar anders ist."""
     import difflib
@@ -405,6 +413,8 @@ def demo_sichtbar(a, b):
         return False, f"normale Antwort nur {len(a)} Zeichen (mind. {MIN_VORHER_ZEICHEN})"
     if len(b) < 60:
         return False, f"Trick-Antwort nur {len(b)} Zeichen"
+    if "?" not in (_sprache(a), _sprache(b)) and _sprache(a) != _sprache(b):   # Video-QC 13.12.: Vorher englisch, Nachher deutsch -> Unterschied kam von der Sprache
+        return False, f"Sprachen verschieden (vorher {_sprache(a)}, nachher {_sprache(b)})"
     r = difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio()
     if r > MAX_AEHNLICHKEIT:
         return False, f"Antworten zu aehnlich ({r:.2f})"
