@@ -148,7 +148,7 @@ def ton_pfad(name, kanal_ordner, look=None, nische=None):
     in studio/public/sfx_s3, sonst Name im Kanal-Ordner). -> relativer Pfad unter public oder None, wenn die Datei fehlt."""
     name0 = name
     if look and nische:
-        name = registry()["kanaele"][nische]["looks"].get(look, {}).get("sfx_tausch", {}).get(name, name)
+        name = registry()["kanaele"].get(nische, {}).get("looks", {}).get(look, {}).get("sfx_tausch", {}).get(name, name)
     if name.startswith("s3:"):
         import sfx_pool
         rel = f"sfx_s3/{name[3:]}.mp3"

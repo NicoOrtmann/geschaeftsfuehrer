@@ -46,7 +46,7 @@ def pin():   # Kartennadel: kurzer heller Klick mit Nachklang
     return np.sin(2 * np.pi * 2093 * t) * np.exp(-t * 14) * 0.5 + np.sin(2 * np.pi * 3136 * t) * np.exp(-t * 30) * 0.3
 
 
-SPITZE = {"beep": 0.18}
+SPITZE = {"beep": 0.16}   # Spitzen ~ -16 dB wie die vorhandenen Kanal-Klaenge (pop), Piep leiser wegen Rechteck-Energie
 KLAENGE = {"holz": lambda: holz(), "holz_tief": lambda: holz(True), "beep": beep, "stift": stift, "tick": lambda: tick(),
            "tick_tief": lambda: tick(True), "pin": pin}
 
@@ -58,7 +58,7 @@ def main():
         if ziel.exists() and ziel.stat().st_size > 0:
             continue
         sig = f()
-        sig = sig / (np.abs(sig).max() + 1e-9) * SPITZE.get(name, 0.8)   # Rechteck-Piep hat viel Energie -> leiser
+        sig = sig / (np.abs(sig).max() + 1e-9) * SPITZE.get(name, 0.17)   # Rechteck-Piep hat viel Energie -> leiser
         roh = ZIEL / f"{name}.roh.wav"
         with wave.open(str(roh), "wb") as w:
             w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)

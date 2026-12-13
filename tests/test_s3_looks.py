@@ -208,6 +208,7 @@ class CtaUndEhrlichkeit(unittest.TestCase):
                 for alt, neu in cfg["sfx_tausch"].items():
                     self.assertTrue(looks.ton_pfad(alt, ordner, look, n), (look, alt, neu))
         self.assertIsNone(looks.ton_pfad("gibtsnicht", "sfx_el/tryai/", "neon", "ai-tricks"))
+        self.assertEqual(looks.ton_pfad("whoosh", "sfx_el/tryai/", "neon", "unbekannt"), "sfx_el/tryai/whoosh.mp3")
 
     def test_texte_sprache(self):
         self.assertEqual(looks.texte("de")["vorher"], "VORHER")
