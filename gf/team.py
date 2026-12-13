@@ -552,10 +552,12 @@ def _bauen(nische, bisher):
         schon = [x.lower() for x in json.loads(auto.STATE.read_text(encoding="utf-8")).get(f"{nische}_quellen", [])[-60:]]
     except Exception:
         schon = []
-    for versuch in range(3):     # Kritik 08.12.: Tylenol-Video hatte nur 2 Bilder im Wechsel -> Themen mit zu wenig Archivbildern meiden
+    # Waechter 13.12.: 3 von 4 Echoes-Slots scheiterten am Bild-Vorcheck nach 3 Themen -> 6 Themen probieren (Regel S2 bleibt)
+    VORCHECK_VERSUCHE = 6
+    for versuch in range(VORCHECK_VERSUCHE):     # Kritik 08.12.: Tylenol-Video hatte nur 2 Bilder im Wechsel -> Themen mit zu wenig Archivbildern meiden
         thema, url, quelle = recherche_mit_ersatz(thema, nische, cfg)
         if QUELL_TITEL.lower() in schon:
-            if versuch == 2:
+            if versuch == VORCHECK_VERSUCHE - 1:
                 raise kritiker_check.HarteSperre(f"Quelle schon benutzt: '{QUELL_TITEL}'")
             print(f"  '{QUELL_TITEL}' gab es schon -> anderes Thema")
             thema = themen_wahl(nische, cfg)
@@ -572,8 +574,8 @@ def _bauen(nische, bisher):
             break
         print(f"  Bild-Vorcheck: nur {passend} zeitlich passende von {n} Bildern zu '{QUELL_TITEL}' "
               f"(Ereignisjahr {EREIGNIS_JAHR[0]}, mind. {MIN_ECHTE_BILDER}) -> anderes Thema")
-        if versuch == 2:
-            raise kritiker_check.HarteSperre(f"Bild-Vorcheck: 3 Themen ohne genug zeitlich passende Bilder (zuletzt '{QUELL_TITEL}')")
+        if versuch == VORCHECK_VERSUCHE - 1:
+            raise kritiker_check.HarteSperre(f"Bild-Vorcheck: {VORCHECK_VERSUCHE} Themen ohne genug zeitlich passende Bilder (zuletzt '{QUELL_TITEL}')")
         BISHER.append(thema.lower())
         thema = themen_wahl(nische, cfg)
     varianten = autor(thema, quelle, nische, cfg)
