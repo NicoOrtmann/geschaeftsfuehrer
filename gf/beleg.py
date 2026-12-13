@@ -179,7 +179,7 @@ def zitat_gueltig(zitat, thema, titel, text, einzeln=True):
     return True, ""
 
 
-def pruefe_hook(thema, titel, text, pruefer=None):
+def pruefe_hook(thema, titel, text, pruefer=None, *, nur_zitatpfad=False):
     """-> {ok, methode, grund, belege: [zitat]}. pruefer(kern, titel, text) -> {"belegt": bool, "zitate": [...]} (LLM, optional)."""
     kern = kernwoerter(thema, titel)
     best = belegstellen(thema, titel, text, n=3)
@@ -187,7 +187,9 @@ def pruefe_hook(thema, titel, text, pruefer=None):
     # Ersatz-Pruefung 13.12. (d1e8ad1): Wortueberschneidung kennt keine Verneinung ("without its crew" traf "sailors",
     # "no sailors survived" traf "many survived") -> verneinte Behauptung entscheidet nie der Code allein, das Pruefmodell urteilt
     verneint = bool(re.search(r"\b(without|no|not|never|none|nobody|nothing|nowhere)\b", behauptung, re.I))
-    if best and best[0]["zahlen_ok"] and kern and len(best[0]["treffer"]) >= mindest_treffer(kern) and verneint:
+    if nur_zitatpfad:
+        grund = "Umformulierter Hook braucht das Pruefmodell und woertliche Belege"
+    elif best and best[0]["zahlen_ok"] and kern and len(best[0]["treffer"]) >= mindest_treffer(kern) and verneint:
         grund = "Behauptung mit Verneinung -> Pruefmodell urteilt"
     elif best and best[0]["zahlen_ok"] and kern and len(best[0]["treffer"]) >= mindest_treffer(kern):
         if polaritaet_passt(behauptung, best[0]["zitat"]):

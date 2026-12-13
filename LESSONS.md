@@ -66,3 +66,10 @@ Format: **Fehler → Ursache → neue Regel → wo umgesetzt**. Neueste oben. Vo
 | 6 | Tageslimit ElevenLabs schrumpfte im Tagesverlauf | Formel nahm den schon um den Tagesverbrauch verringerten Rest | Tageslimit = (Rest zu Tagesbeginn − Reserve) / Tage bis Reset | `elevenlabs.tagesbudget()` + Test |
 | 7 | Trockenlauf Try AI brach ab: Skript-Kritiker lieferte `[ {...} ]`, `r.get` → AttributeError (Slot verloren) | `gehirn._json` gibt je nach Modell Liste oder Objekt zurück; nur TypeError/ValueError abgefangen | Jede LLM-JSON-Antwort vor `.get` auf dict normalisieren | `tryai_tricks._skript_note()` + Mini-Test |
 | 8 | Kalibrierung 12.12.: Video-Kritiker (gemini-flash-lite) gibt Top und Flop dieselbe Note (Echoes 4,0/4,0, Try AI 4,2/4,2) | Kritiker sieht nur ein Standbild-Raster; Unterschiede in Views kommen aus Hook/Ton/Thema | Note-Sperre erst scharf schalten, wenn die Kalibrierung trennt; sonst sperrt sie zufällig | offener Punkt an Nico (Bericht) |
+
+## 14.12.2026 · Echoes-Hook und Faktenblatt
+
+| Fehler | Ursache | Neue Regel | Umgesetzt in |
+|---|---|---|---|
+| Passender Artikel wurde nach einer überzogenen Kernaussage sofort verworfen. Im zweiten Live-Test änderte der Prüfer den Wortlaut seines Zitats beim Abschreiben. | Themenwahl, Hook und Artikel wurden gemeinsam verworfen. Der Prüfer erzeugte erneut freien Text aus dem Artikel. | Ein Korrekturversuch auf wörtlichen Quellenfenstern. Prüfer und Faktenblatt wählen vorhandene Passagen per Nummer, der bestehende Nachweis prüft Quelle, Wortlaut und Zahlen erneut. | `gf/team.py`, `gf/beleg.py`, `tests/test_echoes_hook_reparatur.py` |
+| Zwei mehrzeilige Prompt-Edits scheiterten schon beim Python-Import. | Die äußere Skriptvorlage wandelte die beabsichtigten Zeilenumbruch-Escapes vor dem Schreiben in echte Zeilenumbrüche um. | Bei generierten Python-Edits den geschriebenen Text vor der Testsuite mit `compile` prüfen und Escapes erst auf der inneren Ebene einsetzen. | Syntaxprüfung und gezielter Testlauf vor der finalen Regression. |
