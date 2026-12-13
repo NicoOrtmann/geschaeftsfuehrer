@@ -87,6 +87,8 @@ GENUTZTE_MODELLE = set()   # alle Text-Modelle, die am aktuellen Video geschrieb
 
 
 _GESPERRT = {}
+GEMINI_TEXT_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+GEMINI_TEXT_MODELL = os.environ.get("GF_GEMINI_TEXT_MODELL", "gemini-flash-latest")
 MIN_ANFRAGE_S = 8          # S2 13.12.: unter dieser Restzeit keine neue Anfrage mehr starten
 SPERRE_TIMEOUT_S = 300     # Modell, das in den Timeout lief, 5 Min. ueberspringen (lokal 13.12.: "auto" hing zeitweise 75 s)
 SPERRE_429_S = 60          # Entwurf 13.12.: Gratis-Limits erholen sich meist binnen einer Minute
@@ -183,6 +185,37 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
         p_s[0], p_s[1] = neu_p, neu_s
         return True
 
+    def gemini_rueckfall(grund):
+        """13.12. abends (Lauf 49147926867): FreeLLMAPI gpt-oss-120b 429, auto/auto:smart Timeout/502, Pollinations 402 ->
+        alle Gratis-Wege dicht. Letzter Rueckfall: vorhandener Gratis-Gemini-Key (OpenAI-kompatibler Endpunkt). Modell
+        bewusst 'gemini-flash-latest', der Video-Kritiker nutzt zuerst 'flash-lite' -> Kritiker != Autor bleibt pruefbar."""
+        gk = env_key("GEMINI_API_KEY")
+        if not gk or _GESPERRT.get(GEMINI_TEXT_MODELL, 0) >= time.time():
+            raise RuntimeError(grund)
+        for i in range(2):
+            if rest() < MIN_ANFRAGE_S:
+                abbruch()
+            try:
+                txt = _chat(GEMINI_TEXT_URL, p_s[0], {"Authorization": "Bearer " + gk}, GEMINI_TEXT_MODELL, p_s[1],
+                            timeout=min(75, rest()))
+                GENUTZTE_MODELLE.add(GEMINI_TEXT_MODELL)   # Alias merken: der Kritiker nennt sein Modell beim Alias
+                return txt
+            except Exception as e:
+                print(f"  Gemini {GEMINI_TEXT_MODELL} Fehler {i+1}/2: {str(e)[:120]}")
+                if _zu_gross(e):
+                    if bei_413(f"Gemini {GEMINI_TEXT_MODELL}"):
+                        continue
+                    break
+                ursache.append(f"Gemini {GEMINI_TEXT_MODELL}: {str(e)[:80]}")
+                if _http_code(e) == 429 or _ist_timeout(e):
+                    _GESPERRT[GEMINI_TEXT_MODELL] = time.time() + (SPERRE_429_S if _http_code(e) == 429 else SPERRE_TIMEOUT_S)
+                    break
+                if _http_code(e) in (400, 401, 403, 404):   # Key/Modell ungueltig -> nicht wiederholen
+                    break
+                if i == 0:
+                    pause(6)
+        raise RuntimeError(f"{grund}; Gemini: {ursache[-1] if ursache else '-'}")
+
     k = env_key("FREELLMAPI_KEY")
     if k:
         kette = list(dict.fromkeys([model, "auto:smart", "auto", RUECKFALL_MODELL]))
@@ -223,8 +256,8 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
     else:
         print("  FREELLMAPI_KEY fehlt -> Fallback Pollinations")
     if _POLL_TOT[0]:
-        raise RuntimeError(f"LLM nicht erreichbar (FreeLLMAPI: {ursache[-1] if ursache else 'alle gesperrt'}; "
-                           "Pollinations lehnt in diesem Lauf ab)")
+        return gemini_rueckfall(f"LLM nicht erreichbar (FreeLLMAPI: {ursache[-1] if ursache else 'alle gesperrt'}; "
+                                "Pollinations lehnt in diesem Lauf ab)")
     i = 0
     while i < versuche:
         if rest() < MIN_ANFRAGE_S:
@@ -240,11 +273,11 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
             ursache.append(f"Pollinations: {str(e)[:80]}")
             if _http_code(e) in (401, 402, 403):   # Entwurf 13.12.: 402 Payment Required -> Wiederholen sinnlos, nichts bezahlen
                 _POLL_TOT[0] = True
-                raise RuntimeError(f"LLM nicht erreichbar: Pollinations lehnt ab ({ursache[-1]}) - nicht wiederholt")
+                return gemini_rueckfall(f"LLM nicht erreichbar: Pollinations lehnt ab ({ursache[-1]}) - nicht wiederholt")
             i += 1
             if i < versuche:
                 pause(min(20 * i, max(rest() - MIN_ANFRAGE_S - 1, 0)))
-    raise RuntimeError(f"LLM nicht erreichbar (zuletzt: {ursache[-1] if ursache else '-'})")
+    return gemini_rueckfall(f"LLM nicht erreichbar (zuletzt: {ursache[-1] if ursache else '-'})")
 
 
 GEWINNER = ROOT / "gewinner.json"
