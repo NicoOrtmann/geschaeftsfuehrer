@@ -433,5 +433,20 @@
    "_id": "6b1e6d8c9becd2139045590c",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-13_deutsch-abitur-lernplan-in-4-wochen": {
+  "konto": "tryai",
+  "zeit": "2026-12-13T18:20",
+  "titel": "Deutsch‑Abitur Lernplan in 4 Wochen",
+  "hook": "Besserer Lernplan in 1 Sekunde",
+  "stil": {
+   "format": "split_explainer",
+   "theme": "papier",
+   "tracker": "brotkrumen"
+  },
+  "thema": "paste an example of the style you want",
+  "quelle": "",
+  "frame0_hash": "06003700fe00ecc0fb005b21a210b5407160ce00fc0018000000000000000000",
+  "status_s1": "upload_laeuft"
  }
 }
