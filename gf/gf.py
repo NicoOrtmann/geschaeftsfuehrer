@@ -169,9 +169,11 @@ def serie_felder(s):
     import serie
     hook = (s.get("zeilen") or [""])[0]
     stil = s.get("stil") if isinstance(s.get("stil"), dict) else {}
+    # Entwurf 13.12.: einmal beim Bau bestimmte Werte (auch None) uebernehmen, nie mit anderen Eingaben neu rechnen -
+    # sonst sperrt das letzte Tor ein fertiges Video wegen einer anders geratenen Domaene
     return {"mechanismus": s.get("mechanismus") or serie.mechanismus(hook),
-            "familie": s.get("familie") or serie.familie(s.get("thema", ""), s.get("titel", "")),
-            "domaene": s.get("domaene") or serie.domaene(s.get("thema", ""), s.get("titel", ""), hook),
+            "familie": s["familie"] if "familie" in s else serie.familie(s.get("thema", "")),
+            "domaene": s["domaene"] if "domaene" in s else serie.domaene(s.get("thema", ""), s.get("titel", ""), hook),
             "lizenzen": s.get("lizenzen") or [], "format": stil.get("format"), "look": stil.get("theme"),
             "musik": s.get("musik"), "stimme": s.get("stimme")}
 

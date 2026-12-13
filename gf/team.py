@@ -103,6 +103,14 @@ def themen_wahl(nische, cfg):
             if k not in tb["offen"]:
                 tb["offen"].append(k)
         gehirn.THEMEN.write_text(json.dumps(tj, indent=1, ensure_ascii=False), encoding="utf-8")
+    if not kand and zurueck:   # nur familien-gesperrte Themen da: Rotation ist kein Grund, den Slot zu verlieren
+        print(f"  Themenfamilie: kein anderes Thema verfuegbar -> nehme {zurueck[0].split(':')[0]}")
+        kand = [zurueck.pop(0)]
+        tj = json.loads(gehirn.THEMEN.read_text(encoding="utf-8"))
+        if kand[0] in tj[nische]["offen"]:
+            tj[nische]["offen"].remove(kand[0])
+            tj[nische]["erledigt"].append(kand[0])
+            gehirn.THEMEN.write_text(json.dumps(tj, indent=1, ensure_ascii=False), encoding="utf-8")
     if len(kand) < 2:
         return kand[0] if kand else None
     r = ruf("Themen-Kritiker",
@@ -613,7 +621,7 @@ def cfg_quelle(nische):
     return auto.NICHEN.get(nische, {}).get("quelle") == "wikipedia"
 
 
-def hook_erzwingen(d, nische, cfg, quelle="", runden=3):
+def hook_erzwingen(d, nische, cfg, quelle="", runden=4):
     """S2: Hook-Mechanismus von Zeile 1 per Code bestimmen. Gesperrt (wie einer der letzten 3)? -> NUR Zeile 1 neu mit dem
     naechsten erlaubten Mechanismus, hoechstens `runden` Mal, sonst HarteSperre. Setzt d['mechanismus']."""
     import kritiker_check
@@ -735,7 +743,7 @@ def _bauen(nische, bisher):
         d = korrektor(d, quelle, nische, cfg, probleme)
     d = hook_belegen(d, quelle, nische, cfg)
     d["mechanismus"] = serie.mechanismus(d["zeilen"][0])   # Korrektor/Notschnitt/Beleg-Umbau koennen Zeile 1 geaendert haben
-    d["familie"] = serie.familie(thema, d.get("titel", ""))
+    d["familie"] = serie.familie(thema)   # dieselbe Eingabe wie bei der Themenwahl
     gruende = serie.sperren(nische, {"hook": d["zeilen"][0], "thema": thema, "quelle": url, "mechanismus": d["mechanismus"],
                                      "familie": d["familie"]}, frueher)
     if gruende:

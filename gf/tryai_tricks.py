@@ -391,8 +391,30 @@ FREMD = re.compile(r"\b(pdf|attach\w*|upload\w*|this (file|document|text|photo)|
                    r"lade\w* hoch|dieses? (dokument|foto|bild|text)|meine[nmr]? (notizen|datei|dokument))\b", re.I)
 
 
+MIN_VORHER_ZEICHEN = 200     # S2-Entwurf 13.12.: 86 vs. 68 Zeichen ("Photosynthese ...") ist keine sichtbare Demo
+MAX_AEHNLICHKEIT = 0.7
+
+
+def demo_sichtbar(a, b):
+    """Code-Vorpruefung: echte Vorher/Nachher-Demo nur, wenn die normale Antwort Substanz hat und B sichtbar anders ist."""
+    import difflib
+    a, b = str(a or "").strip(), str(b or "").strip()
+    if len(a) < MIN_VORHER_ZEICHEN:
+        return False, f"normale Antwort nur {len(a)} Zeichen (mind. {MIN_VORHER_ZEICHEN})"
+    if len(b) < 60:
+        return False, f"Trick-Antwort nur {len(b)} Zeichen"
+    r = difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio()
+    if r > MAX_AEHNLICHKEIT:
+        return False, f"Antworten zu aehnlich ({r:.2f})"
+    return True, f"Vorher {len(a)} / Nachher {len(b)} Zeichen, Aehnlichkeit {r:.2f}"
+
+
 def richter(k, a, b, nische, cfg):
     """Gewinnt die Trick-Antwort wirklich? Nur dann lohnt sich das Video."""
+    ok_code, warum = demo_sichtbar(a, b)
+    if not ok_code:
+        print(f"  Experiment-Richter (Code): verworfen - {warum}")
+        return False
     r = _ruf("Experiment-Richter",
              "Two answers to the same task. Answer B used a prompting trick. Judge strictly: did BOTH actually do the task "
              "(no refusal, no 'please upload', no request for missing info), and is B clearly and visibly better for a normal person?\n"
@@ -417,7 +439,7 @@ def bauen(nische, cfg, thema):
         print(f"  Trick: {k['titel']} | {k['trick']}")
         if FREMD.search(k["prompt_schlecht"] + " " + k["prompt_gut"]):
             print("  Konzept braucht eine Datei/einen Anhang -> neues Konzept"); continue
-        k["domaene"] = serie.domaene(k["titel"], k["prompt_schlecht"], k["prompt_gut"])
+        k["domaene"] = serie.domaene_konzept(k)
         if k["domaene"] in dom_gesperrt:   # S2: gleiche Aufgaben-Domaene wie einer der letzten 5 -> neues Konzept
             print(f"  Aufgaben-Domaene '{k['domaene']}' gerade gesperrt {dom_gesperrt} -> neues Konzept")
             thema = random.choice(IDEEN)

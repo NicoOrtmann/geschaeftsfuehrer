@@ -11,7 +11,7 @@ Echoes 'zahl' (Zahl + Grauen) hoechstens 25 % der letzten 8."""
 import json, os, pathlib, re
 
 ROOT = pathlib.Path(__file__).parent
-ENTWUERFE = ROOT / "entwuerfe.json"
+ENTWUERFE = ROOT / "out" / "_entwuerfe.json"   # Review 13.12.: nicht unter gf/*.json (Workflow-git-add-Schleife)
 N_GEDAECHTNIS = 15
 SPERRE_MECHANISMUS = 3
 SPERRE_DOMAENE = 5
@@ -26,13 +26,15 @@ HOOKS = {
               r"^\s*(\d+|two|three|four|five|seven|ten|zwei|drei|vier|fuenf|fünf|sieben|zehn)\s+(\w+\s+){0,2}"
               r"(things|ways|tricks|signs|reasons|mistakes|prompts|cases|clues|dinge|wege|tricks|zeichen|gruende|gründe|fehler|prompts|faelle|fälle|hinweise)\b"),
     "warnung": ("Warning / stop: tell the viewer to stop doing something or what never to do ('Never ...', 'Hoer auf ...').",
-                r"\b(never|stop|don'?t|do not|warning|careful|niemals|nie wieder|hoer auf|hör auf|schluss mit|lass das|vorsicht|achtung|warnung)\b"),
+                r"^\s*(never|stop|don'?t|do not|warning|careful|niemals|nie wieder|hoer auf|hör auf|schluss mit|lass das|vorsicht|achtung|warnung)\b"
+                r"|\b(never|niemals|nie)\s+(do|say|ask|type|use|trust|eat|touch|sag\w*|frag\w*|tipp\w*|nutz\w*|mach\w*)\b"),
     "frage": ("Direct question to the viewer that they cannot answer yet ('Why would ...?', 'Wusstest du ...?').",
               r"\?\s*$"),
+    "geheimnis": ("Curiosity gap: withhold the key name or answer ('Nobody knows who ...', 'Diesen Trick kennt kaum wer').",
+                  r"\b(nobody|no one|unsolved|never (been )?(found|solved|explained|identified)|secret|kaum wer|keiner weiss|keiner weiß|niemand|geheim\w*|ungeklaert|ungeklärt|bis heute)\b"
+                  r"|^\s*(this|these|dieser|diese|dieses|diesen)\s+(one\s+|eine\w*\s+)?(trick|prompt|line|word|sentence|detail|zeile|satz|wort|zusatz|befehl)\b"),
     "beleg": ("Document / witness first: start from a real record, report, letter or quote ('The police report says ...').",
               r"\b(report|record|letter|diary|witness\w*|police|logbook|telegram|newspaper|document\w*|archive\w*|bericht|protokoll|brief|zeug\w*|tagebuch|akte|zeitung|logbuch)\b"),
-    "geheimnis": ("Curiosity gap: withhold the key name or answer ('Nobody knows who ...', 'Diesen Trick kennt kaum wer').",
-                  r"\b(nobody|no one|unknown|unsolved|never found|still|secret|mystery|kaum wer|keiner|niemand|geheim|ungeklaert|ungeklärt|bis heute|dieser|diese|dieses|this one|this)\b"),
     "zahl": ("Number + shock: one concrete number with a disturbing consequence ('113 throats ...', 'In 1923 ...').",
                     r"\d|\b(hundred|thousand|million|dozens?|hundert|tausend|millionen?|dutzend)\b"),
     "ergebnis": ("Result first / bold claim: state the surprising result or outcome right away.", r""),
@@ -59,19 +61,19 @@ DOMAENEN = {
     "planen": r"(?<!lern)plan|routine|reise|trip|urlaub|termin|schedule|organis|einkauf|budget|meal|essen",
     "erklaeren": r"erklär|erklaer|explain|versteh|einfach|kompliziert|eli5|konzept|zusammenhang",
     "entscheiden": r"entscheid|decide|vergleich|compare|pro und contra|pros|option|wahl|kaufen|choose",
-    "zusammenfassen": r"zusammenfass|summar|kurzfassung|tl;dr|kernpunkte|stichpunkt|key points",
+    "zusammenfassen": r"zusammenfass|summar|kurzfassung|tl;dr|kernpunkte|stichpunkt|key points|kürz|kuerz|füllw|fuellw|knapp|shorten|concise",
     "ehrlichkeit": r"lüg|lueg|ehrlich|fakt|quelle|halluzin|honest|wahr|fehlerhaft|check|prüf|pruef",
     "kreativ": r"idee|ideen|kreativ|geschichte|story|witz|name|brainstorm|gedicht|creative",
 }
 # Echoes: Themenfamilien (rotieren: nicht dieselbe wie einer der letzten 2)
-FAMILIEN = {
-    "verschwinden": r"vanish|disappear|missing|lost|verschwand|verschwunden|never found|without a trace",
-    "verbrechen": r"murder|killed|killer|robbery|heist|crime|victim|poison|mord|verbrechen|throat|corpse|body|bodies",
-    "see": r"ship|sea|ocean|vessel|sailor|crew|boat|lifeboat|harbou?r|wreck|schiff",
-    "katastrophe": r"explosion|disaster|flood|fire|eruption|blast|collapse|earthquake|gas|cloud|avalanche|crash",
-    "kreatur": r"beast|creature|monster|wolf|dog|eel|animal|bigfoot|cryptid|kreatur",
-    "koerper": r"skin|blood|disease|plague|dancing|medical|doctor|hospital|radium|jaw|faint|toxic|illness|epidemic",
-    "himmel": r"ufo|sky|signal|radio|broadcast|meteor|light|balloon|aircraft|plane|flight|space|tunguska",
+FAMILIEN = {   # Review 13.12.: nur ganze Woerter/Wortanfaenge (vorher 'ship' in 'relationship', 'eel' in 'steel')
+    "verschwinden": r"\b(vanish\w*|disappear\w*|missing|lost at sea|verschw\w*|never found|without a trace)\b",
+    "verbrechen": r"\b(murder\w*|kill(ed|er|ing|s)?|robber\w*|heist|crimes?|victims?|poison\w*|mord\w*|verbrechen|throats?|corpses?)\b",
+    "see": r"\b(ships?|sea|oceans?|vessels?|sailors?|crew|boats?|lifeboats?|harbou?r|wrecks?|shipwreck\w*|schiff\w*)\b",
+    "katastrophe": r"\b(explosions?|disasters?|floods?|fires?|eruptions?|blasts?|collapse\w*|earthquakes?|avalanche\w*|crash\w*|gas cloud)\b",
+    "kreatur": r"\b(beasts?|creatures?|monsters?|wol(f|ves)|dogs?|eels?|animals?|bigfoot|cryptids?|kreatur\w*)\b",
+    "koerper": r"\b(skin|blood|disease\w*|plague|dancing|medical|doctors?|hospital\w*|radium|jaw|faint\w*|toxic|illness|epidemic\w*)\b",
+    "himmel": r"\b(ufos?|sky|signals?|radio|broadcast\w*|meteor\w*|balloons?|aircraft|planes?|flights?|space|tunguska)\b",
 }
 
 
@@ -113,6 +115,11 @@ def _entwuerfe():
         return json.loads(ENTWUERFE.read_text(encoding="utf-8")) if ENTWUERFE.exists() else {}
     except ValueError:
         return {}
+
+
+def domaene_konzept(k):
+    """Try AI: Domaene einmal aus dem Konzept (Titel, beide Prompts) - dieselbe Eingabe fuer Sperre und Gedaechtnis."""
+    return domaene(k.get("titel", ""), k.get("prompt_schlecht", ""), k.get("prompt_gut", ""))
 
 
 def eintrag(v):
@@ -182,10 +189,7 @@ def sperren(nische, kandidat, frueher):
         d = kandidat.get("domaene")
         if d and d in {e["domaene"] for e in frueher[-SPERRE_DOMAENE:]}:
             gruende.append(f"Aufgaben-Domaene '{d}' wie in den letzten {SPERRE_DOMAENE} Posts")
-    if nische == "geschichte":
-        f = kandidat.get("familie")
-        if f and f in {e["familie"] for e in frueher[-SPERRE_FAMILIE:]}:
-            gruende.append(f"Themenfamilie '{f}' wie in den letzten {SPERRE_FAMILIE} Posts")
+    # Themenfamilie rotiert bei der Themenwahl (billig, mit Ausweg), nicht als Sperre nach dem teuren Bau (Review 13.12.)
     return gruende
 
 

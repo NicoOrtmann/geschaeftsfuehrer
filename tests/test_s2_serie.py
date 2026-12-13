@@ -53,7 +53,13 @@ class Klassifikator(unittest.TestCase):
         self.assertEqual(f("Hör auf, ChatGPT so zu fragen!"), "warnung")
         self.assertEqual(f("Nie wieder ChatGPT-Textwüsten: Nutze diesen Befehl."), "warnung")
         self.assertEqual(f("ChatGPT erklärt dir alles zu kompliziert?"), "frage")
-        self.assertEqual(f("Dieser 8-Wort-Trick macht jede Erklärung sofort verständlich."), "geheimnis")
+        self.assertEqual(f("Dieser 8-Wort-Trick macht jede Erklärung sofort verständlich."), "zahl")
+        self.assertEqual(f("Dieser eine Zusatz rettet deine Lernwoche."), "geheimnis")
+        self.assertEqual(f("Nobody knows who sent the letter"), "geheimnis")
+        # Review 13.12.: keine Teilwort-/Fuellwort-Treffer mehr
+        self.assertEqual(f("The iconic plague mask never existed during the Black Death."), "ergebnis")
+        self.assertEqual(f("He still waits at the door"), "ergebnis")
+        self.assertEqual(f("In 1923 this village lost 113 people."), "zahl")
         self.assertEqual(f("113 throats were ripped out by a forest beast."), "zahl")
         self.assertEqual(f("POV: du fragst ChatGPT nach einem Lernplan"), "pov")
         self.assertEqual(f("3 Prompts, die dir Stunden sparen - Nr. 3 ist absurd"), "liste")
@@ -64,7 +70,9 @@ class Klassifikator(unittest.TestCase):
         self.assertEqual(serie.domaene("Lernplan für Mathe in 1 Woche"), "lernen")
         self.assertEqual(serie.domaene("Bewerbung schreiben", "Anschreiben"), "schreiben")
         self.assertEqual(serie.familie("Beast of Gévaudan: 113 people slaughtered by a beast"), "kreatur")
-        self.assertEqual(serie.familie("Mary Celeste: ship found adrift, crew missing"), "see")
+        self.assertEqual(serie.familie("Mary Celeste: ship found adrift, crew missing on the sea"), "see")
+        self.assertIsNone(serie.familie("Lizzie Borden: the relationship"))      # nicht ship
+        self.assertNotEqual(serie.familie("Steel Pier collapse"), "kreatur")      # nicht eel
 
 
 class Gedaechtnis(unittest.TestCase):
@@ -95,7 +103,7 @@ class Gedaechtnis(unittest.TestCase):
     def test_rotation_sperrt_letzte_drei_und_echoes_zahlquote(self):
         self.schreibe(posted_aus(TRYAI_ALT, "tryai") | posted_aus(ECHOES_ALT, "neu"))
         erlaubt, gesperrt = serie.mechanismus_plan("ai-tricks", serie.gedaechtnis("tryai"))
-        self.assertEqual(set(gesperrt), {"warnung", "geheimnis"})
+        self.assertEqual(set(gesperrt), {"warnung", "zahl"})
         self.assertNotIn("warnung", erlaubt)
         erlaubt, gesperrt = serie.mechanismus_plan("geschichte", serie.gedaechtnis("neu"))
         self.assertIn("zahl", gesperrt)   # 4 von 7 Zahl-Hooks > 25 %
@@ -118,10 +126,8 @@ class Gedaechtnis(unittest.TestCase):
         frueher = serie.gedaechtnis("neu")
         fam = frueher[-1]["familie"]
         self.assertIsNotNone(fam)
-        g = serie.sperren("geschichte", {"hook": "POV: x", "thema": "y", "familie": fam}, frueher)
-        self.assertTrue(any(f"Themenfamilie '{fam}'" in x for x in g), g)
-        andere = next(f for f in serie.FAMILIEN if f not in {e["familie"] for e in frueher[-2:]})
-        self.assertEqual(serie.sperren("geschichte", {"hook": "POV: x", "thema": "y", "familie": andere}, frueher), [])
+        # Review 13.12.: Familie sperrt nicht mehr nach dem Bau, sondern rotiert bei der Themenwahl (mit Ausweg)
+        self.assertEqual(serie.sperren("geschichte", {"hook": "POV: x", "thema": "y", "familie": fam}, frueher), [])
 
     def test_entwuerfe_nur_im_trockenlauf(self):
         self.schreibe(posted_aus(TRYAI_ALT[:2], "tryai"))
@@ -196,7 +202,51 @@ class HookErzwingen(unittest.TestCase):
         with patch.object(team, "ruf", return_value={"zeile": "Hör auf damit!"}) as r:
             with self.assertRaises(kritiker_check.HarteSperre):
                 team.hook_erzwingen({"zeilen": ["Hör auf, ChatGPT so zu fragen!", "b"]}, "ai-tricks", {"sprache": "de"})
-        self.assertEqual(r.call_count, 3)
+        self.assertEqual(r.call_count, 4)
+
+
+class FamilienRotation(unittest.TestCase):
+    """themen_wahl ueberspringt Themen der gesperrten Familie, nimmt aber eines, wenn sonst nichts da ist."""
+
+    def setUp(self):
+        d = pathlib.Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.themen = d / "themen.json"
+        self.enterContext(patch.object(gehirn, "THEMEN", self.themen))
+        team.BISHER.clear()
+        team.FAMILIEN_GESPERRT.clear()
+        team.FAMILIEN_GESPERRT.add("kreatur")
+
+    def lauf(self, offen):
+        self.themen.write_text(json.dumps({"geschichte": {"offen": offen, "erledigt": []}}), encoding="utf-8")
+        with patch.object(team, "ruf", return_value={"wahl": 0}), \
+                patch.object(auto, "llm", side_effect=RuntimeError("kein Netz im Test")):
+            return team.themen_wahl("geschichte", dict(auto.NICHEN["geschichte"], _nische="geschichte"))
+
+    def test_gesperrte_familie_uebersprungen(self):
+        t = self.lauf(["Beast of Gevaudan: a beast attacked villagers", "Halifax Explosion: a blast levelled a district",
+                       "MV Joyita: a ship found adrift", "Hinterkaifeck murders: six killed"])
+        self.assertNotIn("Beast", t)
+        offen = json.loads(self.themen.read_text(encoding="utf-8"))["geschichte"]["offen"]
+        self.assertIn("Beast of Gevaudan: a beast attacked villagers", offen)
+
+    def test_nur_gesperrte_familie_da_dann_trotzdem(self):
+        self.assertIn("Beast", self.lauf(["Beast of Gevaudan: a beast attacked villagers"]))
+
+
+class TryAIDemo(unittest.TestCase):
+    def test_demo_muss_sichtbar_sein(self):
+        import tryai_tricks
+        self.assertFalse(tryai_tricks.demo_sichtbar("**Summary:** Photosynthesis converts sunlight, water and CO2 into sugar.",
+                                                    "Photosynthese: Umwandlung von Sonnenlicht, Wasser und CO2 zu Zucker.")[0])
+        lang = "Hier ist ein Lernplan: Montag Vokabeln, Dienstag Grammatik, Mittwoch Hoeren, Donnerstag Lesen. " * 3
+        self.assertFalse(tryai_tricks.demo_sichtbar(lang, lang + " Viel Erfolg!")[0])
+        self.assertTrue(tryai_tricks.demo_sichtbar(lang, "| Tag | Zeit | Aufgabe |\n| Mo | 17:00-17:30 | 20 Vokabeln |\n"
+                                                         "| Di | 17:00-17:30 | Grammatik Kapitel 3 |")[0])
+
+    def test_domaene_einmal_bestimmt_und_uebernommen(self):
+        import gf
+        self.assertIsNone(gf.serie_felder({"domaene": None, "zeilen": ["POV: x"], "thema": "Text schreiben"})["domaene"])
+        self.assertEqual(gf.serie_felder({"zeilen": ["POV: x"], "thema": "Lernplan"})["domaene"], "lernen")
 
 
 class Lernen(unittest.TestCase):

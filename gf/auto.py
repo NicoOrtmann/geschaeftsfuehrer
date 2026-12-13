@@ -107,6 +107,20 @@ def _http_code(e):
     return int(m.group(1)) if m else None
 
 
+def _zu_gross(e):
+    """413 oder ein 400/500, dessen Text 'zu gross / context length' meldet (Review 13.12.: manche Router melden so)."""
+    code = _http_code(e)
+    if code == 413:
+        return True
+    if code in (400, 422, 500):
+        try:
+            text = e.read().decode(errors="replace")[:400].lower() if hasattr(e, "read") else ""
+        except Exception:
+            text = ""
+        return any(w in text + str(e).lower() for w in ("context length", "too large", "too long", "maximum context", "token limit"))
+    return False
+
+
 def _ist_timeout(e):
     return isinstance(e, TimeoutError) or "timed out" in str(e).lower() or "timeout" in type(e).__name__.lower()
 
@@ -116,7 +130,8 @@ def kurz_system(system, je=900):
     if not system:
         return system
     teile = system.split("\n\n### ")
-    return "\n\n### ".join([teile[0][:1500]] + [t[:je] for t in teile[1:]])
+    # Review 13.12.: gelernte Regeln ("highest priority") bleiben ganz
+    return "\n\n### ".join([teile[0][:1500]] + [t if t.startswith("YOUR OWN LEARNED RULES") else t[:je] for t in teile[1:]])
 
 
 def ohne_quelltext(prompt):
@@ -182,7 +197,7 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
                 except Exception as e:
                     code = _http_code(e)
                     print(f"  FreeLLMAPI {m} Fehler {i+1}/2: {str(e)[:120]}")
-                    if code == 413:
+                    if _zu_gross(e):
                         if bei_413(f"FreeLLMAPI {m}"):
                             continue          # gekuerzter (anderer) Request, gleicher Versuch
                         break                 # derselbe Request nicht nochmal -> naechstes Modell
@@ -206,11 +221,13 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
             return _chat(LLM_URL, p_s[0], {}, "openai", p_s[1], timeout=min(75, rest()))
         except Exception as e:
             print(f"  Pollinations-Fehler {i+1}/{versuche}: {str(e)[:120]}")
-            if _http_code(e) == 413:
+            if _zu_gross(e):
                 if bei_413("Pollinations"):
                     continue
                 raise LLMZuGross(f"LLM lehnt den Request ab: {ursache[-1]} - unveraendert nicht wiederholt")
             ursache.append(f"Pollinations: {str(e)[:80]}")
+            if _http_code(e) in (401, 402, 403):   # Entwurf 13.12.: 402 Payment Required -> Wiederholen sinnlos, nichts bezahlen
+                raise RuntimeError(f"LLM nicht erreichbar: Pollinations lehnt ab ({ursache[-1]}) - nicht wiederholt")
             i += 1
             if i < versuche:
                 pause(min(20 * i, max(rest() - MIN_ANFRAGE_S - 1, 0)))

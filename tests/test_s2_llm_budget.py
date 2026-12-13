@@ -154,6 +154,18 @@ class LLMBudgetTest(unittest.TestCase):
         self.assertEqual([a[2] for a in r["anfragen"]], ["poll"])
         self.assertEqual(r["dauer"], 0.0)
 
+    def test_402_pollinations_nicht_wiederholt(self):
+        r = simuliere(auto, http(402), key=False)
+        self.assertIn("402", str(r["fehler"]))
+        self.assertEqual(len(r["anfragen"]), 1)
+
+    def test_400_context_length_wie_413(self):
+        def v(url, mod, prompt, timeout, uhr):
+            raise urllib.error.HTTPError(url, 400, "Bad Request", {}, io.BytesIO(b'{"error":"maximum context length exceeded"}'))
+        r = simuliere(auto, v, key=False)
+        self.assertIsInstance(r["fehler"], auto.LLMZuGross)
+        self.assertEqual(len(r["anfragen"]), 2)
+
     def test_restbudget_begrenzt_timeout(self):
         r = simuliere(auto, timeout_immer, budget=100)
         self.assertLessEqual(r["dauer"], 100)

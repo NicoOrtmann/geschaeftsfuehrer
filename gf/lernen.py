@@ -93,7 +93,8 @@ def abschluss(z):
     """Anteil, der bis zum Ende schaut: completionRate (Zernio), sonst Retention am Ende, sonst Sehdauer/Dauer."""
     for w in (z.get("abschluss"), z.get("halt_ende")):
         if isinstance(w, (int, float)):
-            return max(0.0, min(float(w), 1.0))
+            w = float(w) / 100 if w > 1 else float(w)   # Zernio-Doku: completionRate 0-1; Prozentwerte abfangen
+            return max(0.0, min(w, 1.0))
     d = z.get("dauer_s") or 0
     return max(0.0, min((z.get("sehdauer_s") or 0) / d, 1.0)) if d else 0.0
 

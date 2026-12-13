@@ -22,11 +22,11 @@ ZAHLWORT = {"two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "sev
 
 
 # Live-Probe 13.12. (MV Joyita: 'vanished' vs. 'disappeared'): wenige Synonymgruppen, Stamm -> gemeinsamer Schluessel
-SYNONYME = [("vanish", "disappear", "missing", "verschwand", "verschwund"),
+SYNONYME = [("vanish", "disappear", "mis", "verschwand", "verschwund"),
             ("ship", "vessel", "boat", "brigantin", "schooner", "steamer", "schiff"),
             ("kil", "died", "die", "dead", "death", "slain", "slaughter", "tot", "tod"),
-            ("passenger", "crew", "sailor", "passagier"),
-            ("child", "kid", "kinder"), ("bodi", "corps", "remain", "leich")]
+            ("passenger", "passagier"), ("sailor", "crew", "seam", "matros"),
+            ("child", "kid", "kinder"), ("bodi", "body", "corps", "leich")]
 def _syn(w):
     """Synonym-Schluessel: kurze Eintraege (< 4) nur exakt, laengere als Praefix ('disappe' -> 'disappear'-Gruppe)."""
     for g in SYNONYME:
@@ -44,7 +44,7 @@ def kernaussage(thema):
 
 def stamm(w):
     w = w.lower()
-    for s in ("ings", "ing", "edly", "ed", "es", "ly", "s"):
+    for s in ("ings", "ing", "edly", "ers", "ed", "er", "es", "ly", "s"):
         if len(w) - len(s) >= 3 and w.endswith(s):
             w = w[: -len(s)]
             break

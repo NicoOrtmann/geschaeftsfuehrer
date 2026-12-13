@@ -417,7 +417,11 @@ def pruefen(ordner, thema, hook, nische, stil=None, frueher=None, referenz_ausse
         v, _ = _vision(t2, _bild_paar(ordner / "raster.jpg", ref, ordner), warten)
         if v and str(v.get("urteil", "")).lower() in ("besser", "gleich", "schlechter"):
             vergleich = {"urteil": str(v["urteil"]).lower(), "warum": str(v.get("warum", ""))[:160], "gegen": ref_info.get("titel")}
-    viel = vielfalt(ordner, nische, warten) if not archiv else None
+    try:   # Review 13.12.: optionaler Hinweis, darf die Pruefung nie abbrechen
+        viel = vielfalt(ordner, nische, warten) if not archiv else None
+    except Exception as e:
+        print(f"  Vielfalts-Kritiker ausgefallen: {str(e)[:100]}")
+        viel = None
     bestanden = sum(1 for p in punkte.values() if p["ok"])
     note = 10 * bestanden / len(PUNKTE) + {"besser": 1, "gleich": 0, "schlechter": -1}.get((vergleich or {}).get("urteil"), 0)
     note = round(min(10.0, max(0.0, note)), 1)
