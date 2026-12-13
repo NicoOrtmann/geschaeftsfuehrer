@@ -89,7 +89,7 @@ def musik_sicherstellen():
         return
     if any(not _datei_ok(m) for m in alle):
         import musik_pool
-        musik_pool.main(manifest=False)   # versioniertes Manifest in der Cloud nicht umschreiben
+        musik_pool.main(schreiben=False)   # versioniertes Manifest in der Cloud nicht umschreiben
 
 
 def pool(nische):

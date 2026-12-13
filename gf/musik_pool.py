@@ -174,7 +174,7 @@ def erzeugen(name, p, seed):
     return out
 
 
-def main(neu=False, manifest=True):
+def main(neu=False, schreiben=True):
     ZIEL.mkdir(parents=True, exist_ok=True)
     manifest = {}
     for kanal, liste in STUECKE.items():
@@ -199,7 +199,7 @@ def main(neu=False, manifest=True):
                                     "bytes": pfad.stat().st_size, "sha256": hashlib.sha256(pfad.read_bytes()).hexdigest(),
                                     "herkunft": f"selbst erzeugt: gf/musik_pool.py v{VERSION}, Seed {seed}, reine numpy-Synthese ohne Samples"})
     neu = json.dumps(manifest, indent=1, ensure_ascii=False)
-    if manifest and (not MANIFEST.exists() or MANIFEST.read_text(encoding="utf-8") != neu):
+    if schreiben and (not MANIFEST.exists() or MANIFEST.read_text(encoding="utf-8") != neu):
         MANIFEST.write_text(neu, encoding="utf-8")
     print(f"Manifest: {MANIFEST} ({sum(len(v) for v in manifest.values())} Stuecke)")
 

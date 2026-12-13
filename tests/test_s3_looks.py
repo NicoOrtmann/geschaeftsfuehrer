@@ -179,6 +179,22 @@ class CtaUndEhrlichkeit(unittest.TestCase):
         self.assertFalse(looks._datei_ok(m))
         self.assertTrue(looks._datei_ok(ok[0]))
 
+    def test_musik_manifest_bleibt_bei_sicherstellen(self):
+        """Re-Review 3: main(schreiben=False) darf das versionierte Manifest nicht umschreiben."""
+        import musik_pool
+        alt = musik_pool.MANIFEST
+        with tempfile.TemporaryDirectory() as d:
+            ziel = pathlib.Path(d) / "man.json"
+            ziel.write_text("UNVERAENDERT", encoding="utf-8")
+            musik_pool.MANIFEST = ziel
+            try:
+                musik_pool.main(schreiben=False)
+                self.assertEqual(ziel.read_text(encoding="utf-8"), "UNVERAENDERT")
+                musik_pool.main(schreiben=True)
+                self.assertNotEqual(ziel.read_text(encoding="utf-8"), "UNVERAENDERT")
+            finally:
+                musik_pool.MANIFEST = alt
+
     def test_texte_sprache(self):
         self.assertEqual(looks.texte("de")["vorher"], "VORHER")
         self.assertEqual(looks.texte("en")["kommentiere"], "COMMENT")
