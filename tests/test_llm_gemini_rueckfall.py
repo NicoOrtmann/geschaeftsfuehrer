@@ -36,6 +36,20 @@ class GeminiRueckfall(unittest.TestCase):
         self.assertEqual([a[3] for a in r["anfragen"]][-1], auto.GEMINI_TEXT_MODELL)
         self.assertIn(auto.GEMINI_TEXT_MODELL, auto.GENUTZTE_MODELLE)
 
+    def test_pollinations_502_laesst_gemini_restzeit(self):
+        """Review: FreeLLM 429, Pollinations 502 bei jedem Versuch -> Gemini bekommt noch eine volle Anfrage."""
+        def v(url, mod, prompt, timeout, uhr):
+            if "generativelanguage" in url:
+                self.assertGreaterEqual(timeout, 60, "Gemini braucht echte Restzeit")
+                return "OK von Gemini"
+            if "pollinations" in url:
+                uhr.sleep(min(timeout, 20))
+                raise http(502)
+            raise http(429)
+        r = simuliere(auto, v)
+        self.assertEqual(r.get("ergebnis"), "OK von Gemini", r.get("fehler"))
+        self.assertLessEqual(r["dauer"], 420)
+
     def test_gemini_429_liefert_klaren_fehler(self):
         def g(uhr):
             raise http(429)

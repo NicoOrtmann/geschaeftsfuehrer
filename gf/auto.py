@@ -89,6 +89,9 @@ GENUTZTE_MODELLE = set()   # alle Text-Modelle, die am aktuellen Video geschrieb
 _GESPERRT = {}
 GEMINI_TEXT_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 GEMINI_TEXT_MODELL = os.environ.get("GF_GEMINI_TEXT_MODELL", "gemini-flash-latest")
+if GEMINI_TEXT_MODELL == "gemini-flash-lite-latest":   # Primaermodell des Video-Kritikers -> Autor waere = Kritiker
+    GEMINI_TEXT_MODELL = "gemini-flash-latest"
+GEMINI_RESERVE_S = 90      # Review 13.12.: haengt Pollinations (502/Timeout), bleibt diese Restzeit fuer den Gemini-Rueckfall
 MIN_ANFRAGE_S = 8          # S2 13.12.: unter dieser Restzeit keine neue Anfrage mehr starten
 SPERRE_TIMEOUT_S = 300     # Modell, das in den Timeout lief, 5 Min. ueberspringen (lokal 13.12.: "auto" hing zeitweise 75 s)
 SPERRE_429_S = 60          # Entwurf 13.12.: Gratis-Limits erholen sich meist binnen einer Minute
@@ -214,7 +217,8 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
                     break
                 if i == 0:
                     pause(6)
-        raise RuntimeError(f"{grund}; Gemini: {ursache[-1] if ursache else '-'}")
+        knapp = f" - Zeitbudget {LLM_BUDGET_S} s erschoepft" if rest() < MIN_ANFRAGE_S + 1 else ""
+        raise RuntimeError(f"{grund}; Gemini: {ursache[-1] if ursache else '-'}{knapp}")
 
     k = env_key("FREELLMAPI_KEY")
     if k:
@@ -258,12 +262,16 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
     if _POLL_TOT[0]:
         return gemini_rueckfall(f"LLM nicht erreichbar (FreeLLMAPI: {ursache[-1] if ursache else 'alle gesperrt'}; "
                                 "Pollinations lehnt in diesem Lauf ab)")
+    reserve = GEMINI_RESERVE_S if env_key("GEMINI_API_KEY") else 0
     i = 0
     while i < versuche:
+        if reserve and rest() < reserve + MIN_ANFRAGE_S:   # fuer Pollinations bliebe keine sinnvolle Anfrage mehr
+            return gemini_rueckfall(f"LLM nicht erreichbar (Zeitbudget {LLM_BUDGET_S} s fast erschoepft, Rest fuer Gemini; "
+                                    f"zuletzt: {ursache[-1] if ursache else '-'})")
         if rest() < MIN_ANFRAGE_S:
             abbruch()
         try:
-            return _chat(LLM_URL, p_s[0], {}, "openai", p_s[1], timeout=min(75, rest()))
+            return _chat(LLM_URL, p_s[0], {}, "openai", p_s[1], timeout=min(75, rest() - reserve if reserve else rest()))
         except Exception as e:
             print(f"  Pollinations-Fehler {i+1}/{versuche}: {str(e)[:120]}")
             if _zu_gross(e):
@@ -276,7 +284,7 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
                 return gemini_rueckfall(f"LLM nicht erreichbar: Pollinations lehnt ab ({ursache[-1]}) - nicht wiederholt")
             i += 1
             if i < versuche:
-                pause(min(20 * i, max(rest() - MIN_ANFRAGE_S - 1, 0)))
+                pause(min(20 * i, max(rest() - max(reserve, MIN_ANFRAGE_S) - 1, 0)))
     return gemini_rueckfall(f"LLM nicht erreichbar (zuletzt: {ursache[-1] if ursache else '-'})")
 
 
