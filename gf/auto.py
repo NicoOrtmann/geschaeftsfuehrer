@@ -88,8 +88,10 @@ GENUTZTE_MODELLE = set()   # alle Text-Modelle, die am aktuellen Video geschrieb
 
 _GESPERRT = {}
 MIN_ANFRAGE_S = 8          # S2 13.12.: unter dieser Restzeit keine neue Anfrage mehr starten
-SPERRE_TIMEOUT_S = 600     # Modell, das in den Timeout lief, fuer 10 Min. ueberspringen (lokal 13.12.: "auto" haengt 75 s)
-SPERRE_429_S = 300
+SPERRE_TIMEOUT_S = 300     # Modell, das in den Timeout lief, 5 Min. ueberspringen (lokal 13.12.: "auto" hing zeitweise 75 s)
+SPERRE_429_S = 60          # Entwurf 13.12.: Gratis-Limits erholen sich meist binnen einer Minute
+MAX_WARTEN_S = 60          # sind alle Modelle gesperrt: so lange hoechstens auf das zuerst frei werdende warten
+_POLL_TOT = [False]        # Pollinations hat 401/402/403 geantwortet -> fuer diesen Prozess nicht mehr fragen
 # S2 13.12.: lokal antwortete "gpt-oss-120b" in 0,3 s, "auto"/"auto:smart" liefen in 75-s-Timeouts -> ausdrueckliches Modell
 # als letzter FreeLLMAPI-Versuch vor Pollinations (Router-Einstellungen in FreeLLMAPI selbst bleiben unberuehrt)
 RUECKFALL_MODELL = os.environ.get("GF_RUECKFALL_MODELL", "gpt-oss-120b")
@@ -185,8 +187,15 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
     if k:
         kette = list(dict.fromkeys([model, "auto:smart", "auto", RUECKFALL_MODELL]))
         frei = [m for m in kette if _GESPERRT.get(m, 0) < time.time()]
-        if not frei:   # alle gerade gesperrt (Timeout/429): keine 75 s mehr verschenken, direkt zum Rueckfall
-            print("  FreeLLMAPI: alle Modelle gerade gesperrt -> Rueckfall Pollinations")
+        if not frei:   # alle gerade gesperrt: kurz auf das erste freie warten, sonst Rueckfall
+            m0 = min(kette, key=lambda m: _GESPERRT.get(m, 0))
+            warte = _GESPERRT[m0] - time.time()
+            if warte <= MAX_WARTEN_S and rest() - warte > MIN_ANFRAGE_S + 5:
+                print(f"  FreeLLMAPI: alle Modelle gesperrt -> warte {warte:.0f} s auf {m0}")
+                time.sleep(max(warte, 0))
+                frei = [m0]
+            else:
+                print("  FreeLLMAPI: alle Modelle gerade gesperrt -> Rueckfall Pollinations")
         for m in frei:
             i = 0
             while i < 2:
@@ -213,6 +222,9 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
                         pause(6)
     else:
         print("  FREELLMAPI_KEY fehlt -> Fallback Pollinations")
+    if _POLL_TOT[0]:
+        raise RuntimeError(f"LLM nicht erreichbar (FreeLLMAPI: {ursache[-1] if ursache else 'alle gesperrt'}; "
+                           "Pollinations lehnt in diesem Lauf ab)")
     i = 0
     while i < versuche:
         if rest() < MIN_ANFRAGE_S:
@@ -227,6 +239,7 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
                 raise LLMZuGross(f"LLM lehnt den Request ab: {ursache[-1]} - unveraendert nicht wiederholt")
             ursache.append(f"Pollinations: {str(e)[:80]}")
             if _http_code(e) in (401, 402, 403):   # Entwurf 13.12.: 402 Payment Required -> Wiederholen sinnlos, nichts bezahlen
+                _POLL_TOT[0] = True
                 raise RuntimeError(f"LLM nicht erreichbar: Pollinations lehnt ab ({ursache[-1]}) - nicht wiederholt")
             i += 1
             if i < versuche:

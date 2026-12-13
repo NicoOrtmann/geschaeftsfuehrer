@@ -48,6 +48,8 @@ def simuliere(modul, verhalten, model="auto", key=True, budget=420, gesperrt=Non
                              mod, len(prompt) + len(system or "")))
 
     alt = (modul._chat, modul.time, modul.env_key, modul.LLM_BUDGET_S, dict(modul._GESPERRT))
+    if hasattr(modul, "_POLL_TOT"):
+        modul._POLL_TOT[0] = False
     modul._chat = fake_chat
     modul.time = types.SimpleNamespace(time=uhr.time, sleep=uhr.sleep)
     modul.env_key = (lambda n: "k") if key else (lambda n: None)
@@ -165,6 +167,27 @@ class LLMBudgetTest(unittest.TestCase):
         r = simuliere(auto, v, key=False)
         self.assertIsInstance(r["fehler"], auto.LLMZuGross)
         self.assertEqual(len(r["anfragen"]), 2)
+
+    def test_kurz_gesperrt_wartet_statt_rueckfall(self):
+        r = simuliere(auto, lambda url, mod, p, t, u: "OK " + mod if "pollinations" not in url else "POLL",
+                      gesperrt={"auto": 1030, "auto:smart": 10 ** 12, "gpt-oss-120b": 10 ** 12})
+        self.assertEqual(r.get("ergebnis"), "OK auto")
+        self.assertEqual(r["dauer"], 30.0)
+
+    def test_pollinations_tot_wird_nicht_erneut_gefragt(self):
+        auto._POLL_TOT[0] = True
+        try:
+            uhr, n = Uhr(), []
+            alt = (auto._chat, auto.time, auto.env_key)
+            auto._chat = lambda *a, **k: n.append(1) or "x"
+            auto.time = types.SimpleNamespace(time=uhr.time, sleep=uhr.sleep)
+            auto.env_key = lambda k: None
+            with self.assertRaisesRegex(RuntimeError, "Pollinations lehnt"):
+                auto.llm("p")
+            self.assertEqual(n, [])
+        finally:
+            auto._chat, auto.time, auto.env_key = alt
+            auto._POLL_TOT[0] = False
 
     def test_restbudget_begrenzt_timeout(self):
         r = simuliere(auto, timeout_immer, budget=100)

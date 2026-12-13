@@ -71,7 +71,7 @@ def _de(cfg):
     return DE if cfg.get("sprache") == "de" else ""
 
 
-def konzept(thema, nische, cfg, gesperrte_domaenen=()):
+def konzept(thema, nische, cfg, gesperrte_domaenen=(), bisher_titel=()):
     import serie
     for v in range(3):
         r = _ruf("Ideen-Chef",
@@ -85,7 +85,9 @@ def konzept(thema, nische, cfg, gesperrte_domaenen=()):
                  "The task must be SELF-CONTAINED: everything the AI needs is inside the prompt. Never refer to a file, PDF, document, "
                  "photo, link, 'this text' or 'my notes' that is not pasted in the prompt.\n"
                  + (f"The channel just covered these task areas, pick a task from a DIFFERENT area: {', '.join(gesperrte_domaenen)} "
-                    f"(areas: {', '.join(serie.DOMAENEN)}).\n" if gesperrte_domaenen else "") +
+                    f"(areas: {', '.join(serie.DOMAENEN)}).\n" if gesperrte_domaenen else "")
+                 + (f"Recent videos of the channel (do NOT repeat their trick or task): {'; '.join(bisher_titel)}\n"
+                    if bisher_titel else "") +
                  'Return ONLY JSON: {"titel": "max 50 chars", "prompt_schlecht": "max 90 chars", '
                  '"prompt_gut": "max 170 chars, the same task WITH the trick", "trick": "the exact words of prompt_gut that ARE the trick", '
                  '"schritte": ["3 steps, max 5 words each"], "hook": ["2-3 short lines, max 14 characters each, max 5 words total; the last line is the punch"]}',
@@ -435,7 +437,7 @@ def bauen(nische, cfg, thema):
     frueher = serie.gedaechtnis(kritiker_check.konto_von(nische))
     dom_gesperrt = sorted({e["domaene"] for e in frueher[-serie.SPERRE_DOMAENE:] if e.get("domaene")})
     for versuch in range(3):
-        k = konzept(thema, nische, cfg, dom_gesperrt)
+        k = konzept(thema, nische, cfg, dom_gesperrt, [e["titel"] for e in frueher[-8:] if e.get("titel")])
         print(f"  Trick: {k['titel']} | {k['trick']}")
         if FREMD.search(k["prompt_schlecht"] + " " + k["prompt_gut"]):
             print("  Konzept braucht eine Datei/einen Anhang -> neues Konzept"); continue
