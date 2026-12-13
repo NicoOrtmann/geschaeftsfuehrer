@@ -1,20 +1,17 @@
 {
  "geschichte": {
   "offen": [
-   "MV Joyita: 25 people vanished from a ship found half-submerged.",
-   "Boy in the Box (Philadelphia): A bruised boy found inside a bassinet box.",
-   "Sodder children disappearance: Five children vanished during a fire with no remains.",
-   "Tunguska event: 80 million trees flattened, but no crater was found.",
-   "Mad Gasser of Mattoon: Families smelled sweet gas, then their legs went numb.",
-   "Greyfriars Kirkyard: Visitors leave this tomb with fresh, unexplained scratches.",
-   "Max Headroom signal hijacking: A masked man hijacked a TV signal twice.",
-   "Death of Joyce Vincent: A skeleton sat watching TV for three whole years.",
-   "The 1864 'Mary Celeste' sister ship 'Amazon': The vessel that inspired mystery tales was itself cursed by a series of fatal accidents.",
    "The James Earl Jones Phone Call: The mysterious 1990s phone call where a man claiming to be James Earl Jones warned of danger.",
    "Hinterkaifeck murders: Six people killed, yet the murderer lived among them.",
    "Lake Nyos disaster: 1,746 people died silently in their sleep overnight.",
    "Death of Gloria Ramirez: Doctors fainted when her blood turned to toxic crystals.",
-   "Overtoun Bridge: 600 dogs jumped off this bridge for no reason."
+   "Overtoun Bridge: 600 dogs jumped off this bridge for no reason.",
+   "Boy in the Box (Philadelphia): A bruised boy found inside a bassinet box.",
+   "Sodder children disappearance: Five children vanished during a fire with no remains.",
+   "Mad Gasser of Mattoon: Families smelled sweet gas, then their legs went numb.",
+   "Greyfriars Kirkyard: Visitors leave this tomb with fresh, unexplained scratches.",
+   "Max Headroom signal hijacking: A masked man hijacked a TV signal twice.",
+   "The 1864 'Mary Celeste' sister ship 'Amazon': The vessel that inspired mystery tales was itself cursed by a series of fatal accidents."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -77,7 +74,10 @@
    "A deep-sea robot found a humanoid skull on the ocean floor, untouched.",
    "Spontaneous human combustion: A body burned to ash, but the chair remained.",
    "Tarrare: A man ate a whole live cat and stones.",
-   "Beast of Gévaudan: 113 people slaughtered by a beast that bullets missed."
+   "Beast of Gévaudan: 113 people slaughtered by a beast that bullets missed.",
+   "MV Joyita: 25 people vanished from a ship found half-submerged.",
+   "Tunguska event: 80 million trees flattened, but no crater was found.",
+   "Death of Joyce Vincent: A skeleton sat watching TV for three whole years."
   ]
  },
  "ai-tricks": {
