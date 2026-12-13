@@ -75,7 +75,7 @@ const trenne = (w: string, n: number) => {
     let cut = soll;
     for (const d of [0, 1, -1, 2, -2, 3, -3]) {
       const c = soll + d;
-      if (c >= 3 && c <= n && c <= rest.length - 3 && /(s|ung|en|er|ts)$/i.test(rest.slice(0, c))) {cut = c; break;}
+      if (c >= 3 && c <= n && c <= rest.length - 3 && /(keits|heits|ungs|schafts|schutz|tions|s|ung|en|er|ts)$/i.test(rest.slice(0, c))) {cut = c; break;}
     }
     t.push(rest.slice(0, cut)); rest = rest.slice(cut);
   }
@@ -269,7 +269,7 @@ export const LookCaptions: React.FC<{L: LookDef; woerter: Wort[]; t: number; top
 // ---------------------------------------------------------------- Cover (Frame 0): Hook vollstaendig, statisch ab Bild 0
 // Groesste Ziffernfolge ("2,000" statt Tag "6"), bei Gleichstand die spaetere (Anzahl nach Jahreszahl)
 const ersteZahl = (h: string) => (h.match(/\d[\d.,]*\d|\d/g) || []).reduce((m, z) => (z.replace(/\D/g, '').length >= m.replace(/\D/g, '').length ? z : m), '');
-const laengstesWort = (h: string) => (h.split(/\s+/).map((w) => w.replace(/[^\wÄÖÜäöüß-]/g, '')).sort((a, b) => b.length - a.length)[0] || '');
+const laengstesWort = (h: string) => (h.replace(/\u00AD/g, '').split(/\s+/).map((w) => w.replace(/[^\wÄÖÜäöüß-]/g, '')).sort((a, b) => b.length - a.length)[0] || '');
 
 export const Cover: React.FC<{L: LookDef; c: CoverProps; t: number; sprache?: string}> = ({L, c, t, sprache}) => {
   const P = L.pal;
@@ -331,7 +331,7 @@ export const Cover: React.FC<{L: LookDef; c: CoverProps; t: number; sprache?: st
       <div style={{position: 'absolute', left: 80, top: 300, transform: 'rotate(-6deg)', background: P.a2, color: '#111', fontFamily: ARCH, fontSize: 44, padding: '14px 30px', borderRadius: 14,
         boxShadow: '6px 6px 0 rgba(0,0,0,0.25)'}}>TRY AI</div>
       {(() => {const [g, txt] = setzen(hook, 820, 112, 60, L.kopfR, 6); return <div style={{...bereich, top: 470, fontFamily: L.kopf, fontWeight: 900, fontSize: g, lineHeight: 1.08, color: P.ink}}>
-        {txt.split(/\s+/).map((x, i) => <React.Fragment key={i}><span style={x.replace(/[^\wÄÖÜäöüß-]/g, '') === w ? {background: P.a2, color: '#111', padding: '0 8px'} : undefined}>{x}</span>{' '}</React.Fragment>)}</div>;})()}
+        {txt.split(/\s+/).map((x, i) => <React.Fragment key={i}><span style={x.replace(/\u00AD/g, '').replace(/[^\wÄÖÜäöüß-]/g, '') === w ? {background: P.a2, color: '#111', padding: '0 8px'} : undefined}>{x}</span>{' '}</React.Fragment>)}</div>;})()}
     </>;
   } else if (lay === 'stempel') {
     inhalt = <>

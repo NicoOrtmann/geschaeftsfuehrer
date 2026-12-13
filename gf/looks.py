@@ -73,14 +73,12 @@ def cover_waehlen(nische, frueher, hook, rng=None):
 
 
 def _datei_ok(m):
-    """Datei da und unversehrt (Groesse/Hash aus dem Manifest, wenn vorhanden)."""
-    import hashlib
+    """Datei da und nicht abgeschnitten. Re-Review: kein Hash-Vergleich - ffmpeg anderer Plattformen erzeugt andere Bytes;
+    der Hash im Manifest belegt nur die lokal erzeugte Fassung. Mindestgroesse: halbe Manifest-Groesse."""
     f = STUDIO / "public" / m.get("datei", "")
     if not f.exists() or f.stat().st_size == 0:
         return False
-    if m.get("sha256"):
-        return hashlib.sha256(f.read_bytes()).hexdigest() == m["sha256"]
-    return True
+    return f.stat().st_size >= int(m.get("bytes") or 1) // 2
 
 
 def musik_sicherstellen():
@@ -91,7 +89,7 @@ def musik_sicherstellen():
         return
     if any(not _datei_ok(m) for m in alle):
         import musik_pool
-        musik_pool.main()
+        musik_pool.main(manifest=False)   # versioniertes Manifest in der Cloud nicht umschreiben
 
 
 def pool(nische):
@@ -208,13 +206,21 @@ def skript_ehrlich(zeilen, antwort_normal, antwort_trick, prompts=()):
             q2 = q.lower().strip(" .,!?")
             if q2 not in quelle:
                 befunde.append(f"Zeile {i + 1}: Zitat „{q}“ steht in keiner Antwort")
-            elif re.search(r"\b(nur|only|allein|just)\b", z, re.I):
-                # Video-QC 13.12. („nur Zucker“): eine Nur-Aussage ist falsch, wenn die Antwort deutlich mehr enthaelt
-                traeger = [x for x in antworten if q2 in x.lower()]
-                if traeger and all(len(x.strip()) > len(q2) + 25 for x in traeger):
+            elif re.search(r"\b(nur|only|allein|just)\s*[\"„“»«”]\s*" + re.escape(q), z, re.I) or \
+                    re.search(re.escape(q) + r"\s*[\"“”»«]\s*(allein|only)\b", z, re.I):
+                # Video-QC 13.12. („nur Zucker“): Nur-Aussage direkt am Zitat ist falsch, wenn die gemeinte Antwort mehr enthaelt.
+                # Gemeinte Antwort: 'normal/vorher/ohne' -> normale, 'trick/mit/nachher' -> Trick, sonst jede, die das Zitat enthaelt
+                if re.search(r"\b(normal\w*|vorher|ohne|before|without)\b", z, re.I):
+                    traeger = [antworten[0]]
+                elif re.search(r"\b(trick|mit|nachher|with|after)\b", z, re.I):
+                    traeger = [antworten[1]]
+                else:
+                    traeger = [x for x in antworten if q2 in x.lower()]
+                if any(q2 in x.lower() and len(x.strip()) > len(q2) + 25 for x in traeger):
                     befunde.append(f"Zeile {i + 1}: „nur {q}“, die Antwort enthaelt aber mehr")
         # Zahlen nur, wenn die Zeile ueber die Antworten spricht (Review: „in 30 Sekunden“ ist keine Antwort-Aussage)
-        if re.search(r"\b(antwort\w*|answer\w*|sagt|says|said|liefert|gibt|gives|schreibt|writes|zeichen|characters|w[oö]rter|words|nennt|lists?)\b", z, re.I):
+        # Re-Review: 'gibt/sagt' sind zu haeufig ('Es gibt 100 Prozent ...') -> nur eindeutige Antwort-/Zaehlwoerter
+        if re.search(r"\b(antwort\w*|answer\w*|zeichen|characters|w[oö]rter|words)\b", z, re.I):
             for n in re.findall(r"\b\d+\b", z):
                 if n not in zahlen_ok and len(n) > 1:
                     befunde.append(f"Zeile {i + 1}: Zahl {n} steht in keiner Antwort")

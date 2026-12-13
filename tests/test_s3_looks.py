@@ -156,6 +156,15 @@ class CtaUndEhrlichkeit(unittest.TestCase):
         self.assertEqual(len(looks.skript_ehrlich(["Normal sagt sie nur „Zucker“.", "Kommentiere „BACKEN“"], a, "x")), 1)
         self.assertEqual(looks.skript_ehrlich(["Normal sagt sie nur „Zucker“.", "Kommentiere „BACKEN“"], "Zucker.", "x"), [])
 
+    def test_rereview_fehlalarme_und_zuordnung(self):
+        lang = "Rolle: Du bist Lehrer. Erklaere Schritt fuer Schritt mit Beispielen und Uebungen fuer jede Woche."
+        self.assertEqual(looks.skript_ehrlich(["Es gibt 100 Prozent mehr Reichweite", "Kommentiere „ABC“"], "x", "y"), [])
+        self.assertEqual(looks.skript_ehrlich(["Die KI sagt, in 2024 wird alles anders", "Kommentiere „ABC“"], "x", "y"), [])
+        self.assertEqual(looks.skript_ehrlich(['Nur 1 Trick: "Rolle"', "Kommentiere „ABC“"], lang, lang), [])
+        # Zuordnung: 'Normal liefert nur "Zucker"' prueft die normale Antwort, auch wenn die Trick-Antwort kurz ist
+        a = "Zucker, Mehl, Eier, Butter und eine Prise Salz, dann 25 Minuten backen."
+        self.assertEqual(len(looks.skript_ehrlich(['Normal liefert nur "Zucker"', "Kommentiere „ABC“"], a, "Zucker")), 1)
+
     def test_cta_laenge_eigener_grund(self):
         self.assertIn("(Laenge)", looks.cta_wort_check("AB", []))
 
@@ -166,7 +175,7 @@ class CtaUndEhrlichkeit(unittest.TestCase):
 
     def test_musik_beschaedigt_gilt_als_luecke(self):
         ok, _ = looks.pool("ai-tricks")
-        m = dict(ok[0], sha256="0" * 64)
+        m = dict(ok[0], bytes=10 ** 9)   # Datei viel kleiner als belegt -> abgeschnitten
         self.assertFalse(looks._datei_ok(m))
         self.assertTrue(looks._datei_ok(ok[0]))
 
