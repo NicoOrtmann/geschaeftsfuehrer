@@ -225,7 +225,7 @@ def brauchbar(pfad):
         if not ok:
             print(f"  Bild aussortiert (flach/leer): {pathlib.Path(pfad).name} std={px.std():.0f} kanten={kanten:.0f}")
         return ok
-    except (OSError, ValueError):
+    except Exception:  # auch DecompressionBomb: Bild verwerfen statt Slot abbrechen
         return False
 
 

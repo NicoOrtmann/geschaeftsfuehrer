@@ -454,9 +454,11 @@ def cta_einmal(d):
         return
     keyword = kritiker_check.cta_wort(zeilen[-1])
     if keyword and keyword == kritiker_check.cta_wort(zeilen[-2]):
-        d["zeilen"] = zeilen[:-2] + zeilen[-1:]
         beats = d.get("beats")
-        if isinstance(beats, list) and len(beats) == len(zeilen):
+        if isinstance(beats, list) and len(beats) != len(zeilen):
+            return  # Review 14.12.: Zeilen und Beats nie gegeneinander verschieben
+        d["zeilen"] = zeilen[:-2] + zeilen[-1:]
+        if isinstance(beats, list):
             d["beats"] = beats[:-2] + beats[-1:]
 
 

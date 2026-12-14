@@ -653,6 +653,8 @@ def bildregie(d, nische, cfg, ordner):
         for k in THEMEN_POOL:
             if len(BILDJAHRE) >= MIN_ECHTE_BILDER + 1:
                 break
+            if EREIGNIS_JAHR[0] is None and not bildbezug(k, QUELL_TITEL):
+                continue  # Review 14.12.: ohne Zeitfenster nur Bilder mit Bezug zum Artikelnamen
             ziel = ordner / f"archiv_{len(BILDJAHRE):02d}.jpg"
             if archivbild(k, ziel):
                 BILDJAHRE[-1]["bezug"] = "ereignis"
