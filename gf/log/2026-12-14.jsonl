@@ -17,3 +17,5 @@
 {"zeit": "18:43", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "LLM nicht erreichbar: Pollinations lehnt ab (Pollinations: HTTP Error 402: Payment Required) - nicht wiederholt; Gemini: Gemini gemini-flash-latest: HTTP Error 429: Too Many Requests", "versuch": 2}
 {"zeit": "19:47", "ereignis": "fehler", "nische": "geschichte", "fehler": "keine belastbare Quelle fuer: The Kipniss case: Two girls' bodies found in a cemetery with their throats cut.", "versuch": 1}
 {"zeit": "19:58", "ereignis": "fehler", "nische": "geschichte", "fehler": "keine belastbare Quelle fuer: Bikini Bottom Discovery: A hundred-year-old skeleton found inside an intact fishing boat.", "versuch": 2}
+{"zeit": "20:50", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "kein Trick-Experiment mit klarem Gewinner", "versuch": 1}
+{"zeit": "20:59", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "LLM nicht erreichbar (FreeLLMAPI: FreeLLMAPI gpt-oss-120b: HTTP Error 429: Too Many Requests; Pollinations lehnt in diesem Lauf ab)", "versuch": 2}

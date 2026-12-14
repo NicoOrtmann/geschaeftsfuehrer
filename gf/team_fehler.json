@@ -1,122 +1,37 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Villisca Axe Murders\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b",
-  "antwort": "{\n  \"fakten\": [\n    \"In der Nacht vom 9. auf den 10. Juni 1912 wurden in Villisca, Iowa, USA, acht Personen im Haus der Familie Moore mit einer Axt erschlagen.\",\n    \"Die Opfer: Josiah B. Moore (43), Sarah Moore (39), ihre vier Kinder Herman (11), Mary Katherine (10), Arthur (7), Paul (5) sowie die Gäste Ina May Stillinger (8) und Lena Gertrude Stillinger (11).\",\n    \"Alle acht Opfer, darunter sechs Kinder, wiesen schwere Kopfverletzungen durch eine Axt auf.\",\n    \"Die Mordwaffe – eine Axt, die Josiah Moore gehörte – wurde im Gästezimmer neben den Körpern der Stillinger-Schwestern gefunden.\",\n    \"Zwei gerauchte Zigaretten auf dem Dachboden deuteten darauf hin, dass der Täter dort wartete, bis die Familie schlief.\",\n    \"Josiah Moore erhielt die meisten Axtschläge; sein Gesicht war so zerstückt, dass seine Augen vollständig zerstört waren; an der Decke befand sich ein Gouge-Mark vom Ausholen.\",\n    \"Ein 4 Pfund (1,8 kg) schwerer Speckblock wurde aus der Eiskiste geholt und neben die Axt gelegt; auf dem Küchentisch standen unberührte Lebensmittel und blutiges Wasser.\",\n    \"Lena Stillinger war vermutlich wach und wehrte sich: Sie lag quer im Bett, hatte eine Abwehrwunde am Arm, das Nachthemd war hochgeschoben, das Bein so positioniert, dass der Genitalbereich entblößt war – spätere Untersuchungen ergaben jedoch keine Hinweise auf sexuelle Gewalt.\",\n    \"Jeder Spiegel im Haus war mit Decken, Kleidung oder anderen Stoffen abgedeckt; Kleidungsstücke wurden aus Kommoden genommen, um die Spiegel zu verhüllen.\",\n    \"Der Tatort wurde massiv kontaminiert: Hunderte Einwohner drängten ins Haus, einige stahlen Stücke von Josiahs Schädel als Souvenirs, die Mordwaffe wurde von hunderten Händen berührt; erst um 10:30 Uhr sicherte die Nationalgarde den Ort.\"\n  ],\n  \"offen\": [\n    \"Identität des oder der Täter (mehrere Verdächtige, darunter Reverend George Kelly, aber keine Verurteilung).\",\n    \"Ob ein Betäubungsmittel eingesetzt wurde (Zeitungen spekulierten über Sedativa in Milch/Kakao, aber Toxikologie wurde nicht routinemäßig durchgeführt).\",\n    \"Wie sich der Täter im knarrenden Farmhaus bewegen konnte, ohne jemanden zu wecken.\",\n    \"Ob sexuelle Gewalt an Lena Stillinger stattfand (Ermittler spekulierten, spätere Untersuchungen zeigten keine Beweise).\",\n    \"Exakte Tatzeit (Ärzte schätzten zwischen Mitternacht und 2 Uhr morgens).\",\n    \"Besitzer des gefundenen Schlüsselanhänger-Fragments, das keinem Familienmitglied gehörte.\",\n    \"Motiv der Morde.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Lizzie Borden\"}"
- },
- {
   "rolle": "Themen-Kritiker",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"The Lead Masks Case combines maximum scroll-stopping power (9/10) with verified factual backing from Brazilian police and coroner reports (10/10). The bizarre visual of lead masks built for an unknown ritual creates instant cognitive dissonance, directly fulfilling our channel rule to open with a visceral, physical mystery rather than abstract background or dates.\"\n}"
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Thema 2 hat die höchste Scroll-Stopping-Power (8/10), da es ein konkretes Business-Problem löst (Priorisierung) und visuell durch die Tabellenform sofortigen Nutzwert signalisiert. Es bietet die perfekte Bühne für den MD-Auftrag (30 % schneller), da man hier den 'No-Yapping'-Zusatz live demonstrieren kann: Die KI spuckt sofort die Tabelle aus, statt lange Einleitungen zu schreiben. Im Vergleich dazu sind Songs (0) zu sehr Lifestyle und Buchzusammenfassungen (1) bereits zu generisch. Fact-Safety bei Thema 2 ist eine 10/10, da ChatGPT hervorragend im Klassifizieren nach Kriterien ist.\"\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "gemma-4-31b-it",
-  "antwort": "```json\n{\"titel\": \"Lead Masks Case\"}\n```"
+  "rolle": "Ideen-Chef",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"titel\": \"Marketing-Ideen: Aufwand vs. Nutzen tabellieren\", \"prompt_schlecht\": \"Tabelle: Aufwand vs. Nutzen für Marketing-Ideen (Reels, Newsletter, SEO, TikTok, Messe)\", \"trick\": \"Bewerte jede Idee 1-10, sortiere nach bestem Verhältnis, begründe Top 3 kurz\", \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Tabelle nutzen\"], \"hook\": [\"Kein Bauchgefühl\", \"Zahlen entscheiden\"]}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "Qwen3.5-397B-A17B",
-  "antwort": "\n\n{\"belegt\": false, \"zitate\": []}"
+  "rolle": "Experiment-Richter",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Beide Antworten liefern eine Tabelle zu Aufwand vs. Nutzen für die fünf Kanäle ohne Rückfragen. Antwort B ist klar besser: sie quantifiziert (1–10), berechnet ein Verhältnis, sortiert danach (bestes Verhältnis oben) und liefert kurze Begründungen – genau wie der Trick-Prompt verlangte. Antwort A bleibt bei qualitativen Labels, unsortiert und ohne Ratio.\"}"
  },
  {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Boy flying kite came upon corpses of two men\"}"
+  "rolle": "Autor",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\n  \"zeilen\": [\n    \"POV: Du willst schnell die besten Marketing-Ideen – ohne Stunden zu suchen.\",\n    \"Normaler Prompt: 'Tabelle: Aufwand vs. Nutzen für Marketing-Ideen'.\",\n    \"Der Output war lang, und du bist gleich müde geworden.\",\n    \"Besserer Trick: 'Bewerte jede Idee 1-10, sortiere nach bestem Verhältnis, begründe Top 3 kurz'.\",\n    \"Jetzt kommt eine klare Rangliste mit Punkten, die du sofort umsetzen kannst.\",\n    \"Newsletter ist Nr. 1 – wenig Aufwand, viel Nutzen, keine Algorithmen-Risiken.\",\n    \"SEO folgt mit 9 Punkten – lohnt sich langfristig richtig.\",\n    \"TikTok kommt später – dafür schnellere Reichweite.\",\n    \"Probiere es aus – und sag mir, was für dich der beste Kanal ist!\",\n    \"Kommentiere PROMPT, wenn du’s direkt in deinem Projekt testest\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [],\n      \"sticker\": \"POV:\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Tabelle: Aufwand vs. Nutzen\"],\n      \"stempel\": \"ZU LANG\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"bester Verhältnis\"],\n      \"prompt\": \"Bewerte jede Idee 1-10, sortiere nach bestem Verhältnis, begründe Top 3 kurz\",\n      \"robo\": \"froh\",\n      \"stempel\": \"KLARE RANGLISTE\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"Newsletter\", \"SEO\", \"TikTok\"]\n    },\n    {\n      \"art\": \"zahl\",\n      \"zahl\": \"1\",\n      \"zahlKlein\": \"9\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"stempel\": \"NEWSLETTER GEHT\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"robo\": \"froh\",\n      \"stempel\": \"SO QUICK\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"robo\": \"froh\",\n      \"worte\": [\"PROMPT\", \"ausprobierst\"]\n    }\n  ],\n  \"hook_text\": [\n    \"POV: Du willst schnell die besten Marketing-Ideen – ohne Stunden zu sucern.\",\n    \"KLARE RANGLISTE\",\n    \"POV\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welcher Kanal ist dein Liebling?\",\n    \"a\": \"Kommentiere PROMPT\",\n    \"b\": \"wenn du testest\"\n  },\n  \"caption\": \"Schneller, klarer, copybar – der perfekte Prompt für Marketing-Pläne\"\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
+  "rolle": "Autor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"zeilen\": [\n    \"POV: Deine Marketing-Tabelle ist völlig nutzlos.\",\n    \"Schau dir diesen Output an: breite Texte, keine Zahlen.\",\n    \"Absolute Zeitverschwendung, wenn du sofort Prioritäten setzen willst.\",\n    \"Der Trick: Füge diese drei Zeilen exakt hinzu.\",\n    \"„Bewerte jede Idee 1-10, sortiere nach Verhältnis, begründe Top 3“.\",\n    \"Jetzt siehst du sofort: Newsletter ist dein bester Kanal.\",\n    \"Kein langes Lesen, klare Entscheidung in 10 Sekunden.\",\n    \"Kommentiere „TABELLE“, wenn du es ausprobierst.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"nutzlos\"\n      ],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\n        \"breite Texte\"\n      ],\n      \"sticker\": [\n        \"NORMAL PROMPT\"\n      ],\n      \"stempel\": \"MEH\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\n        \"Zeitverschwendung\"\n      ],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"drei Zeilen\"\n      ],\n      \"sticker\": [\n        \"DER TRICK\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Bewerte 1-10\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"Newsletter\"\n      ],\n      \"robo\": \"froh\",\n      \"stempel\": \"VIEL BESSER\"\n    },\n    {\n      \"art\": \"zahl\",\n      \"zahl\": 10,\n      \"zahlKlein\": \"Sekunden\",\n      \"hl\": [\n        \"klare Entscheidung\"\n      ]\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\n        \"ausprobieren\"\n      ]\n    }\n  ],\n  \"hook_text\": [\n    \"POV:\",\n    \"Tabelle ist\",\n    \"NUTZLOS\"\n  ],\n  \"cta\": {\n    \"frage\": \"Schreib TABELLE in die Kommentare\",\n    \"a\": \"TABELLE\",\n    \"b\": \"\"\n  },\n  \"caption\": \"So wird deine KI-Tabelle endlich brauchbar. #tryai #marketing #chatgpttrick\"\n}"
+ },
+ {
+  "rolle": "Kritiker",
   "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1]}\n```"
+  "antwort": "```json\n{\n  \"note\": 7,\n  \"fixes\": [\n    \"Zeige sofort in Frame 0 den krassen Vorher-Nachher-Vergleich der Tabelle (visueller Beweis), anstatt mit reinem Text zu starten.\",\n    \"Nenne direkt in Sekunde 3 das Tool (z.B. ChatGPT), damit Einsteiger sofort wissen, wo sie die drei Zeilen einfügen müssen.\",\n    \"Kürze Füllsätze wie 'Absolute Zeitverschwendung' weg, um schneller zum kopierbaren Prompt zu kommen und das Video unter 25 Sekunden zu halten.\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b",
-  "antwort": "{\"fakten\": [3, 4, 5, 6, 7, 8, 9, 10, 13, 15], \"offen\": []}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Westley Allan Dodd scores 9/10 for scroll‑stopping power (extremely shocking, true‑crime fans love the macabre) and 8/10 for fact safety (the case is thoroughly documented in court records, news archives, and forensic reports). The combination of high shock value and reliable sources gives it the best viral potential while still meeting the channel’s factual‑accuracy standards.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Westley Allan Dodd\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
+  "rolle": "Autor",
   "model": "gpt-6-luna-classic",
-  "antwort": "I'm sorry, but I cannot assist with that request."
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gpt-6-luna-classic",
-  "antwort": "I'm sorry, but I cannot assist with that request."
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gpt-6-luna-classic",
-  "antwort": "{\"titel\":\"Murder of James Bulger\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gpt-6-luna-classic",
-  "antwort": "{\"belegt\":false,\"zitate\":[]}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"zeile\": \"Two 10-year-old boys murdered a two-year-old boy.\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n1\n]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n1,\n4,\n5,\n6,\n7\n],\n\"offen\": []\n}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"wahl\": 1,\n\"begruendung\": \"Elmer Fraley scores highest for scroll-stopping power (9/10) because the image of a dead man sitting upright and smiling in a suitcase is a visceral, physically disturbing visual that aligns with the channel's learned rules for high-retention hooks (visceral physical injury/damage, stark contrast between life and death), avoiding the lower-retention patterns of abstract locations or question-based openings. Fact safety is also high (9/10) as the case is well-documented true crime with verified specific details (upright position, smile, suitcase), allowing for a factual, non-clickbait script that meets the owner's requirements for documentary integrity.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Elmer Fraley\"}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b",
-  "antwort": "{\"wahl\": 0, \"begruendung\": \"Option 0 (Mary Higgins) scores 8/10 scroll-stopping power (vanishing + chaotic house = immediate visceral threat) and 8/10 fact safety (documented missing-person case with physical evidence). Option 1 scores 9/10 scroll but only 4/10 fact safety — 'Leonard Knight' is the Salvation Mountain artist, not a bride murder case, raising factual red flags. The director's lead-blocks idea scores 5/10 scroll (no body horror, no threat) and 6/10 fact (likely industrial mundanity). Option 0 best balances viral hook potential with verifiable truth.\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "nvidia/nemotron-3.5-lightning:free",
-  "antwort": "{\"titel\": \"Mary Higgins\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Bikini Atoll\"}"
+  "antwort": "We need craft German 7-10 spoken lines 65-90 words; hook line POV max8 words; show impressive result line1, POV and comparison. Frame 0 visually comparison. Need line1 spoken exact punch. mention ChatGPT by sec3 likely line 2 maybe. 25-35 sec, but critic says under 25 impossible with 65 words? spoken 65 words ~25 sec at 160 wpm, okay. Need describe answers only as actually are, no invented outcome. Trick answer ranks newsletter first with score metrics, SEO etc truncated after SEO. Can say table scores and ranks channels, top three reasons; true. But actual output comprehensive and sorts, Newsletter first, SEO second perhaps table shows newsletter first, SEO second. Third unknown actual answer truncated. Avoid fabricate top 3 details? say explains top three, actual answer says reasons per rows. Normal output broad overview and starts per-channel general ratings, table. Contrasting \"langweilige Übersicht\" subjective but answer actual. Need exact prompt copied. Three lines? prompt itself has two clauses and table header. We can line prompt exact. Include question? Order then question then CTA last line, but CTA asks keyword; requested \"then the question\" conflict cta question field maybe spoken question before final CTA. Lines 7-10 and 65 words. formulate 8 lines ~74 words. Include line1 POV plus result benefit showing table comparison, <=8 words. \"POV: Deine Tabelle sortiert sich nach Nutzen.\" 7 words? POV Deine Tabelle sortiert sich nach Nutzen = 7. Claims sorting as result. visual both tables. line2 ChatGPT mention. Good.\n\nlines count 8, total ~ seventy words:\n1 POV: Deine Tabelle sortiert sich nach Nutzen. (7)\n2 In ChatGPT siehst du sofort: Newsletter steht oben, mit Aufwand vier und Nutzen acht. (14)\n3 SEO folgt mit acht Aufwand und neun Nutzen; die Antwort begründet die Bewertungen kurz. (14)\n4 Vorher kam nur eine breite Übersicht: Aufwand, Kosten, Reichweite und Kundenbindung pro Kanal. (13)\n5 Kopier genau diesen Prompt: (4)\n6 Tabelle: Aufwand vs. Nutzen für Marketing-Ideen (Reels, Newsletter, SEO, TikTok, Messe). (12)\n7 Bewerte jede Idee 1-10, sortiere nach bestem Verhältnis, begründe Top 3 kurz. (13)\n8 Willst du eine klare Rangliste? Kommentiere „RANGLISTE“, wenn du’s ausprobierst. (11)\ntotal 88? 7+14+14+13+4+12+13+11 =88. Fine. But line1 truly \"POV\" mechanism and immediate result. \"sortiert sich nach Nutzen\" but actual sorts best ratio; better \"POV: Deine Tabelle zeigt sofort den besten Kanal.\" 8? POV1 Deine2 Tabelle3 zeigt4 sofort5 den6 besten7 Kanal8. Great. Hook screen 2-3 lines max 14 chars each same message, punch word last. Can't represent full message in 2-3 lines each max14: \"POV: Tabelle\" (12), \"bester Kanal\" (13) but same message? Need hook_text 2-3 screen lines message. \"POV: Tabelle\" \"zeigt den\" \"besten Kanal\" conveys. punch word last maybe \"Kanal\" ends. visual table before/after.\n\nbeats each corresponding fields art. Must use allowed art, worte max once. select exact. line 2 chat_gut, 3 chat_gut maybe. line 4 chat_schlecht. prompt line 6/7 art prompt. line5 perhaps schritte? exact prompt starts line6. Need all lines art options and associated fields. CTA final line art vergleich perhaps. Question in line8 CTA keyword requirement, includes question then CTA. spoken line8 total. cta object question max6 words, options max3 words, but no A/B voting. Can set frage \"Willst du eine klare Rangliste?\" options maybe empty? schema expects a,b max3 words. likely poll generic forbidden. Set frage maybe specific question; a,b values perhaps \"Ja\" and \"Nein\" would A/B vote forbidden. Could use cta frage matching spoken question and a,b perhaps \" \" no. Output fields required likely a,b. Populate \"RANGLISTE\" as a? cta \"frage\": \"Willst du klare Ranglisten?\" a \"RANGLISTE\" b \"—\" weird. Better fields likely question and answer choices, but explicit no A/B vote. Could use question \"Was würdest du zuerst testen?\" then a/b choices = options is A/B vote prohibited. Instead cta question max6 words could be \"Probierst du den Prompt?"
  }
 ]
