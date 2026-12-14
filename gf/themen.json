@@ -2,16 +2,18 @@
  "geschichte": {
   "offen": [
    "The Somerton Park man: A corpse with a mysterious code in his coat pocket.",
-   "The Shipwreck of the Mary Celeste: A vessel found empty, but the food was still warm.",
-   "The Somerton Man: A body with a coded phrase that was never deciphered.",
-   "The Green Children of Woolpit: Skin turned green after surviving a journey no one can explain.",
-   "The Green Children: Eating a plant that turned their skin translucent green.",
    "Greenbrier Ghost: A murdered bride's ghost convicted her killer in court.",
-   "Lead Masks Case: Two corpses discovered wearing lead masks and no wounds.",
    "Kelly–Hopkinsville encounter: Bulletproof glowing creatures surrounded an isolated family overnight.",
    "Texarkana Moonlight Murders: Five victims shot dead by a masked phantom killer.",
    "Lizzie Borden: Forty axe strikes severed two victims in broad daylight.",
-   "The Demme family murders: Six throats slit while the family prayed in a hotel room.",
+   "Hinterkaifeck murders: Six people killed in a locked house.",
+   "Villisca axe murders: Eight victims bludgeoned in beds.",
+   "Tunguska event: Eighty million trees flattened, no crater.",
+   "Dancing plague of 1518: Four hundred danced to death.",
+   "The Demme family murders: Six throats slit during prayer.",
+   "The Kipniss case: Two girls found with throats cut.",
+   "Greenbrier Ghost: Murdered bride's ghost testified in court.",
+   "Kelly–Hopkinsville encounter: Bullets bounced off glowing creatures.",
    "The Kipniss case: Two girls' bodies found in a cemetery with their throats cut."
   ],
   "erledigt": [
@@ -107,7 +109,20 @@
    "The Green Children: Witnesses described them glowing in the daylight.",
    "The Somerton Man: A body with no fingerprints and a hidden message.",
    "The Somerton Man: A naked man found dead wearing a coat with the phrase Tapeinza.",
-   "The Green Children of Woolpit: Two children arrived speaking a language no one understood."
+   "The Green Children of Woolpit: Two children arrived speaking a language no one understood.",
+   "The Somerton Man: A body with a coded phrase that was never deciphered.",
+   "The Green Children: Eating a plant that turned their skin translucent green.",
+   "The Shipwreck of the Mary Celeste: A vessel found empty, but the food was still warm.",
+   "Lead Masks Case: Two corpses discovered wearing lead masks and no wounds.",
+   "The Green Children of Woolpit: Skin turned green after surviving a journey no one can explain.",
+   "The Demme family murders: Six throats slit while the family prayed in a hotel room.",
+   "Beast of Gévaudan: 113 throats ripped in cold night.",
+   "Dyatlov Pass incident: Nine hikers died with crushed skulls.",
+   "London Beer Flood: Fifteen-foot wave crushed eight people.",
+   "Ourang Medan: Entire crew dead with frozen screams.",
+   "The Somerton Man: Naked body with no fingerprints found.",
+   "Death of Joyce Vincent: Skeleton sat watching TV for years.",
+   "Lead Masks Case: Two corpses in lead masks, no wounds."
   ]
  },
  "ai-tricks": {

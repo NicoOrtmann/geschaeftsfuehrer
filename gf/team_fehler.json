@@ -1,1 +1,67 @@
-[]
+[
+ {
+  "rolle": "Rechercheur",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"titel\": \"Ourang Medan\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"zeile\": \"Rescue vessels discovered the crew dead at their posts.\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"belegt\": true, \"nummern\": [4]}\n\n**Begründung:**\n- **Excerpt 4** unterstützt die Aussage explizit: Rettungsschiffe näherten sich dem Schiff, enterten es und fanden Besatzungsmitglieder tot an ihren Posten – genau der Inhalt der Behauptung.\n- **Excerpt 1** wird abgelehnt: Der Inhalt ist nur als Gerücht formuliert („were reported to have discovered\") und erwähnt zudem nicht „an ihren Posten\".\n- **Excerpts 2 und 3** betreffen nur den SOS-Funktext und unterstützen die Behauptung nicht."
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"fakten\": [3, 19, 27, 28], \"offen\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\"titel\": \"Taman Shud case\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gpt-6-luna-classic",
+  "antwort": "{\"wahl\":0,\"begruendung\":\"The Joyce Vincent story has the strongest visceral, human hook, but the commonly repeated claim that her skeleton sat watching TV for years is not factually safe: reports describe her body being found in front of a television, while the exact circumstances and duration are often overstated. Scores (scroll-stopping power / fact safety): director’s lead mystery 7/10 and 3/10 (no source or evidence supplied); Joyce Vincent 9/10 and 5/10; Tunguska 8/10 and 9/10; Dancing plague 8/10 and 4/10. Strictly, none earns both a strong viral score and 10/10 fact safety; Tunguska is the safest well-documented alternative, but its hook is less aligned with the channel’s proven visceral-mystery pattern.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"titel\": \"Death of Joyce Vincent\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"belegt\": true, \"zitate\": [\"Her remains were described as \\\"mostly skeletal\\\" according to the pathologist, and she was lying on her back, next to a shopping bag, surrounded by Christmas presents she had wrapped.\", \"It was a noisy building which may explain why no one questioned the constant noise from the television, which remained turned on until she was discovered.\", \"The television and heating were still running due to debt forgiveness and her bills being continually paid through automatic debit.\"]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"titel\": \"Lead Masks Case\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"Each body wore a formal suit, an eye mask made of lead, and a waterproof coat.\",\n\"There were no signs of major trauma or any evidence of a struggle.\"\n]\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"zeile\": \"Lead masks case: cause of deaths never determined\"}"
+ }
+]
