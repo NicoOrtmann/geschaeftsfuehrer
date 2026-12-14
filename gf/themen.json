@@ -1,20 +1,16 @@
 {
  "geschichte": {
   "offen": [
-   "The Somerton Park man: A corpse with a mysterious code in his coat pocket.",
-   "Greenbrier Ghost: A murdered bride's ghost convicted her killer in court.",
-   "Kelly–Hopkinsville encounter: Bulletproof glowing creatures surrounded an isolated family overnight.",
-   "Texarkana Moonlight Murders: Five victims shot dead by a masked phantom killer.",
-   "Lizzie Borden: Forty axe strikes severed two victims in broad daylight.",
+   "Arthur Shawcross: A man carved a heart from a victim's body and offered it for sale.",
    "Hinterkaifeck murders: Six people killed in a locked house.",
-   "Villisca axe murders: Eight victims bludgeoned in beds.",
-   "Tunguska event: Eighty million trees flattened, no crater.",
-   "Dancing plague of 1518: Four hundred danced to death.",
    "The Demme family murders: Six throats slit during prayer.",
    "The Kipniss case: Two girls found with throats cut.",
+   "Leonard Knight: A bride was found dead in a field, her face frozen in a scream.",
    "Greenbrier Ghost: Murdered bride's ghost testified in court.",
-   "Kelly–Hopkinsville encounter: Bullets bounced off glowing creatures.",
-   "The Kipniss case: Two girls' bodies found in a cemetery with their throats cut."
+   "Greenbrier Ghost: A murdered bride's ghost convicted her killer in court.",
+   "Texarkana Moonlight Murders: Five victims shot dead by a masked phantom killer.",
+   "Jeffrey MacDonald: A doctor slit his children's throats with a bare kitchen knife.",
+   "Tammy Day: A twelve-year-old girl was found with her throat cut in her bedroom."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -122,7 +118,21 @@
    "Ourang Medan: Entire crew dead with frozen screams.",
    "The Somerton Man: Naked body with no fingerprints found.",
    "Death of Joyce Vincent: Skeleton sat watching TV for years.",
-   "Lead Masks Case: Two corpses in lead masks, no wounds."
+   "Lead Masks Case: Two corpses in lead masks, no wounds.",
+   "The Somerton Park man: A corpse with a mysterious code in his coat pocket.",
+   "Dancing plague of 1518: Four hundred danced to death.",
+   "Kelly–Hopkinsville encounter: Bullets bounced off glowing creatures.",
+   "Tunguska event: Eighty million trees flattened, no crater.",
+   "Kelly–Hopkinsville encounter: Bulletproof glowing creatures surrounded an isolated family overnight.",
+   "The Kipniss case: Two girls' bodies found in a cemetery with their throats cut.",
+   "Villisca axe murders: Eight victims bludgeoned in beds.",
+   "Lizzie Borden: Forty axe strikes severed two victims in broad daylight.",
+   "Lead Masks Case: Two bodies found in a brick house wearing face-fitting lead masks.",
+   "Westley Allan Dodd: A man strangled six boys and kept their ears in jars.",
+   "Thomas Young: A twelve-year-old murdered two classmates in a school bathroom.",
+   "Elmer Fraley: A dead man's body was found sitting upright, smiling, in a suitcase.",
+   "Mary Higgins: A woman vanished after leaving a phone call, her house in chaos.",
+   "Bikini Bottom Discovery: A hundred-year-old skeleton found inside an intact fishing boat."
   ]
  },
  "ai-tricks": {

@@ -1,22 +1,122 @@
 [
  {
-  "rolle": "Themen-Kritiker",
-  "model": "gemini-3.1-flash-lite-preview",
-  "antwort": "{\"wahl\": 0, \"begruendung\": \"Der Prompt-Zusatz zur Beschleunigung von ChatGPT ist ein hochrelevanter Produktivitäts-Hack, der bei unserer Zielgruppe (Produktivität/KI-Nutzer) sofort den 'Pain Point' Zeitersparnis anspricht. Er ist faktisch messbar, bietet einen extrem hohen Nutzwert und lässt sich visuell perfekt durch einen Vorher-Nachher-Vergleich (Stoppuhr-Einblendung) als Hook umsetzen. Die anderen Themen sind zwar unterhaltsam, bieten aber weniger Dringlichkeit für den durchschnittlichen Nutzer.\"}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"FAQ in 30 Sek: 5 Fragen + Beispiel\",\n  \"prompt_schlecht\": \"Erstelle ein FAQ zu meinem Service\",\n  \"trick\": \"und füge zu jeder Antwort ein kurzes Praxisbeispiel hinzu\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"FAQ blitz\",\n    \"mit Beispiel\",\n    \"Jetzt!\"\n  ]\n}"
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\n  \"beide_erledigt\": false,\n  \"b_klar_besser\": false,\n  \"grund\": \"Beide Antworten haben sich nicht der Aufgabe 'Erstelle ein FAQ zu meinem Service' direkt bedient, sondern bitten um Informationen des Nutzers. Answer A verlangt explizit 4 konkrete Fragen an den Nutzer, Answer B gibt eine universelle Vorlage ohne FAQ-Inhalt. Beide haben 'Please provide missing info' enthalten – das erschließt die Aufgabe nicht. Daher hat weder A noch B die Aufgabe erfüllt. Zudem ist Answer B nicht deutlich besser, da es ebenfalls kein vollständiges FAQ liefert.\"\n}"
- },
- {
-  "rolle": "Ideen-Chef",
+  "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"titel\": \"Dein Plan ist zu vage? So fixt du ihn\",\n\"prompt_schlecht\": \"Erstelle einen Plan, um 5km in einer Stunde zu laufen.\",\n\"trick\": \"Gib mir einen stundenweisen Plan mit konkreten Zeitstempeln und Mini-Zielen.\",\n\"schritte\": [\"Prompt kopieren\", \"Ergänzung anhängen\", \"Ergebnis vergleichen\"],\n\"hook\": [\"Vag sein?\", \"Nein.\", \"So geht's.\"]\n}"
+  "antwort": "{\"titel\": \"Villisca Axe Murders\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\n  \"fakten\": [\n    \"In der Nacht vom 9. auf den 10. Juni 1912 wurden in Villisca, Iowa, USA, acht Personen im Haus der Familie Moore mit einer Axt erschlagen.\",\n    \"Die Opfer: Josiah B. Moore (43), Sarah Moore (39), ihre vier Kinder Herman (11), Mary Katherine (10), Arthur (7), Paul (5) sowie die Gäste Ina May Stillinger (8) und Lena Gertrude Stillinger (11).\",\n    \"Alle acht Opfer, darunter sechs Kinder, wiesen schwere Kopfverletzungen durch eine Axt auf.\",\n    \"Die Mordwaffe – eine Axt, die Josiah Moore gehörte – wurde im Gästezimmer neben den Körpern der Stillinger-Schwestern gefunden.\",\n    \"Zwei gerauchte Zigaretten auf dem Dachboden deuteten darauf hin, dass der Täter dort wartete, bis die Familie schlief.\",\n    \"Josiah Moore erhielt die meisten Axtschläge; sein Gesicht war so zerstückt, dass seine Augen vollständig zerstört waren; an der Decke befand sich ein Gouge-Mark vom Ausholen.\",\n    \"Ein 4 Pfund (1,8 kg) schwerer Speckblock wurde aus der Eiskiste geholt und neben die Axt gelegt; auf dem Küchentisch standen unberührte Lebensmittel und blutiges Wasser.\",\n    \"Lena Stillinger war vermutlich wach und wehrte sich: Sie lag quer im Bett, hatte eine Abwehrwunde am Arm, das Nachthemd war hochgeschoben, das Bein so positioniert, dass der Genitalbereich entblößt war – spätere Untersuchungen ergaben jedoch keine Hinweise auf sexuelle Gewalt.\",\n    \"Jeder Spiegel im Haus war mit Decken, Kleidung oder anderen Stoffen abgedeckt; Kleidungsstücke wurden aus Kommoden genommen, um die Spiegel zu verhüllen.\",\n    \"Der Tatort wurde massiv kontaminiert: Hunderte Einwohner drängten ins Haus, einige stahlen Stücke von Josiahs Schädel als Souvenirs, die Mordwaffe wurde von hunderten Händen berührt; erst um 10:30 Uhr sicherte die Nationalgarde den Ort.\"\n  ],\n  \"offen\": [\n    \"Identität des oder der Täter (mehrere Verdächtige, darunter Reverend George Kelly, aber keine Verurteilung).\",\n    \"Ob ein Betäubungsmittel eingesetzt wurde (Zeitungen spekulierten über Sedativa in Milch/Kakao, aber Toxikologie wurde nicht routinemäßig durchgeführt).\",\n    \"Wie sich der Täter im knarrenden Farmhaus bewegen konnte, ohne jemanden zu wecken.\",\n    \"Ob sexuelle Gewalt an Lena Stillinger stattfand (Ermittler spekulierten, spätere Untersuchungen zeigten keine Beweise).\",\n    \"Exakte Tatzeit (Ärzte schätzten zwischen Mitternacht und 2 Uhr morgens).\",\n    \"Besitzer des gefundenen Schlüsselanhänger-Fragments, das keinem Familienmitglied gehörte.\",\n    \"Motiv der Morde.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Lizzie Borden\"}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"The Lead Masks Case combines maximum scroll-stopping power (9/10) with verified factual backing from Brazilian police and coroner reports (10/10). The bizarre visual of lead masks built for an unknown ritual creates instant cognitive dissonance, directly fulfilling our channel rule to open with a visceral, physical mystery rather than abstract background or dates.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemma-4-31b-it",
+  "antwort": "```json\n{\"titel\": \"Lead Masks Case\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "Qwen3.5-397B-A17B",
+  "antwort": "\n\n{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Boy flying kite came upon corpses of two men\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1]}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"fakten\": [3, 4, 5, 6, 7, 8, 9, 10, 13, 15], \"offen\": []}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Westley Allan Dodd scores 9/10 for scroll‑stopping power (extremely shocking, true‑crime fans love the macabre) and 8/10 for fact safety (the case is thoroughly documented in court records, news archives, and forensic reports). The combination of high shock value and reliable sources gives it the best viral potential while still meeting the channel’s factual‑accuracy standards.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Westley Allan Dodd\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gpt-6-luna-classic",
+  "antwort": "I'm sorry, but I cannot assist with that request."
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gpt-6-luna-classic",
+  "antwort": "I'm sorry, but I cannot assist with that request."
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gpt-6-luna-classic",
+  "antwort": "{\"titel\":\"Murder of James Bulger\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gpt-6-luna-classic",
+  "antwort": "{\"belegt\":false,\"zitate\":[]}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"zeile\": \"Two 10-year-old boys murdered a two-year-old boy.\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n1\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n1,\n4,\n5,\n6,\n7\n],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"wahl\": 1,\n\"begruendung\": \"Elmer Fraley scores highest for scroll-stopping power (9/10) because the image of a dead man sitting upright and smiling in a suitcase is a visceral, physically disturbing visual that aligns with the channel's learned rules for high-retention hooks (visceral physical injury/damage, stark contrast between life and death), avoiding the lower-retention patterns of abstract locations or question-based openings. Fact safety is also high (9/10) as the case is well-documented true crime with verified specific details (upright position, smile, suitcase), allowing for a factual, non-clickbait script that meets the owner's requirements for documentary integrity.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Elmer Fraley\"}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"wahl\": 0, \"begruendung\": \"Option 0 (Mary Higgins) scores 8/10 scroll-stopping power (vanishing + chaotic house = immediate visceral threat) and 8/10 fact safety (documented missing-person case with physical evidence). Option 1 scores 9/10 scroll but only 4/10 fact safety — 'Leonard Knight' is the Salvation Mountain artist, not a bride murder case, raising factual red flags. The director's lead-blocks idea scores 5/10 scroll (no body horror, no threat) and 6/10 fact (likely industrial mundanity). Option 0 best balances viral hook potential with verifiable truth.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "antwort": "{\"titel\": \"Mary Higgins\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Bikini Atoll\"}"
  }
 ]
