@@ -1,12 +1,18 @@
 {
  "geschichte": {
   "offen": [
-   "The James Earl Jones Phone Call: The mysterious 1990s phone call where a man claiming to be James Earl Jones warned of danger.",
+   "The Somerton Park man: A corpse with a mysterious code in his coat pocket.",
+   "The Shipwreck of the Mary Celeste: A vessel found empty, but the food was still warm.",
+   "The Somerton Man: A body with a coded phrase that was never deciphered.",
+   "The Green Children of Woolpit: Skin turned green after surviving a journey no one can explain.",
+   "The Green Children: Eating a plant that turned their skin translucent green.",
    "Greenbrier Ghost: A murdered bride's ghost convicted her killer in court.",
    "Lead Masks Case: Two corpses discovered wearing lead masks and no wounds.",
    "Kelly–Hopkinsville encounter: Bulletproof glowing creatures surrounded an isolated family overnight.",
    "Texarkana Moonlight Murders: Five victims shot dead by a masked phantom killer.",
-   "Lizzie Borden: Forty axe strikes severed two victims in broad daylight."
+   "Lizzie Borden: Forty axe strikes severed two victims in broad daylight.",
+   "The Demme family murders: Six throats slit while the family prayed in a hotel room.",
+   "The Kipniss case: Two girls' bodies found in a cemetery with their throats cut."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -92,7 +98,16 @@
    "Dancing plague of 1518: 400 people danced until their hearts literally burst.",
    "Ourang Medan: An entire crew found dead with frozen terrified screams.",
    "The 1864 'Mary Celeste' sister ship 'Amazon': The vessel that inspired mystery tales was itself cursed by a series of fatal accidents.",
-   "London Beer Flood: A fifteen-foot wave crushed eight victims to death."
+   "London Beer Flood: A fifteen-foot wave crushed eight victims to death.",
+   "The James Earl Jones Phone Call: The mysterious 1990s phone call where a man claiming to be James Earl Jones warned of danger.",
+   "The Mary Celeste: The ship was found floating with the hatch open and no crew.",
+   "The Ilona Szucs case: A woman's body was found with a bullet in her head, but the gun was missing.",
+   "The Somerton Man: A suicide note written in a language that doesn't exist.",
+   "The Somerton Man: A stranger found dead with a riddle in his pocket.",
+   "The Green Children: Witnesses described them glowing in the daylight.",
+   "The Somerton Man: A body with no fingerprints and a hidden message.",
+   "The Somerton Man: A naked man found dead wearing a coat with the phrase Tapeinza.",
+   "The Green Children of Woolpit: Two children arrived speaking a language no one understood."
   ]
  },
  "ai-tricks": {
