@@ -1,17 +1,17 @@
 {
  "abteilungen": {
   "ai-tricks": {
-   "videos": 2,
-   "experiment": "Ersetze den bisherigen Text‑Hook durch einen animierten Zahlen‑Overlay‑Hook (große, pulsierende Zahl im ersten Frame, die den Nutzen sofort visualisiert). Nur diese Variable ändern, Länge, Stimme und Call‑to‑Action bleiben unverändert.",
-   "themen": "Prompt für einen 4‑Wochen‑Mathe‑Lernplan + KI‑Prompt zum automatischen Sortieren von Einkaufslisten nach Supermarkt‑Reihenfolge"
+   "videos": 1,
+   "experiment": "Hook‑Typ ändern: Statt eines allgemeinen Versprechens (z.B. „Nie wieder Textwüsten“) einen konkreten Zahlen‑Benefit (z.B. „Spare 30 % Zeit – 45 Sekunden statt 1 Minute“) im ersten Frame zeigen",
+   "themen": "Prompt‑Zusatz, der in ChatGPT‑Antworten die Verarbeitungszeit um ca. 30 % reduziert"
   },
   "geschichte": {
-   "videos": 2,
-   "experiment": "Entferne den Farb‑Flash‑Hook und setze stattdessen einen rein textbasierten, provokativen Hook (z. B. „150 Tiere entblutet – echter Chupacabra?“) im ersten Frame, ohne visuelle Farbeffekte. Nur diese Variable ändern, sonst gleiche Schnitt‑ und Erzählstruktur.",
-   "themen": "150 Tiere entblutet – Chupacabra‑Mythos + Drei Stichwunden an Schafen – blutiger Schäfermord"
+   "videos": 1,
+   "experiment": "Visueller Stil ändern: Statt einer generischen Archivaufnahme sofort ein Nahaufnahme‑Shot des physischen Beweises (z.B. das Metallstück) im ersten Frame zeigen, um kognitive Dissonanz zu erzeugen",
+   "themen": "Ein mysteriöser Metallfund: 12 kg Blei‑Blöcke wurden in einer stillgelegten Mine gefunden – was steckt dahinter?"
   }
  },
- "fokus_des_tages": "Steigerung der 3‑Sekunden‑Retention und Median‑Views durch gezielte Hook‑Optimierung, während das Qualitäts‑ und Fakten‑Kriterium strikt eingehalten wird.",
- "risiken": "Mögliche Unstimmigkeiten bei Quellen (Geschichte) → vorherige Wikipedia‑Verlinkung prüfen; LLM‑Ausfall (ai‑tricks) → API‑Key und Serverstatus vor Upload kontrollieren; Gefahr, das tägliche Posting‑Limit von 3 Videos pro Kanal zu überschreiten, wenn Experimente länger dauern.",
- "datum": "2026-12-12"
+ "fokus_des_tages": "Kurzformate ≤15 s mit sofortigem Hook (0.0 s) und ein klarer Test des Hook‑ bzw. Bild‑Stils",
+ "risiken": "Hohe API‑Auslastung → mögliche LLM‑Timeouts, Bildrechte‑Verfügbarkeit für Nahaufnahmen, Gefahr, dass Hook zu ähnlich zu früheren Videos wird und von Filter blockiert wird",
+ "datum": "2026-12-14"
 }
