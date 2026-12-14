@@ -1,34 +1,88 @@
 {
  "ai-tricks": {
-  "lage": "REAL NUMBERS of your last 24 videos (median): 630 views, like rate 1.0%, viewers still watching after 1 s: 59%, after 3 s: 28%, average watch time 4.2 s of 33 s. 83% of viewers are from Germany. Biggest problems right now: most viewers swipe away in the FIRST SECOND: frame 1 must already show a bold, readable, surprising statement or image - no intro, no logo, no slow fade-in, the voice starts at 0.0 s with the hook; the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
+  "lage": "REAL NUMBERS of your last 22 videos (median): 630 views, like rate 0.9%, viewers still watching after 1 s: 57%, after 3 s: 28%, average watch time 4.2 s of 33 s. 83% of viewers are from Germany. Biggest problems right now: most viewers swipe away in the FIRST SECOND: frame 1 must already show a bold, readable, surprising statement or image - no intro, no logo, no slow fade-in, the voice starts at 0.0 s with the hook; the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
   "top": [
-   "Nie wieder Textwüsten ohne Check – der eine Zusatz ändert alles. | Ant | hook: Nie wieder Textwüsten ohne Check – der eine Zusatz ändert alles. | Antworten: ec | 758 views, kept after 3 s: 45%",
-   "Dieser einfache Trick spart dir Stunden bei der Recherche! Nutzt du ih | hook: Dieser einfache Trick spart dir Stunden bei der Recherche! Nutzt du ihn schon? | | 709 views, kept after 3 s: 45%",
-   "Schluss mit Textwüsten! Mit diesem kleinen Zusatz in deinem Prompt erh | hook: Schluss mit Textwüsten! Mit diesem kleinen Zusatz in deinem Prompt erhältst du s | 677 views, kept after 3 s: 32%"
+   "Der 3-Fragen-Trick | hook: Hör auf, ChatGPT so zu fragen! | 759 views, watched to the end: 5%, kept after 3 s: 45%",
+   "Halluzinationen stoppen – Quellen prüfen | hook: So zwingst du ChatGPT zu echten Quellen! | 711 views, watched to the end: 4%, kept after 3 s: 44%",
+   "Keine Halluzinationen: Berlin‑Plan | hook: KI lügt dich beim Berlin-Trip an | 665 views, watched to the end: 4%, kept after 3 s: 37%"
   ],
   "flop": [
-   "I asked Claude to play my game like a total stranger. It did not hold  | hook: I asked Claude to play my game like a total stranger. It did not hold back 💀 Whi | 210 views, kept after 3 s: 19%",
-   "I let AI build my whole game. Then I raced it... and came dead last 😅  | hook: I let AI build my whole game. Then I raced it... and came dead last 😅 Pixel Gara | 200 views, kept after 3 s: 20%",
-   "Besserer Lernplan in 1 Sekunde – nutze den SMART‑Prompt und spare Stun | hook: Besserer Lernplan in 1 Sekunde – nutze den SMART‑Prompt und spare Stunden beim A | 78 views, kept after 3 s: 17%"
+   "Behind the scenes: Claude plans, Codex builds, testers check. And ever | hook: Behind the scenes: Claude plans, Codex builds, testers check. And every mistake  | 511 views, watched to the end: 0%, kept after 3 s: 12%",
+   "I let AI build my whole game. Then I raced it... and came dead last 😅  | hook: I let AI build my whole game. Then I raced it... and came dead last 😅 Pixel Gara | 200 views, watched to the end: 1%, kept after 3 s: 20%",
+   "I asked Claude to play my game like a total stranger. It did not hold  | hook: I asked Claude to play my game like a total stranger. It did not hold back 💀 Whi | 210 views, watched to the end: 0%, kept after 3 s: 19%"
   ],
+  "reif": 20,
+  "zugeordnet": 15,
   "median_views": 630.5,
-  "anzahl": 24,
-  "stil": {}
+  "anzahl": 22,
+  "stil": {
+   "format": {
+    "split_explainer": 0.105,
+    "kinetic_canvas": 0.222,
+    "tages_sprint": 0.224,
+    "ampel_countdown": 0.301
+   },
+   "theme": {
+    "slate": 0.222,
+    "creme": 0.172,
+    "oled": 0.301
+   },
+   "tracker": {
+    "brotkrumen": 0.105,
+    "zeitleiste": 0.222,
+    "ampeln": 0.301
+   },
+   "palette": {},
+   "hook": {
+    "stapel": 0.26
+   },
+   "uebergang": {
+    "wischer": 0.26
+   },
+   "chat": {
+    "dunkel": 0.26
+   },
+   "muster": {
+    "punkte": 0.26
+   },
+   "erzaehlung": {
+    "ergebnis_zuerst": 0.297
+   }
+  }
  },
  "geschichte": {
-  "lage": "REAL NUMBERS of your last 16 videos (median): 68 views, like rate 3.1%, viewers still watching after 1 s: 70%, after 3 s: 33%, average watch time 4.9 s of 36 s. 2% of viewers are from Germany. Biggest problems right now: the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; videos are far longer than people watch: shorter scripts, faster pacing.",
+  "lage": "REAL NUMBERS of your last 15 videos (median): 69 views, like rate 2.9%, viewers still watching after 1 s: 70%, after 3 s: 32%, average watch time 4.9 s of 36 s. 2% of viewers are from Germany. Biggest problems right now: the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
   "top": [
-   "Glowing paint broke bones. Did you know this? | Photos: Wikimedia Comm | hook: Glowing paint broke bones. Did you know this? | Photos: Wikimedia Commons (publi | 272 views, kept after 3 s: 32%",
-   "Did Mallory and Irvine reach Everest’s summit in 1924? Share your theo | hook: Did Mallory and Irvine reach Everest’s summit in 1924? Share your theory. | Phot | 265 views, kept after 3 s: 23%",
-   "A 4‑inch hoofprint was found inside a 4‑inch drain pipe—Devon's 1855 m | hook: A 4‑inch hoofprint was found inside a 4‑inch drain pipe—Devon's 1855 mystery. |  | 263 views, kept after 3 s: 29%"
+   "Devon's 40‑Mile Hoofprint Mystery | hook: The tracks led up to and out of drain pipes just four inches wide. | 263 views, watched to the end: 3%, kept after 3 s: 29%",
+   "Glowing Paint Dismantled a Woman's Skull | hook: In 1923, the first dial painter died after her jaw fell away from her skull. | 272 views, watched to the end: 2%, kept after 3 s: 32%",
+   "The 1924 Disappearance | hook: George Mallory and Andrew 'Sandy' Irvine vanished on their third summit attempt in 1924. | 265 views, watched to the end: 1%, kept after 3 s: 23%"
   ],
   "flop": [
-   "Bones with knife marks expose the brutal fate of 129 Arctic explorers. | hook: Bones with knife marks expose the brutal fate of 129 Arctic explorers. | Photos: | 64 views, kept after 3 s: 27%",
-   "150 animals drained of blood. Is the Chupacabra a real monster or just | hook: 150 animals drained of blood. Is the Chupacabra a real monster or just a sick do | 64 views, kept after 3 s: 47%",
-   "A 565 water beast tale vs modern Nessie sightings—what's real? | Photo | hook: A 565 water beast tale vs modern Nessie sightings—what's real? | Photos: Wikimed | 63 views, kept after 3 s: 43%"
+   "Nessie: 565 Beast vs Modern Legend | hook: In 565, a water beast dragged a man underwater. | 63 views, watched to the end: 3%, kept after 3 s: 43%",
+   "The Goat Sucker | hook: 150 animals were reported killed. | 64 views, watched to the end: 3%, kept after 3 s: 47%",
+   "A torn Persian page links to a cold case. Who do you think he was? | P | hook: A torn Persian page links to a cold case. Who do you think he was? | Photos: Wik | 66 views, watched to the end: 1%, kept after 3 s: 21%"
   ],
-  "median_views": 68.5,
-  "anzahl": 16,
+  "reif": 14,
+  "zugeordnet": 13,
+  "median_views": 69,
+  "anzahl": 15,
   "stil": {}
+ },
+ "gf": {
+  "lage": "REAL NUMBERS of your last 3 videos (median): 611 views, like rate 2.7%, viewers still watching after 1 s: 61%, after 3 s: 35%, average watch time 5.9 s of 35 s. 68% of viewers are from Germany. Biggest problems right now: too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
+  "top": [],
+  "flop": [],
+  "reif": 3,
+  "zugeordnet": 3,
+  "median_views": 611,
+  "anzahl": 3,
+  "stil": {
+   "palette": {},
+   "hook": {},
+   "uebergang": {},
+   "chat": {},
+   "muster": {},
+   "erzaehlung": {}
+  }
  }
 }

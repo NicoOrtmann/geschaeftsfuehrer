@@ -1,19 +1,13 @@
 {
  "geschichte": {
   "offen": [
-   "Lizzie Borden: Forty axe strikes severed two victims in broad daylight.",
    "London Beer Flood: A fifteen-foot wave crushed eight victims to death.",
    "Greenbrier Ghost: A murdered bride's ghost convicted her killer in court.",
-   "The 1864 'Mary Celeste' sister ship 'Amazon': The vessel that inspired mystery tales was itself cursed by a series of fatal accidents.",
-   "The James Earl Jones Phone Call: The mysterious 1990s phone call where a man claiming to be James Earl Jones warned of danger.",
-   "Boy in the Box (Philadelphia): A bruised boy found inside a bassinet box.",
    "Lead Masks Case: Two corpses discovered wearing lead masks and no wounds.",
-   "Dancing plague of 1518: 400 people danced until their hearts literally burst.",
-   "Yuba County Five: Five men starved inside a fully stocked mountain trailer.",
-   "Ourang Medan: An entire crew found dead with frozen terrified screams.",
-   "Spring-heeled Jack: A clawed attacker breathed blue flame into victims' faces.",
    "Kelly–Hopkinsville encounter: Bulletproof glowing creatures surrounded an isolated family overnight.",
-   "Texarkana Moonlight Murders: Five victims shot dead by a masked phantom killer."
+   "Texarkana Moonlight Murders: Five victims shot dead by a masked phantom killer.",
+   "Lizzie Borden: Forty axe strikes severed two victims in broad daylight.",
+   "The James Earl Jones Phone Call: The mysterious 1990s phone call where a man claiming to be James Earl Jones warned of danger."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -92,7 +86,13 @@
    "Flannan Isles Lighthouse: Three keepers vanished from an island locked from inside.",
    "Villisca axe murders: Eight victims bludgeoned while all mirrors hung covered.",
    "Kentucky meat shower: Fresh chunks of raw meat fell from clear skies.",
-   "Peter Bergmann case: A dead stranger removed every label from his clothes."
+   "Peter Bergmann case: A dead stranger removed every label from his clothes.",
+   "Boy in the Box (Philadelphia): A bruised boy found inside a bassinet box.",
+   "Yuba County Five: Five men starved inside a fully stocked mountain trailer.",
+   "Spring-heeled Jack: A clawed attacker breathed blue flame into victims' faces.",
+   "Dancing plague of 1518: 400 people danced until their hearts literally burst.",
+   "Ourang Medan: An entire crew found dead with frozen terrified screams.",
+   "The 1864 'Mary Celeste' sister ship 'Amazon': The vessel that inspired mystery tales was itself cursed by a series of fatal accidents."
   ]
  },
  "ai-tricks": {

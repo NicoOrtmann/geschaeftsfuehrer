@@ -1,1 +1,32 @@
-[]
+[
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"The Dancing Plague of 1518 scores a strong 9 for scroll‑stopping power – the image of hundreds dancing to death is visceral and instantly intriguing – and a solid 7 for factual safety, as it is well‑documented by contemporary accounts and modern scholarship. The other topics either rely on less‑verified lore (the cursed 'Amazon' ship) or are obscure urban legends (the James Earl Jones phone call), making them riskier for both virality and factual accuracy.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Dancing Plague of 1518\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Ourang Medan\"}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"The 'Amazon' ghost‑ship story scores high on scroll‑stopping power (≈8/10) because it taps into the well‑known Mary Celeste legend and the intrigue of a cursed vessel, while still being supported by documented maritime records (≈6/10 fact safety). The James Earl Jones phone‑call tale is far more obscure and lacks reliable sources, yielding lower scores on both dimensions (≈5/10 scroll, ≈4/10 fact). Therefore, option 0 offers the best viral potential without compromising factual integrity.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Amazon (1864 barque)\"}"
+ }
+]
