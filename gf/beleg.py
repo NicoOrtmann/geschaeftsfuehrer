@@ -126,9 +126,23 @@ def kernwoerter(thema, titel="", zitatpfad=False):
     return list(dict.fromkeys(stamm(w) for w in woerter))
 
 
-def saetze(text):
+def saetze(text, *, abkuerzungen_schuetzen=False):
     t = re.sub(r"\s+", " ", str(text or "")).strip()
-    return [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])", t) if s]
+    teile = [s for s in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(])", t) if s]
+    if not abkuerzungen_schuetzen:
+        return teile
+    zusammen = []
+    for teil in teile:
+        vorher = zusammen[-1] if zusammen else ""
+        kurzform = re.search(
+            r"\b(?:[A-Z][A-Za-z]{0,3}|(?:[A-Za-z]\.)+[A-Za-z]|etc|vs|vol|pp)\.$", vorher
+        )
+        vor_zahl = teil[0].isdigit() and re.search(r"\b[A-Za-z]{1,4}\.$", vorher)
+        if kurzform or vor_zahl:
+            zusammen[-1] += " " + teil
+        else:
+            zusammen.append(teil)
+    return zusammen
 
 
 def _staemme(text):

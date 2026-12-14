@@ -269,7 +269,7 @@ def recherche(thema, nische, cfg, *, hook_neu=False):
         raise RuntimeError(f"keine belastbare Quelle fuer: {thema} (Kernaussage nicht belegt in '{titel}')")
     print(f"  Hook-Beleg ({hb['methode']}): {hb['belege'][0][:120]}")
     if repariert:
-        saetze = beleg.saetze(text)
+        saetze = beleg.saetze(text, abkuerzungen_schuetzen=True)
         quelle_prompt = "\n".join(f"{i}. {satz}" for i, satz in enumerate(saetze, 1))
         fakten_auftrag = (
             "Select at least three, up to ten, distinct complete sentences about the documented event. "
@@ -296,8 +296,10 @@ def recherche(thema, nische, cfg, *, hook_neu=False):
     mit_stelle = sum(1 for _, z in belegt if z)   # Codex 13.12.: drei erfundene Fakten ohne Zahlen kamen ohne Belegstelle durch
     ohne = [f for f, z in belegt if not z]
     belegt = [(f, z) for f, z in belegt if z]     # Codex 13.12. (49dcf18): unbelegte Aussagen nie ins Autorenbriefing
-    offen_belegt, _ = beleg.fakten_belegen(blatt.get("offen") or [], text)
-    offen = [f for f, z in offen_belegt if z]
+    offen = []
+    if not repariert:
+        offen_belegt, _ = beleg.fakten_belegen(blatt.get("offen") or [], text)
+        offen = [f for f, z in offen_belegt if z]
     if ohne:
         print(f"  Faktenblatt: {len(ohne)} Fakt(en) ohne Belegstelle nicht an den Autor")
     tor(thema, "fakten", mit_stelle >= 3, f"{mit_stelle} mit Belegstelle, {len(belegt)} behalten, {len(verworfen)} verworfen")

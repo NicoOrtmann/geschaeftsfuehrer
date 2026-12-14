@@ -37,6 +37,7 @@ class HookReparatur(unittest.TestCase):
         self.neuer_beleg = True
         self.zitatnummern = [1]
         self.faktennummern = [1, 2, 3]
+        self.offen = []
         self.enterContext(patch.object(team, "BISHER", [], create=True))
         self.ersatz = self.enterContext(patch.object(team, "themen_wahl", return_value=None))
         self.artikel = self.enterContext(
@@ -49,7 +50,7 @@ class HookReparatur(unittest.TestCase):
         if rolle == "Rechercheur":
             if kwargs["key"] == "titel":
                 return {"titel": TITEL}
-            return {"fakten": self.faktennummern if "Return their numbers" in prompt else FAKTEN}
+            return {"fakten": self.faktennummern if "Return their numbers" in prompt else FAKTEN, "offen": self.offen}
         if rolle == "Beleg-Pruefer":
             if kwargs["key"] == "nummern":
                 self.assertIn(ZITAT, prompt)
@@ -107,6 +108,23 @@ class HookReparatur(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "nur 1 Fakten"):
             team.recherche_mit_ersatz(ORIGINAL, "geschichte", CFG, versuche=1)
         self.assertEqual(len(self.korrekturen()), 1)
+
+    def test_reparatur_gibt_keinen_modellfreitext_als_offen_weiter(self):
+        unbewiesen = "The western route ran alongside an erupting volcano."
+        self.offen = [unbewiesen]
+        _, _, quelle = team.recherche_mit_ersatz(ORIGINAL, "geschichte", CFG, versuche=1)
+        self.assertNotIn(unbewiesen, quelle)
+
+    def test_abkuerzung_zaehlt_nicht_als_zusaetzlicher_fakt(self):
+        for satz in (
+            "A surveyor named Dr. Avery led the expedition in October.",
+            "The surveyors boarded train No. 5 after dawn at the eastern station.",
+        ):
+            with self.subTest(satz=satz):
+                artikel = " ".join([ZITAT, satz] * 12)
+                self.artikel.return_value = (TITEL, artikel, "https://example.test/railway")
+                with self.assertRaisesRegex(RuntimeError, "nur 2 Fakten"):
+                    team.recherche_mit_ersatz(ORIGINAL, "geschichte", CFG, versuche=1)
 
     def test_unpassender_artikel_kommt_nicht_zum_korrektor(self):
         self.artikel.return_value = ("Bronze Horses", ("Bronze horses stood in the garden. " * 40), "https://example.test/other")
