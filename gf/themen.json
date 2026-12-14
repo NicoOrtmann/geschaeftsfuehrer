@@ -127,13 +127,11 @@
  },
  "ai-tricks": {
   "offen": [
-   "Hol dir sofort 5 alternative Betreffzeilen für deine Verkaufs‑E‑Mail – nur ein Prompt",
+   "Erstelle eine 2‑Spalten‑Tabelle: Aufwand vs. Nutzen für jede deiner Marketing‑Ideen",
    "Lass die KI deine To‑Do‑Liste nach Dringlichkeit priorisieren – ein kurzer Befehl",
    "Erhalte eine komplette Reiseroute für ein Wochenende in Berlin mit nur einem Prompt",
-   "Erstelle ein FAQ mit den 5 häufigsten Fragen zu deinem Service – sofort",
    "Lass die KI deine Lieblingssongs in einer 3‑Spalten‑Playlist mit Genre, Stimmung und Dauer ordnen",
-   "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren",
-   "Erstelle eine 2‑Spalten‑Tabelle: Aufwand vs. Nutzen für jede deiner Marketing‑Ideen"
+   "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -189,7 +187,9 @@
    "Schnell‑Filter: KI extrahiert alle Termine und Deadlines aus einem Meeting‑Protokoll",
    "Schneller Entscheidungen treffen: 'Erstelle eine Pro-Contra-Tabelle mit einer Wichtigkeits-Skala von 1 bis 10'",
    "Heikle E-Mails entschärfen: 'Formuliere diese Absage so diplomatisch, dass kein böses Blut entsteht'",
-   "Schnell‑Check: So lässt du die KI jede URL sofort in Stichpunkten zusammenfassen"
+   "Schnell‑Check: So lässt du die KI jede URL sofort in Stichpunkten zusammenfassen",
+   "Hol dir sofort 5 alternative Betreffzeilen für deine Verkaufs‑E‑Mail – nur ein Prompt",
+   "Erstelle ein FAQ mit den 5 häufigsten Fragen zu deinem Service – sofort"
   ]
  }
 }
