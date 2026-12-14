@@ -173,6 +173,12 @@ def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle,
             roh.append(({"art": "cta"}, None, s, e)); continue
         if b.get("cta"):   # 12.12.: Keyword-CTA fuellt seine Zeile selbst (vorher Lueckenfueller mit fremden Woertern)
             roh.extend(cta_schluss(b, s, e)); continue
+        if cfg.get("ki_bilder") is False and len(nutzung) < 6 and i > 0 and b["art"] != "foto":
+            # Platz für echte Bilder auch bei vielen kurzen Grafikvorschlägen der Regie.
+            if e - s >= 2.4:
+                roh.append((b, None, s, s + 1.2))
+                s += 1.2
+            b = {"art": "foto"}
         t0 = s
         if b["art"] != "foto":
             g_e = min(e, s + 2.4) if e - s > 3.0 else e
@@ -186,10 +192,13 @@ def vorbereiten(d, woerter, grenzen, plan, regie_bild, cfg, nische, url, quelle,
                 roh.append(({"art": "wort", "worte": worte} if worte else {"art": "titel", "titel": b.get("titel") or r.get("hook", "")[:30]}, None, a_, e_)); continue
             benutzt_hier.add(p); zuletzt = p; nutzung[p] = nutzung.get(p, 0) + 1
             erste = k == 0 and b["art"] == "foto"
-            roh.append(({**b, "art": "foto"} if erste else {"art": "foto", "titel": ""}, p, a_, e_))
+            bildbeat = {**b, "art": "foto"} if erste else {"art": "foto", "titel": ""}
+            if pathlib.Path(p).name.startswith("archiv_"):
+                bildbeat["unter"] = "Archivkontext" if cfg.get("sprache") == "de" else "Archival context"
+            roh.append((bildbeat, p, a_, e_))
     # Loop wie die Vorbilder (Black Dahlia, Woolpit): das letzte Foto ist wieder das erste -> Video laeuft nahtlos von vorn
     fotos = [i for i, (b, p, s, e) in enumerate(roh) if b.get("art") == "foto" and p]
-    if len(fotos) >= 4 and roh[fotos[0]][1] != roh[fotos[-1]][1]:
+    if cfg.get("ki_bilder") is not False and len(fotos) >= 4 and roh[fotos[0]][1] != roh[fotos[-1]][1]:
         b, _, s, e = roh[fotos[-1]]
         roh[fotos[-1]] = ({**b, "loop": True}, roh[fotos[0]][1], s, e)
     gestalten(roh, pool)
@@ -216,8 +225,20 @@ def brauchbar(pfad):
         if not ok:
             print(f"  Bild aussortiert (flach/leer): {pathlib.Path(pfad).name} std={px.std():.0f} kanten={kanten:.0f}")
         return ok
-    except Exception:
-        return True
+    except (OSError, ValueError):
+        return False
+
+
+def archiv_sperre(meta, grenzen, minimum):
+    """Im Schnitt müssen eigene echte Archivdateien nach dem Cover sichtbar bleiben."""
+    import kritiker_check
+
+    cover_ende = min(2.0, grenzen[1]) if len(grenzen) > 2 else 1.8
+    cta_start = grenzen[-2]
+    sichtbar = {str(pfad) for pfad, s, e in meta["schnitte"]
+                if str(pfad) in meta["echt"] and min(e, cta_start) > max(s, cover_ende)}
+    if len(sichtbar) < minimum:
+        raise kritiker_check.HarteSperre(f"nur {len(sichtbar)} verschiedene echte Archivbilder im Schnitt (mind. {minimum})")
 
 
 def plan_flat(plan):

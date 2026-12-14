@@ -414,6 +414,7 @@ export const TryStudio: React.FC<StudioProps> = (p) => {
       {ctaAn ? <Abstimmung c={p.cta!} t={t} sprache={p.sprache} /> : null}
       {szeneAn && z && z.art !== 'dialog' && !kwAn ? (L ? <LookCaptions L={L} woerter={p.woerter} t={t} /> : <Untertitel woerter={p.woerter} t={t} />) : null}
       {kwAn && L ? <KeywordCta L={L} c={p.kw!} t={t} /> : null}
+      {kwAn && L ? <LookCaptions L={L} woerter={p.woerter} t={t} /> : null}
       <Audio src={staticFile(p.audio)} />
       {p.musik ? <Audio src={staticFile(p.musik)} loop volume={(fr) => (sprichtAn ? 0.08 : 0.16) * interpolate(fr / fps, [p.dauer - 1.2, p.dauer], [1, 0], clamp)} /> : null}
       {(p.sfx || []).map((s, i) => (

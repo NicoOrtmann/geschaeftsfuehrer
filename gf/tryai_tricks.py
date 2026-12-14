@@ -445,6 +445,61 @@ def richter(k, a, b, nische, cfg):
     return ok
 
 
+def cta_einmal(d):
+    """Ein doppelter CTA im Skript und im zugehörigen Bildplan belegt Sprechzeit."""
+    import kritiker_check
+
+    zeilen = d["zeilen"]
+    if len(zeilen) < 3 or not re.match(r"\s*(kommentiere|comment)\b", zeilen[-2], re.I):
+        return
+    keyword = kritiker_check.cta_wort(zeilen[-1])
+    if keyword and keyword == kritiker_check.cta_wort(zeilen[-2]):
+        d["zeilen"] = zeilen[:-2] + zeilen[-1:]
+        beats = d.get("beats")
+        if isinstance(beats, list) and len(beats) == len(zeilen):
+            d["beats"] = beats[:-2] + beats[-1:]
+
+
+def audiodauer(pfad):
+    ergebnis = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(pfad)],
+        check=True, capture_output=True, text=True,
+    )
+    return float(ergebnis.stdout.strip())
+
+
+def sprechzeit(woerter, cfg, ordner):
+    """Strafft nur belegte Überlänge. Audio und Untertitel behalten dieselbe Zeitbasis."""
+    import kritiker_check
+
+    nachlauf = 1.2
+    tempo_max = 1.18
+    dauer = woerter[-1][1] + nachlauf
+    _, maximum = cfg.get("laenge", [12, 45])
+    budget = maximum - nachlauf - 0.15
+    if dauer <= maximum:
+        kritiker_check.laenge_pruefen(dauer, cfg)
+        return woerter, dauer
+    if woerter[-1][1] / budget > tempo_max:
+        kritiker_check.laenge_pruefen(dauer, cfg)
+
+    stimme = ordner / "voice.mp3"
+    audio = audiodauer(stimme)
+    tempo = max(woerter[-1][1], audio - nachlauf) / budget
+    if tempo > tempo_max:
+        kritiker_check.laenge_pruefen(dauer, cfg)
+
+    ziel = ordner / "voice-straff.mp3"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(stimme),
+                    "-af", f"atempo={tempo:.8f}", "-b:a", "192k", str(ziel)], check=True)
+    neue_woerter = [(s / tempo, e / tempo, w) for s, e, w in woerter]
+    neue_dauer = max(neue_woerter[-1][1] + nachlauf, audiodauer(ziel))
+    kritiker_check.laenge_pruefen(neue_dauer, cfg)
+    ziel.replace(stimme)
+    print(f"  Sprechzeit gestrafft: {dauer:.1f} -> {neue_dauer:.1f} s (Tempo {tempo:.3f})")
+    return neue_woerter, neue_dauer
+
+
 def bauen(nische, cfg, thema):
     import random, team
     if not thema or len(str(thema)) < 8:
@@ -471,6 +526,7 @@ def bauen(nische, cfg, thema):
         raise RuntimeError("kein Trick-Experiment mit klarem Gewinner")
     stil = stil_waehlen()
     d = skript(k, a, b, nische, cfg, erz=stil["erzaehlung"])
+    cta_einmal(d)
     d = team.hook_erzwingen(d, nische, cfg)
     d["domaene"] = k["domaene"]
     # S1b/S2: Hook/Thema, Mechanismus, Domaene schon vor dem Rendern sperren (spart Laufbudget und Kritiker-Kontingent)
@@ -507,8 +563,7 @@ def bauen(nische, cfg, thema):
     ordner.mkdir(parents=True)
     (ordner / "experiment.json").write_text(json.dumps({"konzept": k, "antwort_normal": a, "antwort_trick": b}, indent=1, ensure_ascii=False), encoding="utf-8")
     woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema, skript_note=d.get("_skript_note"))
-    dauer = woerter[-1][1] + 1.2
-    kritiker_check.laenge_pruefen(dauer, cfg)   # Review 12.12.: Laenge steht nach der Stimme fest -> vor dem Rendern sperren
+    woerter, dauer = sprechzeit(woerter, cfg, ordner)
     auto.ass(woerter, dauer, cfg["kanal"], cfg["akzent"], ordner / "sub.ass")
     starts, idx = [], 0
     for z in d["zeilen"]:
@@ -561,8 +616,7 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema, wahl=None):
     ordner.mkdir(parents=True)
     (ordner / "experiment.json").write_text(json.dumps({"konzept": k, "antwort_normal": a, "antwort_trick": b}, indent=1, ensure_ascii=False), encoding="utf-8")
     woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema, skript_note=d.get("_skript_note"))
-    dauer = woerter[-1][1] + 1.2
-    kritiker_check.laenge_pruefen(dauer, cfg)   # Review 12.12.: Laenge steht nach der Stimme fest -> vor dem Rendern sperren
+    woerter, dauer = sprechzeit(woerter, cfg, ordner)
     auto.ass(woerter, dauer, cfg["kanal"], cfg["akzent"], ordner / "sub.ass")
     starts, idx = [], 0
     for z in d["zeilen"]:

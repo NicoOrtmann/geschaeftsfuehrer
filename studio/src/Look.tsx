@@ -371,12 +371,13 @@ export const KeywordCta: React.FC<{L: LookDef; c: NonNullable<KwCta>; t: number}
   if (lt < 0) return null;
   const k = interpolate(lt, [0, 0.25], [0, 1], {...clamp, easing: outE});
   const pop = interpolate(lt, [0.15, 0.32, 0.45], [0.4, 1.12, 1], clamp);
+  const kontrast = Math.floor(lt / 2.4) % 2 === 1;
   const pfeil = Math.sin(lt * 7) * 14;
   const g = passend(c.wort, 700, 200, 60, L.kanal === 'echoes' && L.id === 'zaehler' ? 0.5 : 0.68, 1);
   return (
-    <AbsoluteFill style={{background: P.bg, opacity: k}}>
-      <div style={{position: 'absolute', left: 80, right: 160, top: 520, textAlign: 'center', ...kein}}>
-        <div style={{fontFamily: L.kanal === 'echoes' ? MASCH : MONO, fontWeight: 800, fontSize: 52, letterSpacing: 6, color: P.mute}}>{c.label}</div>
+    <AbsoluteFill style={{background: kontrast ? P.ink : P.bg, opacity: k}}>
+      <div style={{position: 'absolute', left: 80, right: 160, top: kontrast ? 740 : 520, textAlign: 'center', ...kein}}>
+        <div style={{fontFamily: L.kanal === 'echoes' ? MASCH : MONO, fontWeight: 800, fontSize: 52, letterSpacing: 6, color: kontrast ? P.bg : P.mute}}>{c.label}</div>
         <div style={{marginTop: 26, display: 'inline-block', fontFamily: L.id === 'zaehler' ? ANTON : ARCH, fontSize: g, lineHeight: 1, color: P.dunkel ? '#000' : '#fff',
           background: P.a1, padding: '22px 44px', borderRadius: L.id === 'akte' ? 0 : 22, transform: `scale(${pop}) rotate(${L.id === 'bloecke' ? -3 : 0}deg)`,
           boxShadow: P.dunkel ? `0 0 60px ${P.glow}` : `12px 12px 0 ${P.ink}`}}>{c.wort}</div>

@@ -2,7 +2,7 @@
 Themen-Kritiker -> Rechercheur (Wikipedia) -> Autor (3 Varianten) -> 4 Kritiker -> Chefredakteur
 -> Faktenpruefer gegen die Quelle (bis 2 Korrekturrunden) -> Bild-Regie -> Bild-Kritiker -> Render v3.
 Protokoll jedes Schritts: team.json im Video-Ordner."""
-import json, asyncio, datetime, os, pathlib, random, re
+import json, asyncio, datetime, hashlib, os, pathlib, random, re
 import auto, beleg, gehirn, bilder, medien, kritiker_video, serie, stimmen, remotion_echoes
 
 ROLLEN_LOG = []
@@ -39,6 +39,28 @@ def passt_zeitlich(bild_jahr, jahr):
 def zeit_bilder(kandidaten, jahr):
     """Bei bekanntem Ereignisjahr nur datierte Bilder im Fenster (undatiert = nicht belegbar); sonst alle."""
     return kandidaten if jahr is None else [k for k in kandidaten if passt_zeitlich(k.get("jahr"), jahr)]
+
+
+def bildbezug(bild, aussage):
+    stop = beleg.STOP | {"file", "image", "photo", "photograph", "picture", "jpg", "png", "jpeg"}
+    woerter = lambda s: set(re.findall(r"[^\W\d_]{3,}", s.casefold())) - stop
+    anker = woerter(aussage)
+    bildtext = woerter(f"{bild.get('titel', '')} {bild.get('beschreibung', '')}")
+    return bool(anker) and len(anker & bildtext) >= min(2, len(anker))
+
+
+def bild_id(bild):
+    return bild.get("sha1") or bild.get("dateiseite") or bild.get("titel", "").casefold() or bild["url"]
+
+
+def einmalige_bilder(kandidaten):
+    bilder = {}
+    for bild in kandidaten:
+        if bild.get("url"):
+            bilder.setdefault(bild_id(bild), bild)
+    return list(bilder.values())
+
+
 STARK = "gpt-oss-120b"      # bestes zuverlaessiges Modell in Nicos FreeLLMAPI (Test 07.12.)
 PRUEFER = "auto:smart"     # anderes Modell als der Autor -> andere blinde Flecken
 CLIPS = []
@@ -550,17 +572,14 @@ def bildregie(d, nische, cfg, ordner):
         regie.append({"suche": [], "ki": f"{cfg.get('bildstil')}, {d['zeilen'][len(regie)]}"})
     kandidaten = []
     if cfg.get("bildquelle") == "commons":
-        pool, gesehen = [], set()
-        for k in zeit_bilder(medien.artikel_bilder(QUELL_TITEL) + medien.commons(QUELL_TITEL, 12), EREIGNIS_JAHR[0]):
-            if k["url"] not in gesehen:
-                gesehen.add(k["url"]); pool.append(k)
+        pool = THEMEN_POOL
         print(f"  Themen-Pool: {len(pool)} freie, zeitlich passende Archivbilder zu '{QUELL_TITEL}' (Ereignisjahr {EREIGNIS_JAHR[0]})")
-        THEMEN_POOL[:] = pool
-        for i, p in enumerate(regie):
+        for i, p in enumerate(regie[:len(d["zeilen"])]):
             ks = []
             for s in p.get("suche", [])[:2]:
-                ks += [k for k in zeit_bilder(medien.commons(s, 6), EREIGNIS_JAHR[0]) if k["url"] not in gesehen]
-            kandidaten.append(ks[:5] + pool[:14])
+                ks += [k for k in zeit_bilder(medien.commons(s, 6), EREIGNIS_JAHR[0]) if bildbezug(k, d["zeilen"][i])]
+            passend = [k for k in pool if bildbezug(k, d["zeilen"][i])]
+            kandidaten.append(einmalige_bilder(ks[:5] + passend[:14]))
         print(f"  Commons: {sum(len(k) for k in kandidaten)} freie Kandidaten fuer {len(kandidaten)} Zeilen")
         try:
             wahl = ruf("Bild-Kritiker",
@@ -572,52 +591,49 @@ def bildregie(d, nische, cfg, ordner):
                                for i, z in enumerate(d["zeilen"]))
                    + '\nReturn ONLY JSON: {"wahl": [[j, ...], ...]} one list per line (indices j of that line).',
                    nische, cfg, key="wahl", mit_skills=False).get("wahl", [])
-        except (RuntimeError, ValueError) as e:   # LLM weg: nicht abbrechen, erste Suchtreffer/Themen-Pool nehmen
-            print(f"  Bild-Kritiker ausgefallen ({e}) -> erste Suchtreffer je Zeile")
-            wahl = [[0, 1] for _ in d["zeilen"]]
+        except (RuntimeError, ValueError) as e:
+            print(f"  Bild-Kritiker ausgefallen ({e}) -> Archivkontext aus dem Vorcheck")
+            wahl = []
     else:
         wahl = []
-    plan, benutzt, echt, ki = [], set(), 0, 0
+    plan, benutzt, medien_hashes, ki = [], set(), set(), 0
+
+    def archivbild(k, ziel):
+        ident = bild_id(k)
+        if ident in benutzt:
+            return False
+        benutzt.add(ident)
+        if not medien.laden(k["url"], ziel) or not remotion_echoes.brauchbar(ziel):
+            return False
+        hashwert = hashlib.sha256(ziel.read_bytes()).digest()
+        if hashwert in medien_hashes:
+            return False
+        medien_hashes.add(hashwert)
+        BILDJAHRE.append({"datei": ziel.name, **{feld: k.get(feld) for feld in
+                          ("titel", "jahr", "lizenz", "art", "autor", "url", "dateiseite")}})
+        if k.get("art") == "nennung":
+            NACHWEISE.append(f"{k.get('titel')} · {k.get('autor', 'unknown')} ({k.get('lizenz')})")
+        return True
+
     for i in range(len(d["zeilen"])):
         bilder_i = []
         for j in (wahl[i] if i < len(wahl) and isinstance(wahl[i], list) else [])[:2]:
             try:
-                k = kandidaten[i][int(j)]
+                nummer = int(j)
+                if nummer < 0:
+                    continue
+                k = kandidaten[i][nummer]
             except (ValueError, IndexError, TypeError):
                 continue
-            if k["url"] in benutzt:
-                continue
             ziel = ordner / f"b{i:02d}_{len(bilder_i)}.jpg"
-            if medien.laden(k["url"], ziel):
-                benutzt.add(k["url"]); bilder_i.append(ziel); echt += 1
-                BILDJAHRE.append({"datei": ziel.name, "titel": k["titel"], "jahr": k.get("jahr"), "lizenz": k.get("lizenz"),
-                                  "art": k.get("art"), "autor": k.get("autor"), "url": k["url"]})
-                if k.get("art") == "nennung":
-                    NACHWEISE.append(f"{k.get('autor', 'unknown')} ({k.get('lizenz')})")
+            if archivbild(k, ziel):
+                bilder_i.append(ziel)
         if len(bilder_i) < 2 and regie[i].get("pexels") and cfg.get("pexels", True):
             clip = ordner / f"b{i:02d}_clip.mp4"
             if medien.clip(regie[i]["pexels"], clip):
                 bilder_i.append(clip); CLIPS.append(clip)
         prompt_i = (regie[i].get("ki") or "").strip() or f"{cfg.get('bildstil', 'cinematic, dramatic lighting')}, {d['zeilen'][i]}"
         regie[i]["ki"] = prompt_i
-        # Kritiker fand nichts: bester Suchtreffer der Zeile, dann der Themen-Pool (echte Fotos vor KI)
-        if not bilder_i and cfg.get("bildquelle") == "commons":
-            schluessel = {w for w in re.findall(r"[a-zäöüß]{5,}", d["zeilen"][i].lower())}
-            for k in THEMEN_POOL:             # nur Fotos aus dem Artikel, die zur Zeile passen (Nico 08.12.: keine Statue bei 'Mexiko')
-                if k["url"] in benutzt:
-                    continue
-                text = (k.get("titel", "") + " " + k.get("beschreibung", "")).lower()
-                if not any(w in text for w in schluessel):
-                    continue
-                ziel = ordner / f"b{i:02d}_{len(bilder_i)}.jpg"
-                if medien.laden(k["url"], ziel):
-                    benutzt.add(k["url"]); bilder_i.append(ziel); echt += 1
-                    BILDJAHRE.append({"datei": ziel.name, "titel": k["titel"], "jahr": k.get("jahr"), "lizenz": k.get("lizenz"),
-                                      "art": k.get("art"), "autor": k.get("autor"), "url": k["url"]})
-                    if k.get("art") == "nennung":
-                        NACHWEISE.append(f"{k.get('autor', 'unknown')} ({k.get('lizenz')})")
-                    print(f"  Zeile {i}: Themenfoto statt KI ({k['titel'][:50]})")
-                    break
         versuche = 0
         # Nico 12.12.: Echoes nimmt nur echte, frei lizenzierte Archivbilder -> "ki_bilder": false in nischen.json
         while ki_bilder_erlaubt(cfg) and len(bilder_i) < 2 and versuche < (3 if not bilder_i else 1):
@@ -632,8 +648,18 @@ def bildregie(d, nische, cfg, ordner):
             bilder_i = [frueher[-1]]
             print(f"  Zeile {i}: nehme vorheriges Bild")
         plan.append(bilder_i)   # leere Zeile -> Remotion nimmt Pool-Bild oder Grafik-Beat
+    if cfg.get("bildquelle") == "commons" and not ki_bilder_erlaubt(cfg):
+        # Fallbezogener Archivkontext bleibt vom nachgewiesenen Zeilentreffer unterscheidbar.
+        for k in THEMEN_POOL:
+            if len(BILDJAHRE) >= MIN_ECHTE_BILDER + 1:
+                break
+            ziel = ordner / f"archiv_{len(BILDJAHRE):02d}.jpg"
+            if archivbild(k, ziel):
+                BILDJAHRE[-1]["bezug"] = "ereignis"
+                plan[0].append(ziel)
     if not any(plan):
         raise RuntimeError("kein einziges Bild ladbar")
+    echt = len(BILDJAHRE)
     print(f"  Bilder: {echt} echte (Commons), {ki} KI")
     (ordner / "bildjahre.json").write_text(json.dumps({"ereignis_jahr": EREIGNIS_JAHR[0], "bilder": BILDJAHRE},
                                                       indent=1, ensure_ascii=False), encoding="utf-8")
@@ -797,6 +823,7 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
     NACHWEISE.clear()
     CLIPS.clear()
     BILDJAHRE.clear()
+    THEMEN_POOL.clear()
     EREIGNIS_JAHR[0] = None
     cfg = dict(auto.NICHEN[nische], _nische=nische)
     frueher = gedaechtnis_laden(nische)
@@ -820,13 +847,19 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
         EREIGNIS_JAHR[0] = ereignis_jahr(thema, quelle)
         if cfg.get("bildquelle") != "commons":
             break
-        alle = medien.artikel_bilder(QUELL_TITEL) + medien.commons(QUELL_TITEL, 12)
-        n = len({k["url"] for k in alle})
-        passend = len({k["url"] for k in zeit_bilder(alle, EREIGNIS_JAHR[0])})
+        artikelbilder = medien.artikel_bilder(QUELL_TITEL)
+        suchbilder = [k for k in medien.commons(QUELL_TITEL, 12) if bildbezug(k, QUELL_TITEL)]
+        if medien.commons_suche_ausgefallen():
+            suchbilder = medien.commons_kategorie(QUELL_TITEL)
+        alle = einmalige_bilder(artikelbilder + suchbilder)
+        n = len(alle)
+        pool = zeit_bilder(alle, EREIGNIS_JAHR[0])
+        passend = len(pool)
         # S2 (Nico 12.12.): Bild-Vorcheck VOR dem Skript - Thema nur mit genug zeitlich passenden echten Bildern
         tor(thema, "bildfreigabe", n >= 8 and (ki_bilder_erlaubt(cfg) or passend >= MIN_ECHTE_BILDER),
             f"{passend} von {n} zeitlich passend")
         if n >= 8 and (ki_bilder_erlaubt(cfg) or passend >= MIN_ECHTE_BILDER):
+            THEMEN_POOL[:] = pool
             print(f"  Bild-Vorcheck: {passend} von {n} Bildern passen zum Ereignisjahr {EREIGNIS_JAHR[0]} -> Thema bleibt")
             break
         print(f"  Bild-Vorcheck: nur {passend} zeitlich passende von {n} Bildern zu '{QUELL_TITEL}' "
@@ -883,6 +916,8 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
         print(f"  Look: {wahl['look']} ({wahl['komposition']}), Cover {wahl['cover']}, Musik {wahl['musik']}")
     if cfg.get("render") == "remotion":
         meta = remotion_echoes.vorbereiten(d, woerter, grenzen, plan, regie, cfg, nische, url, quelle, thema)
+        if not ki_bilder_erlaubt(cfg):
+            remotion_echoes.archiv_sperre(meta, grenzen, MIN_ECHTE_BILDER)
         schnitte, saetze, prompt_je_schnitt = meta["schnitte"], meta["saetze"], meta["prompts"]
         rendern = lambda sch: remotion_echoes.render(ordner, meta, sch, dauer, mus, wahl=wahl, zeilen=d["zeilen"], grenzen=grenzen)
     else:
@@ -906,6 +941,8 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
 
         def neu_bauen(probleme):   # S1: Kritik geht an die Bild-Regie (Autor des Schnitts) zurueck
             m = remotion_echoes.vorbereiten(d, woerter, grenzen, plan, regie, cfg, nische, url, quelle, thema, kritik=probleme)
+            if not ki_bilder_erlaubt(cfg):
+                remotion_echoes.archiv_sperre(m, grenzen, MIN_ECHTE_BILDER)
             remotion_echoes.render(ordner, m, m["schnitte"], dauer, mus, wahl=wahl, zeilen=d["zeilen"], grenzen=grenzen)
             schnitte[:] = m["schnitte"]
 
@@ -950,7 +987,8 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
              video_note_vorher=note_vorher, video_note=note, noten_runden=protokoll, tore=list(TORE),
              hook_beleg=HOOK_BELEG.get("belege", [])[:2],
              lizenzen=sorted({str(b.get("lizenz")) for b in BILDJAHRE if b.get("lizenz")}),
-             bildquellen=[{k: b.get(k) for k in ("titel", "lizenz", "autor", "jahr")} for b in BILDJAHRE], **stimmen.LETZTE_INFO)
+             bildquellen=[{k: b.get(k) for k in ("titel", "lizenz", "autor", "jahr", "dateiseite", "bezug")}
+                          for b in BILDJAHRE], **stimmen.LETZTE_INFO)
     if wahl:
         import kritiker_check as _kc
         d.update(look=wahl["look"], cover=wahl["cover"], musik=wahl["musik"], cta_wort=_kc.cta_wort((d.get("zeilen") or [""])[-1]))

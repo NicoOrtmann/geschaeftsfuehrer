@@ -5,14 +5,14 @@ import numpy as np
 
 UA = {"User-Agent": "auto-shorts/1.1 (https://github.com/NicoOrtmann/geschaeftsfuehrer; educational TikTok shorts) python-urllib"}
 UNBRAUCHBAR = re.compile(r"plan|drawing|blueprint|elevation|profile|sheet|deck|diagram|signature|logo|coat.of.arms|flag|seal|icon|[.]svg|[.]pdf|page [0-9]|p[.] ?[0-9]", re.I)
-FREI = ("public domain", "pd", "cc0", "cc-zero", "no restrictions")
+FREI = re.compile(r"(?:public domain(?: mark(?: 1\.0)?)?|pd|cc[ -]?(?:zero|0)(?: 1\.0(?: universal)?)?|no restrictions)", re.I)
 NENNUNG = re.compile(r"^cc[ -]by(-sa)?( \d\.\d)?$", re.I)   # erlaubt mit Urhebernennung (kein NC/ND)
 
 
 def _lizenz(meta):
     """'frei' (gemeinfrei/CC0), 'nennung' (CC BY/BY-SA -> Urheber in die Caption) oder None."""
     l = re.sub("<.*?>", "", meta.get("LicenseShortName", {}).get("value", "")).strip()
-    if any(f in l.lower() for f in FREI):
+    if FREI.fullmatch(l):
         return "frei", l
     if NENNUNG.match(l):
         return "nennung", l
@@ -76,16 +76,10 @@ def wikipedia(thema, zeichen=7000):
         return None
 
 
-def commons(suche, n=8):
-    """Freie Bilder (gemeinfrei/CC0) von Wikimedia Commons. Liefert Liste {titel, beschreibung, url, lizenz}."""
-    try:
-        q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search",
-                                    "gsrsearch": suche + " filetype:bitmap", "gsrnamespace": 6, "gsrlimit": n,
-                                    "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1280})
-        seiten = _get("https://commons.wikimedia.org/w/api.php?" + q).get("query", {}).get("pages", {})
-    except Exception as e:
-        print(f"  Commons-Fehler ({suche}): {e}")
-        return []
+_COMMONS_PAUSE_BIS = 0.0
+
+
+def _commons_dateien(seiten):
     out = []
     for p in seiten.values():
         ii = (p.get("imageinfo") or [{}])[0]
@@ -97,8 +91,48 @@ def commons(suche, n=8):
             continue
         beschr = re.sub("<.*?>", "", meta.get("ImageDescription", {}).get("value", ""))[:200]
         out.append({"titel": p["title"], "beschreibung": beschr, "url": ii.get("thumburl") or ii.get("url"), "lizenz": lizenz,
+                    "dateiseite": ii.get("descriptionurl"), "sha1": ii.get("sha1"),
                     "art": art, "autor": _autor(meta), "jahr": _jahr(meta)})
     return out
+
+
+def commons(suche, n=8):
+    """Freie Bilder von Commons. Ein API-Fehler zählt nicht als leere Trefferliste."""
+    global _COMMONS_PAUSE_BIS
+    if time.monotonic() < _COMMONS_PAUSE_BIS:
+        return []
+    try:
+        q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search",
+                                    "gsrsearch": suche + " filetype:bitmap", "gsrnamespace": 6, "gsrlimit": n,
+                                    "prop": "imageinfo", "iiprop": "url|size|sha1|extmetadata", "iiurlwidth": 1280})
+        antwort = _get("https://commons.wikimedia.org/w/api.php?" + q)
+        if "error" in antwort:
+            code = antwort["error"].get("code", "unbekannt")
+            print(f"  Commons-Suche ausgefallen ({code})")
+            if code == "cirrussearch-too-busy-error":
+                _COMMONS_PAUSE_BIS = time.monotonic() + 120
+            return []
+        return _commons_dateien(antwort.get("query", {}).get("pages", {}))
+    except Exception as e:
+        print(f"  Commons-Fehler ({suche}): {e}")
+        return []
+
+
+def commons_kategorie(titel, n=24):
+    """Direkte Dateimitglieder einer Ereigniskategorie auch bei Ausfall der Volltextsuche."""
+    try:
+        q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "categorymembers",
+                                    "gcmtitle": f"Category:{titel}", "gcmtype": "file", "gcmlimit": n,
+                                    "prop": "imageinfo", "iiprop": "url|size|sha1|extmetadata", "iiurlwidth": 1280})
+        antwort = _get("https://commons.wikimedia.org/w/api.php?" + q)
+        return _commons_dateien(antwort.get("query", {}).get("pages", {}))
+    except Exception as e:
+        print(f"  Commons-Kategoriefehler ({titel}): {e}")
+        return []
+
+
+def commons_suche_ausgefallen():
+    return time.monotonic() < _COMMONS_PAUSE_BIS
 
 
 def artikel_bilder(titel, n=40):
@@ -108,7 +142,7 @@ def artikel_bilder(titel, n=40):
     try:
         q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": titel, "redirects": 1,
                                     "generator": "images", "gimlimit": n, "prop": "imageinfo",
-                                    "iiprop": "url|size|extmetadata", "iiurlwidth": 1280})
+                                    "iiprop": "url|size|sha1|extmetadata", "iiurlwidth": 1280})
         seiten = _get("https://en.wikipedia.org/w/api.php?" + q).get("query", {}).get("pages", {})
     except Exception as e:
         print(f"  Artikelbilder-Fehler ({titel}): {e}")
@@ -124,6 +158,7 @@ def artikel_bilder(titel, n=40):
             continue
         beschr = re.sub("<.*?>", "", meta.get("ImageDescription", {}).get("value", ""))[:200]
         out.append({"titel": p["title"], "beschreibung": beschr, "url": ii.get("thumburl") or ii.get("url"), "lizenz": lizenz,
+                    "dateiseite": ii.get("descriptionurl"), "sha1": ii.get("sha1"),
                     "art": art, "autor": _autor(meta), "jahr": _jahr(meta)})
     return out
 

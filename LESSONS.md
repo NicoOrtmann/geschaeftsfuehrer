@@ -2,6 +2,15 @@
 
 Format: **Fehler → Ursache → neue Regel → wo umgesetzt**. Neueste oben. Vor Code-Änderungen die neuesten 15 Einträge lesen.
 
+## 14.12.2026 · TikTok-Slots nachmessen
+
+| Fehler | Ursache | Neue Regel | Umsetzung |
+|---|---|---|---|
+| Try AI 10:37, 4,6 s ohne Wechsel | Die S3-Schlusskarte überdeckte den bereits geteilten CTA-Abschnitt. | Szene und sichtbare Ebenen zusammen prüfen. Am Ende des tatsächlichen MP4 erneut messen. | `studio/src/Look.tsx` |
+| Try AI 13:37, 51,6 s | Die reale Sprachzeit stand erst nach TTS fest. Eine Fassung des Vormittags enthielt zweimal denselben Keyword-CTA. | Doppelte Aufforderung vor TTS entfernen. Moderate Überlänge einmal mit Audio und synchronen Wortzeiten straffen. | `gf/tryai_tricks.py` |
+| Echoes 12:07, nur zwei echte Bilder nach bestandenem Vorcheck | Der Vorcheck zählte eine neue Suche nur nach Zeit und URL. Die Bildregie verwarf viele Treffer erneut und der Schnitt prüfte die Sichtbarkeit bisher nicht. | Vorprüfung und Bildregie verwenden denselben Pool. Lizenz, Inhalt, Datum, Dateidubletten und Sichtbarkeit zählen im jeweiligen Schritt. | `gf/medien.py`, `gf/team.py`, `gf/remotion_echoes.py` |
+| Gemini-TTS wiederholte im 13:37-Slot dieselbe 429-Antwort | HTTP-Ablehnung und vorübergehende Fehler teilten die bisherige Vierer-Schleife. | 4xx sofort zum verfügbaren Ersatz führen. Bei Transportfehlern die verbleibende Zeit begrenzen und Text/TTS separat messen. | `gf/stimmen.py`, `tests/test_tiktok_mediensperren.py` |
+
 ## 13.12.2026 – S3 Looks (Claude Opus 5.5, Branch `s3-looks`)
 
 | # | Fehler | Ursache | Neue Regel | Wo umgesetzt |

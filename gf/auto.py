@@ -220,6 +220,7 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
         knapp = f" - Zeitbudget {LLM_BUDGET_S} s erschoepft" if rest() < MIN_ANFRAGE_S + 1 else ""
         raise RuntimeError(f"{grund}; Gemini: {ursache[-1] if ursache else '-'}{knapp}")
 
+    reserve = min(GEMINI_RESERVE_S, LLM_BUDGET_S / 4) if env_key("GEMINI_API_KEY") else 0
     k = env_key("FREELLMAPI_KEY")
     if k:
         kette = list(dict.fromkeys([model, "auto:smart", "auto", RUECKFALL_MODELL]))
@@ -227,7 +228,7 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
         if not frei:   # alle gerade gesperrt: kurz auf das erste freie warten, sonst Rueckfall
             m0 = min(kette, key=lambda m: _GESPERRT.get(m, 0))
             warte = _GESPERRT[m0] - time.time()
-            if warte <= MAX_WARTEN_S and rest() - warte > MIN_ANFRAGE_S + 5:
+            if warte <= MAX_WARTEN_S and rest() - warte - reserve > MIN_ANFRAGE_S + 5:
                 print(f"  FreeLLMAPI: alle Modelle gesperrt -> warte {warte:.0f} s auf {m0}")
                 time.sleep(max(warte, 0))
                 frei = [m0]
@@ -238,8 +239,11 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
             while i < 2:
                 if rest() < MIN_ANFRAGE_S:
                     abbruch()
+                if rest() - reserve < MIN_ANFRAGE_S:
+                    return gemini_rueckfall(f"LLM nicht erreichbar (Zeitbudget {LLM_BUDGET_S} s fast erschoepft, Rest fuer Gemini)")
                 try:
-                    return _chat(FREELLM_URL, p_s[0], {"Authorization": "Bearer " + k}, m, p_s[1], timeout=min(75, rest()))
+                    return _chat(FREELLM_URL, p_s[0], {"Authorization": "Bearer " + k}, m, p_s[1],
+                                 timeout=min(75, rest() - reserve))
                 except Exception as e:
                     code = _http_code(e)
                     print(f"  FreeLLMAPI {m} Fehler {i+1}/2: {str(e)[:120]}")
@@ -255,14 +259,13 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
                         _GESPERRT[m] = time.time() + SPERRE_TIMEOUT_S
                         break
                     i += 1
-                    if i < 2:
+                    if i < 2 and rest() - reserve >= MIN_ANFRAGE_S + 6:
                         pause(6)
     else:
         print("  FREELLMAPI_KEY fehlt -> Fallback Pollinations")
     if _POLL_TOT[0]:
         return gemini_rueckfall(f"LLM nicht erreichbar (FreeLLMAPI: {ursache[-1] if ursache else 'alle gesperrt'}; "
                                 "Pollinations lehnt in diesem Lauf ab)")
-    reserve = GEMINI_RESERVE_S if env_key("GEMINI_API_KEY") else 0
     i = 0
     while i < versuche:
         if reserve and rest() < reserve + MIN_ANFRAGE_S:   # fuer Pollinations bliebe keine sinnvolle Anfrage mehr

@@ -2,12 +2,13 @@
 ein Gemini-Hoer-Kritiker waehlt die natuerlichere. Fallback: Edge-TTS.
 Liefert Wortzeiten [(start, ende, wort)] fuer die Untertitel: jede Zeile wird einzeln gesprochen (exakte Zeilenzeiten),
 die Woerter innerhalb einer Zeile werden nach Zeichenlaenge verteilt."""
-import base64, io, json, os, pathlib, re, subprocess, time, urllib.request, wave
+import base64, io, json, os, pathlib, re, subprocess, time, urllib.error, urllib.request, wave
 
 ROOT = pathlib.Path(__file__).parent
 MODELLE = ROOT.parent / ".modelle"
 PAUSE = 0.22
 GOOGLE = "https://generativelanguage.googleapis.com/v1beta"
+TTS_BUDGET_S = 90
 
 
 def _env(n):
@@ -63,26 +64,32 @@ def gemini_tts_modell():
 
 
 def gemini_zeile(text, stimme, ziel, stil=""):
+    frist = time.monotonic() + TTS_BUDGET_S
     key, modell = _env("GEMINI_API_KEY"), gemini_tts_modell()
     if not key or not modell:
         raise RuntimeError("kein Gemini-Key oder TTS-Modell")
     body = {"contents": [{"parts": [{"text": (stil + ": " if stil else "") + text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": stimme}}}}}
-    for v in range(4):
+    for v in range(2):
+        rest = frist - time.monotonic()
+        if rest <= 1:
+            raise TimeoutError("Gemini-TTS: Zeitbudget aufgebraucht")
         try:
             r = urllib.request.Request(f"{GOOGLE}/models/{modell}:generateContent?key={key}", json.dumps(body).encode(),
                                        {"Content-Type": "application/json"})
-            j = json.load(urllib.request.urlopen(r, timeout=120))
+            j = json.load(urllib.request.urlopen(r, timeout=rest))
             teil = j["candidates"][0]["content"]["parts"][0]["inlineData"]
             sr = int(re.search(r"rate=(\d+)", teil.get("mimeType", "rate=24000")).group(1))
             _wav_schreiben(ziel, base64.b64decode(teil["data"]), sr)
             return
         except Exception as e:
-            if v == 3:
+            if v == 1 or (isinstance(e, urllib.error.HTTPError) and e.code < 500):
                 raise
             print(f"    Gemini-TTS Versuch {v+1}: {e}")
-            time.sleep(25 * (v + 1))   # Gratis-Kontingent: lieber laenger warten
+            if frist - time.monotonic() <= 6:
+                raise
+            time.sleep(5)
 
 
 # ------------------------------------------------------------------ Edge (Fallback)

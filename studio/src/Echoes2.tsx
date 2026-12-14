@@ -550,6 +550,7 @@ export const Echoes2: React.FC<Echoes2Props> = (p) => {
         lat={karteBeat?.lat ?? null} lon={karteBeat?.lon ?? null} /> : null}
       {!intro && !wortBeat && !kwAn ? (L ? <LookCaptions L={L} woerter={p.woerter} t={t} /> : <Untertitel woerter={p.woerter} t={t} />) : null}
       {kwAn && L ? <KeywordCta L={L} c={p.kw!} t={t} /> : null}
+      {kwAn && L ? <LookCaptions L={L} woerter={p.woerter} t={t} /> : null}
       <Uebergang beats={p.beats} t={t} />
       <Audio src={staticFile(p.audio)} />
       {p.musik ? <Audio src={staticFile(p.musik)} loop volume={musikVol} /> : null}
