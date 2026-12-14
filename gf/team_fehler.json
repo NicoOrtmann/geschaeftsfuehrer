@@ -1,77 +1,57 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "gpt-6-luna-classic",
-  "antwort": "{\"titel\":\"London Beer Flood\"}"
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\"wahl\": 2, \"begruendung\": \"Option 2 hat das höchste 'Scroll-Stopping'-Potenzial, da es eine visuelle Transformation bietet: Von einer unübersichtlichen Text-Liste zu einem professionellen Gantt-Diagramm (via Mermaid-Code) in nur 10 Sekunden. Dieser 'Magic Moment' ist perfekt für TikTok, da er sofortigen Nutzwert zeigt und ein konkretes, überprüfbares Versprechen einlöst. Die Fakten-Sicherheit ist bei 10/10, da ChatGPT dies nativ über Code-Ausgabe oder Mermaid-Syntax fehlerfrei beherrscht.\"}"
  },
  {
-  "rolle": "Beleg-Pruefer",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"A wave of porter some 15 feet (4.6 m) high swept into New Street, where it destroyed two houses and badly damaged two others.\",\n    \"Eight people were killed, five of them mourners at the wake being held by an Irish family for a two-year-old boy.\"\n  ]\n}"
+  "antwort": "{\n  \"titel\": \"10 Sek. Gantt‑Plan für dein Projekt\",\n  \"prompt_schlecht\": \"Erstelle einen Projektplan für mein Schulprojekt.\",\n  \"prompt_gut\": \"Erstelle in Tabellenform einen Gantt‑Plan für ein 2‑wöchiges Schulprojekt zum Thema Umweltschutz, inkl. Spalten: Aufgabe, Start, Ende, Dauer (Tage) – alles in 10 Sekunden.\",\n  \"trick\": \"in Tabellenform einen Gantt‑Plan … inkl. Spalten: Aufgabe, Start, Ende, Dauer (Tage)\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"KI antworten lassen\",\n    \"Plan copy‑pasten\"\n  ],\n  \"hook\": [\n    \"Gantt in 10s\",\n    \"Boom!\"\n  ]\n}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Ideen-Chef",
+  "model": "gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Projekt‑Plan in 10 Sekunden – Gantt‑ASCII\",\n  \"prompt_schlecht\": \"Erstelle einen Projektplan für die Renovierung meines Zimmers.\",\n  \"prompt_gut\": \"Erstelle einen Projektplan für die Renovierung meines Zimmers im Gantt‑Stil, als ASCII‑Tabelle mit Aufgabe, Start‑Woche, End‑Woche und Balken, in 10 Sekunden.\",\n  \"trick\": \"im Gantt‑Stil, als ASCII‑Tabelle\",\n  \"schritte\": [\n    \"Ziel definieren\",\n    \"Format angeben\",\n    \"Zeitlimit setzen\"\n  ],\n  \"hook\": [\n    \"Plan in 10s\",\n    \"Gantt ASCII\",\n    \"Fertig, copy!\"\n  ]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "gemini-3.7-flash",
+  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Beide liefern einen Projektplan ab, aber B verwandelt die unübersichtliche Textwüste aus A durch das ASCII-Gantt-Diagramm in einen sofort erfassbaren, visuellen Zeitplan mit Balken.\"}"
+ },
+ {
+  "rolle": "Autor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"The London Beer Flood was an accident at Meux & Co's Horse Shoe Brewery, London, on 17 October 1814.\",\n    \"One of the 22‑foot‑tall (6.7 m) wooden vats of fermenting porter burst.\",\n    \"Between 128,000 and 323,000 imperial gallons (580,000–1,470,000 L; 154,000–388,000 US gal) of beer were released in total.\",\n    \"Eight people were killed, five of them mourners at the wake being held by an Irish family for a two‑year‑old boy.\",\n    \"The coroner's inquest returned a verdict that the eight had lost their lives \\\"casually, accidentally and by misfortune\\\".\",\n    \"The brewery was nearly bankrupted by the event; it avoided collapse after a rebate from HM Excise on the lost beer.\",\n    \"The brewing industry gradually stopped using large wooden vats after the accident.\",\n    \"The brewery moved in 1921, and the Dominion Theatre is now where the brewery once stood.\",\n    \"Meux & Co went into liquidation in 1961.\",\n    \"At around 4:30 in the afternoon of 17 October 1814, George Crick, Meux's storehouse clerk, saw that one of the 700‑pound (320 kg) iron bands around a vat had slipped.\"\n  ],\n  \"offen\": [\n    \"The exact volume of beer released is uncertain, reported only as a range of 128,000 to 323,000 imperial gallons.\",\n    \"Whether crowds collected the spilled beer, became mass drunk, or caused a death from alcohol poisoning is disputed; contemporary newspapers reported well‑behaved crowds, while later stories claim revelry.\"\n  ]\n}"
+  "antwort": "{\n  \"zeilen\": [\n    \"POV: Du brauchst einen Projektplan in Sekunden\",\n    \"Viele glauben, du musst einen langen Fließtext schreiben, um einen Plan zu kriegen.\",\n    \"ChatGPT gibt dir dann einen ausführlichen Absatz mit Aufzählungen, aber kaum Übersicht.\",\n    \"Der Trick: Erstelle den Projektplan im Gantt‑Stil als ASCII‑Tabelle in 10 Sekunden.\",\n    \"Resultat: eine kompakte Tabelle, jede Aufgabe mit Start‑ und End‑Woche und Balken.\",\n    \"Jetzt hast du in Sekunden einen klaren Überblick, statt endlosem Text.\",\n    \"Kommentiere „GANTT“, wenn du den Prompt ausprobierst.\"\n  ],\n  \"beats\": [\n    { \"art\": \"hook\", \"hl\": [] },\n    { \"art\": \"wort\", \"hl\": [\"lange Fließtext\"] },\n    { \"art\": \"chat_schlecht\", \"hl\": [] },\n    { \"art\": \"prompt\", \"hl\": [] },\n    { \"art\": \"chat_gut\", \"hl\": [] },\n    { \"art\": \"vergleich\", \"hl\": [] },\n    { \"art\": \"wort\", \"hl\": [] }\n  ],\n  \"hook_text\": [\n    \"POV:\",\n    \"Du brauchst\",\n    \"Plan in Sek.\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kommentiere\",\n    \"a\": \"GANTT\",\n    \"b\": \"\"\n  },\n  \"caption\": \"Projektplan für dein Zimmer in Sekunden – Gantt‑ASCII‑Tabelle, sofort copy‑pasten\"\n}"
+ },
+ {
+  "rolle": "Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"note\": 4,\n  \"fixes\": [\n    \"Hook ist zu passiv ('POV: Du brauchst...'): Ersetze durch einen aktiven, konkreten Claim mit Zeitversprechen, z.B. 'Projektplan in 10 Sekunden statt 2 Stunden' oder 'ChatGPT macht dir deinen Gantt-Chart in Sekunden'.\",\n    \"Fehlender visueller Beweis im ersten Frame: Das Skript beschreibt nur das Ergebnis textlich. Frame 0 muss die fertige ASCII-Tabelle oder den Prompt groß und lesbar zeigen, um die Neugier sofort zu befriedigen.\",\n    \"CTA ist zu generisch ('Kommentiere GANTT'): Verwandle es in eine direkte Handlungsaufforderung mit Nutzen, z.B. 'Sag GANTT, ich schick dir den exakten Prompt, der das in 10s macht', um die Interaktionsrate zu steigern.\"\n  ]\n}"
  },
  {
   "rolle": "Autor",
   "model": "gpt-6-luna-classic",
-  "antwort": "{\"varianten\":[{\"mechanismus\":\"pov\",\"titel\":\"The London Beer Flood\",\"zeilen\":[\"POV: A beer wave towers fifteen feet over you.\",\"At Meux & Co’s London brewery, a wooden vat bursts.\",\"The flood tears into New Street, smashing two houses.\",\"Two more houses suffer severe damage.\",\"A second vessel’s valve is ripped loose by the escaping beer.\",\"Up to 323,000 imperial gallons pour out, though the total is uncertain.\",\"Eight people die; five are mourners at a wake for a two-year-old boy.\",\"Comment WAVE if that force would have terrified you.\"],\"caption\":\"A fifteen-foot beer wave destroyed homes and killed eight people.\"},{\"mechanismus\":\"liste\",\"titel\":\"Three Details Behind the Beer Flood\",\"zeilen\":[\"3 details from the beer flood—the last ended in eight deaths.\",\"A 22-foot wooden vat bursts inside a London brewery.\",\"Its escaping beer dislodges another vessel’s valve.\",\"The torrent destroys two houses and badly damages two more.\",\"The reported spill ranges from 128,000 to 323,000 imperial gallons.\",\"Eight people die, including five mourners at a wake for a two-year-old boy.\",\"The coroner calls their deaths accidental and by misfortune.\",\"Comment VAT if the scale still shocks you.\"],\"caption\":\"A burst vat sent a towering wave through London’s New Street.\"},{\"mechanismus\":\"warnung\",\"titel\":\"Never Trust a Giant Wooden Vat\",\"zeilen\":[\"Never trust a giant vat to stay harmless.\",\"At Meux & Co’s Horse Shoe Brewery, one bursts in London.\",\"A wave of porter, about fifteen feet high, sweeps into New Street.\",\"It destroys two houses and badly damages two others.\",\"The release also knocks loose another vessel’s valve.\",\"Eight people are killed; five were attending a wake for a two-year-old boy.\",\"The inquest rules the deaths accidental, not deliberate.\",\"Comment PORTER if this accident deserves to be remembered.\"],\"caption\":\"A brewery accident sent a fifteen-foot wave into New Street.\"}]}"
+  "antwort": "{\"zeilen\":[\"POV: Dein Zimmerplan steht in zehn Sekunden.\",\"Viele denken: Für einen guten Plan brauchst du einen langen Prompt.\",\"Mit „Erstelle einen Projektplan für die Renovierung meines Zimmers“ kommt ein ausführlicher Plan mit Phasen und Aufgaben.\",\"Hilfreich, aber erst mal viel Text zum Durcharbeiten.\",\"Probier stattdessen diesen Zusatz: „im Gantt-Stil, als ASCII-Tabelle mit Aufgabe, Start-Woche, End-Woche und Balken“.\",\"ChatGPT zeigt Planung, Einkauf, Streichen, Boden und Möbel als Wochenbalken.\",\"Zum Beispiel: Planung Woche eins, Boden Woche drei bis vier, Abschluss bis Woche fünf.\",\"Der Unterschied ist nicht mehr Magie, sondern das gewünschte Format.\",\"Kommentiere „GANTT“, wenn du den Prompt ausprobierst.\"],\"beats\":[{\"art\":\"hook\",\"hl\":[\"zehn Sekunden\"],\"robo\":\"wow\"},{\"art\":\"chat_schlecht\",\"sticker\":[\"NORMALER PROMPT\"],\"stempel\":\"VIEL TEXT\"},{\"art\":\"chat_schlecht\",\"hl\":[\"ausführlicher Plan\"],\"robo\":\"meh\"},{\"art\":\"vergleich\",\"hl\":[\"viel Text\"]},{\"art\":\"prompt\",\"sticker\":[\"BESSERER PROMPT\"],\"hl\":[\"Gantt-Stil\"],\"stempel\":\"KOPIEREN\"},{\"art\":\"chat_gut\",\"hl\":[\"Wochenbalken\"],\"robo\":\"froh\"},{\"art\":\"zahl\",\"zahl\":\"1\",\"zahlKlein\":\"5\"},{\"art\":\"vergleich\",\"hl\":[\"gewünschte Format\"]},{\"art\":\"wort\",\"worte\":[\"den Prompt\"],\"hl\":[\"GANTT\"]}],\"hook_text\":[\"ZIMMERPLAN IN\",\"ZEHN SEKUNDEN\",\"POV: DEIN PLAN\"],\"cta\":{\"frage\":\"Welches Format lieber?\",\"a\":\"Langer Text\",\"b\":\"Wochenbalken\"},\"caption\":\"Ein Zusatz macht aus dem Zimmer-Renovierungsplan eine schnelle Wochenübersicht.\"}"
  },
  {
-  "rolle": "Hook-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"scores\": [8, 6, 4],\n  \"kritik\": [\n    \"Add a punchier consequence or visual cue (e.g., mention the houses destroyed) to amplify the shock and ensure the hook promises the video’s payoff.\",\n    \"Replace the vague “3 details” intro with a direct, visceral statement about the vat bursting to grab attention instantly.\",\n    \"Insert a concrete, shocking detail (like the 15‑foot beer wave or the death toll) to turn the generic warning into a specific curiosity gap.\"\n  ]\n}"
- },
- {
-  "rolle": "Retention-Kritiker",
+  "rolle": "Kritiker",
   "model": "gpt-6-luna-classic",
-  "antwort": "{\"scores\":[5,4,5],\"kritik\":[\"Replace the POV opener with the specific evidence: “A 15-foot beer wave smashed two houses.” Then clarify that eight people died; the current ending CTA adds no payoff.\",\"Cut the generic “3 details” framing and the delayed death reveal. Open on the destroyed houses, then connect the burst vat directly to the eight deaths; drop the keyword CTA.\",\"Replace the vague warning with the physical damage hook, and remove the speculative “not deliberate” wording: the inquest ruled the deaths accidental. End on a sharper open question, not a keyword CTA.\"]}"
+  "antwort": "{\"note\":5,\"fixes\":[\"Hook konkreter und sofort sichtbar machen: „Schluss mit Renovierungsplänen als Textwand“ – zeig in Frame 0 direkt die ASCII-Gantt-Tabelle. „In zehn Sekunden“ klingt nach unbelegtem Versprechen und wird im Skript nicht eingelöst.\",\"Die Methode sofort kopierbar machen: Zeig den vollständigen Prompt mit echtem Projekt im Bild, etwa „Erstelle einen Projektplan für die Renovierung meines Zimmers im Gantt-Stil …“. Derzeit müssen Zuschauer den Basis-Prompt und den Zusatz selbst zusammensetzen.\",\"Kürzen und Tempo erhöhen: Streiche die allgemeinen Sätze über lange Prompts und „nicht mehr Magie“. Zeig den schlechten Textplan kurz rot, dann den Wochenplan grün; nenne nur ein Beispiel und schließe mit einem konkreten CTA wie „Kommentiere GANTT für den Prompt“.\"]}"
  },
  {
-  "rolle": "Fakten-Kritiker",
-  "model": "gpt-6-luna-classic",
-  "antwort": "{\"scores\":[6,7,7],\"kritik\":[\"Replace “POV” and “over you,” which imply a viewpoint and height relation not stated in the source; say the wave swept into New Street. Also specify the reported volume is uncertain.\",\"Change “the coroner calls” to the source’s precise wording: the inquest returned a verdict that the deaths were “casually, accidentally and by misfortune”; avoid implying the coroner personally made the statement.\",\"Replace “accidental, not deliberate”: the source gives the inquest’s exact verdict, not that simplified contrast.\"]}"
+  "rolle": "Kritiker",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "{\n  \"note\": 4,\n  \"fixes\": [\n    \"Sofort in den ersten 2 Sekunden den visuellen Beweis (die ASCII-Tabelle) einblenden statt den POV-Text.\",\n    \"Das Wort „Viele denken...“ und Erklär-Sätze wie „Hilfreich, aber...“ komplett streichen, um die Länge unter 30 Sekunden zu drücken.\",\n    \"Den Prompt direkt und wortwörtlich groß im Bild anzeigen, damit man ihn ohne Umschweife kopieren kann.\"\n  ]\n}"
  },
  {
-  "rolle": "Stil-Kritiker",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"scores\": [7, 6, 4], \"kritik\": [\"Lines 4-5 read like an insurance report ('suffer severe damage', passive 'is ripped loose by the escaping beer'); merge them into one active hit a human would say: 'The wave smashed two houses, wrecked two more, and tore the valve off the next vat.'\", \"The '3 details' listicle opener is content-mill shorthand, not storytelling, and 'dislodges'/'badly damages' are copied Wikipedia verbs; open on the concrete stakes instead, e.g. 'A wave of beer killed eight people. Five were at a child's wake.'\", \"The fortune-cookie opener 'Never trust a giant vat to stay harmless' is abstract moral filler and the CTA 'deserves to be remembered' is sentimental padding; start on the physical fact ('A fifteen-foot wave of beer tore down two houses in a London slum') and end on a plain question like 'Would you have run toward it or away?'\"]}"
+  "rolle": "Ehrlichkeits-Pruefer",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"probleme\": [{\"zeile\": 2, \"warum\": \"Das Skript behauptet, der ausführliche Plan sei 'hilfreich'. Das ist subjektiv und wertend; aus der Perspektive von Try AI ist die Aussage 'viel Text zum Durcharbeiten' als impliziter Nachteil korrekt, aber das Loben der 'normalen' Antwort als hilfreich schwächt den Kontrast zum 'Trick' unnötig ab.\"}, {\"zeile\": 6, \"warum\": \"Die Zeile gibt die Daten aus der Trick-Antwort inhaltlich korrekt wieder, aber die Formulierung 'Zum Beispiel: Planung Woche eins, Boden Woche drei bis vier' suggeriert eine individuelle Interpretation, statt direkt auf die visuelle Tabelle im Bild zu verweisen. Der visuelle Beweis (die ASCII-Tabelle) muss hier im Fokus stehen, nicht die verbale Aufzählung.\"}]}"
  },
  {
-  "rolle": "Chefredakteur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"The London Beer Flood\",\n  \"zeilen\": [\n    \"POV: A fifteen-foot beer wave tears through London homes.\",\n    \"A wooden vat at Meux & Co’s brewery bursts, unleashing chaos.\",\n    \"The torrent smashes two houses and tears the wall apart.\",\n    \"It rips the valve from a second vat, sending more beer roaring.\",\n    \"Between 128,000 and 323,000 gallons flood the slum, the exact amount unknown.\",\n    \"Eight people die, five of them mourners at a child’s wake.\",\n    \"Comment WAVE if that torrent would have terrified you.\"\n  ],\n  \"caption\": \"A 15-foot beer wave tore through London, killing eight and flattening homes.\"\n}"
- },
- {
-  "rolle": "Faktenpruefer",
+  "rolle": "Autor",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"probleme\": []}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"belegt\": true, \"zitate\": [\"A wave of porter some 15 feet (4.6 m) high swept into New Street, where it destroyed two houses and badly damaged two others.\", \"The resulting wave of porter destroyed the back wall of the brewery and swept into an area of slum dwellings known as the St Giles rookery.\", \"The force of the liquid destroyed the rear wall of the brewery; it was 25 feet (7.6 m) high and two-and-a-half bricks thick.\"]}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\":\"POV: A 15‑foot porter wave crashes into New Street\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"A wave of porter some 15 feet (4.6 m) high swept into New Street, where it destroyed two houses and badly damaged two others.\"\n]\n}"
- },
- {
-  "rolle": "Bild-Regisseur",
-  "model": "gemini-3.8-flash",
-  "antwort": "```json\n{\"plan\": [{\"suche\": [\"London Beer Flood 1814\", \"Horse Shoe Brewery 1814\"], \"pexels\": \"dark flood water\", \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere. POV of a colossal fifteen-foot dark wave of porter beer violently surging through a narrow 1814 London cobblestone alleyway in St Giles, wooden debris tossing, vertical 9:16.\"}, {\"suche\": [\"Horse Shoe Brewery Meux\", \"brewery vat 19th century\"], \"pexels\": \"bursting water explosion\", \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere. Inside an 1814 London brewery, a massive multi-story wooden fermentation vat catastrophically bursting apart, iron hoop bands snapping, dark liquid violently exploding outward, vertical 9:16.\"}, {\"suche\": [\"St Giles Rookery London 19th century\", \"London Beer Flood damage\"], \"pexels\": \"collapsing brick wall\", \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere. Exterior brick walls of an 1814 London brewery and adjacent Georgian tenement houses collapsing under the force of a violent dark deluge, crumbling masonry, vertical 9:16.\"}, {\"suche\": [\"Meux brewery Tottenham Court Road\", \"brewery interior 1800s engraving\"], \"pexels\": \"water pipe rupture\", \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere. Cavernous wooden brewery cellar in 1814 London, a massive valve tearing violently from a giant wooden cask, dark liquid blasting through splintered timber into the flooded room, vertical 9:16.\"}, {\"suche\": [\"St Giles Rookery engraving\", \"London street flood 19th century\"], \"pexels\": \"flooded street murky\", \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere. The impoverished St Giles London slum completely inundated with deep dark liquid, dilapidated timber houses partially submerged, heavy gloom and mist, vertical 9:16.\"}, {\"suche\": [\"London Beer Flood victims\", \"19th century wake engraving\"], \"pexels\": \"candle burning dark\", \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere. An 1814 London basement room dimly lit by solitary candles, figures in 19th-century mourning clothes turning in terror as dark torrents violently crash through the cellar door, vertical 9:16.\"}, {\"suche\": [\"London Beer Flood broadsheet 1814\", \"St Giles in the Fields 1814\"], \"pexels\": \"rushing dark river\", \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere. High-angle wide view over the devastated flooded alleyways of 1814 London, dramatic storm clouds, dark reflective water inundating the streets, ominous grandeur, vertical 9:16.\"}]}\n```"
- },
- {
-  "rolle": "Bild-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"wahl\": [[], [1.0, 1.4], [], [], [4.0], [], []]}"
+  "antwort": "{\n  \"zeilen\": [\n    \"POV: Du willst dein Zimmer renovieren.\",\n    \"ChatGPT spuckt dir 500 Wörter aus.\",\n    \"Da suchst du die Infos ewig.\",\n    \"Füge nur 'als ASCII-Tabelle' hinzu.\",\n    \"Fertig: Ein Gantt-Chart in Sekunden.\",\n    \"Balken zeigen dir exakt den Zeitplan.\",\n    \"Kommentiere GANTT für den Prompt.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"POV\"\n      ],\n      \"sticker\": [\n        \"POV:\"\n      ]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\n        \"500 Wörter\"\n      ],\n      \"sticker\": [\n        \"NORMAL PROMPT\"\n      ],\n      \"stempel\": [\n        \"MEH\"\n      ],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\n        \"ewig\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"ASCII-Tabelle\"\n      ],\n      \"sticker\": [\n        \"DER TRICK\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"Gantt-Chart\"\n      ],\n      \"stempel\": [\n        \"VIEL BESSER\"\n      ],\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"Balken\"\n      ]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": \"GANTT\",\n      \"hl\": [\n        \"GANTT\"\n      ]\n    }\n  ],\n  \"hook_text\": [\n    \"POV:\",\n    \"ZIMMER\",\n    \"REFORM\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welcher Plan ist besser?\",\n    \"a\": \"Textwall\",\n    \"b\": \"Gantt\"\n  },\n  \"caption\": \"Hör auf, Textwüsten zu lesen. So bekommst du deinen Zeitplan als Gantt-Chart. Kommentar mit GANTT.\"\n}"
  }
 ]

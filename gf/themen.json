@@ -97,9 +97,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "Lass die KI deine To‑Do‑Liste nach Dringlichkeit priorisieren – ein kurzer Befehl",
-   "Erhalte eine komplette Reiseroute für ein Wochenende in Berlin mit nur einem Prompt",
-   "Generiere in 10 Sekunden einen übersichtlichen Projekt‑Plan im Gantt‑Stil per KI",
    "Erstelle ein FAQ mit den 5 häufigsten Fragen zu deinem Service – sofort",
    "Verwandle jede Roh‑Notiz in eine formatierte Markdown‑Liste mit einem einzigen Befehl",
    "Lass die KI deine Lieblingssongs in einer 3‑Spalten‑Playlist mit Genre, Stimmung und Dauer ordnen",
@@ -112,7 +109,9 @@
    "Schneller Entscheidungen treffen: 'Erstelle eine Pro-Contra-Tabelle mit einer Wichtigkeits-Skala von 1 bis 10'",
    "Heikle E-Mails entschärfen: 'Formuliere diese Absage so diplomatisch, dass kein böses Blut entsteht'",
    "Schnell‑Check: So lässt du die KI jede URL sofort in Stichpunkten zusammenfassen",
-   "Hol dir sofort 5 alternative Betreffzeilen für deine Verkaufs‑E‑Mail – nur ein Prompt"
+   "Hol dir sofort 5 alternative Betreffzeilen für deine Verkaufs‑E‑Mail – nur ein Prompt",
+   "Lass die KI deine To‑Do‑Liste nach Dringlichkeit priorisieren – ein kurzer Befehl",
+   "Erhalte eine komplette Reiseroute für ein Wochenende in Berlin mit nur einem Prompt"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -159,7 +158,8 @@
    "Nutze 'Gib mir 3 Gegenbeispiele', um echte Schwachstellen in deiner Idee zu sehen",
    "Erstelle ein 5-Fragen-Quiz zu deinem Stoff: 'Prüfe mich ab und korrigiere falsche Antworten'",
    "Besseres Verständnis ohne Fachchinesisch: 'Erkläre mir dieses Konzept anhand einer Analogie aus dem Fußball'",
-   "Erstelle in 30 Sekunden einen perfekten Instagram‑Caption‑Entwurf für dein Produkt"
+   "Erstelle in 30 Sekunden einen perfekten Instagram‑Caption‑Entwurf für dein Produkt",
+   "Generiere in 10 Sekunden einen übersichtlichen Projekt‑Plan im Gantt‑Stil per KI"
   ]
  }
 }
