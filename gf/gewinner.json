@@ -17,7 +17,7 @@
   "anzahl": 22,
   "stil": {
    "format": {
-    "split_explainer": 0.105,
+    "split_explainer": 0.106,
     "kinetic_canvas": 0.222,
     "tages_sprint": 0.224,
     "ampel_countdown": 0.301
@@ -28,7 +28,7 @@
     "oled": 0.301
    },
    "tracker": {
-    "brotkrumen": 0.105,
+    "brotkrumen": 0.106,
     "zeitleiste": 0.222,
     "ampeln": 0.301
    },

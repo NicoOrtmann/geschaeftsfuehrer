@@ -97,9 +97,22 @@
  },
  "ai-tricks": {
   "offen": [
-   "Besseres Verständnis ohne Fachchinesisch: 'Erkläre mir dieses Konzept anhand einer Analogie aus dem Fußball'",
+   "Lass die KI deine To‑Do‑Liste nach Dringlichkeit priorisieren – ein kurzer Befehl",
+   "Erhalte eine komplette Reiseroute für ein Wochenende in Berlin mit nur einem Prompt",
+   "Generiere in 10 Sekunden einen übersichtlichen Projekt‑Plan im Gantt‑Stil per KI",
+   "Erstelle ein FAQ mit den 5 häufigsten Fragen zu deinem Service – sofort",
+   "Verwandle jede Roh‑Notiz in eine formatierte Markdown‑Liste mit einem einzigen Befehl",
+   "Lass die KI deine Lieblingssongs in einer 3‑Spalten‑Playlist mit Genre, Stimmung und Dauer ordnen",
+   "Erhalte in 20 Sekunden einen prägnanten Elevator‑Pitch für deine Idee",
+   "Prompt: 'Schreibe einen witzigen LinkedIn‑Post, der 150 Wörter nicht überschreitet'",
+   "Hole dir sofort 3 mögliche Titel für dein YouTube‑Video – nur ein Prompt",
+   "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren",
+   "Erstelle eine 2‑Spalten‑Tabelle: Aufwand vs. Nutzen für jede deiner Marketing‑Ideen",
+   "Schnell‑Filter: KI extrahiert alle Termine und Deadlines aus einem Meeting‑Protokoll",
    "Schneller Entscheidungen treffen: 'Erstelle eine Pro-Contra-Tabelle mit einer Wichtigkeits-Skala von 1 bis 10'",
-   "Heikle E-Mails entschärfen: 'Formuliere diese Absage so diplomatisch, dass kein böses Blut entsteht'"
+   "Heikle E-Mails entschärfen: 'Formuliere diese Absage so diplomatisch, dass kein böses Blut entsteht'",
+   "Schnell‑Check: So lässt du die KI jede URL sofort in Stichpunkten zusammenfassen",
+   "Hol dir sofort 5 alternative Betreffzeilen für deine Verkaufs‑E‑Mail – nur ein Prompt"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -144,7 +157,9 @@
    "Meeting-Chaos aufräumen: 'Filtere aus diesem Protokoll nur To-Dos, Deadlines und Verantwortliche heraus'",
    "The 'Devil's Advocate' prompt: Force AI to find 3 flaws in your business idea",
    "Nutze 'Gib mir 3 Gegenbeispiele', um echte Schwachstellen in deiner Idee zu sehen",
-   "Erstelle ein 5-Fragen-Quiz zu deinem Stoff: 'Prüfe mich ab und korrigiere falsche Antworten'"
+   "Erstelle ein 5-Fragen-Quiz zu deinem Stoff: 'Prüfe mich ab und korrigiere falsche Antworten'",
+   "Besseres Verständnis ohne Fachchinesisch: 'Erkläre mir dieses Konzept anhand einer Analogie aus dem Fußball'",
+   "Erstelle in 30 Sekunden einen perfekten Instagram‑Caption‑Entwurf für dein Produkt"
   ]
  }
 }

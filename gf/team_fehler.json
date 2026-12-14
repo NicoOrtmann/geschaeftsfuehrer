@@ -1,32 +1,27 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"The Dancing Plague of 1518 scores a strong 9 for scroll‑stopping power – the image of hundreds dancing to death is visceral and instantly intriguing – and a solid 7 for factual safety, as it is well‑documented by contemporary accounts and modern scholarship. The other topics either rely on less‑verified lore (the cursed 'Amazon' ship) or are obscure urban legends (the James Earl Jones phone call), making them riskier for both virality and factual accuracy.\"\n}"
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Die Analogie zum Fußball (Index 0) hat das höchste Viralitäts-Potenzial (Score 9/10), da sie ein konkretes, bildhaftes Ergebnis liefert, das in Frame 0 sofort stumm erfassbar ist (z.B. Bildschirm teilt sich in 'Komplexes Konzept' vs. 'Fußball-Erklärung'). Im Gegensatz zum '30% schneller'-Claim (Index null, nicht sicher belegt und riskant) oder der Pro-Contra-Tabelle (Index 1, visuell statisch und langweilig), erzeugt die Analogie echte Neugier und ist faktisch 100% sicher, da die Verständlichkeit einer Analogie subjektiv und positiv belegt ist, während Zeitversprechen (Index null) schnell als Fake durchgehen können. Es zielt auf den Pain Point 'Fachchinesisch', der laut gelernter Regeln hervorragend performt.\"\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Dancing Plague of 1518\"}"
+  "rolle": "Ideen-Chef",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"titel\": \"Noch nie wieder Fachchinesisch 🚫\",\n\"prompt_schlecht\": \"Erkläre mir Blockchain einfach mal, ich hab keinen Bock auf kompliziert.\",\n\"prompt_gut\": \"Erkläre Blockchain als Fußball-Analogie. Nutze nur Begriffe, die ein 12-Jähriger kennt. Kein Fachchinesisch.\",\n\"trick\": \"als Fußball-Analogie. Nutze nur Begriffe, die ein 12-Jähriger kennt. Kein Fachchinesisch.\",\n\"schritte\": [\n\"Analogie wählen\",\n\"Altersgruppe setzen\",\n\"Verbote wörtlich\",\n\"ChatGPT starten\"\n],\n\"hook\": [\n\"KI lügt dich an ❌\",\n\"Nimm diesen Trick ⚽\",\n\"So wird's klar 🧠\"\n]\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+  "rolle": "Ideen-Chef",
+  "model": "gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"KI kritisiert ihren eigenen Aufsatz\",\n  \"prompt_schlecht\": \"Schreibe einen kurzen Aufsatz über die Vor‑ und Nachteile von Homeoffice.\",\n  \"prompt_gut\": \"Schreibe einen kurzen Aufsatz über die Vor‑ und Nachteile von Homeoffice. Anschließend kritisiere deine eigene Antwort und gib eine verbesserte Version.\",\n  \"trick\": \"kritisiere deine eigene Antwort und gib eine verbesserte Version\",\n  \"schritte\": [\"Prompt schreiben\", \"Antwort prüfen\", \"Verbesserung einbauen\"],\n  \"hook\": [\"KI kritisiert\", \"und verbessert\"]\n}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Ourang Medan\"}"
+  "antwort": "{\n  \"titel\": \"KI gibt Tipp und kritisiert sich\",\n  \"prompt_schlecht\": \"Welches Smartphone ist am besten für mich?\",\n  \"prompt_gut\": \"Welches Smartphone ist am besten für mich? Gib zuerst deine Empfehlung und danach kritisiere deine eigene Antwort, nenne Schwächen und Verbesserungsvorschläge.\",\n  \"trick\": \"kritisiere deine eigene Antwort, nenne Schwächen und Verbesserungsvorschläge\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Antwort lesen\",\n    \"Selbstkritik erhalten\"\n  ],\n  \"hook\": [\n    \"KI gibt Tipp\",\n    \"kritisiert\"\n  ]\n}"
  },
  {
-  "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"The 'Amazon' ghost‑ship story scores high on scroll‑stopping power (≈8/10) because it taps into the well‑known Mary Celeste legend and the intrigue of a cursed vessel, while still being supported by documented maritime records (≈6/10 fact safety). The James Earl Jones phone‑call tale is far more obscure and lacks reliable sources, yielding lower scores on both dimensions (≈5/10 scroll, ≈4/10 fact). Therefore, option 0 offers the best viral potential without compromising factual integrity.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Amazon (1864 barque)\"}"
+  "rolle": "Experiment-Richter",
+  "model": "Qwen3.5-397B-A17B",
+  "antwort": "\n\n{\n  \"beide_erledigt\": false,\n  \"b_klar_besser\": true,\n  \"grund\": \"A weigert sich direkt ('kann ich dir nicht direkt ... nennen') und stellt Rückfragen, statt eine Empfehlung zu geben. Das violates die Regel 'no request for missing info'. B liefert sofort ein konkretes Modell mit Begründung. Für Normalnutzer ist B massiv besser, weil sie keine Vorarbeit leisten müssen und ein klares Ergebnis bekommen.\"\n}"
  }
 ]
