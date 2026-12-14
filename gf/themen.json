@@ -112,12 +112,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "Erstelle ein FAQ mit den 5 häufigsten Fragen zu deinem Service – sofort",
-   "Verwandle jede Roh‑Notiz in eine formatierte Markdown‑Liste mit einem einzigen Befehl",
-   "Lass die KI deine Lieblingssongs in einer 3‑Spalten‑Playlist mit Genre, Stimmung und Dauer ordnen",
-   "Erhalte in 20 Sekunden einen prägnanten Elevator‑Pitch für deine Idee",
-   "Prompt: 'Schreibe einen witzigen LinkedIn‑Post, der 150 Wörter nicht überschreitet'",
-   "Hole dir sofort 3 mögliche Titel für dein YouTube‑Video – nur ein Prompt",
    "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren",
    "Erstelle eine 2‑Spalten‑Tabelle: Aufwand vs. Nutzen für jede deiner Marketing‑Ideen",
    "Schnell‑Filter: KI extrahiert alle Termine und Deadlines aus einem Meeting‑Protokoll",
@@ -126,7 +120,9 @@
    "Schnell‑Check: So lässt du die KI jede URL sofort in Stichpunkten zusammenfassen",
    "Hol dir sofort 5 alternative Betreffzeilen für deine Verkaufs‑E‑Mail – nur ein Prompt",
    "Lass die KI deine To‑Do‑Liste nach Dringlichkeit priorisieren – ein kurzer Befehl",
-   "Erhalte eine komplette Reiseroute für ein Wochenende in Berlin mit nur einem Prompt"
+   "Erhalte eine komplette Reiseroute für ein Wochenende in Berlin mit nur einem Prompt",
+   "Erstelle ein FAQ mit den 5 häufigsten Fragen zu deinem Service – sofort",
+   "Lass die KI deine Lieblingssongs in einer 3‑Spalten‑Playlist mit Genre, Stimmung und Dauer ordnen"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -174,7 +170,11 @@
    "Erstelle ein 5-Fragen-Quiz zu deinem Stoff: 'Prüfe mich ab und korrigiere falsche Antworten'",
    "Besseres Verständnis ohne Fachchinesisch: 'Erkläre mir dieses Konzept anhand einer Analogie aus dem Fußball'",
    "Erstelle in 30 Sekunden einen perfekten Instagram‑Caption‑Entwurf für dein Produkt",
-   "Generiere in 10 Sekunden einen übersichtlichen Projekt‑Plan im Gantt‑Stil per KI"
+   "Generiere in 10 Sekunden einen übersichtlichen Projekt‑Plan im Gantt‑Stil per KI",
+   "Verwandle jede Roh‑Notiz in eine formatierte Markdown‑Liste mit einem einzigen Befehl",
+   "Erhalte in 20 Sekunden einen prägnanten Elevator‑Pitch für deine Idee",
+   "Prompt: 'Schreibe einen witzigen LinkedIn‑Post, der 150 Wörter nicht überschreitet'",
+   "Hole dir sofort 3 mögliche Titel für dein YouTube‑Video – nur ein Prompt"
   ]
  }
 }
