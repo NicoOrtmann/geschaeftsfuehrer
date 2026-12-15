@@ -1,21 +1,5 @@
 [
  {
-  "palette": "neon",
-  "hook": "stapel",
-  "uebergang": "wischer",
-  "chat": "dunkel",
-  "muster": "punkte",
-  "erzaehlung": "ergebnis_zuerst"
- },
- {
-  "erzaehlung": "ergebnis_zuerst",
-  "palette": "sunset",
-  "hook": "tippen",
-  "uebergang": "zoom",
-  "chat": "terminal",
-  "muster": "kreise"
- },
- {
   "erzaehlung": "ergebnis_zuerst",
   "palette": "ocean",
   "hook": "zoom",
@@ -158,5 +142,21 @@
   "chat": "hell",
   "muster": "gitter",
   "erzaehlung": "ergebnis_zuerst"
+ },
+ {
+  "palette": "ocean",
+  "hook": "stapel",
+  "uebergang": "wischer",
+  "chat": "dunkel",
+  "muster": "punkte",
+  "erzaehlung": "mythos"
+ },
+ {
+  "palette": "lime",
+  "hook": "tippen",
+  "uebergang": "zoom",
+  "chat": "terminal",
+  "muster": "kreise",
+  "erzaehlung": "klassisch"
  }
 ]

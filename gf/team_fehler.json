@@ -1,12 +1,22 @@
 [
  {
-  "rolle": "Rechercheur",
+  "rolle": "Themen-Kritiker",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Hillsborough disaster\"}"
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Option 0 (Argumentations-Hack) ist die stärkste Wahl, da sie einen konkreten, wiedererkennbaren Pain Point ('schwache Sätze') adressiert, der im beruflichen Alltag allgegenwärtig ist. Im Gegensatz zu Option 1 (Playlist, Nischen-Interesse) und Option 2 (Bücher, passive Nutzung) bietet Option 0 einen sofortigen, messbaren Nutzen ('5 Sekunden' Hinweis auf Effizienz, 'fehlerfrei' auf Qualität). Der Hook 'Hör auf, so zu argumentieren!' oder 'Dieser Prompt macht deine Mails unschlagbar' erzeugt sofortige Neugier und Versprechen, die die 3-Sekunden-Hürde knacken können. Fact Safety ist hoch, da es sich um eine allgemeine Prompting-Technik (Providing counter-arguments/examples) handelt, keine spezifische behauptete Statistik oder erfindbare Tatsache.\"\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
+  "rolle": "Ideen-Chef",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Entscheide dein neues Handy mit KI\",\n  \"prompt_schlecht\": \"Welches Handy soll ich kaufen?\",\n  \"trick\": \"Erstelle eine tabellarische Gegenüberstellung mit Pro und Contra, inkl. Preis, Kamera, Akku und passender Nutzen für mich.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort prüfen\"\n  ],\n  \"hook\": [\n    \"Handy-Dilemma?\",\n    \"KI wählt\",\n    \"Bestes Gerät!\"\n  ]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": true,\n  \"grund\": \"Beide Modelle beantworten die Frage trotz Rückfragen zur Präferenz. Antwort B ist jedoch für den normalen Nutzer um Welten besser, da sie sofort eine strukturierte, übersichtliche Tabelle mit konkreten Modellen, Preisen, Pro/Contra und Zielgruppen liefert, während Antwort A nur einen langen Fragenkatalog und Textwüste ausgibt.\"\n}"
+ },
+ {
+  "rolle": "Autor",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
+  "antwort": "{\n\"zeilen\": [\n\"POV: Du suchst das perfekte Handy.\",\n\"Aber ChatGPT fragt erst fünf Fragen zurück.\",\n\"Kopiere einfach diesen Satz dazu:\",\n\"Erstelle eine Tabelle mit Preis und Akku.\",\n\"Boom, sofort gibt's die klare Übersicht.\",\n\"Spar dir die nervige Ping-Pong-Runde.\",\n\"Wähle direkt dein Traum-Modell aus.\",\n\"Kommentiere „TABELLE“, wenn's klappt.\"\n],\n\"beats\": [\n{\"art\": \"hook\", \"hl\": [\"perfekte\"]},\n{\"art\": \"chat_schlecht\", \"sticker\": \"NORMAL PROMPT\", \"robo\": \"meh\", \"stempel\": [\"NAJA\"]},\n{\"art\": \"prompt\", \"hl\": [\"Tabelle\", \"Preis\"]},\n{\"art\": \"prompt\", \"hl\": [\"Akku\"]},\n{\"art\": \"chat_gut\", \"robo\": \"wow\", \"stempel\": [\"BOOM\"], \"hl\": [\"Übersicht\"]},\n{\"art\": \"wort\", \"worte\": [\"Spar\"]},\n{\"art\": \"wort\", \"worte\": [\"Traum-Modell\"]},\n{\"art\": \"hook\"}\n],\n\"hook_text\": [\n\"POV\",\n\"PERFECTES\",\n\"HANDY\"\n],\n\"cta\": {\n\"frage\": \"Klappt bei dir?\",\n\"a\": \"JA\",\n\"b\": \"NEIN\"\n},\n\"caption\": \"Endlich keine Langtext-Runde mehr. So bekommst du die Handy-Tabelle. 😎\"\n}"
  }
 ]
