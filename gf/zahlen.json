@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-15 15:39",
+ "stand": "2026-12-15 17:08",
  "videos": [
   {
    "id": "6b1e7d297b6ba3931f6f1efa",
@@ -160,7 +160,7 @@
     "erzaehlung": "ergebnis_zuerst"
    },
    "eigen": true,
-   "views": 627,
+   "views": 628,
    "likes": 1,
    "kommentare": 0,
    "shares": 0,
@@ -330,17 +330,17 @@
     "tracker": "zeitleiste"
    },
    "eigen": true,
-   "views": 646,
+   "views": 648,
    "likes": 10,
    "kommentare": 0,
    "shares": 0,
    "saves": 2,
    "follows": 1,
-   "like_quote": 0.0155,
+   "like_quote": 0.0154,
    "halt_1s": 0.53,
    "halt_3s": 0.29,
    "halt_ende": 0.02,
-   "abschluss": 0.0221,
+   "abschluss": 0.022,
    "post_id": "6b1af499d342d478e199f3ce",
    "mechanismus": null,
    "sehdauer_s": 5.0,
@@ -623,7 +623,7 @@
     "tracker": "brotkrumen"
    },
    "eigen": true,
-   "views": 646,
+   "views": 647,
    "likes": 3,
    "kommentare": 0,
    "shares": 0,
@@ -631,7 +631,7 @@
    "follows": 0,
    "like_quote": 0.0046,
    "halt_1s": 0.42999999999999994,
-   "halt_3s": 0.17,
+   "halt_3s": 0.18,
    "halt_ende": 0.02,
    "abschluss": 0.0178,
    "post_id": "6b1924f54dbad4c1b134c1d0",
@@ -765,7 +765,7 @@
     "erzaehlung": "ergebnis_zuerst"
    },
    "eigen": true,
-   "views": 713,
+   "views": 714,
    "likes": 11,
    "kommentare": 0,
    "shares": 0,

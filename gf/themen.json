@@ -1,23 +1,25 @@
 {
  "geschichte": {
   "offen": [
-   "Erzurum incident: Two men were decapitated with a machine in a sealed room.",
-   "Sudanese leper mystery: A surgeon found a second skull inside a patient's chest cavity.",
-   "Vladimir Komarov: A cosmonaut's body broke apart reentering the atmosphere at 48,000 km/h.",
-   "Soviet submarine K-278: Five crew members died of radiation burns in a sealed reactor.",
-   "Bikini Atoll: A ship's steel hull melted into a slag pit from a single detonation.",
+   "Luray Caverns: A human body turned completely to stone inside a cave.",
+   "Beale ciphers: Three hidden codes pointing to buried tons of gold.",
+   "Dolphin suicide: Marine mammals repeatedly bashing their skulls against concrete walls.",
+   "Dyatlov Pass incident: Nine hikers slashed their way out of a tent.",
+   "Lead Masks case: Two dead men found wearing heavy lead eye shields.",
+   "Frank Olson: A government scientist plunged through a glass window to his death.",
+   "Tamam Shud case: A poisoned stranger found on an empty beach with no label.",
+   "Voynich Manuscript: An unknown script detailing alien plants no botanist recognizes.",
+   "Luray Caverns: A stalactite organ that plays actual music from solid rock.",
+   "Beale ciphers: An unbroken puzzle hiding millions in stolen treasure.",
+   "Lead Masks case: Two engineers found dead on a hill with lead masks.",
+   "Frank Olson: A secret CIA researcher dropped dead from a hotel tower.",
+   "Monster of Florence: Fourteen lovers shot and mutilated in cars.",
    "Palanga massacre: Officers sliced the throats of prisoners with kitchen knives.",
-   "Fukushima Daiichi nuclear disaster: A worker hugged his dying friend as both turned black.",
-   "Soviet submarine K-141: A hydrogen bomb slammed the crew into the ocean floor at 590 meters.",
-   "Manzampaka incident: A doctor's scalpel revealed a second, fully formed brain.",
-   "Soviet submarine K-8: Radioactive water bathed the reactor crew in invisible death.",
-   "Fukushima Daiichi nuclear disaster: A pipe burst, spraying boiling radioactive water over a team.",
-   "Soviet submarine K-19: A reactor leak lit up a sailor's skin in glowing blue patches.",
    "Jeffrey MacDonald: A doctor slit his children's throats with a bare kitchen knife.",
    "Tammy Day: A twelve-year-old girl was found with her throat cut in her bedroom.",
    "Cleveland Torso Murderer: Twelve headless torsos found in ravines.",
-   "Villisca axe murders: Eight victims bludgeoned in their beds.",
-   "Monster of Florence: Fourteen lovers shot and mutilated in cars."
+   "Tamam Shud case: A dead man with a hidden Persian poem.",
+   "Voynich Manuscript: A 600-year-old book written in an unreadable cipher."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -181,7 +183,20 @@
    "Hillsborough disaster: 94 bodies found in a crush.",
    "Zapruder film: A film frame showed a wound that was airbrushed out of the public record.",
    "1954 Creeping Jesus incident: A woman's back swelled with a living skull inside her spine.",
-   "Fukushima Daiichi nuclear disaster: Workers burned through skin and bone absorbing 1,000 roentgens."
+   "Fukushima Daiichi nuclear disaster: Workers burned through skin and bone absorbing 1,000 roentgens.",
+   "Vladimir Komarov: A cosmonaut's body broke apart reentering the atmosphere at 48,000 km/h.",
+   "Fukushima Daiichi nuclear disaster: A worker hugged his dying friend as both turned black.",
+   "Manzampaka incident: A doctor's scalpel revealed a second, fully formed brain.",
+   "Soviet submarine K-19: A reactor leak lit up a sailor's skin in glowing blue patches.",
+   "Sudanese leper mystery: A surgeon found a second skull inside a patient's chest cavity.",
+   "Bikini Atoll: A ship's steel hull melted into a slag pit from a single detonation.",
+   "Fukushima Daiichi nuclear disaster: A pipe burst, spraying boiling radioactive water over a team.",
+   "Soviet submarine K-278: Five crew members died of radiation burns in a sealed reactor.",
+   "Soviet submarine K-8: Radioactive water bathed the reactor crew in invisible death.",
+   "Erzurum incident: Two men were decapitated with a machine in a sealed room.",
+   "Villisca axe murders: Eight victims bludgeoned in their beds.",
+   "Soviet submarine K-141: A hydrogen bomb slammed the crew into the ocean floor at 590 meters.",
+   "Dyatlov Pass incident: Nine skulls cracked open in a frozen tent."
   ]
  },
  "ai-tricks": {
