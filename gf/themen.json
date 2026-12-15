@@ -1,12 +1,17 @@
 {
  "geschichte": {
   "offen": [
-   "Boston Molasses Disaster: Two million gallons crushed twenty-one victims.",
-   "Atlas Vampire: A corpse completely drained of human blood.",
+   "Atlas Vampire: A body drained completely of human blood.",
    "Monster of Florence: Fourteen lovers shot and mutilated in cars.",
    "Hinterkaifeck murders: Six people killed in a locked house.",
    "Jeffrey MacDonald: A doctor slit his children's throats with a bare kitchen knife.",
-   "Tammy Day: A twelve-year-old girl was found with her throat cut in her bedroom."
+   "Tammy Day: A twelve-year-old girl was found with her throat cut in her bedroom.",
+   "Hinterkaifeck murders: Six skulls crushed by an unknown intruder.",
+   "Chicago Tylenol murders: Seven people died from cyanide-laced pills.",
+   "Overtoun Bridge: Hundreds of dogs jumped from stone walls.",
+   "Cleveland Torso Murderer: Twelve headless torsos found in ravines.",
+   "Bear Brook murders: Four beaten skeletons found inside barrels.",
+   "Villisca axe murders: Eight victims bludgeoned in their beds."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -147,7 +152,15 @@
    "Keddie murders: Four victims bound with wire and slaughtered.",
    "The Kipniss case: Two girls found with throats cut.",
    "Bear Brook murders: Four beaten skeletons hidden inside metal barrels.",
-   "Chicago Tylenol murders: Seven strangers collapsed from altered pain pills."
+   "Chicago Tylenol murders: Seven strangers collapsed from altered pain pills.",
+   "Boston Molasses Disaster: Two million gallons crushed twenty-one victims.",
+   "Dyatlov Pass incident: Nine hikers died with fractured skulls.",
+   "Dancing plague of 1518: Four hundred people danced until death.",
+   "Isdal Woman: A burned body holding eight fake identities.",
+   "Goiânia accident: Glowing blue dust dissolved four human bodies.",
+   "Axeman of New Orleans: Grocers slaughtered with their own axes.",
+   "Atlas Vampire: A corpse completely drained of human blood.",
+   "Mary Reeser: Flesh reduced to ash, slippers left untouched."
   ]
  },
  "ai-tricks": {
