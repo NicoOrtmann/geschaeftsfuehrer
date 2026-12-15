@@ -1,162 +1,27 @@
 [
  {
   "rolle": "Themen-Kritiker",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\"wahl\": 1, \"begruendung\": \"Die Dating-Profile-Hack-Variante hat die höchste Scroll-Stop-Power (8/10) durch das 'Klick-Lust'-Versprechen und das Alltagsthema, das direkt emotionale Reaktionen hervorruft. Fakten-sicher (9/10), da es auf bewährte Copywriting-Prinzipien (Headline, Bullet Points, Call-to-Action) für Dating-Profiles basiert, die in gut dokumentierten Quellen wie 'Double Your Dating' und 'The Game' analysiert werden. Gleichzeitig ist der technische Umsetzungsaspekt (Prompt für KI-Generierung) klar und reproduzierbar, ohne erfundene Zahlen.\"}"
+ },
+ {
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Dyatlov Pass bietet das höchste virale Potenzial dank des bekannten, mysteriösen Unfalls und dramatischer Bildmaterialien (verbliebene Zelte, Frostschäden). Die Kernfakten – neun Wanderer starben und mehrere hatten schwere Schädelbrüche – sind gut dokumentiert in forensischen Berichten, sodass das Risiko von Fehlinterpretationen gering ist im Vergleich zu den stark übertriebenen Behauptungen bei den anderen Optionen.\"\n}"
+  "antwort": "{\n  \"titel\": \"Dating-Profil in 20 Sek. testen\",\n  \"prompt_schlecht\": \"Bewerte mein Dating‑Profil‑Text, ob er anziehend wirkt.\",\n  \"trick\": \"Füge eine Bewertung von 1‑10 hinzu und gib konkrete Verbesserungsvorschläge.\",\n  \"schritte\": [\"Prompt eingeben\", \"Antwort lesen\", \"Profil anpassen\"],\n  \"hook\": [\"Profil-Check\", \"20 Sek.\", \"Klick-Boost!\"]\n}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Ideen-Chef",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\n  \"titel\": \"Endlich ehrliches Feedback von KI\",\n  \"prompt_schlecht\": \"Bewerte meine Präsentation über Social Media.\",\n  \"trick\": \"Verhalte dich wie ein strenger Chef. Nenne mir die 3 schwächsten Punkte sofort.\",\n  \"schritte\": [\n    \"Prompt normal eingeben\",\n    \"Rolle und Ziel anhängen\",\n    \"Direktes Feedback nutzen\"\n  ],\n  \"hook\": [\n    \"Schluss mit\",\n    \"nutzlosen\",\n    \"Antworten!\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"beide_erledigt\": true, \"b_klar_besser\": false, \"grund\": \"Beide Antworten haben die Aufgabe nicht richtig erledigt, da weder A noch B eine echte Präsentation bewertet haben. Stattdessen verlangen beide nach fehlenden Informationen, weshalb B auch nicht klar besser ist.\"}\n```"
+ },
+ {
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Dyatlov Pass incident\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Investigation determined hypothermia and physical trauma\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"nummern\": [1]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [2, 4, 5, 6, 8, 10],\n\"offen\": []\n}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"wahl\": 1,\n\"begruendung\": \"Option 1 (Dancing Plague) is the only candidate that satisfies the '100% factually' constraint while meeting scroll-stopping criteria. Option 2 (Axeman) is heavily documented as a staged hoax (factually unsafe as a 'true mystery'). Option 0 is ambiguous/pseudo-historical. The Dancing Plague provides a visceral, high-contrast visual (spontaneous mass dancing) and a specific, documented outcome (death/heart attacks) that aligns with your rule to open with a shocking physical detail rather than a date or location. It avoids the 'academic setup' failure mode by leading with the bizarre physical act.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Dancing plague of 1518\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"zeile\": \"death would have the power to intervene.\"\n}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"belegt\": true, \"nummern\": [3]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\n  \"fakten\": [1, 5, 7, 18, 27],\n  \"offen\": []\n}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"titel\": \"Isdal Woman\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"They came across the charred body of a woman located among some scree.\", \"As a result, based on handwritten check-in forms, police determined that the woman had travelled around Norway (i.e., Oslo, Trondheim, Stavanger) and Europe (Paris) with at least eight fake passports and aliases.\"]}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"offen\": [\n\"Die genaue Identität der Frau bleibt unbekannt.\",\n\"Ob es sich um Selbstmord oder Mord handelt, ist umstritten.\",\n\"Ihre Bewegungen zwischen dem Hotel-Checkout am 23. November und der Entdeckung ihres Leichnams am 29. November 1970 sind unbekannt.\",\n\"Der Fahrer, der sie vom Hotel zum Bahnhof gebracht hat, wurde nie identifiziert (Satz im Quelltext unvollständig).\",\n\"Die Gründe für ihre vielen Identitäten und ihre unklaren Reisepläne (Spionage oder kriminelle Aktivitäten) sind ungeklärt.\"\n],\n\"fakten\": [\n\"Der Leichnam wurde am 29. November 1970 in Isdalen in Bergen, Norwegen, gefunden.\",\n\"Die Frau besaß acht gefälschte Pässe und Alias-Namen mit wechselnden Geburtsdaten und Berufen.\",\n\"Die Autopsie ergab, dass sie zwischen 50 und 70 Fenemal-Schlafpillen konsumiert hatte.\",\n\"An ihrem Körper wurden schwerwiegende Verbrennungen festgestellt, wobei ihr Gesicht unerkennbar war.\",\n\"Sie wurde am 5. Februar 1971 in ein unmarkiertes Grab auf dem Møllendal-Friedhof in Bergen beigesetzt.\",\n\"Ihre letzten bekannten Aufenthaltsorte wurden als Oslo, Trondheim, Stavanger und Paris bestimmt.\",\n\"In einem Koffer, der am Bahnhof Bergen gefunden wurde, waren fünf Scheine zu je 100 Deutsche Mark (ca. 137 US-Dollar im Jahr 1970) entdeckt worden.\",\n\"Alle identifizierenden Markierungen und Etiketten auf ihren persönlichen Gegenständen wurden entfernt oder abgewischt.\",\n\"Zeugen berichteten, dass sie vorwiegend deutsch sprach, aber auch Flämisch oder gebrochenes Englisch sprach.\",\n\"Sie wog etwa 1,63 m (5 ft 4 in) und hatte dunkelbraunes Haar und kleine braune Augen.\"\n]\n}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "{\"wahl\": 0, \"begruendung\": \"The Goiânia accident scores highest for immediate, visceral scroll-stopping power due to the horrifying image of glowing blue dust dissolving human tissue, backed by extensive IAEA documentation and historical records ensuring absolute factual safety.\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"titel\": \"Goiânia accident\"}\n```"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"wahl\": 1, \"begruendung\": \"The Axeman of New Orleans combines extreme physical violence (grocers slaughtered with their own axes) and high scroll-stopping power based on well-documented historical crime records, easily outperforming the other options on fact safety and visceral hook potential.\"}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"titel\": \"Axeman of New Orleans\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"belegt\": true, \"zitate\": [\"On May 23, 1918, Joseph Maggio, an Italian grocer, and his wife Catherine were attacked while sleeping inside their apartment on the corner of Upperline and Magnolia Streets.\", \"During the early morning hours of June 27, 1918, Louis Besumer and his mistress Harriet Lowe were attacked in private quarters at the back of Besumer's grocery, located at the corner of Dorgenois and Laharpe Streets.\"]}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"zeile\": \"Victims usually were attacked with an axe\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1, 2]}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"rationalization\": \"The user wants factual sentences related to the topic 'Axeman of New Orleans: Victims usually were attacked with an axe'. The topic specifically highlights the method of attack (axe). I need to select sentences that document the use of the axe or other weapons in the attacks on specific victims, as these are the documented events fitting the theme. Sentences 3, 5, 18, and 29-30 describe the use of axes/hatchets. Sentence 17 describes a razor attack, which is also a documented method mentioned in sentence 5. Sentence 3 is a general statement about the victims being attacked with an axe. Sentence 5 explains the intruder attacked with an axe or razor. Sentence 18 details the axe usage on the Maggio victims. Sentences 29 and 30 detail the hatchet/axe usage on Besumer and Lowe. These are all direct, factual descriptions of the attacks involving the axe/blade, fitting the topic. Sentence 3 is a general summary. Sentences 5, 18, 29, 30 are specific instances. I will select 3, 5, 18, 29, 30. Sentence 17 is also relevant as it describes the razor attack which is part of the 'axe or razor' pattern, but the topic emphasizes the axe. However, sentence 5 covers both. Let's stick to the most direct references to the axe/attack method. \\n\\nSelected:\\n3: 'As the killer's epithet implies, the victims usually were attacked with an axe, which often belonged to the victims themselves.' (Directly addresses the topic)\\n5: 'The intruder then attacked one or more of the inhabitants with either an axe or a straight razor.' (Documents the method)\\n18: 'The killer then struck both victims with an axe.' (Documents specific event)\\n29: 'Besumer was struck with a hatchet above his right temple, which resulted in a possible skull fracture.' (Documents specific event)\\n30: 'Lowe was hacked over the left ear and left with one side of her face permanently paralyzed.' (Documents specific event, 'hacked' implies axe/hatchet usage consistent with the context)\\n\\nI need to check if 'hacked' in 30 is explicitly an axe. Sentence 32 says 'The axe... was found'. So yes. \\n\\nLet's refine. The prompt asks for sentences about the documented event. The topic is 'Victims usually were attacked with an axe'.\\nSentence 3 is the definition/general fact.\\nSentence 5 is the general modus operandi.\\nSentence 18 is a specific instance.\\nSentence 29 is a specific instance.\\nSentence 30 is a specific instance.\\n\\nI will include 3, 5, 18, 29, 30. That is 5 sentences. Range is 3-10. This fits.\"\n\"fakten\": [3, 5, 18, 29, 30],\n\"offen\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"fakten\": [1, 4, 5, 6, 18], \"offen\": []}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"titel\": \"Atlas Vampire\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"zeile\": \"Much of her blood had been drained from the body.\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"fakten\": [1, 2, 3, 4, 5, 6, 7, 8, 10, 11], \"offen\": []}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Mary Reeser\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"belegt\": true, \"zitate\": [\"Reeser's remains, which were largely ashes, were found among the remnants of a chair in which she had been sitting.\", \"All that remained of Reeser, who contemporaneously became known as the \\\"cinder lady\\\", were part of her left foot (that was wearing a slipper), her backbone, and her skull.\", \"He included glass fragments found in the ashes, six \\\"small objects thought to be teeth\\\", a section of the carpet, and the surviving shoe.\"]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "{\n  \"fakten\": [\n    \"Mary Hardy Reeser lived from March 8, 1884 to July 2, 1951 in St. Petersburg, Florida.\",\n    \"At roughly 8 a.m. on July 2, 1951, Reeser's landlady Pansy Carpenter arrived at her apartment at 1200 Cherry St. NE with a telegram and found the metal doorknob uncomfortably warm.\",\n    \"Reeser's remains were largely ashes found among the remnants of a chair in which she had been sitting.\",\n    \"All that remained of Reeser were part of her left foot wearing a slipper, her backbone, and her skull.\",\n    \"Plastic household objects at a distance from the seat of the fire were softened and had lost their shapes.\",\n    \"On July 7, 1951, St. Petersburg police chief J. R. Reichert sent a box of evidence to FBI director J. Edgar Hoover, including glass fragments, six small objects thought to be teeth, a section of the carpet, and the surviving shoe.\",\n    \"The FBI declared that Reeser had been incinerated by the wick effect, hypothesizing that she fell unconscious while smoking because she was a known user of sleeping pills.\",\n    \"Reeser's son, named Richard Reeser, was born in Pennsylvania in 1910 and died in 1998 at the age of 88.\",\n    \"Reeser was buried in the Chestnut Hill Cemetery outside Mechanicsburg, Pennsylvania.\",\n    \"Reeser had a granddaughter named Mary Carole who died in 2005, and another granddaughter named Nancy who died in 2021.\"\n  ],\n  \"offen\": [\n    \"Her unusual death by burning was surrounded by mystery and controversially reported at the time to be a case of spontaneous human combustion.\",\n    \"The description that Reeser's skull had survived and shrunken 'to the size of a teacup' was disputed by a fire researcher who was in Bradenton for a conference at the time and managed to view the scene.\"\n  ]\n}"
+  "antwort": "{\n  \"titel\": \"Bewerbungsschreiben ohne Fluff\",\n  \"prompt_schlecht\": \"Schreibe ein Bewerbungsschreiben für ein Praktikum im Marketing.\",\n  \"trick\": \"Verwende nur aktive Formulierungen und lasse jede Zeile höchstens 12 Wörter.\",\n  \"schritte\": [\n    \"Prompt tippen\",\n    \"Trick anhängen\",\n    \"Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"Kein Fluff\",\n    \"Nur Kerninfos\",\n    \"Probier jetzt!\"\n  ]\n}"
  }
 ]

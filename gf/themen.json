@@ -165,12 +165,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "Erkläre dir komplexe Steuer-Sachen einfach über die 'Pizza-Logik'",
-   "Generiere 5 harte Gegenfragen für deinen nächsten Kunden-Call",
-   "Verwandle deine unordentliche Gedanken-Notiz in einen roten Faden",
-   "Lass die KI deine Excel-Formel finden, ohne dass du sie selbst wissen musst",
-   "Teste deine Dating-Profile in 20 Sekunden auf 'Klick-Lust'",
-   "Erstelle einen perfekten LinkedIn-Post aus deinen heutigen Bulletpoints",
    "Lass die KI deinen Text so umschreiben, dass er sich 'teurer' anfühlt",
    "Wandel eine diffuse E-Mail-Antwort in eine professionelle, kurze Reaktion um",
    "Erstelle eine schlanke FAQ-Seite für dein neues Feature in Sekunden",
@@ -180,7 +174,11 @@
    "Erhalte eine komplette Reiseroute für ein Wochenende in Berlin mit nur einem Prompt",
    "Wandel wilde Meeting-Notizen in 3 klare Next Steps um",
    "Erstelle in 10 Sekunden eine perfekte Produkt-Beschreibung für Shopify",
-   "Lass die KI deine Reiseplanung sofort in ein striktes Zeit-Grid bringen"
+   "Lass die KI deine Reiseplanung sofort in ein striktes Zeit-Grid bringen",
+   "Erkläre dir komplexe Steuer-Sachen einfach über die 'Pizza-Logik'",
+   "Generiere 5 harte Gegenfragen für deinen nächsten Kunden-Call",
+   "Lass die KI deine Excel-Formel finden, ohne dass du sie selbst wissen musst",
+   "Erstelle einen perfekten LinkedIn-Post aus deinen heutigen Bulletpoints"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -242,7 +240,9 @@
    "Lass die KI deine To‑Do‑Liste nach Dringlichkeit priorisieren – ein kurzer Befehl",
    "Erstelle eine 2‑Spalten‑Tabelle: Aufwand vs. Nutzen für jede deiner Marketing‑Ideen",
    "Lass die KI deine Lebenslauf-Fehler finden, bevor du den Button drückst",
-   "Deine Kündigungs-E-Mail: Lass die KI den Tonfall glätten"
+   "Deine Kündigungs-E-Mail: Lass die KI den Tonfall glätten",
+   "Verwandle deine unordentliche Gedanken-Notiz in einen roten Faden",
+   "Teste deine Dating-Profile in 20 Sekunden auf 'Klick-Lust'"
   ]
  }
 }
