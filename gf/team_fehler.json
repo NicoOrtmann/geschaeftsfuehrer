@@ -1,37 +1,167 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Thema 2 hat die höchste Scroll-Stopping-Power (8/10), da es ein konkretes Business-Problem löst (Priorisierung) und visuell durch die Tabellenform sofortigen Nutzwert signalisiert. Es bietet die perfekte Bühne für den MD-Auftrag (30 % schneller), da man hier den 'No-Yapping'-Zusatz live demonstrieren kann: Die KI spuckt sofort die Tabelle aus, statt lange Einleitungen zu schreiben. Im Vergleich dazu sind Songs (0) zu sehr Lifestyle und Buchzusammenfassungen (1) bereits zu generisch. Fact-Safety bei Thema 2 ist eine 10/10, da ChatGPT hervorragend im Klassifizieren nach Kriterien ist.\"\n}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b",
-  "antwort": "{\"titel\": \"Marketing-Ideen: Aufwand vs. Nutzen tabellieren\", \"prompt_schlecht\": \"Tabelle: Aufwand vs. Nutzen für Marketing-Ideen (Reels, Newsletter, SEO, TikTok, Messe)\", \"trick\": \"Bewerte jede Idee 1-10, sortiere nach bestem Verhältnis, begründe Top 3 kurz\", \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Tabelle nutzen\"], \"hook\": [\"Kein Bauchgefühl\", \"Zahlen entscheiden\"]}"
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b",
-  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Beide Antworten liefern eine Tabelle zu Aufwand vs. Nutzen für die fünf Kanäle ohne Rückfragen. Antwort B ist klar besser: sie quantifiziert (1–10), berechnet ein Verhältnis, sortiert danach (bestes Verhältnis oben) und liefert kurze Begründungen – genau wie der Trick-Prompt verlangte. Antwort A bleibt bei qualitativen Labels, unsortiert und ohne Ratio.\"}"
- },
- {
-  "rolle": "Autor",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\n  \"zeilen\": [\n    \"POV: Du willst schnell die besten Marketing-Ideen – ohne Stunden zu suchen.\",\n    \"Normaler Prompt: 'Tabelle: Aufwand vs. Nutzen für Marketing-Ideen'.\",\n    \"Der Output war lang, und du bist gleich müde geworden.\",\n    \"Besserer Trick: 'Bewerte jede Idee 1-10, sortiere nach bestem Verhältnis, begründe Top 3 kurz'.\",\n    \"Jetzt kommt eine klare Rangliste mit Punkten, die du sofort umsetzen kannst.\",\n    \"Newsletter ist Nr. 1 – wenig Aufwand, viel Nutzen, keine Algorithmen-Risiken.\",\n    \"SEO folgt mit 9 Punkten – lohnt sich langfristig richtig.\",\n    \"TikTok kommt später – dafür schnellere Reichweite.\",\n    \"Probiere es aus – und sag mir, was für dich der beste Kanal ist!\",\n    \"Kommentiere PROMPT, wenn du’s direkt in deinem Projekt testest\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [],\n      \"sticker\": \"POV:\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Tabelle: Aufwand vs. Nutzen\"],\n      \"stempel\": \"ZU LANG\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"bester Verhältnis\"],\n      \"prompt\": \"Bewerte jede Idee 1-10, sortiere nach bestem Verhältnis, begründe Top 3 kurz\",\n      \"robo\": \"froh\",\n      \"stempel\": \"KLARE RANGLISTE\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"Newsletter\", \"SEO\", \"TikTok\"]\n    },\n    {\n      \"art\": \"zahl\",\n      \"zahl\": \"1\",\n      \"zahlKlein\": \"9\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"stempel\": \"NEWSLETTER GEHT\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"robo\": \"froh\",\n      \"stempel\": \"SO QUICK\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"robo\": \"froh\",\n      \"worte\": [\"PROMPT\", \"ausprobierst\"]\n    }\n  ],\n  \"hook_text\": [\n    \"POV: Du willst schnell die besten Marketing-Ideen – ohne Stunden zu sucern.\",\n    \"KLARE RANGLISTE\",\n    \"POV\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welcher Kanal ist dein Liebling?\",\n    \"a\": \"Kommentiere PROMPT\",\n    \"b\": \"wenn du testest\"\n  },\n  \"caption\": \"Schneller, klarer, copybar – der perfekte Prompt für Marketing-Pläne\"\n}"
- },
- {
-  "rolle": "Autor",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"zeilen\": [\n    \"POV: Deine Marketing-Tabelle ist völlig nutzlos.\",\n    \"Schau dir diesen Output an: breite Texte, keine Zahlen.\",\n    \"Absolute Zeitverschwendung, wenn du sofort Prioritäten setzen willst.\",\n    \"Der Trick: Füge diese drei Zeilen exakt hinzu.\",\n    \"„Bewerte jede Idee 1-10, sortiere nach Verhältnis, begründe Top 3“.\",\n    \"Jetzt siehst du sofort: Newsletter ist dein bester Kanal.\",\n    \"Kein langes Lesen, klare Entscheidung in 10 Sekunden.\",\n    \"Kommentiere „TABELLE“, wenn du es ausprobierst.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"nutzlos\"\n      ],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\n        \"breite Texte\"\n      ],\n      \"sticker\": [\n        \"NORMAL PROMPT\"\n      ],\n      \"stempel\": \"MEH\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\n        \"Zeitverschwendung\"\n      ],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"drei Zeilen\"\n      ],\n      \"sticker\": [\n        \"DER TRICK\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Bewerte 1-10\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"Newsletter\"\n      ],\n      \"robo\": \"froh\",\n      \"stempel\": \"VIEL BESSER\"\n    },\n    {\n      \"art\": \"zahl\",\n      \"zahl\": 10,\n      \"zahlKlein\": \"Sekunden\",\n      \"hl\": [\n        \"klare Entscheidung\"\n      ]\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\n        \"ausprobieren\"\n      ]\n    }\n  ],\n  \"hook_text\": [\n    \"POV:\",\n    \"Tabelle ist\",\n    \"NUTZLOS\"\n  ],\n  \"cta\": {\n    \"frage\": \"Schreib TABELLE in die Kommentare\",\n    \"a\": \"TABELLE\",\n    \"b\": \"\"\n  },\n  \"caption\": \"So wird deine KI-Tabelle endlich brauchbar. #tryai #marketing #chatgpttrick\"\n}"
+  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Option 1 scores 10/10 for scroll-stopping power and 9/10 for fact safety. It perfectly aligns with the channel's highest-performing learned rule: 'Open with a visceral physical injury... material damage' (glowing powder melting bodies) and avoids dates/proper nouns in the hook. It is a well-documented factual event (Unit 201 accident), ensuring 100% factual accuracy without needing fictional medieval elements that might lack source verification or feel less 'visceral' than modern chemical horror. Option 0 is strong but 'hidden skeleton' is less immediately shocking than 'bodies melting'.\"\n}"
  },
  {
-  "rolle": "Kritiker",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\n  \"note\": 7,\n  \"fixes\": [\n    \"Zeige sofort in Frame 0 den krassen Vorher-Nachher-Vergleich der Tabelle (visueller Beweis), anstatt mit reinem Text zu starten.\",\n    \"Nenne direkt in Sekunde 3 das Tool (z.B. ChatGPT), damit Einsteiger sofort wissen, wo sie die drei Zeilen einfügen müssen.\",\n    \"Kürze Füllsätze wie 'Absolute Zeitverschwendung' weg, um schneller zum kopierbaren Prompt zu kommen und das Video unter 25 Sekunden zu halten.\"\n  ]\n}\n```"
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"1987 Goiânia radiological accident\"}"
  },
  {
-  "rolle": "Autor",
-  "model": "gpt-6-luna-classic",
-  "antwort": "We need craft German 7-10 spoken lines 65-90 words; hook line POV max8 words; show impressive result line1, POV and comparison. Frame 0 visually comparison. Need line1 spoken exact punch. mention ChatGPT by sec3 likely line 2 maybe. 25-35 sec, but critic says under 25 impossible with 65 words? spoken 65 words ~25 sec at 160 wpm, okay. Need describe answers only as actually are, no invented outcome. Trick answer ranks newsletter first with score metrics, SEO etc truncated after SEO. Can say table scores and ranks channels, top three reasons; true. But actual output comprehensive and sorts, Newsletter first, SEO second perhaps table shows newsletter first, SEO second. Third unknown actual answer truncated. Avoid fabricate top 3 details? say explains top three, actual answer says reasons per rows. Normal output broad overview and starts per-channel general ratings, table. Contrasting \"langweilige Übersicht\" subjective but answer actual. Need exact prompt copied. Three lines? prompt itself has two clauses and table header. We can line prompt exact. Include question? Order then question then CTA last line, but CTA asks keyword; requested \"then the question\" conflict cta question field maybe spoken question before final CTA. Lines 7-10 and 65 words. formulate 8 lines ~74 words. Include line1 POV plus result benefit showing table comparison, <=8 words. \"POV: Deine Tabelle sortiert sich nach Nutzen.\" 7 words? POV Deine Tabelle sortiert sich nach Nutzen = 7. Claims sorting as result. visual both tables. line2 ChatGPT mention. Good.\n\nlines count 8, total ~ seventy words:\n1 POV: Deine Tabelle sortiert sich nach Nutzen. (7)\n2 In ChatGPT siehst du sofort: Newsletter steht oben, mit Aufwand vier und Nutzen acht. (14)\n3 SEO folgt mit acht Aufwand und neun Nutzen; die Antwort begründet die Bewertungen kurz. (14)\n4 Vorher kam nur eine breite Übersicht: Aufwand, Kosten, Reichweite und Kundenbindung pro Kanal. (13)\n5 Kopier genau diesen Prompt: (4)\n6 Tabelle: Aufwand vs. Nutzen für Marketing-Ideen (Reels, Newsletter, SEO, TikTok, Messe). (12)\n7 Bewerte jede Idee 1-10, sortiere nach bestem Verhältnis, begründe Top 3 kurz. (13)\n8 Willst du eine klare Rangliste? Kommentiere „RANGLISTE“, wenn du’s ausprobierst. (11)\ntotal 88? 7+14+14+13+4+12+13+11 =88. Fine. But line1 truly \"POV\" mechanism and immediate result. \"sortiert sich nach Nutzen\" but actual sorts best ratio; better \"POV: Deine Tabelle zeigt sofort den besten Kanal.\" 8? POV1 Deine2 Tabelle3 zeigt4 sofort5 den6 besten7 Kanal8. Great. Hook screen 2-3 lines max 14 chars each same message, punch word last. Can't represent full message in 2-3 lines each max14: \"POV: Tabelle\" (12), \"bester Kanal\" (13) but same message? Need hook_text 2-3 screen lines message. \"POV: Tabelle\" \"zeigt den\" \"besten Kanal\" conveys. punch word last maybe \"Kanal\" ends. visual table before/after.\n\nbeats each corresponding fields art. Must use allowed art, worte max once. select exact. line 2 chat_gut, 3 chat_gut maybe. line 4 chat_schlecht. prompt line 6/7 art prompt. line5 perhaps schritte? exact prompt starts line6. Need all lines art options and associated fields. CTA final line art vergleich perhaps. Question in line8 CTA keyword requirement, includes question then CTA. spoken line8 total. cta object question max6 words, options max3 words, but no A/B voting. Can set frage \"Willst du eine klare Rangliste?\" options maybe empty? schema expects a,b max3 words. likely poll generic forbidden. Set frage maybe specific question; a,b values perhaps \"Ja\" and \"Nein\" would A/B vote forbidden. Could use cta frage matching spoken question and a,b perhaps \" \" no. Output fields required likely a,b. Populate \"RANGLISTE\" as a? cta \"frage\": \"Willst du klare Ranglisten?\" a \"RANGLISTE\" b \"—\" weird. Better fields likely question and answer choices, but explicit no A/B vote. Could use question \"Was würdest du zuerst testen?\" then a/b choices = options is A/B vote prohibited. Instead cta question max6 words could be \"Probierst du den Prompt?"
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Mary Reeser\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Remains largely ashes left foot slipper\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n1,\n2\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n4,\n5,\n7\n],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Texarkana Moonlight Murders\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Two of the lead investigators believed Swinney to be guilty\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [1, 10, 11, 12, 13],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"The Wych Elm case\"\n}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"When police checked the trunk of the tree they found an almost complete skeleton, which was dressed in a striped cardigan, a mustard coloured skirt, and blue crêpe soled shoes sized 5 1/2.\",\n    \"As he climbed, he glanced down into the hollow trunk and discovered a skull.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"fakten\": [\n    \"On 18 April 1943, four local boys (Robert Hart, Thomas Willetts, Bob Farmer and Fred Payne) were poaching or bird-nesting in Hagley Wood, part of the estate belonging to Lord Cobham near Wychbury Hill, when they came across a large wych elm.\",\n    \"The boys discovered a skull in the hollow trunk of the tree; Farmer initially thought it was an animal skull but realised it was human after seeing hair and teeth.\",\n    \"Police found an almost complete skeleton dressed in a striped cardigan, a mustard coloured skirt, and blue crêpe soled shoes sized 5 1/2, and a gold wedding ring was also found with the remains.\",\n    \"Home Office pathologist James Webster established that the woman had been dead for at least 18 months, placing time of death in or before October 1941; she was believed to be aged between 25-40 and 5ft tall.\",\n    \"Webster also discovered a section of taffeta in her mouth, suggesting that she had died from suffocation.\",\n    \"Investigation of the shoes revealed they could not have been made prior to 1940.\",\n    \"A case review by West Mercia Police was closed in 2014.\",\n    \"A 2018 episode of the television programme Nazi Murder Mysteries described a forensic facial reconstruction, undertaken by the Liverpool John Moores University's \\\"Face Lab\\\", commissioned by Andrew Sparke.\",\n    \"In May 2023, the BBC launched an appeal to museums to track down the victim's remains with the intention of carrying out DNA analysis; the remains had, until the late 1960s or early 1970s, been in the Birmingham City Police's \\\"black museum\\\" at their Tally Ho! training centre.\",\n    \"The first graffiti, \\\"Who put Luebella down the wych elm?\\\", was found chalked on a wall on Haden Hill Road, Old Hill, and police believed it to have been written prior to Christmas 1943.\"\n  ],\n  \"offen\": [\n    \"The victim's identity remains unknown and the case is unsolved.\",\n    \"The identity of the person who wrote the \\\"Who put Bella…\\\" graffiti is unknown.\",\n    \"The theory involving Jack Mossop and a Dutchman named Van Raalte is questioned because Una Mossop did not come forward until more than 10 years after Jack Mossop's death.\",\n    \"The MI5 declassified file about Josef Jakobs mentions a German cabaret singer Clara Bauerle, but there is no evidence linking her to the case.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\":\"Overtoun Bridge\"}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Dogs falling or jumping from the bridge reported\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "```json\n{\n  \"belegt\": true,\n  \"nummern\": [1, 2, 3, 4]\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n3,\n4,\n11,\n12,\n14,\n16,\n25\n],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Cleveland Torso murders\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Oklahoma Girl Scout murders\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Girl's body; three girls missing\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": false,\n\"nummern\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Keddie murders\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Sheila discovered three bodies bound with tape and cords.\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [2, 22, 23],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Kipniss case\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Bear Brook murders\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"All were either partially or completely skeletonized; all were believed to have been murdered between 1977 and 1981.\",\n    \"On November 10, 1985, a hunter found a metal 55‑gallon drum ... Inside were the bodies of an adult female and a young girl, wrapped in plastic.\",\n    \"Autopsies determined both had died of blunt trauma.\"\n  ]\n}"
  }
 ]

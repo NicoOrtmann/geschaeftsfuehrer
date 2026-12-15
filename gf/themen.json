@@ -1,14 +1,10 @@
 {
  "geschichte": {
   "offen": [
-   "Arthur Shawcross: A man carved a heart from a victim's body and offered it for sale.",
+   "Boston Molasses Disaster: Two million gallons crushed twenty-one victims.",
+   "Atlas Vampire: A corpse completely drained of human blood.",
+   "Monster of Florence: Fourteen lovers shot and mutilated in cars.",
    "Hinterkaifeck murders: Six people killed in a locked house.",
-   "The Demme family murders: Six throats slit during prayer.",
-   "The Kipniss case: Two girls found with throats cut.",
-   "Leonard Knight: A bride was found dead in a field, her face frozen in a scream.",
-   "Greenbrier Ghost: Murdered bride's ghost testified in court.",
-   "Greenbrier Ghost: A murdered bride's ghost convicted her killer in court.",
-   "Texarkana Moonlight Murders: Five victims shot dead by a masked phantom killer.",
    "Jeffrey MacDonald: A doctor slit his children's throats with a bare kitchen knife.",
    "Tammy Day: A twelve-year-old girl was found with her throat cut in her bedroom."
   ],
@@ -132,7 +128,26 @@
    "Thomas Young: A twelve-year-old murdered two classmates in a school bathroom.",
    "Elmer Fraley: A dead man's body was found sitting upright, smiling, in a suitcase.",
    "Mary Higgins: A woman vanished after leaving a phone call, her house in chaos.",
-   "Bikini Bottom Discovery: A hundred-year-old skeleton found inside an intact fishing boat."
+   "Bikini Bottom Discovery: A hundred-year-old skeleton found inside an intact fishing boat.",
+   "Leonard Knight: A bride was found dead in a field, her face frozen in a scream.",
+   "Greenbrier Ghost: A murdered bride's ghost convicted her killer in court.",
+   "Greenbrier Ghost: Murdered bride's ghost testified in court.",
+   "The Demme family murders: Six throats slit during prayer.",
+   "Arthur Shawcross: A man carved a heart from a victim's body and offered it for sale.",
+   "Isdal Woman: Burned body found with eight fake identities.",
+   "Axeman of New Orleans: Six grocers slaughtered with their own axes.",
+   "Khamar-Daban incident: Six hikers bled from eyes and collapsed.",
+   "Goiânia accident: Glowing blue powder melted four human bodies.",
+   "Mary Reeser: Flesh burned to ashes, slippers left untouched.",
+   "Texarkana Moonlight Murders: Five victims shot dead by a masked phantom killer.",
+   "Who put Bella in the Wych Elm?: A skeleton hidden inside a hollow tree.",
+   "Overtoun Bridge: Six hundred dogs jumped from stone walls.",
+   "Cleveland Torso Murderer: Twelve headless torsos dumped in open ravines.",
+   "Oklahoma Girl Scout murders: Three young campers strangled inside taped tents.",
+   "Keddie murders: Four victims bound with wire and slaughtered.",
+   "The Kipniss case: Two girls found with throats cut.",
+   "Bear Brook murders: Four beaten skeletons hidden inside metal barrels.",
+   "Chicago Tylenol murders: Seven strangers collapsed from altered pain pills."
   ]
  },
  "ai-tricks": {
