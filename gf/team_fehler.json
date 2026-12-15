@@ -1,167 +1,37 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Option 1 scores 10/10 for scroll-stopping power and 9/10 for fact safety. It perfectly aligns with the channel's highest-performing learned rule: 'Open with a visceral physical injury... material damage' (glowing powder melting bodies) and avoids dates/proper nouns in the hook. It is a well-documented factual event (Unit 201 accident), ensuring 100% factual accuracy without needing fictional medieval elements that might lack source verification or feel less 'visceral' than modern chemical horror. Option 0 is strong but 'hidden skeleton' is less immediately shocking than 'bodies melting'.\"\n}"
+  "model": "gemini-3.5-flash",
+  "antwort": "{\"wahl\": 1, \"begruendung\": \"Bewertung: Option 0 (Reiseroute): Scroll 6/10, Fakten 7/10 (Thema Berlin-Trip bereits im Kanal behandelt). Option 1 (Lebenslauf-Fehler): Scroll 9/10, Fakten 9/10 (hohe Dringlichkeit/Pain-Point Bewerbungsabsagen, extrem hohe Speicher- und Teilen-Quote bei TikTok-Zielgruppe, 100 % faktisch & reproduzierbar). Option 2 (Meeting-Notizen): Scroll 7/10, Fakten 9/10. Wahl: Option 1.\"}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"1987 Goiânia radiological accident\"}"
+  "rolle": "Ideen-Chef",
+  "model": "gpt-oss-120b",
+  "antwort": "{\"titel\":\"KI findet Lebenslauf‑Fehler sofort\",\"prompt_schlecht\":\"Prüfe meinen Lebenslauf auf Fehler und Verbesserungsvorschläge.\",\"trick\":\"Achte besonders auf unklare Formulierungen und gib konkrete Alternativbeispiele.\",\"schritte\":[\"Lebenslauf Text einfügen\",\"Prompt senden\",\"Trick anhängen, prüfen\"],\"hook\":[\"Lebenslauf?\",\"KI checkt\",\"Fehler weg!\"]}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Experiment-Richter",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"beide_erledigt\": false,\n\"b_klar_besser\": false,\n\"grund\": \"Neither answer actually performed the task of checking the CV, as both refused to do so without the text (Answer A asked to paste it, Answer B asked to paste it). Since neither completed the core task, B is not 'clearly and visibly better' in a strict functional sense, even though it provides more immediate value via examples. The task was 'Check my CV', which implies the CV is provided or the check is the action. Without the CV, the check is not done. Thus, beide_erledigt is false. Consequently, b_klar_besser must also be false because the primary criterion (doing the task) failed for both, making a comparison of 'better execution' moot in a strict binary judgment where 'did it work' is the baseline.\"\n}"
+ },
+ {
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Mary Reeser\"}"
+  "antwort": "{\n  \"titel\": \"Entscheide sofort: 3 Stichpunkte statt Fließtext\",\n  \"prompt_schlecht\": \"Wochenende: Natur, leicht, billig – was tun?\",\n  \"trick\": \"Antworte mit genau 3 kurzen Stichpunkten, max 8 Wörter pro Punkt.\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"Trick anhängen\",\n    \"Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"Weniger Text\",\n    \"Mehr Nutzen\",\n    \"Klick!\"\n  ]\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
+  "rolle": "Experiment-Richter",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": false,\n  \"grund\": \"Beide KIs haben die Aufgabe direkt beantwortet. Antwort A bietet jedoch konkrete, praxisnahe Tipps (wie Apps und Thermoskannen-Picknick), während Antwort B durch das extrem kurze Format sehr allgemein und wenig hilfreich bleibt.\"\n}\n```"
  },
  {
-  "rolle": "Themenhook-Korrektor",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Remains largely ashes left foot slipper\"}"
+  "antwort": "{\n  \"titel\": \"KI fragt dich zuerst – besser entscheiden\",\n  \"prompt_schlecht\": \"Was soll ich am Wochenende machen?\",\n  \"trick\": \"Bitte stelle mir zuerst drei Fragen, um meine Vorlieben zu klären, bevor du einen Vorschlag gibst.\",\n  \"schritte\": [\"Prompt schreiben\", \"Trick anhängen\", \"Antwort nutzen\"],\n  \"hook\": [\"KI fragt\", \"Besser wählen\"]\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n1,\n2\n]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n4,\n5,\n7\n],\n\"offen\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Texarkana Moonlight Murders\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
+  "rolle": "Experiment-Richter",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Two of the lead investigators believed Swinney to be guilty\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [1, 10, 11, 12, 13],\n\"offen\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"The Wych Elm case\"\n}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"When police checked the trunk of the tree they found an almost complete skeleton, which was dressed in a striped cardigan, a mustard coloured skirt, and blue crêpe soled shoes sized 5 1/2.\",\n    \"As he climbed, he glanced down into the hollow trunk and discovered a skull.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"On 18 April 1943, four local boys (Robert Hart, Thomas Willetts, Bob Farmer and Fred Payne) were poaching or bird-nesting in Hagley Wood, part of the estate belonging to Lord Cobham near Wychbury Hill, when they came across a large wych elm.\",\n    \"The boys discovered a skull in the hollow trunk of the tree; Farmer initially thought it was an animal skull but realised it was human after seeing hair and teeth.\",\n    \"Police found an almost complete skeleton dressed in a striped cardigan, a mustard coloured skirt, and blue crêpe soled shoes sized 5 1/2, and a gold wedding ring was also found with the remains.\",\n    \"Home Office pathologist James Webster established that the woman had been dead for at least 18 months, placing time of death in or before October 1941; she was believed to be aged between 25-40 and 5ft tall.\",\n    \"Webster also discovered a section of taffeta in her mouth, suggesting that she had died from suffocation.\",\n    \"Investigation of the shoes revealed they could not have been made prior to 1940.\",\n    \"A case review by West Mercia Police was closed in 2014.\",\n    \"A 2018 episode of the television programme Nazi Murder Mysteries described a forensic facial reconstruction, undertaken by the Liverpool John Moores University's \\\"Face Lab\\\", commissioned by Andrew Sparke.\",\n    \"In May 2023, the BBC launched an appeal to museums to track down the victim's remains with the intention of carrying out DNA analysis; the remains had, until the late 1960s or early 1970s, been in the Birmingham City Police's \\\"black museum\\\" at their Tally Ho! training centre.\",\n    \"The first graffiti, \\\"Who put Luebella down the wych elm?\\\", was found chalked on a wall on Haden Hill Road, Old Hill, and police believed it to have been written prior to Christmas 1943.\"\n  ],\n  \"offen\": [\n    \"The victim's identity remains unknown and the case is unsolved.\",\n    \"The identity of the person who wrote the \\\"Who put Bella…\\\" graffiti is unknown.\",\n    \"The theory involving Jack Mossop and a Dutchman named Van Raalte is questioned because Una Mossop did not come forward until more than 10 years after Jack Mossop's death.\",\n    \"The MI5 declassified file about Josef Jakobs mentions a German cabaret singer Clara Bauerle, but there is no evidence linking her to the case.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\":\"Overtoun Bridge\"}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Dogs falling or jumping from the bridge reported\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "```json\n{\n  \"belegt\": true,\n  \"nummern\": [1, 2, 3, 4]\n}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n3,\n4,\n11,\n12,\n14,\n16,\n25\n],\n\"offen\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Cleveland Torso murders\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Oklahoma Girl Scout murders\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Girl's body; three girls missing\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"nummern\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Keddie murders\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Sheila discovered three bodies bound with tape and cords.\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [2, 22, 23],\n\"offen\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Kipniss case\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Bear Brook murders\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"All were either partially or completely skeletonized; all were believed to have been murdered between 1977 and 1981.\",\n    \"On November 10, 1985, a hunter found a metal 55‑gallon drum ... Inside were the bodies of an adult female and a young girl, wrapped in plastic.\",\n    \"Autopsies determined both had died of blunt trauma.\"\n  ]\n}"
+  "antwort": "{\n  \"beide_erledigt\": false,\n  \"b_klar_besser\": false,\n  \"grund\": \"Antwort A erfüllt die Anfrage, indem sie sofort konkrete Wochenendideen liefert. Antwort B stellt erst drei Fragen und gibt keine Vorschläge, also erfüllt sie die Aufgabe nicht. Da B keine direkte Antwort bietet, ist sie für einen durchschnittlichen Nutzer nicht besser, sondern weniger hilfreich.\"\n}"
  }
 ]

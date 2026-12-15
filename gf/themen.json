@@ -152,12 +152,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "Erhalte eine komplette Reiseroute für ein Wochenende in Berlin mit nur einem Prompt",
-   "Lass die KI deine Lebenslauf-Fehler finden, bevor du den Button drückst",
-   "Wandel wilde Meeting-Notizen in 3 klare Next Steps um",
-   "Erstelle in 10 Sekunden eine perfekte Produkt-Beschreibung für Shopify",
-   "Deine Kündigungs-E-Mail: Lass die KI den Tonfall glätten",
-   "Lass die KI deine Reiseplanung sofort in ein striktes Zeit-Grid bringen",
    "Erkläre dir komplexe Steuer-Sachen einfach über die 'Pizza-Logik'",
    "Generiere 5 harte Gegenfragen für deinen nächsten Kunden-Call",
    "Verwandle deine unordentliche Gedanken-Notiz in einen roten Faden",
@@ -169,7 +163,11 @@
    "Erstelle eine schlanke FAQ-Seite für dein neues Feature in Sekunden",
    "Lass die KI deine argumentoschwachen Sätze mit Beispielen gefestigen",
    "Lass die KI deine Lieblingssongs in einer 3‑Spalten‑Playlist mit Genre, Stimmung und Dauer ordnen",
-   "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren"
+   "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren",
+   "Erhalte eine komplette Reiseroute für ein Wochenende in Berlin mit nur einem Prompt",
+   "Wandel wilde Meeting-Notizen in 3 klare Next Steps um",
+   "Erstelle in 10 Sekunden eine perfekte Produkt-Beschreibung für Shopify",
+   "Lass die KI deine Reiseplanung sofort in ein striktes Zeit-Grid bringen"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -229,7 +227,9 @@
    "Hol dir sofort 5 alternative Betreffzeilen für deine Verkaufs‑E‑Mail – nur ein Prompt",
    "Erstelle ein FAQ mit den 5 häufigsten Fragen zu deinem Service – sofort",
    "Lass die KI deine To‑Do‑Liste nach Dringlichkeit priorisieren – ein kurzer Befehl",
-   "Erstelle eine 2‑Spalten‑Tabelle: Aufwand vs. Nutzen für jede deiner Marketing‑Ideen"
+   "Erstelle eine 2‑Spalten‑Tabelle: Aufwand vs. Nutzen für jede deiner Marketing‑Ideen",
+   "Lass die KI deine Lebenslauf-Fehler finden, bevor du den Button drückst",
+   "Deine Kündigungs-E-Mail: Lass die KI den Tonfall glätten"
   ]
  }
 }
