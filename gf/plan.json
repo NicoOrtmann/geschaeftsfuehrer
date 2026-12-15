@@ -2,16 +2,16 @@
  "abteilungen": {
   "ai-tricks": {
    "videos": 1,
-   "experiment": "Hook‑Typ ändern: Statt eines allgemeinen Versprechens (z.B. „Nie wieder Textwüsten“) einen konkreten Zahlen‑Benefit (z.B. „Spare 30 % Zeit – 45 Sekunden statt 1 Minute“) im ersten Frame zeigen",
-   "themen": "Prompt‑Zusatz, der in ChatGPT‑Antworten die Verarbeitungszeit um ca. 30 % reduziert"
+   "experiment": "Hook‑Typ: Statt eines Text‑Overlays ein sofort eingeblendetes, fettes Zahlen‑Overlay (z. B. \"90 % weniger Tipp‑Fehler\") im ersten Frame bei 0,0 s",
+   "themen": "Produktivitäts‑Hack: Wie du mit einem einzigen Prompt deine E‑Mails in 5 Sekunden fehlerfrei formulierst"
   },
   "geschichte": {
    "videos": 1,
-   "experiment": "Visueller Stil ändern: Statt einer generischen Archivaufnahme sofort ein Nahaufnahme‑Shot des physischen Beweises (z.B. das Metallstück) im ersten Frame zeigen, um kognitive Dissonanz zu erzeugen",
-   "themen": "Ein mysteriöser Metallfund: 12 kg Blei‑Blöcke wurden in einer stillgelegten Mine gefunden – was steckt dahinter?"
+   "experiment": "Visueller Stil: Erste Sekunde zeigt das konkrete physische Ergebnis (z. B. ein zerbrochenes Schwert) statt einer Illustration, um die kognitive Dissonanz zu erhöhen",
+   "themen": "Mord im Mittelalter: Das verfluchte Schwert, das 27 Köpfe zerschnitt"
   }
  },
- "fokus_des_tages": "Kurzformate ≤15 s mit sofortigem Hook (0.0 s) und ein klarer Test des Hook‑ bzw. Bild‑Stils",
- "risiken": "Hohe API‑Auslastung → mögliche LLM‑Timeouts, Bildrechte‑Verfügbarkeit für Nahaufnahmen, Gefahr, dass Hook zu ähnlich zu früheren Videos wird und von Filter blockiert wird",
- "datum": "2026-12-14"
+ "fokus_des_tages": "Kurzformate ≤15 s mit sofortigem Hook (0,0 s) und starkem visuellen Einstieg, um die 3‑Sekunden‑Retention zu steigern",
+ "risiken": "Hohe Fehlerrate bei LLM‑Aufrufen (Timeouts, 429/402), begrenzte Bilddatenbank für visuell intensive Hooks, mögliche harte Sperren wegen zu ähnlicher Hook‑Struktur",
+ "datum": "2026-12-15"
 }
