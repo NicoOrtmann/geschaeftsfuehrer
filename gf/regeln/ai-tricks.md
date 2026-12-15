@@ -1,8 +1,10 @@
-- **Deutsch mit konkretem Pain Point in den ersten 3 Sekunden**: „Nie wieder Textwüsten“, „Schluss mit nutzlosen Antworten“ – direkt Problem benennen, nicht fragen.
-- **Keine Serien-Bezeichnungen**: „Ep X“, „Teil Y“ oder englische Storytelling-Elemente reduzieren die 3-Sekunden-Rate auf unter 20 %.
-- **Visueller Beweis im ersten Frame**: Ergebnis oder fertiger Prompt groß im Bild zeigen, nicht erst am Ende.
-- **Maximal 30 Sekunden**: Erfolgreiche Videos sind 25–30s lang; über 35s führt zu 2–3s Durchschauzeit.
-- **Hook mit messbarer Zahl oder konkretem Nutzen**: „Stunden sparen“, „8 Wochen vs. 4 Wochen“, „Check“ – vage wie „Trick“ oder „Output aufräumen“ schlägt fehl.
-- **Keine englischen Hooks oder Game-Dev-Themen**: Deutsche Alltags-Hacks mit Produktivitäts-Fokus performen deutlich besser (3s-Rate oft 32–45 %).
-- **Starker Prompt-CTA in den Kommentaren**: „Prompt in den Kommentaren kopieren“ – erhöht Interaktionen stark.
-- **Keine langen Erklärungs-Sequenzen**: Jede Sekunde muss Wechsel (Bild, Text, Satz) bringen – kein Stehenbleiben länger als 2s.
+- **Deutsch‑imperativ‑Hook**: Starte mit einem kurzen Befehl + Problem (z. B. „Hör auf, ChatGPT so zu fragen!“) – maximal 8 Wörter, kein Fragezeichen.  
+- **Konkreter Nutzen oder Gefahr**: Der Hook nennt sofort einen messbaren Vorteil, ein Risiko oder eine klare Veränderung („so zwingst du ChatGPT zu echten Quellen“, „KI lügt dich an“).  
+- **Nur deutsche Texte**: Keine englischen Wörter oder Sätze im Hook, Overlay oder Titel.  
+- **Kein Serien‑/Episoden‑Label**: Vermeide „Ep X“, „Teil Y“ oder ähnliche Markierungen im ersten Frame.  
+- **Visueller Beweis im Frame 0**: Zeige das fertige Ergebnis bzw. die konkrete Zahl bereits im ersten Bild (z. B. fertiger Prompt, Screenshot des Outputs).  
+- **Länge 25‑30 Sekunden**: Gesamtdauer des Clips nicht überschreiten; kürzer ist besser für die Watch‑Time.  
+- **Schneller Bildwechsel**: Alle 2‑3 Sekunden ein neuer Shot/Overlay – kein statisches Bild länger als 2 Sekunden.  
+- **Messbarer Call‑to‑Action**: Schließe mit dem Hinweis, den Prompt in den Kommentaren zu kopieren (z. B. „Prompt unten in den Kommentaren!“).  
+- **Stumm‑fähig**: Bild + Overlay‑Text müssen den gesamten Inhalt ohne Ton verständlich machen.  
+- **Keine vagen Wörter**: Vermeide allgemeine Floskeln wie „Trick“, „Tip“ oder „nützlich“ ohne konkreten Nutzen‑Hinweis.  
