@@ -7,3 +7,5 @@
 {"zeit": "11:36", "ereignis": "video", "nische": "geschichte", "post": "ausgelassen (harte Sperre: Bild-Vorcheck: 6 Themen ohne genug zeitlich passende Bilder (zuletzt 'Death of Mary Reeser'))", "sperrt": true}
 {"zeit": "12:48", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "LLM nicht erreichbar (Zeitbudget 420 s fast erschoepft, Rest fuer Gemini; zuletzt: Pollinations: HTTP Error 400: Bad Request); Gemini: Gemini gemini-flash-latest: The read operation timed out", "versuch": 1}
 {"zeit": "12:52", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "kein Trick-Experiment mit klarem Gewinner", "versuch": 2}
+{"zeit": "14:46", "ereignis": "fehler", "nische": "geschichte", "fehler": "keine belastbare Quelle fuer: Centralia, Pennsylvania: A fire burning under a town since 1962. (nur 0 Fakten in 'Centralia, Pennsylvania')", "versuch": 1}
+{"zeit": "14:53", "ereignis": "fehler", "nische": "geschichte", "fehler": "LLM nicht erreichbar (Zeitbudget 420 s fast erschoepft, Rest fuer Gemini; zuletzt: Pollinations: HTTP Error 400: Bad Request); Gemini: Gemini gemini-flash-latest: HTTP Error 429: Too Many Requests", "versuch": 2}

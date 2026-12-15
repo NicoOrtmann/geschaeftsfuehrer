@@ -1,17 +1,23 @@
 {
  "geschichte": {
   "offen": [
-   "Atlas Vampire: A body drained completely of human blood.",
-   "Monster of Florence: Fourteen lovers shot and mutilated in cars.",
-   "Hinterkaifeck murders: Six people killed in a locked house.",
+   "Erzurum incident: Two men were decapitated with a machine in a sealed room.",
+   "Sudanese leper mystery: A surgeon found a second skull inside a patient's chest cavity.",
+   "Vladimir Komarov: A cosmonaut's body broke apart reentering the atmosphere at 48,000 km/h.",
+   "Soviet submarine K-278: Five crew members died of radiation burns in a sealed reactor.",
+   "Bikini Atoll: A ship's steel hull melted into a slag pit from a single detonation.",
+   "Palanga massacre: Officers sliced the throats of prisoners with kitchen knives.",
+   "Fukushima Daiichi nuclear disaster: A worker hugged his dying friend as both turned black.",
+   "Soviet submarine K-141: A hydrogen bomb slammed the crew into the ocean floor at 590 meters.",
+   "Manzampaka incident: A doctor's scalpel revealed a second, fully formed brain.",
+   "Soviet submarine K-8: Radioactive water bathed the reactor crew in invisible death.",
+   "Fukushima Daiichi nuclear disaster: A pipe burst, spraying boiling radioactive water over a team.",
+   "Soviet submarine K-19: A reactor leak lit up a sailor's skin in glowing blue patches.",
    "Jeffrey MacDonald: A doctor slit his children's throats with a bare kitchen knife.",
    "Tammy Day: A twelve-year-old girl was found with her throat cut in her bedroom.",
-   "Hinterkaifeck murders: Six skulls crushed by an unknown intruder.",
-   "Chicago Tylenol murders: Seven people died from cyanide-laced pills.",
-   "Overtoun Bridge: Hundreds of dogs jumped from stone walls.",
    "Cleveland Torso Murderer: Twelve headless torsos found in ravines.",
-   "Bear Brook murders: Four beaten skeletons found inside barrels.",
-   "Villisca axe murders: Eight victims bludgeoned in their beds."
+   "Villisca axe murders: Eight victims bludgeoned in their beds.",
+   "Monster of Florence: Fourteen lovers shot and mutilated in cars."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -160,7 +166,22 @@
    "Goiânia accident: Glowing blue dust dissolved four human bodies.",
    "Axeman of New Orleans: Grocers slaughtered with their own axes.",
    "Atlas Vampire: A corpse completely drained of human blood.",
-   "Mary Reeser: Flesh reduced to ash, slippers left untouched."
+   "Mary Reeser: Flesh reduced to ash, slippers left untouched.",
+   "Atlas Vampire: A body drained completely of human blood.",
+   "Chicago Tylenol murders: Seven people died from cyanide-laced pills.",
+   "Hinterkaifeck murders: Six people killed in a locked house.",
+   "Hinterkaifeck murders: Six skulls crushed by an unknown intruder.",
+   "Bear Brook murders: Four beaten skeletons found inside barrels.",
+   "Overtoun Bridge: Hundreds of dogs jumped from stone walls.",
+   "Eagle Ford Sea: Shrimp skeletons preserved in stone for 500 million years.",
+   "The Somerton Man: A code written in a dead man's palm.",
+   "Radium dial painters: Hands fused to faces from glowing paint.",
+   "Atta Boy attack: A man's back slashed by live wire while he slept.",
+   "Centralia, Pennsylvania: A fire burning under a town since 1962.",
+   "Hillsborough disaster: 94 bodies found in a crush.",
+   "Zapruder film: A film frame showed a wound that was airbrushed out of the public record.",
+   "1954 Creeping Jesus incident: A woman's back swelled with a living skull inside her spine.",
+   "Fukushima Daiichi nuclear disaster: Workers burned through skin and bone absorbing 1,000 roentgens."
   ]
  },
  "ai-tricks": {

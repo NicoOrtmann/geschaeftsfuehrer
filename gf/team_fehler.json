@@ -1,27 +1,12 @@
 [
  {
-  "rolle": "Themen-Kritiker",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\"wahl\": 1, \"begruendung\": \"Die Dating-Profile-Hack-Variante hat die höchste Scroll-Stop-Power (8/10) durch das 'Klick-Lust'-Versprechen und das Alltagsthema, das direkt emotionale Reaktionen hervorruft. Fakten-sicher (9/10), da es auf bewährte Copywriting-Prinzipien (Headline, Bullet Points, Call-to-Action) für Dating-Profiles basiert, die in gut dokumentierten Quellen wie 'Double Your Dating' und 'The Game' analysiert werden. Gleichzeitig ist der technische Umsetzungsaspekt (Prompt für KI-Generierung) klar und reproduzierbar, ohne erfundene Zahlen.\"}"
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Hillsborough disaster\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Dating-Profil in 20 Sek. testen\",\n  \"prompt_schlecht\": \"Bewerte mein Dating‑Profil‑Text, ob er anziehend wirkt.\",\n  \"trick\": \"Füge eine Bewertung von 1‑10 hinzu und gib konkrete Verbesserungsvorschläge.\",\n  \"schritte\": [\"Prompt eingeben\", \"Antwort lesen\", \"Profil anpassen\"],\n  \"hook\": [\"Profil-Check\", \"20 Sek.\", \"Klick-Boost!\"]\n}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich ehrliches Feedback von KI\",\n  \"prompt_schlecht\": \"Bewerte meine Präsentation über Social Media.\",\n  \"trick\": \"Verhalte dich wie ein strenger Chef. Nenne mir die 3 schwächsten Punkte sofort.\",\n  \"schritte\": [\n    \"Prompt normal eingeben\",\n    \"Rolle und Ziel anhängen\",\n    \"Direktes Feedback nutzen\"\n  ],\n  \"hook\": [\n    \"Schluss mit\",\n    \"nutzlosen\",\n    \"Antworten!\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"beide_erledigt\": true, \"b_klar_besser\": false, \"grund\": \"Beide Antworten haben die Aufgabe nicht richtig erledigt, da weder A noch B eine echte Präsentation bewertet haben. Stattdessen verlangen beide nach fehlenden Informationen, weshalb B auch nicht klar besser ist.\"}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Bewerbungsschreiben ohne Fluff\",\n  \"prompt_schlecht\": \"Schreibe ein Bewerbungsschreiben für ein Praktikum im Marketing.\",\n  \"trick\": \"Verwende nur aktive Formulierungen und lasse jede Zeile höchstens 12 Wörter.\",\n  \"schritte\": [\n    \"Prompt tippen\",\n    \"Trick anhängen\",\n    \"Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"Kein Fluff\",\n    \"Nur Kerninfos\",\n    \"Probier jetzt!\"\n  ]\n}"
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
  }
 ]
