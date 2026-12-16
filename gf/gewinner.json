@@ -17,18 +17,18 @@
   "anzahl": 21,
   "stil": {
    "format": {
-    "tages_sprint": 0.213,
+    "tages_sprint": 0.202,
     "kinetic_canvas": 0.243,
     "split_explainer": 0.123,
     "ampel_countdown": 0.301
    },
    "theme": {
-    "creme": 0.177,
+    "creme": 0.171,
     "slate": 0.243,
     "oled": 0.301
    },
    "tracker": {
-    "zeitleiste": 0.228,
+    "zeitleiste": 0.223,
     "brotkrumen": 0.123,
     "ampeln": 0.301
    },
@@ -47,7 +47,7 @@
     "punkte": 0.26
    },
    "erzaehlung": {
-    "ergebnis_zuerst": 0.297
+    "ergebnis_zuerst": 0.295
    }
   }
  },

@@ -16,3 +16,5 @@
 {"zeit": "18:58", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "kein Trick-Experiment mit klarem Gewinner", "versuch": 2}
 {"zeit": "20:48", "ereignis": "ueberwachung", "anteil_ausgelassen": 0.93, "noten": [9.0], "median": 9.0, "median_vorher": 9.5, "alarme": ["S1: mehr als 50 % Slots ausgelassen"]}
 {"zeit": "20:50", "ereignis": "lernen"}
+{"zeit": "23:39", "ereignis": "fehler", "nische": "geschichte", "fehler": "keine belastbare Quelle fuer: Deep Sea Fish: A jaw full of needle-like bones. (Kernaussage nicht belegt in 'Viperfish')", "versuch": 1}
+{"zeit": "23:41", "ereignis": "fehler", "nische": "geschichte", "fehler": "keine belastbare Quelle fuer: Sea Monster in Loch Ness: A fisherman's arm severed by a tentacle. (Kernaussage nicht belegt in 'Loch Ness Monster')", "versuch": 2}

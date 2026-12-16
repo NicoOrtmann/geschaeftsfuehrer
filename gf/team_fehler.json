@@ -1,22 +1,37 @@
 [
  {
+  "rolle": "Rechercheur",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\"titel\": \"Avian influenza\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
   "rolle": "Themen-Kritiker",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"wahl\": 0, \"begruendung\": \"Der Hook 'KI-Halluzinationen um 50 % reduzieren' ist extrem stark, weil er ein konkretes, nerviges Problem löst und eine prüfbare Zahl nennt. Das Thema ist faktisch durch Chain-of-Thought-Prompting und System-Prompts bestens belegt, bietet einen hohen Nutzwert und hebt sich vom 'Produktivitäts-Content'-Rauschen ab, was die Scroll-Stopp-Rate massiv erhöht.\"}"
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"wahl\": 129, \"begruendung\": \"The Arctic expedition massacre pairs visceral biological horror ('bloody knife marks') and mass casualties (129 victims) with high historical documentation, directly matching our top-performing patterns for scroll-stopping power and strict factual safety.\"}\n```"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Dein Text klingt plötzlich luxuriös\",\n  \"prompt_schlecht\": \"Schreibe einen kurzen Werbetext für ein einfaches Notizbuch.\",\n  \"trick\": \"Formuliere den Text so, dass er luxuriös klingt, als wäre das Notizbuch ein Premium‑Produkt für Führungskräfte.\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"Trick anhängen\",\n    \"Ergebnis vergleichen\"\n  ],\n  \"hook\": [\n    \"Teurer Text?\",\n    \"Luxus‑Vibe!\"\n  ]\n}"
+  "rolle": "Rechercheur",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\"titel\": \"Edmund Kemper\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"titel\": \"KI antwortet wie deine Lehrerin\",\n  \"prompt_schlecht\": \"Erkläre mir das Thema Photosynthese einfach.\",\n  \"trick\": \"Sprich wie eine strenger Biologie-Lehrerin, die 10 Verständnisfragen stellt.\",\n  \"schritte\": [\n    \"Öffne ChatGPT\",\n    \"Tippe Prompt\",\n    \"Füge Rolle hinzu\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"so zu fragen!\",\n    \"Rolle: Lehrerin\"\n  ]\n}"
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\n  \"titel\": \"Schreibe perfekte E-Mails an Lehrer\",\n  \"prompt_schlecht\": \"Schreibe eine E-Mail an meinen Lehrer, um um eine Fristverlängerung zu bitten.\",\n  \"trick\": \"Ergänze am Ende: Schreibe in einem höflichen, professionellen Ton und füge eine logische Begründung für die Verspätung ein.\",\n  \"schritte\": [\n    \"Kopiere deinen Standard-Prompt\",\n    \"Füge die Zusatzanweisung ein\",\n    \"Ergebnis sofort kopieren\"\n  ],\n  \"hook\": [\n    \"Schlechte E-Mail?\",\n    \"Lehrer nerven?\",\n    \"Der Profi-Trick\"\n  ]\n}"
+  "rolle": "Rechercheur",
+  "model": "gpt-oss-20b",
+  "antwort": "{\"titel\":\"Loch Ness Monster\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.7-flash",
+  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
  }
 ]
