@@ -14,7 +14,8 @@ SUB_FONT = __import__('os').environ.get('SUB_FONT', 'Arial Black')
 OUT = ROOT / "out"
 STATE = ROOT / "state.json"
 NICHEN = json.loads((ROOT / "nischen.json").read_text(encoding="utf-8"))
-LLM_URL = "https://text.pollinations.ai/openai"   # frei, ohne Key (Stand 07.12.2026 getestet)
+LLM_URL = "https://text.pollinations.ai/openai"   # frei, ohne Key (Stand 07.12.2026 getestet; 16.12.: nur noch 400)
+POLL_GEN_URL = "https://gen.pollinations.ai/v1/chat/completions"   # mit POLLINATIONS_TOKEN (wie kritiker_video)
 
 
 import os
@@ -266,6 +267,12 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
     if _POLL_TOT[0]:
         return gemini_rueckfall(f"LLM nicht erreichbar (FreeLLMAPI: {ursache[-1] if ursache else 'alle gesperrt'}; "
                                 "Pollinations lehnt in diesem Lauf ab)")
+    # Waechter 17.12.: der anonyme Endpunkt text.pollinations.ai/openai antwortete am 16.12. nur noch 400 (6 von 9 Slots
+    # gescheitert). Mit vorhandenem POLLINATIONS_TOKEN (Secret, nutzt schon der Video-Kritiker) den Gen-Endpunkt nehmen;
+    # 402 bleibt "tot" (nie bezahlen). Zwei 400 in Folge (nicht "zu gross") = Endpunkt kaputt -> sofort Gemini statt 7 Versuche.
+    p_tok = env_key("POLLINATIONS_TOKEN")
+    p_url, p_hdr = (POLL_GEN_URL, {"Authorization": "Bearer " + p_tok}) if p_tok else (LLM_URL, {})
+    n400 = 0
     i = 0
     while i < versuche:
         if reserve and rest() < reserve + MIN_ANFRAGE_S:   # fuer Pollinations bliebe keine sinnvolle Anfrage mehr
@@ -274,7 +281,7 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
         if rest() < MIN_ANFRAGE_S:
             abbruch()
         try:
-            return _chat(LLM_URL, p_s[0], {}, "openai", p_s[1], timeout=min(75, rest() - reserve if reserve else rest()))
+            return _chat(p_url, p_s[0], p_hdr, "openai", p_s[1], timeout=min(75, rest() - reserve if reserve else rest()))
         except Exception as e:
             print(f"  Pollinations-Fehler {i+1}/{versuche}: {str(e)[:120]}")
             if _zu_gross(e):
@@ -285,6 +292,10 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
             if _http_code(e) in (401, 402, 403):   # Entwurf 13.12.: 402 Payment Required -> Wiederholen sinnlos, nichts bezahlen
                 _POLL_TOT[0] = True
                 return gemini_rueckfall(f"LLM nicht erreichbar: Pollinations lehnt ab ({ursache[-1]}) - nicht wiederholt")
+            n400 = n400 + 1 if _http_code(e) == 400 else 0
+            if n400 >= 2:
+                _POLL_TOT[0] = True
+                return gemini_rueckfall(f"LLM nicht erreichbar: Pollinations 2x HTTP 400 ({ursache[-1]}) - Endpunkt aus")
             i += 1
             if i < versuche:
                 pause(min(20 * i, max(rest() - max(reserve, MIN_ANFRAGE_S) - 1, 0)))
