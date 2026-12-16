@@ -452,5 +452,31 @@
    "_id": "6b1ee1e74dacdc24dd9659ba",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-16_so-planst-du-deinen-tag-richtig": {
+  "konto": "tryai",
+  "zeit": "2026-12-16T16:03",
+  "titel": "So planst du deinen Tag richtig",
+  "hook": "POV: Du planst das Wochenende mit ChatGPT.",
+  "stil": {
+   "format": "tages_sprint",
+   "theme": "creme",
+   "tracker": "zeitleiste",
+   "look": "neon"
+  },
+  "thema": "ask it to explain like you are 12, then like an expert",
+  "quelle": "",
+  "frame0_hash": "0094803f187d39bd39ff0b7f125b323f00e7007d413d063f3648480000000000",
+  "mechanismus": "pov",
+  "familie": null,
+  "domaene": "planen",
+  "lizenzen": [],
+  "format": "tages_sprint",
+  "look": "neon",
+  "cover": "sticker",
+  "cta_wort": "CHECKLISTE",
+  "musik": "musik_s3/tryai_1_synth_arp.mp3",
+  "stimme": "edge",
+  "status_s1": "upload_laeuft"
  }
 }
