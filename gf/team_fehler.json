@@ -1,12 +1,227 @@
 [
  {
-  "rolle": "Themen-Kritiker",
+  "rolle": "Rechercheur",
   "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\"wahl\": 1, \"begruendung\": \"Die Idee, KI-Halluzinationen in Nachrichten um 50% zu reduzieren, hat hohen scroll-stoppenden Power (8/10) durch konkrete Zahlen und Problembezug. Fakten-sicher (9/10) basierend auf dokumentierten Prompt-Engineering-Techniken und Studien zur Reduktion von Fehlinterpretationen durch klare Instruktionen wie 'nur mit echten Quellen'.\"}"
+  "antwort": "{\"titel\": \"Franklin's lost expedition: Knife marks on human bones found in the ice\"}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Beleg-Pruefer",
+  "model": "Qwen3.8-27B",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Cut marks on some of the bones\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"titel\": \"LinkedIn-Post: Bulletpoints für dich\",\n\"prompt_schlecht\": \"Schreibe einen LinkedIn-Post über meine heutigen Aufgaben und Erfolge.\",\n\"trick\": \"Verwende einen unterhaltsamen Ton, starte mit einer provocative Frage und vermeide Fachjargon komplett.\",\n\"schritte\": [\n\"Prompt kopieren\",\n\"Zielgroupen-Zeile anhängen\",\n\"Ergebnis vergleichen\"\n],\n\"hook\": [\n\"Dein Post\",\n\"floppt?\",\n\"Fix in Sek.\"]\n}"
+  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"fakten\": [7, 8, 9],\n  \"offen\": []\n}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 1,\n  \"begründung\": \"Axeman of New Orleans scores 9/10 for scroll‑stopping power (iconic, visceral axe wound imagery) and 9/10 for factual safety (well‑documented newspaper reports and police records). The Otávio Jordão da Silva case is far less known (5/10 scroll) and relies on sensational details that are not as solidly sourced (4/10 factual safety).\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Axeman of New Orleans\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Panel removed; intruder attacked with an axe.\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "google/gemma-4-26b-a4b-it:free",
+  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1, 2]}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n4,\n5\n],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"The Black Donnellys case offers the strongest visual and visceral hook ('charred bones under floorboards') that aligns with the channel's high-performing pattern of physical evidence and destruction. It avoids banned elements (names/dates) in the first second by focusing on the bones, and the factual basis of the 1841 cabin fire is well-documented.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\"titel\": \"Black Donnellys\"}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"wahl\": 129, \"begruendung\": \"The Arctic expedition topic (Franklin's lost expedition / Terror-era evidence of cannibalism with cut marks on bones) combines mass fatality, visceral physical evidence (knife marks on human bones), and high historical documentation from well-documented sources, scoring maximum on scroll-stopping power and strict factual safety.\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"titel\": \"SS Ourang Medan\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Ourang Medan crew dead, faces frozen in shock\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"fakten\": [6, 40, 41, 42], \"offen\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Jeffrey R. MacDonald\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"doctor convicted of murdering his pregnant wife and two daughters\"}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"wahl\": 0, \"begruendung\": \"Otávio Jordão da Silva's case features an extreme physical shock value and high scroll-stopping power (scored 10/10) due to the gruesome visceral element of a severed head on a stake, perfectly matching our top-performing physical evidence rules. It is fully documented in police and news records (scored 9/10 for fact safety). The other options lack the same immediate, shocking physical brutality in the opening seconds.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "antwort": "{\"titel\": \"Death of Otávio Jordão da Silva\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"had his head impaled upon a stake in the field by football spectators on 30 June 2013\",\n\"decapitating him, quartering him, and putting his head on a stake in the pitch\"\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n\"Otávio Jordão da Silva was a 20-year-old Brazilian amateur football referee.\",\n\"He was stoned, lynched, beheaded, quartered, and had his head impaled upon a stake in the field by football spectators on 30 June 2013.\",\n\"The incident occurred while refereeing a match in Pio XII, Maranhão.\",\n\"Player Josemir dos Santos Abreu, 31, was sent off and refused to leave the field.\",\n\"Abreu threw a punch at referee da Silva.\",\n\"Da Silva drew a knife from his pocket and repeatedly stabbed Abreu.\",\n\"Josemir dos Santos Abreu died on the way to the hospital.\",\n\"Fans, including Abreu's friends and family, invaded the pitch after hearing of his death.\",\n\"Police chief Valter Costa stated: 'one crime will never justify another'.\",\n\"A graphic video surfaced showing medical personnel reassembling da Silva's body.\"\n],\n\"offen\": [\n\"It is disputed whether the match was officially 'amateur' or an informal, unsanctioned pickup game in a rural neighborhood with no official oversight.\",\n\"Police were searching for two more suspects, including Abreu's brother, in addition to the one suspect arrested.\"\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "Mistral-Small-3.2-24B-Instruct-2506",
+  "antwort": "```json\n{\"titel\": \"Isdal Woman\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"The front of her body and her clothes had been severely burned, and her face was unrecognisable.\",\n\"Analysis of the woman's blood and stomach showed that she had consumed between 50 and 70 Fenemal brand sleeping pills, and found next to her body were a further twelve sleeping pills.\"\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n\"Die Frau wurde am 29. November 1970 in Isdalen bei Bergen (Norwegen) gefunden.\",\n\"Ihre Kleidung und der vordere Teil ihres Körpers waren schwer verbrannt, ihr Gesicht unerkennbar.\",\n\"Polizeibeamte stellten fest, dass sie zwischen 50 und 70 Fenemal-Schlaftabletten konsumiert hatte.\",\n\"Neun weitere Schlaftabletten wurden direkt neben ihrem Körper gefunden; sie starb laut Obduktion an Phenobarbital und Kohlenmonoxid.\",\n\"Sie reiste mit mindestens acht gefälschten Ausweisen und Pässen.\",\n\"Sie benutzte mindestens acht falsche Identitäten, darunter Geneviève Lancier und Claudia Tielt.\",\n\"Sie informierte Hotelangestellte, sie sei eine reisende Verkäuferin und Antiquitätenhändlerin.\",\n\"Sie wurde am 5. Februar 1971 in einem ungezeichneten Grab auf dem Møllendal-Friedhof in Bergen beigesetzt.\",\n\"Ihr Körper wurde in einen Zink-Sarg gelegt, um die Überreste zu erhalten und eine spätere Exhumierung zu ermöglichen.\",\n\"Ihre Zahne und ihr Kiefer wurden während der Obduktion wegen ihrer einzigartigen Zahnbearbeitung entfernt.\"\n],\n\"offen\": [\n\"Ihre wahre Identität ist immer noch unbekannt.\",\n\"Ob sie sich das Leben nahm oder ermordet wurde, ist umstritten.\",\n\"Ihre genauen Bewegungen zwischen dem 23. November und dem 29. November 1970 sind unbekannt.\",\n\"Ihr motivationsloser Hintergrund bezüglich der Spionage oder kriminellen Aktivitäten bleibt unklar.\"\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+  "antwort": "{\"titel\": \"Bobby Dunbar\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Kyllikki Saari\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "Qwen3.6-27B",
+  "antwort": "\n\n{\"titel\": \"Keddie murders\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"zeile\": \"Blood-spatter evidence indicated murders in the living room.\"\n}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"belegt\": true, \"nummern\": [1, 3]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n26,\n27,\n28,\n29,\n30,\n31,\n32\n],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "antwort": "{\"titel\": \"Murder of Julia Martha Thomas\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "antwort": "{\"titel\": \"Setagaya family murder\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"zeile\": \"Killer left knife behind in the living area.\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n1,\n2,\n3,\n4\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [18, 5, 12],\n\"offen\": []\n}"
  }
 ]
