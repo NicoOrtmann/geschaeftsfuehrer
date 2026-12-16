@@ -14,3 +14,5 @@
 {"zeit": "17:12", "ereignis": "fehler", "nische": "geschichte", "fehler": "keine belastbare Quelle fuer: Plague of Doves: Dead birds falling from the sky.", "versuch": 2}
 {"zeit": "18:56", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "LLM nicht erreichbar (Zeitbudget 420 s fast erschoepft, Rest fuer Gemini; zuletzt: Pollinations: HTTP Error 400: Bad Request); Gemini: Gemini gemini-flash-latest: The read operation timed out", "versuch": 1}
 {"zeit": "18:58", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "kein Trick-Experiment mit klarem Gewinner", "versuch": 2}
+{"zeit": "20:48", "ereignis": "ueberwachung", "anteil_ausgelassen": 0.93, "noten": [9.0], "median": 9.0, "median_vorher": 9.5, "alarme": ["S1: mehr als 50 % Slots ausgelassen"]}
+{"zeit": "20:50", "ereignis": "lernen"}

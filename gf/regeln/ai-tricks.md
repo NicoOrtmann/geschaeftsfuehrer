@@ -1,10 +1,10 @@
-- **Deutsch‑imperativ‑Hook**: Starte mit einem kurzen Befehl + Problem (z. B. „Hör auf, ChatGPT so zu fragen!“) – maximal 8 Wörter, kein Fragezeichen.  
-- **Konkreter Nutzen oder Gefahr**: Der Hook nennt sofort einen messbaren Vorteil, ein Risiko oder eine klare Veränderung („so zwingst du ChatGPT zu echten Quellen“, „KI lügt dich an“).  
-- **Nur deutsche Texte**: Keine englischen Wörter oder Sätze im Hook, Overlay oder Titel.  
-- **Kein Serien‑/Episoden‑Label**: Vermeide „Ep X“, „Teil Y“ oder ähnliche Markierungen im ersten Frame.  
-- **Visueller Beweis im Frame 0**: Zeige das fertige Ergebnis bzw. die konkrete Zahl bereits im ersten Bild (z. B. fertiger Prompt, Screenshot des Outputs).  
-- **Länge 25‑30 Sekunden**: Gesamtdauer des Clips nicht überschreiten; kürzer ist besser für die Watch‑Time.  
-- **Schneller Bildwechsel**: Alle 2‑3 Sekunden ein neuer Shot/Overlay – kein statisches Bild länger als 2 Sekunden.  
-- **Messbarer Call‑to‑Action**: Schließe mit dem Hinweis, den Prompt in den Kommentaren zu kopieren (z. B. „Prompt unten in den Kommentaren!“).  
-- **Stumm‑fähig**: Bild + Overlay‑Text müssen den gesamten Inhalt ohne Ton verständlich machen.  
-- **Keine vagen Wörter**: Vermeide allgemeine Floskeln wie „Trick“, „Tip“ oder „nützlich“ ohne konkreten Nutzen‑Hinweis.  
+- **Hook: Konkrete Anweisung statt generischem Befehl**: Verwende Formulierungen wie „So zwingst du...“ oder „Hör auf, [konkretes Problem] so zu machen“, um sofort einen messbaren Nutzen zu versprechen. Der generische „Hör auf, ChatGPT so zu fragen!“ war oft unterperformant ohne spezifischen Kontext.
+- **Maximale Präzision im ersten Satz**: Der Hook muss das spezifische Problem nennen (z. B. „Halluzinationen“, „Textwüsten“, „Berlin-Trip“). Vague Phrasen wie „nützlich“ oder „Trick“ führen zu höheren Abbruchraten in den ersten 3 Sekunden.
+- **Deutsche Sprache in Hook und Overlay**: Behalte die Regel bei, den Hook und Overlay-Text auf Deutsch zu halten. Englische Hooks („My AI roasted...“) performten in der Watch-Time deutlich schlechter bei deiner Zielgruppe.
+- **Keine Episoden-Labels im Hook**: Entferne „Ep X“ oder „Teil Y“ aus dem ersten Frame/Hook. Diese Labels senkten die 3-Sekunden-Retention signifikant (z. B. 19–22% statt 30–45%).
+- **Dauer unter 30 Sekunden streicheln**: Videos über 40 Sekunden hatten miserable Abbruchquoten (Watch-Time < 3s). Halte dich strikt an 25–30 Sekunden, um die Watch-Time prozentual hochzuhalten.
+- **Stumm-Test für den ersten Frame**: Frame 0 muss visuell das Ergebnis oder das Problem zeigen (Screenshot, fetter Text). Wenn das Video stumm nicht verständlich ist, wird es in den ersten Sekunde weggeschwippt.
+- **Konkreter Nutzen-Copy statt Zeit-Versprechen**: Versprich ein Ergebnis („perfekt sortiert“, „echte Quellen“) statt Zeit („spart dir Stunden“). Zeit-Versprechen ohne sichtbaren Beweis führten zu den niedrigsten Like-Rates (3 Likes bei 647 Views).
+- **Keine Angst-Apelle ohne direkten Lösungs-Proof**: Formulierungen wie „KI lügt dich an“ performten schlechter als aktive Lösungs-Hooks („So zwingst du ChatGPT zu echten Quellen“), da der Viewer sofort die Handlung erwartet.
+- **Call-to-Action nur bei hohem Nutzen**: Nutze „Prompt unten“ nur, wenn der sichtbare Beweis im Video stark genug ist. Bei schwachen Hooks (niedrige 3s-Retention) führt die CTA nicht zu Likes, sondern nur zu Wegschwippen.
+- **Englische Titel/Captions nur, wenn die Kernaussage visuell klar ist**: Der eine englische Top-Performer (71 Likes) hatte eine hohe Like-Rate, aber niedrige Retention – das war ein Outlier durch virale Teilung, kein Muster für normale Views. Für hohe Views und Likes auf Deutsch: Alt-Text und Overlay auf Deutsch halten.
