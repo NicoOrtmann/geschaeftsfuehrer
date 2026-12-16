@@ -1,22 +1,62 @@
 [
  {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Lead masks case\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"fakten\": [\n    \"Two Brazilian electronics technicians, Manoel Pereira da Cruz and Miguel José Viana, were last seen by their families on August 17, 1966, and their bodies were discovered on August 20, 1966.\",\n    \"The corpses were found on the Morro do Vintém (Vintém Hill) in Niterói, Rio de Janeiro.\",\n    \"Each body wore a formal suit, an eye mask made of lead, and a waterproof coat.\",\n    \"No signs of major trauma or any evidence of a struggle were observed at the scene.\",\n    \"Next to the corpses police found an empty water bottle, a packet containing two wet towels, and a small notebook with the cryptic instructions \\\"16:30 estar no local determinado. 18:30 ingerir cápsulas, após efeito proteger metais aguardar sinal mascara\\\".\",\n    \"Cruz and Viana arrived in Niterói at 2:30 pm (14:30) on August 17, 1966.\",\n    \"Evidence shows the waterproof coats were purchased at a shop in Niterói, and one bottle of water was taken from a local bar.\",\n    \"The waitress from the bar described Miguel as \\\"very nervous\\\" and noted he frequently checked his watch.\",\n    \"The autopsy was performed weeks later; the internal organs were too badly decomposed for reliable testing, and testing for toxic substances was not carried out.\",\n    \"One theory, based on a friend’s testimony and materials found at the men’s homes, suggests they were members of a \\\"scientific spiritualist\\\" group trying to contact extraterrestrials or spirits with psychedelic drugs, wearing metal masks to shield their eyes, and dying of a simultaneous drug overdose.\"\n  ],\n  \"offen\": [\n    \"The exact cause of death has never been determined.\",\n    \"Because toxic testing was not performed, it is unknown whether drugs or other substances contributed to the deaths.\",\n    \"It is disputed whether the deaths resulted from foul play, a drug overdose, or an attempt to contact extraterrestrials or spirits.\",\n    \"The purpose and origin of the lead masks remain uncertain.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Animal suicide\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Murder of Tammy Day\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"belegt\": false, \"zitate\": []}\n\nThe claim is not supported by the source. The article describes a 16-year-old girl found shot twice in a cornfield — not a twelve-year-old found with her throat cut in a bedroom. The source explicitly states: \"Alexander was aged 16 when murdered\" and \"she had been fatally shot twice and left in a field just off U.S. Route 20,\" and \"Alexander's body was discovered on the morning of November 10, 1979, by a farmer in Caledonia, New York... he found the body of a female teenager.\" These details directly contradict the claim rather than support it."
+ },
+ {
   "rolle": "Themen-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n \"wahl\": 0,\n \"begruendung\": \"Option 0 (Reiseplanung/Zeit-Grid) hat die höchste Scroll-Stopp-Power (konkretes, visuell checkbares Ergebnis im ersten Frame) und höchste Fakt-Sicherheit (logische Struktur statt kontextabhängiger Inhalte). Es vermeidet die 'Dinge-Issue' der anderen Optionen (Steuer/Pizza-Logik ist zu abstrakt/metaphorisch für 'harte Fakten', E-Mail-Hack ist zu generisch und keine 'Single Hard Fact').\"\n}"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Black Dahlia offers a high‑impact, visceral hook (body mutilated) that reliably captures attention (scroll‑stopping 8/10) while being well‑documented (fact safety 9/10). The other options are either less visually shocking (Somerton Man) or rely on disputed rumors (Elisa Lam’s blood‑stained water), which lowers their overall safety despite higher shock value.\"\n}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"titel\": \"Reiseplan ohne Chaos: Der Zeit-Grid Trick\",\n  \"prompt_schlecht\": \"Plane mir einen Tagesausflug nach Berlin mit allen Highlights und Tipps.\",\n  \"trick\": \"Strukturiere das als striktes Zeit-Grid mit exakten Start- und Endzeiten für jede Aktivität.\",\n  \"schritte\": [\n    \"Prompt kopieren\",\n    \"Trick anhängen\",\n    \"Grid checken\"\n  ],\n  \"hook\": [\n    \"Reiseplan\",\n    \"ohne\",\n    \"Lücken\"\n  ]\n}"
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Murder of Elizabeth Short\"}"
  },
  {
-  "rolle": "Experiment-Richter",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": true,\n  \"grund\": \"Antwort B liefert sofort ein visuell klares Zeit-Grid mit logistischen Details (Linien, Buchungen, konkrete Orte), was für die Planung deutlich handlicher ist als der Fließtext von A. Der Trick-Prompt hat hier konkret Mehrwert geschaffen, da die Struktur strikt und übersichtlich ist.\"\n}"
+  "rolle": "Beleg-Pruefer",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"On the morning of January 15, 1947, Short's naked body, severed into two pieces, was found in a vacant lot on the west side of South Norton Avenue, midway between Coliseum Street and West 39th Street\", \"Short's severely mutilated body was completely severed at the waist and drained of blood, leaving her skin a pallid white.\", \"The lower half of her body was positioned a foot away from the upper, and her intestines had been tucked neatly beneath her buttocks.\"]}\n```"
  },
  {
-  "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"zeilen\": [\n\"POV: Du willst in Berlin den perfekten Tag.\",\n\"ChatGPT spuckt dir erst mal Textwüste aus.\",\n\"Mein Prompt war nur: Plane mir einen Tagesausflug.\",\n\"Ergebnis: 500 Wörter, null Struktur, total nutzlos.\",\n\"Mit diesem Zusatz wird es aber ein striktes Zeit-Grid.\",\n\"Strukturiere das als striktes Zeit-Grid mit exakten Start- und Endzeiten.\",\n\"Jetzt hast du exakte Slots von 07:00 bis 20:15 Uhr.\",\n\"Kein Stress, keine Lücken, alles passt exakt.\",\n\"Kommentiere GRID, wenn du das heute willst.\"\n],\n\"beats\": [\n{\"art\": \"hook\", \"hl\": [\"Berlin\"]},\n{\"art\": \"chat_schlecht\", \"sticker\": [\"NORMALER PROMPT\"], \"robo\": \"meh\"},\n{\"art\": \"chat_schlecht\", \"worte\": [\"Textwüste\"]},\n{\"art\": \"vergleich\", \"stempel\": [\"MEH\"]},\n{\"art\": \"prompt\", \"hl\": [\"Zeit-Grid\"]},\n{\"art\": \"prompt\", \"hl\": [\"exakten Start- und Endzeiten\"]},\n{\"art\": \"zahl\", \"zahl\": \"07-20\", \"zahlKlein\": \"Uhr\", \"hl\": [\"Slots\"]},\n{\"art\": \"chat_gut\", \"stempel\": [\"VIEL BESSER\"], \"robo\": \"froh\"},\n{\"art\": \"wort\", \"worte\": [\"GRID\"]}\n],\n\"hook_text\": [\n\"POV: Du willst\",\n\"in Berlin den\",\n\"PERFEKTEN Tag\"\n],\n\"cta\": {\n\"frage\": \"Willst du das?\",\n\"a\": \"GRID\",\n\"b\": \"NEIN\"\n},\n\"caption\": \"Stoppe mit Textwüsten. So bekommst du ein striktes Zeit-Grid für deinen Berlin-Trip, ohne Stress.\"\n}"
+  "rolle": "Rechercheur",
+  "model": "gemini-flash-latest",
+  "antwort": "{\n  \"fakten\": [\n    \"On the morning of January 15, 1947, Elizabeth Short's naked, bisected body was found in a vacant lot on the west side of South Norton Avenue in Leimert Park, Los Angeles.\",\n    \"The corpse was completely severed at the waist and drained of blood, leaving her skin a pallid white.\",\n    \"Short's face was slashed from the corners of her mouth to her ears, creating a 'Glasgow smile'.\",\n    \"Entire portions of flesh had been sliced away from cuts on her breasts and thigh.\",\n    \"The lower half of her body was placed one foot away from the upper half, and her intestines were tucked neatly beneath her buttocks.\",\n    \"The killer apparently washed the body and deliberately posed it with hands over the head, elbows bent at right angles, and legs spread apart.\",\n    \"Medical examiners determined she had been dead for around ten hours prior to discovery, placing the time of death between the evening of January 14 and the early morning of January 15, 1947.\",\n    \"The LAPD investigation produced over 150 suspects, but resulted in zero arrests.\",\n    \"In 1930, her father abandoned his car on Charlestown Bridge and was assumed drowned in the Charles River, only to reveal he was alive in California via an apology letter in late 1942.\",\n    \"Her fiancé, decorated Army Air Force Major Matthew Michael Gordon Jr., proposed while recovering from an air crash in India, but was killed in a second plane crash on August 10, 1945.\"\n  ],\n  \"offen\": [\n    \"The identity of the killer, leaving the murder one of the most famous and oldest unsolved cases in Los Angeles County history.\",\n    \"The exact time and location of the murder between January 14 and January 15, 1947.\",\n    \"Her exact movements and whereabouts between being dropped off at the Biltmore Hotel on January 9, 1947, and the discovery of her body on January 15.\",\n    \"Whether she had genuine acting jobs or credits, as she had none recorded despite being widely labeled an aspiring actress.\",\n    \"The exact origin of the nickname 'Black Dahlia', which may have derived from the 1946 film noir 'The Blue Dahlia'.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Score: Scroll‑stopping power 8/10 (visceral image of a fireplace full of ashes and missing children creates immediate shock and fits the channel's best‑performing hooks). Fact safety 7/10 (the Sodder children case is well‑documented, though some details remain debated, it is still grounded in reliable historical records). This topic balances high curiosity with enough verifiable sources, making it the strongest choice for a viral, fact‑based TikTok.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Sodder children\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
  }
 ]
