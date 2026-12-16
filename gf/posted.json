@@ -477,6 +477,10 @@
   "cta_wort": "CHECKLISTE",
   "musik": "musik_s3/tryai_1_synth_arp.mp3",
   "stimme": "edge",
-  "status_s1": "upload_laeuft"
+  "status_s1": "gepostet",
+  "antwort": {
+   "_id": "6b22b654166adef22fcef234",
+   "status": "publishing"
+  }
  }
 }

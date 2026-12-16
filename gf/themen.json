@@ -233,9 +233,7 @@
   "offen": [
    "Lass die KI deine Lieblingssongs in einer 3‑Spalten‑Playlist mit Genre, Stimmung und Dauer ordnen",
    "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren",
-   "Erstelle in 10 Sekunden eine perfekte Produkt-Beschreibung für Shopify",
    "Erkläre dir komplexe Steuer-Sachen einfach über die 'Pizza-Logik'",
-   "Generiere 5 harte Gegenfragen für deinen nächsten Kunden-Call",
    "Lass die KI deinen Text so umschreiben, dass er sich 'teurer' anfühlt"
   ],
   "erledigt": [
@@ -308,7 +306,9 @@
    "Lass die KI deine Excel-Formel finden, ohne dass du sie selbst wissen musst",
    "Erstelle eine schlanke FAQ-Seite für dein neues Feature in Sekunden",
    "Erhalte eine komplette Reiseroute für ein Wochenende in Berlin mit nur einem Prompt",
-   "Erstelle einen perfekten LinkedIn-Post aus deinen heutigen Bulletpoints"
+   "Erstelle einen perfekten LinkedIn-Post aus deinen heutigen Bulletpoints",
+   "Erstelle in 10 Sekunden eine perfekte Produkt-Beschreibung für Shopify",
+   "Generiere 5 harte Gegenfragen für deinen nächsten Kunden-Call"
   ]
  }
 }

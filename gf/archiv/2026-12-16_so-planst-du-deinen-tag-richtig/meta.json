@@ -1,0 +1,35 @@
+{
+ "nische": "ai-tricks",
+ "ordner": "2026-12-16_so-planst-du-deinen-tag-richtig",
+ "titel": "So planst du deinen Tag richtig",
+ "thema": "ask it to explain like you are 12, then like an expert",
+ "hook": "POV: Du planst das Wochenende mit ChatGPT.",
+ "frame0_hash": "0094803f187d39bd39ff0b7f125b323f00e7007d413d063f3648480000000000",
+ "messung": {
+  "dauer": 36.8,
+  "schnitte": 16,
+  "erster": 1.6,
+  "abstand": 2.16,
+  "stand_max": 0.0,
+  "laengste": 3.4,
+  "wechsel": [
+   1.6,
+   5.0,
+   8.0,
+   9.6,
+   12.4,
+   13.6,
+   17.0,
+   17.6,
+   21.0,
+   22.2,
+   25.6,
+   26.8,
+   30.0,
+   31.2,
+   33.6,
+   36.0
+  ]
+ },
+ "gebaut": "2026-12-16 16:03"
+}
