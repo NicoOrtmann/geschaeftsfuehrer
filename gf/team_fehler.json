@@ -1,37 +1,27 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Option 2 (Produkt‑Beschreibung für Shopify in 10 Sekunden) kombiniert einen starken, messbaren Nutzen (schnelle, sofort anwendbare Business‑Ergebnisse) mit einem leicht verständlichen, visuell darstellbaren Prompt. Das verspricht einen klaren, greifbaren Mehrwert, was die Scroll‑Stop‑Rate auf TikTok stark erhöht, und die Aussage lässt sich faktisch belegen (die KI liefert tatsächlich einen Text‑Entwurf in Sekunden), sodass das Risiko von Fehlinformationen gering ist.\"\n}"
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\n  \"wahl\": \"MD\",\n  \"begruendung\": \"The Franklin Expedition topic (MD's direction) is the clear winner with a Score of 10/10 for both Scroll-Stopping Power and Fact Safety. It perfectly follows our channel rules: it features a high 'body count' (129 explorers) and focuses on visceral physical evidence (knife marks on bones/cannibalism) which is 100% documented by forensic archaeology. In contrast, Options 0 and 1 are mythological/speculative (low fact safety), and Option 2 lacks the human 'threat' and mystery required to maximize the 3-second retention rate on TikTok.\"\n}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.1-flash-lite-preview",
-  "antwort": "{\n  \"titel\": \"Shopify-Texte in 10 Sekunden\",\n  \"prompt_schlecht\": \"Schreibe eine Produktbeschreibung für einen nachhaltigen Trinkbecher aus Bambus.\",\n  \"trick\": \"Füge hinzu: 'Nutze die PAS-Formel: Problem, Agitation, Lösung. Schreibe direkt, frech und verkaufsorientiert.'\",\n  \"schritte\": [\n    \"Prompt in ChatGPT kopieren\",\n    \"Trick-Satz hinten dranhängen\",\n    \"Fertigen Verkaufstext kopieren\"\n  ],\n  \"hook\": [\n    \"Shopify Texte\",\n    \"einfach besser\",\n    \"so gehts\"\n  ]\n}"
- },
- {
-  "rolle": "Ideen-Chef",
+  "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"titel\": \"KI chooses best option\",\n\"prompt_schlecht\": \"Gib mir 3 Optionen für ein Geschenk zur Matura\",\n\"trick\": \"Erkläre kurz, welche Option am besten passt und warum, ohne die anderen zu diskreditieren.\",\n\"schritte\": [\"Prompt eintippen\", \"Zusatz hinzufügen\", \"Empfehlung checken\"],\n\"hook\": [\"3 Optionen\", \"Klarer Sieger?\", \"Nimm den 2.\"]\n}"
+  "antwort": "{\"titel\": \"Kraken\"}"
  },
  {
-  "rolle": "Experiment-Richter",
-  "model": "gemma-4-31b-it",
-  "antwort": "```json\n{\"beide_erledigt\": false, \"b_klar_besser\": true, \"grund\": \"Antwort A ist abgeschnitten und liefert die dritte Option nicht vollständig. Antwort B ist vollständig, liefert alle drei Optionen und bietet zusätzlich eine Begründung für die Empfehlung.\"}\n```"
+  "rolle": "Rechercheur",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\"titel\": \"Rhinestone Bandit\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Perfektes Geschenk in 30 Sek.\",\n  \"prompt_schlecht\": \"Meine beste Freundin liebt Lesen, Kochen und Yoga. Welches Geschenk passt?\",\n  \"trick\": \"Füge hinzu: Nenne drei konkrete Geschenkideen, jeweils mit kurzer Begründung und Preisrahmen von 20‑40 €.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Zusätzliche Anweisung anhängen\",\n    \"Antwort kopieren\"\n  ],\n  \"hook\": [\n    \"Kein Plan?\",\n    \"SO klappt's!\"\n  ]\n}"
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "Qwen3.8-27B",
-  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Beide liefern Geschenkideen ohne Ablehnung; B ist klar besser, weil es drei konkrete, strukturierte Optionen mit Begründung und Preisrahmen bietet, während A vager und unübersichtlicher bleibt.\"}"
- },
- {
-  "rolle": "Autor",
+  "rolle": "Themen-Kritiker",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"zeilen\": [\n    \"POV: Du suchst ein Geschenk für deine Freundin.\",\n    \"Normaler ChatGPT-Prompt gibts hier.\",\n    \"Das Ergebnis ist viel zu generisch.\",\n    \"Füge diesen Satz einfach hinzu.\",\n    \"Nenne drei Ideen mit Preisrahmen von 20 bis 40 Euro.\",\n    \"Jetzt bekommst du konkrete Empfehlungen.\",\n    \"Kochbuch, Yoga-Set und Buch-Abo.\",\n    \"Alle liegen genau in deinem Budget.\",\n    \"Kommentiere GESCHENK, wenn dir das hilft.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"POV\",\n        \"Geschenk\"\n      ]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"sticker\": [\n        \"NORMAL PROMPT\"\n      ],\n      \"stempel\": [\n        \"NAJA\"\n      ],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\n        \"generisch\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"hinzufügen\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Preisrahmen\"\n      ],\n      \"sticker\": [\n        \"DIESES TRICK\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"stempel\": [\n        \"VIEL BESSER\"\n      ],\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\n        \"konkret\"\n      ]\n    },\n    {\n      \"art\": \"zahl\",\n      \"zahl\": \"20-40\",\n      \"zahlKlein\": \"€\",\n      \"hl\": [\n        \"Budget\"\n      ]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": \"GESCHENK\"\n    }\n  ],\n  \"hook_text\": [\n    \"POV:\",\n    \"Geschenk?\",\n    \"Suche...\"\n  ],\n  \"cta\": {\n    \"frage\": \"Wer braucht das?\",\n    \"a\": \"Ja, ich\",\n    \"b\": \"Nein, dann\"\n  },\n  \"caption\": \"So sparst du dir die Geschenk-Suche. Prompt unten in den Kommentaren!\"\n}"
+  "antwort": "{\n\"wahl\": 0,\n\"begruendung\": \"The 'Plague of Doves' (1561 Münster) is a well-documented historical event with primary sources (chronicles, sermons) describing the specific phenomenon of birds falling, making it factually safe to narrate. In contrast, 'Bird Flu' is a recurring modern epidemic with variable specific statistics and less 'mystery' value; it risks being labeled outdated or inaccurate if specific damage numbers are cited. The visual of dead birds falling from the sky also aligns better with the 'strange mystery' niche than a standard disease outbreak.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Plague of Doves\"}"
  }
 ]

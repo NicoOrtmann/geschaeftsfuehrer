@@ -1,13 +1,27 @@
 {
  "geschichte": {
   "offen": [
-   "Lake Bodom murders: Slashed canvas and crushed skulls inside a tent.",
+   "Palanga massacre: Officers sliced the throats of prisoners with kitchen knives.",
+   "Zodiac Killer: A cryptic cipher, blood‑stained shirt.",
+   "Texas Trunk Murderer: Heads and limbs packed in travel bags.",
+   "Edmund Kemper: A massive pile of bones in his basement.",
+   "Robert Budanich: Mutilated bodies found in a shallow grave.",
+   "Zodiac Killer: A bloody body with a stitched X on the chest.",
+   "Jack the Ripper: Viscera removed from a woman's corpse.",
+   "Ripper Street: A man's head twisted backwards in a warehouse.",
+   "Green Children of Woolpit: A girl's skin turned completely green.",
+   "Sea Monster in Loch Ness: A fisherman's arm severed by a tentacle.",
+   "Deep Sea Fish: A jaw full of needle-like bones.",
+   "Elmhurst Street murders: A body wrapped in carpet with no face.",
+   "Torso Murders of San Francisco: Heads cut off with steel pliers.",
+   "Night Stalker: A stabbed corpse in a victim's own home.",
+   "Serial Killer of the West: A body inside a freezer full of meat.",
+   "Monster of Morgellons: Fibers found growing in the skin.",
    "Texarkana Moonlight Murders: Teeth marks left on a victim's skin.",
    "Philadelphia Poison Ring: Arsenic crystals found inside the victims' stomachs.",
    "Dardeen family murders: A baseball bat left beside the shattered skulls.",
    "Monster of Florence: Fourteen lovers shot and mutilated in cars.",
-   "Palanga massacre: Officers sliced the throats of prisoners with kitchen knives.",
-   "Zodiac Killer: A cryptic cipher, blood‑stained shirt."
+   "Bird Flu: A flock melting out of the sky."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -226,7 +240,13 @@
    "Kyllikki Saari: A sharpened stake driven through a shallow grave.",
    "Keddie murders: Blood-stained hammers left on the living room table.",
    "Murder of Julia Martha Thomas: Human fat used to make soap in a copper.",
-   "Setagaya family murder: A blood-stained knife left in the kitchen sink."
+   "Setagaya family murder: A blood-stained knife left in the kitchen sink.",
+   "Lake Bodom murders: Slashed canvas and crushed skulls inside a tent.",
+   "Midland Massacre: Entrails spilled across the driveway.",
+   "Somerset Three: Two women and a man found dead in a bedroom.",
+   "Kraken vs. Ship: Tangled tentacles wrapped around a mast.",
+   "Rhinestone Bandit: A body found in a locked garage.",
+   "Plague of Doves: Dead birds falling from the sky."
   ]
  },
  "ai-tricks": {
