@@ -1,17 +1,17 @@
 {
  "abteilungen": {
   "ai-tricks": {
-   "videos": 1,
-   "experiment": "Hook‑Typ: Statt eines Text‑Overlays ein sofort eingeblendetes, fettes Zahlen‑Overlay (z. B. \"90 % weniger Tipp‑Fehler\") im ersten Frame bei 0,0 s",
-   "themen": "Produktivitäts‑Hack: Wie du mit einem einzigen Prompt deine E‑Mails in 5 Sekunden fehlerfrei formulierst"
+   "videos": 2,
+   "experiment": "Hook‑Typ ändern: statt Text‑Hook einen sofort sichtbaren Zahlen‑Overlay‑Hook (z. B. „+73 % Genauigkeit“) im Frame 0 zeigen",
+   "themen": "Wie du mit einem Prompt KI‑Halluzinationen in Nachrichten um 50 % reduzierst"
   },
   "geschichte": {
-   "videos": 1,
-   "experiment": "Visueller Stil: Erste Sekunde zeigt das konkrete physische Ergebnis (z. B. ein zerbrochenes Schwert) statt einer Illustration, um die kognitive Dissonanz zu erhöhen",
-   "themen": "Mord im Mittelalter: Das verfluchte Schwert, das 27 Köpfe zerschnitt"
+   "videos": 2,
+   "experiment": "Visueller Stil ändern: sofort ein Nah‑Shot des physischen Befunds (z. B. gebrochene Knochen) anstelle eines statischen Hintergrunds",
+   "themen": "129 Arktische Forscher: Blutige Messer‑spuren enthüllen das wahre Schicksal"
   }
  },
- "fokus_des_tages": "Kurzformate ≤15 s mit sofortigem Hook (0,0 s) und starkem visuellen Einstieg, um die 3‑Sekunden‑Retention zu steigern",
- "risiken": "Hohe Fehlerrate bei LLM‑Aufrufen (Timeouts, 429/402), begrenzte Bilddatenbank für visuell intensive Hooks, mögliche harte Sperren wegen zu ähnlicher Hook‑Struktur",
- "datum": "2026-12-15"
+ "fokus_des_tages": "API‑Zugänge (Gemini / Pollinations) stabilisieren, 4 geprüfte Bild‑Assets bereitstellen und die beiden Experimente umsetzen",
+ "risiken": "API‑Ausfälle, Bild‑Sperrungen durch fehlende Lizenz, mögliche TikTok‑Sperrung wegen unzureichender Quellenangaben",
+ "datum": "2026-12-16"
 }
