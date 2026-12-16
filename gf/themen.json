@@ -251,10 +251,23 @@
  },
  "ai-tricks": {
   "offen": [
+   "Erkläre komplexe Themen wie einem 5‑Jährigen – KI vereinfacht sofort",
+   "Generiere 5 kreative Video‑Ideen für deinen Kanal mit einem Prompt",
+   "Lass die KI deine Instagram‑Story in 3 Slides zusammenfassen",
+   "Erhalte das beste SEO‑Keyword für deinen Blogpost in einem Satz",
+   "Konvertiere handgeschriebene Notizen zu editierbarem Text per KI‑Prompt",
+   "Erstelle ein Pro‑Contra‑Diagramm für deine Urlaubswahl mit einer KI‑Anfrage",
+   "Erhalte einen Stunden‑Plan für deine Hausaufgaben für die kommende Woche",
+   "Kurz und knackig: 140‑Zeichen‑Zusammenfassung deiner LinkedIn‑Nachricht",
+   "Verwandle deine Aufzählung in ein Pitch‑Deck‑Outline in 5 Punkten",
+   "Lass die KI ein Gedicht im Stil von Goethe aus deinem Lieblingswort schreiben",
+   "Erstelle eine 5‑Schritte‑Checkliste für deinen Umzug",
+   "Generiere ein einfaches Rezept aus genau 3 Zutaten in 20 Sekunden",
+   "KI schreibt 3 Varianten deiner Produktbeschreibung für A/B‑Tests",
    "Lass die KI deine Lieblingssongs in einer 3‑Spalten‑Playlist mit Genre, Stimmung und Dauer ordnen",
    "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren",
-   "Erkläre dir komplexe Steuer-Sachen einfach über die 'Pizza-Logik'",
-   "Lass die KI deinen Text so umschreiben, dass er sich 'teurer' anfühlt"
+   "Plane deine Woche: KI erstellt in 30 Sekunden einen Essensplan mit Kalorienangaben",
+   "Finde sofort Synonyme für jedes Wort in deinem Text – ein einziger Prompt"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -328,7 +341,9 @@
    "Erhalte eine komplette Reiseroute für ein Wochenende in Berlin mit nur einem Prompt",
    "Erstelle einen perfekten LinkedIn-Post aus deinen heutigen Bulletpoints",
    "Erstelle in 10 Sekunden eine perfekte Produkt-Beschreibung für Shopify",
-   "Generiere 5 harte Gegenfragen für deinen nächsten Kunden-Call"
+   "Generiere 5 harte Gegenfragen für deinen nächsten Kunden-Call",
+   "Erkläre dir komplexe Steuer-Sachen einfach über die 'Pizza-Logik'",
+   "Lass die KI deinen Text so umschreiben, dass er sich 'teurer' anfühlt"
   ]
  }
 }
