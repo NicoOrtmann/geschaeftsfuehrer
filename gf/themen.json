@@ -1,19 +1,10 @@
 {
  "geschichte": {
   "offen": [
-   "Roanoke Colony: An empty settlement, only a carved word.",
-   "Boy in the Box: A child's shirt, blood‑stained on the floor.",
-   "USS Cyclops: A massive ship, empty decks, no crew.",
-   "Cleveland Torso Murderer: Twelve headless torsos found in ravines.",
-   "Tamam Shud case: A poisoned stranger found on an empty beach with no label.",
    "Monster of Florence: Fourteen lovers shot and mutilated in cars.",
    "Palanga massacre: Officers sliced the throats of prisoners with kitchen knives.",
    "Jeffrey MacDonald: A doctor slit his children's throats with a bare kitchen knife.",
-   "Somerton Man: A pocket contains an undeciphered code.",
-   "Elisa Lam: A water tank filled with blood‑stained water.",
-   "Zodiac Killer: A cryptic cipher, blood‑stained shirt.",
-   "JonBenét Ramsey: A broken crown, ransom note soaked.",
-   "Mary Celeste: A ship abandoned, no one aboard."
+   "Zodiac Killer: A cryptic cipher, blood‑stained shirt."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -211,7 +202,16 @@
    "Lady of the Dunes: A broken neck, sand‑stained hair.",
    "Beast of Gévaudan: A massive jaw, teeth shattered.",
    "Amelia Earhart: A rusted plane wing, no engine.",
-   "Jill Dando: A shattered skull, missing left ear."
+   "Jill Dando: A shattered skull, missing left ear.",
+   "Roanoke Colony: An empty settlement, only a carved word.",
+   "Somerton Man: A pocket contains an undeciphered code.",
+   "Elisa Lam: A water tank filled with blood‑stained water.",
+   "Boy in the Box: A child's shirt, blood‑stained on the floor.",
+   "JonBenét Ramsey: A broken crown, ransom note soaked.",
+   "USS Cyclops: A massive ship, empty decks, no crew.",
+   "Mary Celeste: A ship abandoned, no one aboard.",
+   "Cleveland Torso Murderer: Twelve headless torsos found in ravines.",
+   "Tamam Shud case: A poisoned stranger found on an empty beach with no label."
   ]
  },
  "ai-tricks": {
