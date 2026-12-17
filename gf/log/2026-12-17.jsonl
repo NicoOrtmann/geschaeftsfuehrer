@@ -14,3 +14,5 @@
 {"zeit": "17:27", "ereignis": "video", "nische": "geschichte", "post": "ausgelassen (harte Sperre: vor dem Rendern: Hook-Mechanismus 'zahl' wie in den letzten 3 Posts)", "sperrt": true}
 {"zeit": "18:45", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "Autor: kein JSON nach 3 Versuchen", "versuch": 1}
 {"zeit": "18:47", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "Themen-Kritiker: kein JSON nach 2 Versuchen", "versuch": 2}
+{"zeit": "20:50", "ereignis": "ueberwachung", "anteil_ausgelassen": 0.93, "noten": [9.0], "median": 9.0, "median_vorher": 9.5, "alarme": ["S1: mehr als 50 % Slots ausgelassen"]}
+{"zeit": "20:51", "ereignis": "lernen"}
