@@ -1,12 +1,21 @@
 {
  "geschichte": {
   "offen": [
-   "Texas Trunk Murderer: Heads and limbs packed in travel bags.",
+   "Battle of the Somme: 57,000 British soldiers killed in the first day.",
+   "Jamestown Colony: Starving colonists resorting to cannibalism and tattooing skin.",
+   "Battle of Thermopylae: 300 Spartans holding a pass against thousands.",
+   "Crash of Flight 370: A plane turned 3 million miles toward nothing.",
+   "Mount Everest disaster: 1996 climbers found frozen in a line.",
+   "Battle of Agincourt: 6,000 French knights trampled in the mud.",
    "Elmhurst Street murders: A body wrapped in carpet with no face.",
    "Serial Killer of the West: A body inside a freezer full of meat.",
    "Philadelphia Poison Ring: Arsenic crystals found inside the victims' stomachs.",
    "Dardeen family murders: A baseball bat left beside the shattered skulls.",
-   "Monster of Florence: Fourteen lovers shot and mutilated in cars."
+   "Monster of Florence: Fourteen lovers shot and mutilated in cars.",
+   "Jefferson Barracks killings: Three cadets bludgeoned with their own rifles.",
+   "Riot at the 1936 Olympic Games: German soldiers bayoneted Polish athletes.",
+   "Death Valley Mystery: A man's foot trapped in a river bed, no body.",
+   "Bikini Atoll nuclear test: 239 sailors suffered radiation burns and sickness."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -246,7 +255,13 @@
    "Zodiac Killer: A cryptic cipher, blood‑stained shirt.",
    "Zodiac Killer: A bloody body with a stitched X on the chest.",
    "Monster of Morgellons: Fibers found growing in the skin.",
-   "Jack the Ripper: Viscera removed from a woman's corpse."
+   "Jack the Ripper: Viscera removed from a woman's corpse.",
+   "Texas Trunk Murderer: Heads and limbs packed in travel bags.",
+   "Colfax Massacre: 150 black men dragged into the street and hacked to death.",
+   "USS Indianapolis: 300 crew members eaten by sharks over four days.",
+   "Battle of Wounded Knee: 248 Sioux warriors shot and scalped.",
+   "Port Chicago disaster: 320 men vaporized by a single explosion.",
+   "Vimy Ridge: 10,000 soldiers lost in a single morning."
   ]
  },
  "ai-tricks": {
