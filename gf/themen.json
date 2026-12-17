@@ -251,12 +251,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "Erkläre komplexe Themen wie einem 5‑Jährigen – KI vereinfacht sofort",
-   "Generiere 5 kreative Video‑Ideen für deinen Kanal mit einem Prompt",
-   "Lass die KI deine Instagram‑Story in 3 Slides zusammenfassen",
-   "Erhalte das beste SEO‑Keyword für deinen Blogpost in einem Satz",
-   "Konvertiere handgeschriebene Notizen zu editierbarem Text per KI‑Prompt",
-   "Erstelle ein Pro‑Contra‑Diagramm für deine Urlaubswahl mit einer KI‑Anfrage",
    "Erhalte einen Stunden‑Plan für deine Hausaufgaben für die kommende Woche",
    "Kurz und knackig: 140‑Zeichen‑Zusammenfassung deiner LinkedIn‑Nachricht",
    "Verwandle deine Aufzählung in ein Pitch‑Deck‑Outline in 5 Punkten",
@@ -267,7 +261,11 @@
    "Lass die KI deine Lieblingssongs in einer 3‑Spalten‑Playlist mit Genre, Stimmung und Dauer ordnen",
    "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren",
    "Plane deine Woche: KI erstellt in 30 Sekunden einen Essensplan mit Kalorienangaben",
-   "Finde sofort Synonyme für jedes Wort in deinem Text – ein einziger Prompt"
+   "Finde sofort Synonyme für jedes Wort in deinem Text – ein einziger Prompt",
+   "Erkläre komplexe Themen wie einem 5‑Jährigen – KI vereinfacht sofort",
+   "Generiere 5 kreative Video‑Ideen für deinen Kanal mit einem Prompt",
+   "Erhalte das beste SEO‑Keyword für deinen Blogpost in einem Satz",
+   "Konvertiere handgeschriebene Notizen zu editierbarem Text per KI‑Prompt"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -343,7 +341,9 @@
    "Erstelle in 10 Sekunden eine perfekte Produkt-Beschreibung für Shopify",
    "Generiere 5 harte Gegenfragen für deinen nächsten Kunden-Call",
    "Erkläre dir komplexe Steuer-Sachen einfach über die 'Pizza-Logik'",
-   "Lass die KI deinen Text so umschreiben, dass er sich 'teurer' anfühlt"
+   "Lass die KI deinen Text so umschreiben, dass er sich 'teurer' anfühlt",
+   "Lass die KI deine Instagram‑Story in 3 Slides zusammenfassen",
+   "Erstelle ein Pro‑Contra‑Diagramm für deine Urlaubswahl mit einer KI‑Anfrage"
   ]
  }
 }

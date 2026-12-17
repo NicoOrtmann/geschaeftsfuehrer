@@ -1,57 +1,82 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"titel\": \"Texarkana Moonlight Murders\"}\n```"
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"wahl\": 2,\n  \"begruendung\": \"Der Prompt-Check zu KI-Halluzinationen (Richtung 2) und die konkreten Use-Cases treffen genau das bewährte Muster unseres Kanals (vgl. 'So zwingst du ChatGPT zu echten Quellen'), haben mit visuellen Quellennachweisen einen extrem hohen Scroll-Stop-Faktor (Score 9/10) und sind 100% faktenbasiert über echte KI-Outputs belegbar (Score 10/10).\"\n}\n```"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
+  "rolle": "Ideen-Chef",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Urlaubswahl: Pro‑Contra Diagramm in 1 Prompt\",\n  \"prompt_schlecht\": \"Erstelle ein Pro‑Contra‑Diagramm für meine Urlaubswahl zwischen Strand und Berge.\",\n  \"trick\": \"Füge für jedes Argument eine Bewertung von 1‑5 Sternen hinzu und sortiere nach Wichtigkeit.\",\n  \"schritte\": [\n    \"Prompt tippen\",\n    \"KI‑Antwort prüfen\",\n    \"Diagramm nutzen\"\n  ],\n  \"hook\": [\n    \"Pro‑Contra KI\",\n    \"Entscheid jetzt!\"\n  ]\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\n  \"titel\": \"Green children of Woolpit\"\n}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "Qwen3.6-27B",
-  "antwort": "\n\n{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
+  "rolle": "Ideen-Chef",
   "model": "gpt-oss-120b",
-  "antwort": "{\"zeile\":\"The children found to be brother and sister\"}"
+  "antwort": "{\n  \"titel\": \"Erklärungs‑Trick: 12‑Jähriger vs. Experte\",\n  \"prompt_schlecht\": \"Fasse zusammen: 'Klimawandel erhöht das Risiko von Überschwemmungen, Dürren und Hitzewellen.'\",\n  \"trick\": \"Zuerst für ein 12‑jähriges Kind erklären, dann für einen Experten.\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"Trick anhängen\",\n    \"Antwort vergleichen\"\n  ],\n  \"hook\": [\n    \"Wie 12\",\n    \"Wie Experte\",\n    \"Boom!\"\n  ]\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "Qwen3.8-27B",
-  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
+  "rolle": "Ideen-Chef",
+  "model": "Qwen3.5-397B-A17B",
+  "antwort": "\n\n{\n  \"titel\": \"Entscheidungshilfe: Der Reue-Trick\",\n  \"prompt_schlecht\": \"iPhone oder Samsung: Was ist besser?\",\n  \"trick\": \"Welche Option bereue ich in einem Jahr weniger?\",\n  \"schritte\": [\n    \"Frage stellen\",\n    \"Reue-Frage anhängen\",\n    \"Antwort lesen\"\n  ],\n  \"hook\": [\n    \"iPhone\",\n    \"oder Samsung?\",\n    \"Nimm das.\"\n  ]\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n2,\n25,\n26,\n27\n],\n\"offen\": []\n}"
+  "rolle": "Experiment-Richter",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Antwort B geht direkt auf das Risiko eines Fehlkaufs ein und gibt eine konkrete Entscheidungshilfe aus Nutzersicht, anstatt nur trockene Spezifikationen gegenüberzustellen.\"}\n```"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Autor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Richard Ramirez\"}"
+  "antwort": "{\n  \"zeilen\": [\n    \"3 Punkte, die du verpasst – #3 gewinnt\",\n    \"Die meisten glauben, ein einfacher Prompt sagt dir sofort, was besser ist.\",\n    \"iPhone und Samsung: iOS vs Android, Design, Kamera – kein klares Fazit.\",\n    \"Der Trick‑Prompt fragt, welche Wahl du in einem Jahr weniger bereust.\",\n    \"Wenn du langfristige Updates und ein starkes Ökosystem willst, ist das iPhone die bessere Wahl.\",\n    \"1️⃣ Ökosystem prüfen 2️⃣ Updates beachten 3️⃣ Persönliche Vorlieben abwägen\",\n    \"Kommentiere „IPHONE“, wenn du das iPhone wählen würdest.\"\n  ],\n  \"beats\": [\n    { \"art\": \"hook\", \"hl\": [\"#3\", \"gewinnt\"] },\n    { \"art\": \"chat_schlecht\", \"sticker\": \"VORHER:\" },\n    { \"art\": \"chat_gut\", \"sticker\": \"NORMALER PROMPT\" },\n    { \"art\": \"prompt\", \"sticker\": \"TRICK PROMPT\" },\n    { \"art\": \"vergleich\" },\n    { \"art\": \"schritte\" },\n    { \"art\": \"wort\", \"worte\": [\"IPHONE\"] }\n  ],\n  \"hook_text\": [\n    \"3 Punkte, die\",\n    \"du verpasst –\",\n    \"#3 gewinnt\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welches würdest du wählen?\",\n    \"a\": \"IPHONE\",\n    \"b\": \"SAMSUNG\"\n  },\n  \"caption\": \"iPhone vs Samsung: Welches bereust du nach einem Jahr weniger? Schau dir den Trick‑Prompt an!\"\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+  "rolle": "Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"note\": 3, \"fixes\": [\"Hook-Schwäche: '3 Punkte, die du verpasst' ist generisch und ohne echten Schmerzpunkt; starte direkt mit dem Entscheidungsproblem, z. B. 'iPhone oder Samsung? Dieser Prompt beendet die Debatte.'\", \"Fehlende 'Copy-Ability': Der 'Trick-Prompt' fehlt komplett im Video – man kann nichts kopieren, wenn nur über den Prompt gesprochen, aber nicht der exakte Befehl gezeigt wird.\", \"Visuelle Überladung: Dein Skript ist zu textlastig; die 3 Punkte müssen als schnelle Overlays erscheinen, nicht als Liste am Ende, da die Retention-Daten zeigen, dass bei dir fast alle vor dem Ende wegwischen.\"]}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Palanga massacre\"}"
+  "rolle": "Autor",
+  "model": "openai",
+  "antwort": "This request needs about $0.0160 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Autor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Torso murders (San Francisco)\"}"
+  "antwort": "{\n  \"zeilen\": [\n    \"3 Fakten, die deine Wahl entscheiden – #3 gewinnt\",\n    \"Viele tippen nur 'iPhone oder Samsung?' und erwarten ein klares Fazit.\",\n    \"ChatGPT liefert dann eine lange Übersicht mit Pro‑ und Contra‑Tabelle.\",\n    \"Der Trick‑Prompt lautet: Welche Option bereue ich in einem Jahr weniger?\",\n    \"Antwort: iPhone für Updates und Wiederverkauf, Samsung für Flexibilität und Specs.\",\n    \"Kurz gesagt: iPhone = weniger Reue, Samsung = mehr Freiheit.\",\n    \"Drei Schritte: 1) Prioritäten setzen, 2) Nutzungsdauer planen, 3) Preis prüfen.\",\n    \"Kommentiere 'ENTSCHEIDE', wenn du dich entschieden hast!\"\n  ],\n  \"beats\": [\n    { \"art\": \"hook\", \"zahl\": \"3\", \"hl\": [\"#3\"] },\n    { \"art\": \"chat_schlecht\", \"sticker\": \"VORHER\" },\n    { \"art\": \"chat_schlecht\" },\n    { \"art\": \"prompt\", \"sticker\": \"TRICK\" },\n    { \"art\": \"chat_gut\", \"stempel\": \"BESSER\" },\n    { \"art\": \"vergleich\", \"sticker\": \"VERGLEICH\" },\n    { \"art\": \"schritte\", \"zahl\": \"3\", \"hl\": [\"Drei Schritte\"] },\n    { \"art\": \"wort\", \"worte\": [\"ENTSCHEIDE\"] }\n  ],\n  \"hook_text\": [\n    \"3 Fakten, die\",\n    \"deine Wahl\",\n    \"#3 gewinnt\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welches Gerät?\",\n    \"a\": \"iPhone\",\n    \"b\": \"Samsung\"\n  },\n  \"caption\": \"iPhone oder Samsung? Dieser Prompt sagt, welche Wahl du in einem Jahr weniger bereuen wirst.\"\n}"
+ },
+ {
+  "rolle": "Kritiker",
+  "model": "openai",
+  "antwort": "This request needs about $0.0158 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+ },
+ {
+  "rolle": "Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"note\":6,\"fixes\":[\"Starte die ersten 2 Sekunden mit dem genauen Prompt und dem Ergebnis als großen Overlay‑Text, damit sofort klar ist, worum es geht.\",\"Formuliere den Hook konkreter und provokativer (z. B. „So findest du das bessere Handy in 5 Sekunden“), um die Neugier sofort zu wecken.\",\"Zeige den Prompt‑Eingabeschritt und das ChatGPT‑Ergebnis visuell Schritt‑für‑Schritt, damit Anfänger den Trick sofort nachmachen können.\"]}"
+ },
+ {
+  "rolle": "Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"note\": 4,\n  \"fixes\": [\n    \"Hook sofort visualisieren: Zeige im ersten Frame das Ergebnis (z. B. große Texte \\\"iPhone = weniger Reue\\\" / \\\"Samsung = mehr Freiheit\\\") statt einer vagen Aussage.\",\n    \"Präsentiere den genauen Prompt klar und sichtbar (Overlay‑Text) und filme, wie du ihn in ChatGPT eingibst, damit Zuschauer den Trick sofort nachmachen können.\",\n    \"Kürze und schärfe die Einleitung: ersetze \\\"3 Fakten, die deine Wahl entscheiden – #3 gewinnt\\\" durch einen konkreten Nutzen‑Hook wie \\\"So bekommst du in 5 Sekunden das eindeutige Handy‑Ergebnis\\\".\"\n  ]\n}"
+ },
+ {
+  "rolle": "Ehrlichkeits-Pruefer",
+  "model": "openai",
+  "antwort": "This request needs about $0.0159 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+ },
+ {
+  "rolle": "Ehrlichkeits-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"probleme\": []}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "openai",
+  "antwort": "This request needs about $0.0159 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+ },
+ {
+  "rolle": "Autor",
+  "model": "openai",
+  "antwort": "This request needs about $0.0159 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
  }
 ]

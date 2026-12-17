@@ -1,4 +1,22 @@
 {
+ "geschichte": {
+  "lage": "REAL NUMBERS of your last 16 videos (median): 71 views, like rate 2.9%, viewers still watching after 1 s: 70%, after 3 s: 32%, average watch time 4.9 s of 36 s. 2% of viewers are from Germany. Biggest problems right now: the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
+  "top": [
+   "Devon's 40‑Mile Hoofprint Mystery | hook: The tracks led up to and out of drain pipes just four inches wide. | 263 views, watched to the end: 3%, kept after 3 s: 29%",
+   "Glowing Paint Dismantled a Woman's Skull | hook: In 1923, the first dial painter died after her jaw fell away from her skull. | 272 views, watched to the end: 2%, kept after 3 s: 32%",
+   "The 1924 Disappearance | hook: George Mallory and Andrew 'Sandy' Irvine vanished on their third summit attempt in 1924. | 266 views, watched to the end: 1%, kept after 3 s: 23%"
+  ],
+  "flop": [
+   "The Goat Sucker | hook: 150 animals were reported killed. | 65 views, watched to the end: 3%, kept after 3 s: 47%",
+   "Nessie: 565 Beast vs Modern Legend | hook: In 565, a water beast dragged a man underwater. | 63 views, watched to the end: 3%, kept after 3 s: 43%",
+   "A torn Persian page links to a cold case. Who do you think he was? | P | hook: A torn Persian page links to a cold case. Who do you think he was? | Photos: Wik | 66 views, watched to the end: 1%, kept after 3 s: 21%"
+  ],
+  "reif": 15,
+  "zugeordnet": 14,
+  "median_views": 71.5,
+  "anzahl": 16,
+  "stil": {}
+ },
  "ai-tricks": {
   "lage": "REAL NUMBERS of your last 21 videos (median): 635 views, like rate 1.0%, viewers still watching after 1 s: 56%, after 3 s: 29%, average watch time 4.5 s of 33 s. 83% of viewers are from Germany. Biggest problems right now: most viewers swipe away in the FIRST SECOND: frame 1 must already show a bold, readable, surprising statement or image - no intro, no logo, no slow fade-in, the voice starts at 0.0 s with the hook; the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
   "top": [
@@ -50,24 +68,6 @@
     "ergebnis_zuerst": 0.295
    }
   }
- },
- "geschichte": {
-  "lage": "REAL NUMBERS of your last 15 videos (median): 72 views, like rate 2.9%, viewers still watching after 1 s: 70%, after 3 s: 32%, average watch time 4.9 s of 36 s. 2% of viewers are from Germany. Biggest problems right now: the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
-  "top": [
-   "Devon's 40‑Mile Hoofprint Mystery | hook: The tracks led up to and out of drain pipes just four inches wide. | 263 views, watched to the end: 3%, kept after 3 s: 29%",
-   "Glowing Paint Dismantled a Woman's Skull | hook: In 1923, the first dial painter died after her jaw fell away from her skull. | 272 views, watched to the end: 2%, kept after 3 s: 32%",
-   "The 1924 Disappearance | hook: George Mallory and Andrew 'Sandy' Irvine vanished on their third summit attempt in 1924. | 266 views, watched to the end: 1%, kept after 3 s: 23%"
-  ],
-  "flop": [
-   "The Goat Sucker | hook: 150 animals were reported killed. | 65 views, watched to the end: 3%, kept after 3 s: 47%",
-   "Nessie: 565 Beast vs Modern Legend | hook: In 565, a water beast dragged a man underwater. | 63 views, watched to the end: 3%, kept after 3 s: 43%",
-   "A torn Persian page links to a cold case. Who do you think he was? | P | hook: A torn Persian page links to a cold case. Who do you think he was? | Photos: Wik | 66 views, watched to the end: 1%, kept after 3 s: 21%"
-  ],
-  "reif": 15,
-  "zugeordnet": 13,
-  "median_views": 72,
-  "anzahl": 15,
-  "stil": {}
  },
  "gf": {
   "lage": "REAL NUMBERS of your last 3 videos (median): 611 views, like rate 2.9%, viewers still watching after 1 s: 61%, after 3 s: 35%, average watch time 5.9 s of 35 s. 68% of viewers are from Germany. Biggest problems right now: too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
