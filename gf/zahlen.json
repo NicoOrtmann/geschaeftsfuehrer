@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17 14:08",
+ "stand": "2026-12-17 15:38",
  "videos": [
   {
    "id": "6b23a5a3dacb8f4ff1aeaa22",
@@ -20,7 +20,7 @@
    "halt_1s": 0.58,
    "halt_3s": 0.32,
    "halt_ende": 0.03499000000000002,
-   "abschluss": 0.0225,
+   "abschluss": 0.0222,
    "post_id": "6b239ec54a39c290c7aef08f",
    "mechanismus": "pov",
    "sehdauer_s": 5.1,
@@ -277,7 +277,7 @@
     "tracker": "brotkrumen"
    },
    "eigen": true,
-   "views": 627,
+   "views": 628,
    "likes": 3,
    "kommentare": 0,
    "shares": 0,

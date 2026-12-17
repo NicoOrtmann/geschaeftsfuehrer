@@ -9,3 +9,5 @@
 {"zeit": "12:44", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "Themen-Kritiker: kein JSON nach 2 Versuchen", "versuch": 2}
 {"zeit": "14:11", "ereignis": "fehler", "nische": "geschichte", "fehler": "keine belastbare Quelle fuer: Jefferson Barracks killings: Three cadets bludgeoned with their own rifles.", "versuch": 1}
 {"zeit": "14:18", "ereignis": "fehler", "nische": "geschichte", "fehler": "keine belastbare Quelle fuer: Death Valley Mystery: A man's foot trapped in a river bed, no body. (Kernaussage nicht belegt in 'Death Valley')", "versuch": 2}
+{"zeit": "15:44", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "kein Trick-Experiment mit klarem Gewinner", "versuch": 1}
+{"zeit": "15:52", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "Ideen-Chef: kein JSON nach 3 Versuchen", "versuch": 2}

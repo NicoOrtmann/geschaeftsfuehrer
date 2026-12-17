@@ -266,17 +266,15 @@
  },
  "ai-tricks": {
   "offen": [
-   "KI schreibt 3 Varianten deiner Produktbeschreibung für A/B‑Tests",
-   "Lass die KI deine Lieblingssongs in einer 3‑Spalten‑Playlist mit Genre, Stimmung und Dauer ordnen",
-   "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren",
-   "Plane deine Woche: KI erstellt in 30 Sekunden einen Essensplan mit Kalorienangaben",
-   "Finde sofort Synonyme für jedes Wort in deinem Text – ein einziger Prompt",
-   "Erkläre komplexe Themen wie einem 5‑Jährigen – KI vereinfacht sofort",
    "Generiere 5 kreative Video‑Ideen für deinen Kanal mit einem Prompt",
    "Erhalte das beste SEO‑Keyword für deinen Blogpost in einem Satz",
    "Konvertiere handgeschriebene Notizen zu editierbarem Text per KI‑Prompt",
    "Kurz und knackig: 140‑Zeichen‑Zusammenfassung deiner LinkedIn‑Nachricht",
-   "Verwandle deine Aufzählung in ein Pitch‑Deck‑Outline in 5 Punkten"
+   "Verwandle deine Aufzählung in ein Pitch‑Deck‑Outline in 5 Punkten",
+   "Lass die KI deine Lieblingssongs in einer 3‑Spalten‑Playlist mit Genre, Stimmung und Dauer ordnen",
+   "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren",
+   "Plane deine Woche: KI erstellt in 30 Sekunden einen Essensplan mit Kalorienangaben",
+   "Erkläre komplexe Themen wie einem 5‑Jährigen – KI vereinfacht sofort"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -358,7 +356,9 @@
    "Erhalte einen Stunden‑Plan für deine Hausaufgaben für die kommende Woche",
    "Lass die KI ein Gedicht im Stil von Goethe aus deinem Lieblingswort schreiben",
    "Erstelle eine 5‑Schritte‑Checkliste für deinen Umzug",
-   "Generiere ein einfaches Rezept aus genau 3 Zutaten in 20 Sekunden"
+   "Generiere ein einfaches Rezept aus genau 3 Zutaten in 20 Sekunden",
+   "KI schreibt 3 Varianten deiner Produktbeschreibung für A/B‑Tests",
+   "Finde sofort Synonyme für jedes Wort in deinem Text – ein einziger Prompt"
   ]
  }
 }
