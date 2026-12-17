@@ -482,5 +482,29 @@
    "_id": "6b22b654166adef22fcef234",
    "status": "publishing"
   }
+ },
+ "out/geschichte/2026-12-17_he-mailed-a-sliced-kidney-and-claimed-he": {
+  "konto": "neu",
+  "zeit": "2026-12-17T08:35",
+  "titel": "He mailed a sliced kidney and claimed he ate the rest",
+  "hook": "POV: You receive a mailed left kidney with a letter",
+  "stil": null,
+  "thema": "Jack the Ripper: Viscera removed from a woman's corpse.",
+  "quelle": "https://en.wikipedia.org/wiki/Catherine_Eddowes",
+  "frame0_hash": "c000a1018008888c0467566668e66876308e82988380058046408b6030701030",
+  "mechanismus": "pov",
+  "familie": "verbrechen",
+  "domaene": "schreiben",
+  "lizenzen": [
+   "CC BY-SA 4.0",
+   "Public domain"
+  ],
+  "format": null,
+  "look": "karte",
+  "cover": "stempel",
+  "cta_wort": "KIDNEY",
+  "musik": "musik_s3/echoes_6_reise_puls.mp3",
+  "stimme": "edge",
+  "status_s1": "upload_laeuft"
  }
 }
