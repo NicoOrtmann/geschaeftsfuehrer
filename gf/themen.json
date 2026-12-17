@@ -1,21 +1,12 @@
 {
  "geschichte": {
   "offen": [
-   "Texarkana Moonlight Murders: Teeth marks left on a victim's skin.",
+   "Texas Trunk Murderer: Heads and limbs packed in travel bags.",
+   "Elmhurst Street murders: A body wrapped in carpet with no face.",
+   "Serial Killer of the West: A body inside a freezer full of meat.",
    "Philadelphia Poison Ring: Arsenic crystals found inside the victims' stomachs.",
    "Dardeen family murders: A baseball bat left beside the shattered skulls.",
-   "Monster of Florence: Fourteen lovers shot and mutilated in cars.",
-   "Palanga massacre: Officers sliced the throats of prisoners with kitchen knives.",
-   "Zodiac Killer: A cryptic cipher, blood‑stained shirt.",
-   "Texas Trunk Murderer: Heads and limbs packed in travel bags.",
-   "Zodiac Killer: A bloody body with a stitched X on the chest.",
-   "Jack the Ripper: Viscera removed from a woman's corpse.",
-   "Green Children of Woolpit: A girl's skin turned completely green.",
-   "Elmhurst Street murders: A body wrapped in carpet with no face.",
-   "Torso Murders of San Francisco: Heads cut off with steel pliers.",
-   "Night Stalker: A stabbed corpse in a victim's own home.",
-   "Serial Killer of the West: A body inside a freezer full of meat.",
-   "Monster of Morgellons: Fibers found growing in the skin."
+   "Monster of Florence: Fourteen lovers shot and mutilated in cars."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -246,7 +237,16 @@
    "Deep Sea Fish: A jaw full of needle-like bones.",
    "Bird Flu: A flock melting out of the sky.",
    "Edmund Kemper: A massive pile of bones in his basement.",
-   "Sea Monster in Loch Ness: A fisherman's arm severed by a tentacle."
+   "Sea Monster in Loch Ness: A fisherman's arm severed by a tentacle.",
+   "Texarkana Moonlight Murders: Teeth marks left on a victim's skin.",
+   "Green Children of Woolpit: A girl's skin turned completely green.",
+   "Night Stalker: A stabbed corpse in a victim's own home.",
+   "Palanga massacre: Officers sliced the throats of prisoners with kitchen knives.",
+   "Torso Murders of San Francisco: Heads cut off with steel pliers.",
+   "Zodiac Killer: A cryptic cipher, blood‑stained shirt.",
+   "Zodiac Killer: A bloody body with a stitched X on the chest.",
+   "Monster of Morgellons: Fibers found growing in the skin.",
+   "Jack the Ripper: Viscera removed from a woman's corpse."
   ]
  },
  "ai-tricks": {

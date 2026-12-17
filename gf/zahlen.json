@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16 23:33",
+ "stand": "2026-12-17 08:08",
  "videos": [
   {
    "id": "6b22c76eb89a55263a855d85",
@@ -15,20 +15,20 @@
     "look": "neon"
    },
    "eigen": true,
-   "views": 207,
+   "views": 209,
    "likes": 3,
    "kommentare": 0,
    "shares": 0,
-   "saves": 0,
+   "saves": 1,
    "follows": 0,
-   "like_quote": 0.0145,
+   "like_quote": 0.0144,
    "halt_1s": 0.48,
    "halt_3s": 0.18,
    "halt_ende": 0.0,
    "abschluss": 0.004,
    "post_id": "6b22b654166adef22fcef234",
    "mechanismus": "pov",
-   "sehdauer_s": 3.1,
+   "sehdauer_s": 3.2,
    "dauer_s": 36.8,
    "anteil_de": null,
    "url": "https://www.tiktok.com/@tryai.nico/video/7719933271735373089?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
@@ -655,7 +655,7 @@
     "tracker": "brotkrumen"
    },
    "eigen": true,
-   "views": 647,
+   "views": 649,
    "likes": 3,
    "kommentare": 0,
    "shares": 0,

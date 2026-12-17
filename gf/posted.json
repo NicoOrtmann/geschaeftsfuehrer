@@ -505,6 +505,10 @@
   "cta_wort": "KIDNEY",
   "musik": "musik_s3/echoes_6_reise_puls.mp3",
   "stimme": "edge",
-  "status_s1": "upload_laeuft"
+  "status_s1": "gepostet",
+  "antwort": {
+   "_id": "6b239ec54a39c290c7aef08f",
+   "status": "publishing"
+  }
  }
 }

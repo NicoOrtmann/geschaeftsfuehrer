@@ -1,0 +1,41 @@
+{
+ "nische": "geschichte",
+ "ordner": "2026-12-17_he-mailed-a-sliced-kidney-and-claimed-he",
+ "titel": "He mailed a sliced kidney and claimed he ate the rest",
+ "thema": "Jack the Ripper: Viscera removed from a woman's corpse.",
+ "hook": "POV: You receive a mailed left kidney with a letter",
+ "frame0_hash": "c000a1018008888c0467566668e66876308e82988380058046408b6030701030",
+ "messung": {
+  "dauer": 36.5,
+  "schnitte": 22,
+  "erster": 2.0,
+  "abstand": 1.59,
+  "stand_max": 0.0,
+  "laengste": 2.6,
+  "wechsel": [
+   2.0,
+   4.4,
+   5.4,
+   8.0,
+   10.2,
+   12.4,
+   13.6,
+   15.4,
+   17.4,
+   18.0,
+   19.2,
+   21.0,
+   21.6,
+   23.4,
+   24.0,
+   24.6,
+   26.4,
+   27.0,
+   28.4,
+   30.4,
+   32.2,
+   34.6
+  ]
+ },
+ "gebaut": "2026-12-17 08:35"
+}

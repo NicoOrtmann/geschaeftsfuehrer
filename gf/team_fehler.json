@@ -1,37 +1,57 @@
 [
  {
   "rolle": "Rechercheur",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\"titel\": \"Avian influenza\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Themen-Kritiker",
   "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"wahl\": 129, \"begruendung\": \"The Arctic expedition massacre pairs visceral biological horror ('bloody knife marks') and mass casualties (129 victims) with high historical documentation, directly matching our top-performing patterns for scroll-stopping power and strict factual safety.\"}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\"titel\": \"Edmund Kemper\"}"
+  "antwort": "```json\n{\"titel\": \"Texarkana Moonlight Murders\"}\n```"
  },
  {
   "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
  },
  {
   "rolle": "Rechercheur",
-  "model": "gpt-oss-20b",
-  "antwort": "{\"titel\":\"Loch Ness Monster\"}"
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"titel\": \"Green children of Woolpit\"\n}\n```"
  },
  {
   "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.7-flash",
-  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
+  "model": "Qwen3.6-27B",
+  "antwort": "\n\n{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "gpt-oss-120b",
+  "antwort": "{\"zeile\":\"The children found to be brother and sister\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "Qwen3.8-27B",
+  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n2,\n25,\n26,\n27\n],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Richard Ramirez\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Palanga massacre\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Torso murders (San Francisco)\"}"
  }
 ]
