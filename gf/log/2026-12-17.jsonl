@@ -5,3 +5,5 @@
 {"zeit": "09:51", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "Autor: kein JSON nach 2 Versuchen", "versuch": 2}
 {"zeit": "11:36", "ereignis": "fehler", "nische": "geschichte", "fehler": "Chefredakteur: kein JSON nach 3 Versuchen", "versuch": 1}
 {"zeit": "11:39", "ereignis": "fehler", "nische": "geschichte", "fehler": "Themen-Kritiker: kein JSON nach 2 Versuchen", "versuch": 2}
+{"zeit": "12:42", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "Experiment-Richter: kein JSON nach 2 Versuchen", "versuch": 1}
+{"zeit": "12:44", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "Themen-Kritiker: kein JSON nach 2 Versuchen", "versuch": 2}
