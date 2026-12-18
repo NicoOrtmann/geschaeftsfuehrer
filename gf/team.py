@@ -94,7 +94,20 @@ def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True, *, 
             return _als_objekt(gehirn._json(txt or "", key=key), key)
         except ValueError:
             naechster = " -> neuer Versuch" if v + 1 < len(modelle) else ""
-            print(f"  {rolle}: kein JSON von {mod}{naechster}")
+            anfang = re.sub(r"\s+", " ", txt or "")[:160]
+            print(f"  {rolle}: kein JSON von {auto.LETZTES_MODELL[0] or mod}{naechster} | Anfang: {anfang!r}")
+    # Waechter 19.12.: 17./18.12. 0 Posts - FreeLLMAPI-Modelle antworteten nur noch ohne JSON (502/429/Timeout dazwischen).
+    # Letzter Versuch direkt ueber den Gratis-Gemini-Key, statt den Slot zu verlieren.
+    try:
+        auto.LETZTES_MODELL[0] = None
+        txt = auto.llm(prompt + "\n\nIMPORTANT: answer with ONE compact JSON object only, no prose.",
+                       system=system, model=model, nur_gemini=True)
+        ROLLEN_LOG.append({"rolle": rolle, "model": auto.LETZTES_MODELL[0] or "gemini", "antwort": (txt or "")[:4000]})
+        obj = _als_objekt(gehirn._json(txt or "", key=key), key)
+        print(f"  {rolle}: JSON per Gemini-Rueckfall")
+        return obj
+    except (ValueError, RuntimeError) as e:
+        print(f"  {rolle}: Gemini-Rueckfall ohne JSON ({str(e)[:100]})")
     raise ValueError(f"{rolle}: kein JSON nach {len(modelle)} Versuchen")
 
 

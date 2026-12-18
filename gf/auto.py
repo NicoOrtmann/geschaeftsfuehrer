@@ -80,7 +80,10 @@ def _chat(url, prompt, headers, model, system=None, timeout=75):
     # S1: echtes Modell merken (FreeLLM "auto" routet auf wechselnde Modelle) -> Kritiker != Autor pruefbar
     LETZTES_MODELL[0] = str(j.get("model") or model)
     GENUTZTE_MODELLE.add(LETZTES_MODELL[0])
-    return j["choices"][0]["message"]["content"]
+    inhalt = j["choices"][0]["message"].get("content")
+    if not (inhalt or "").strip():   # Waechter 19.12.: Denk-Modelle liefern content=null -> als Fehler, naechstes Modell
+        raise RuntimeError(f"leere Antwort von {LETZTES_MODELL[0]}")
+    return inhalt
 
 
 LETZTES_MODELL = [None]
@@ -152,7 +155,7 @@ def standard_kuerzen(prompt, system):
     return ohne_quelltext(prompt), kurz_system(system)
 
 
-def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen):
+def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen, nur_gemini=False):
     """1. FreeLLMAPI (lokal/Cloud-Docker, Key FREELLMAPI_KEY)  2. Rueckfall Pollinations ohne Key.
     S2 13.12. (Codex-Abnahme: 492 s bei 420 s Budget, 7 identische 413-Versuche):
     - jede Anfrage bekommt hoechstens die Restzeit als Timeout, Pausen werden auf die Restzeit gekappt,
@@ -221,6 +224,8 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen)
         knapp = f" - Zeitbudget {LLM_BUDGET_S} s erschoepft" if rest() < MIN_ANFRAGE_S + 1 else ""
         raise RuntimeError(f"{grund}; Gemini: {ursache[-1] if ursache else '-'}{knapp}")
 
+    if nur_gemini:   # Waechter 19.12.: team.ruf fragt Gemini direkt, wenn alle FreeLLMAPI-Modelle kein JSON lieferten
+        return gemini_rueckfall("Gemini direkt nicht verfuegbar (kein Key oder gesperrt)")
     reserve = min(GEMINI_RESERVE_S, LLM_BUDGET_S / 4) if env_key("GEMINI_API_KEY") else 0
     k = env_key("FREELLMAPI_KEY")
     if k:
