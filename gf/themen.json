@@ -1,14 +1,20 @@
 {
  "geschichte": {
   "offen": [
-   "Black Hope Baker: Twelve children poisoned with arsenic-laced cake.",
    "Murders of the Wright family: Five throats slit in a locked bedroom.",
    "Shark Arm case: A regurgitated arm reveals murder.",
    "Philadelphia Poison Ring: Arsenic crystals found inside the victims' stomachs.",
    "Hinterkaifeck murders: Six crushed skulls in the barn.",
-   "Hinterkaifeck murders: Six skulls shattered in a farmhouse.",
-   "Yogztown murders: Seven bullet wounds tore through locked doors.",
-   "Villisca axe murders: Eight family members bludgeoned with a heavy iron wedge."
+   "Keddie cabin murders: Three bound bodies stabbed with kitchen knives.",
+   "Lake Bodom murders: Three teenagers bludgeoned inside a collapsed tent.",
+   "Babes in the Wood murders (Stanley Park): Two skulls fractured with a heavy hatchet.",
+   "Lizzie Borden: Two skulls smashed with a sharp hatchet.",
+   "Texas City disaster: Five hundred people vaporized by a cargo explosion.",
+   "Atlanta child murders: Twenty-eight victims strangled and dumped in rivers.",
+   "Smuttynose Island murders: Two women hacked with a heavy wood axe.",
+   "Screaming mummy: One mummified corpse frozen in an eternal scream.",
+   "Dancing plague of 1518: Four hundred citizens danced until their hearts burst.",
+   "Ourang Medan: Thirty dead sailors frozen with terrified eyes."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -291,7 +297,16 @@
    "Black Dahlia: Torso severed, internal organs completely drained of blood.",
    "Son of Sam: Six victims shot down in parked cars.",
    "Cleveland Torso Murderer: Twelve headless bodies dumped in a creek.",
-   "Battle of the Somme: 57,000 British soldiers killed in the first day."
+   "Battle of the Somme: 57,000 British soldiers killed in the first day.",
+   "Black Hope Baker: Twelve children poisoned with arsenic-laced cake.",
+   "Yogztown murders: Seven bullet wounds tore through locked doors.",
+   "Hinterkaifeck murders: Six skulls shattered in a farmhouse.",
+   "Bath School disaster: Thirty-eight children blown apart by dynamite.",
+   "Moorgate tube crash: Forty-three passengers crushed inside a dark tunnel.",
+   "Boy in the Box (Philadelphia): One bruised boy packed inside a cardboard box.",
+   "Villisca axe murders: Eight family members bludgeoned with a heavy iron wedge.",
+   "Night of the Grizzlies: Two campers torn apart by rogue grizzly bears.",
+   "Hindenburg disaster: Thirty-six passengers burned as a giant airship melted."
   ]
  },
  "ai-tricks": {

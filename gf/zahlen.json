@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-18 20:48",
+ "stand": "2026-12-18 23:28",
  "videos": [
   {
    "id": "6b23a5a3dacb8f4ff1aeaa22",
@@ -55,9 +55,9 @@
    "abschluss": 0.004,
    "post_id": "6b22b654166adef22fcef234",
    "mechanismus": "pov",
-   "sehdauer_s": 3.1,
+   "sehdauer_s": 3.2,
    "dauer_s": 36.8,
-   "anteil_de": 0.76,
+   "anteil_de": 0.761,
    "url": "https://www.tiktok.com/@tryai.nico/video/7719933271735373089?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {
@@ -134,8 +134,8 @@
    "saves": 2,
    "follows": 1,
    "like_quote": 0.0063,
-   "halt_1s": 0.54,
-   "halt_3s": 0.29,
+   "halt_1s": 0.53,
+   "halt_3s": 0.28,
    "halt_ende": 0.028500000000000015,
    "abschluss": 0.029,
    "post_id": "6b1d427cfdbceed7b4e87e75",
@@ -579,9 +579,9 @@
    "abschluss": 0.0113,
    "post_id": "6b19a57b5626cea56d43422d",
    "mechanismus": null,
-   "sehdauer_s": 5.7,
+   "sehdauer_s": 4.9,
    "dauer_s": 41.6,
-   "anteil_de": 0.842,
+   "anteil_de": 0.812,
    "url": "https://www.tiktok.com/@tryai.nico/video/7717381476009970977?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {
@@ -606,7 +606,7 @@
    "abschluss": 0.0143,
    "post_id": "6b1990d43fe56ca348da3aa9",
    "mechanismus": null,
-   "sehdauer_s": 3.2,
+   "sehdauer_s": 3.0,
    "dauer_s": 43.2,
    "anteil_de": 0.011,
    "url": "https://www.tiktok.com/@echoesofthepast.ai/video/7717358769172237607?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
@@ -776,7 +776,7 @@
    "abschluss": 0.0506,
    "post_id": "6b1864c8b69e1d5f612fb95b",
    "mechanismus": null,
-   "sehdauer_s": 6.4,
+   "sehdauer_s": 5.6,
    "dauer_s": 37.4,
    "anteil_de": null,
    "url": "https://www.tiktok.com/@echoesofthepast.ai/video/7717028861569027361?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
@@ -803,7 +803,7 @@
    "abschluss": 0.0263,
    "post_id": "6b186000d589bf71a35713b3",
    "mechanismus": null,
-   "sehdauer_s": 6.0,
+   "sehdauer_s": 5.1,
    "dauer_s": 38.8,
    "anteil_de": null,
    "url": "https://www.tiktok.com/@echoesofthepast.ai/video/7717023604235455783?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
@@ -834,7 +834,7 @@
    "halt_1s": 0.67,
    "halt_3s": 0.44,
    "halt_ende": 0.03669000000000001,
-   "abschluss": 0.0386,
+   "abschluss": 0.0385,
    "post_id": "6b1853331850be9a2a49bee1",
    "mechanismus": null,
    "sehdauer_s": 5.4,

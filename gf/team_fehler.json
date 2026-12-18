@@ -2,71 +2,131 @@
  {
   "rolle": "Themen-Kritiker",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Ein Bild‑Prompt, der exakt eine Produktidee visualisiert, liefert sofort ein auffälliges, visuell ansprechendes Ergebnis, das in den ersten Sekunden des TikToks die Aufmerksamkeit fesselt (hohe Scroll‑Stopping‑Power). Die Erklärung, wie man einen präzisen Prompt erstellt, lässt sich anhand klar dokumentierter Prompt‑Best Practices aus KI‑Guidelines belegen, sodass die Fakten‑Sicherheit hoch bleibt.\"\n}"
+  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"The Bath School disaster scores the highest on scroll‑stopping power (38 children killed, a massive, shocking number that fits the channel's proven hook pattern) while still being 100 % fact‑safe – the Wikipedia entry is extensively sourced and uncontroversial. Lizzie Borden and the Night of the Grizzlies have lower casualty counts, reducing immediate hook impact.\"\n}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\n  \"titel\": \"Bessere Entscheidungen mit KI\",\n  \"prompt_schlecht\": \"Soll ich heute Sport machen oder für die Klausur lernen?\",\n  \"trick\": \"Füge hinzu: 'Erstelle eine Tabelle mit Vor- und Nachteilen beider Optionen und gib mir eine Empfehlung.'\",\n  \"schritte\": [\n    \"Sende den normalen Prompt\",\n    \"Füge meinen Zusatz hinzu\",\n    \"Entscheidung sofort treffen\"\n  ],\n  \"hook\": [\n    \"Du entscheidest\",\n    \"dich falsch?\",\n    \"Frag die KI so!\"\n  ]\n}"
+  "rolle": "Rechercheur",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\"titel\": \"Bath School disaster\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"titel\": \"KI kritisiert ihre eigene Antwort\",\n\"prompt_schlecht\": \"Erkläre mir, warum die Erde rotiert\",\n\"trick\": \"Kritisiere deine Antwort jetzt. Sag dir selbst, wo du zu oberflächlich warst. Verbessere sie.\",\n\"schritte\": [\n\"Prompt eingeben\",\n\"Zusatz einkleben\",\n\"Ergebnis vergleichen\"\n],\n\"hook\": [\n\"Deine Antwort\",\n\"ist zu doof?\",\n\"Fix das.\"\n]\n}"
+  "rolle": "Beleg-Pruefer",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\n  \"titel\": \"Entscheide dich schneller mit KI\",\n  \"prompt_schlecht\": \"Welches Handy soll ich kaufen: iPhone 15 oder Samsung S24? Bitte sag mir, was besser ist.\",\n  \"trick\": \"Erstelle eine Vergleichstabelle mit Vor- und Nachteilen und bewerte beide Modelle basierend auf Preis-Leistung.\",\n  \"schritte\": [\n    \"Handy-Modelle kurz nennen\",\n    \"Vergleichstabelle generieren lassen\",\n    \"Klare Empfehlung abholen\"\n  ],\n  \"hook\": [\n    \"Handykauf?\",\n    \"Hör auf zu raten!\",\n    \"Lass KI entscheiden\"\n  ]\n}"
+  "rolle": "Themen-Kritiker",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "antwort": "{\"wahl\": 2, \"begruendung\": \"The Moorgate tube crash combines a verified death toll of 43 with visceral physical carnage, fitting the channel's proven pattern of leading with specific casualty counts and active violence. It maximizes fact safety (9-10/10) because the event, toll, and setting are fully documented on Wikipedia and in official records, with no exaggerated adjectives. Scroll-stopping power scores around 7/10: the image of forty-three passengers crushed in a dark tunnel is concrete, quantifiable, and immediately visceral—exactly the type of opening that the channel's real-view data shows retains viewers past the 3-second mark, unlike vague dates or unconfirmed legends.\"}"
  },
  {
-  "rolle": "Experiment-Richter",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Both answers address the prompt. Answer A provides a generic overview with a table starting with OS and design but lacks specific technical specs like refresh rate or detailed pros/cons in a structured list format visible in the snippet. Answer B directly implements the 'trick' implied by the task comparison (though the prompt text provided for B is identical to A, the output shows the result of a more structured request): it includes specific hardware details (120Hz vs 60Hz, Exynos vs A16), a clear table, and explicit 'Vor- und Nachteile' (Pros and Cons) sections, which is significantly more actionable and visually superior for a user making a purchase decision.\"}"
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\":\"Moorgate tube crash\"}"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"Drei Details, die deinen Handy-Kauf retten – Nummer 3 entscheidet.\",\n    \"Der normale Prompt liefert nur einen lahmen Überblick.\",\n    \"Mit diesem Trick baut ChatGPT eine echte Vergleichstabelle.\",\n    \"Einfach nach Vor- und Nachteilen plus Preis-Leistung fragen.\",\n    \"Schon siehst du alle technischen Unterschiede sofort.\",\n    \"Kommentiere „HANDY“, wenn du vergleichst.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"sticker\": [\"VORHER:\", \"VERGLEICH\"],\n      \"hl\": [\"Nummer 3\", \"retten\"],\n      \"stempel\": \"ACHTUNG\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"normale Prompt\", \"lahmen\"],\n      \"stempel\": \"NAJA\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"sticker\": [\"JETZT:\", \"TRICK\"],\n      \"hl\": [\"ChatGPT\", \"Tabelle\"],\n      \"stempel\": \"BESSER\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Vor- und Nachteilen\", \"Preis-Leistung\"],\n      \"zahl\": 2,\n      \"zahlKlein\": \"Tipps\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"technischen\", \"Unterschiede\"],\n      \"stempel\": \"TOP\"\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\"Kommentiere\", \"HANDY\"],\n      \"hl\": [\"HANDY\"]\n    }\n  ],\n  \"hook_text\": [\n    \"3 HANDY-TIPPS,\",\n    \"DIE ALLES\",\n    \"KLÄREN\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welches Handy nimmst du?\",\n    \"a\": \"iPhone 15\",\n    \"b\": \"Samsung S24\"\n  },\n  \"caption\": \"Schluss mit raten: So zwingst du ChatGPT zum echten Handy-Vergleich mit Tabelle.\"\n}\n```"
+  "rolle": "Beleg-Pruefer",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\"belegt\": true, \"zitate\": [\"43 people died and 74 were injured after a train failed to stop at the line's southern terminus, Moorgate station, and crashed into its end wall.\", \"The crash forced the first carriage of the six-car train into the roof of the tunnel at the front and back, but the middle remained on the trackbed; the 16-metre-long (52 ft) coach was crushed to 6.1 metres (20 ft).\", \"It took 13 hours to remove the injured, many of whom had to be cut free from the wreckage.\"]}"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\n  \"zeilen\": [\n    \"Drei Gründe, warum dein ChatGPT-Vergleich nervt.\",\n    \"Du fragst einfach nur, was besser ist.\",\n    \"ChatGPT gibt dir dann nur allgemeines Blabla.\",\n    \"Stattdessen brauchst du den Tabellen-Befehl.\",\n    \"Frag konkret nach Vor- und Nachteilen.\",\n    \"So erhältst du sofort eine echte Übersicht.\",\n    \"Die Tabelle zeigt dir den Preis-Leistungs-Sieger.\",\n    \"Kommentiere TABELLE, wenn du das testest.\"\n  ],\n  \"beats\": [\n    {\"art\": \"hook\", \"hl\": [\"Drei Gründe\"]},\n    {\"art\": \"chat_schlecht\", \"hl\": [\"was besser ist\"]},\n    {\"art\": \"chat_schlecht\", \"hl\": [\"allgemeines Blabla\"]},\n    {\"art\": \"prompt\", \"hl\": [\"Tabellen-Befehl\"]},\n    {\"art\": \"prompt\", \"hl\": [\"Vor- und Nachteile\"]},\n    {\"art\": \"chat_gut\", \"hl\": [\"echte Übersicht\"]},\n    {\"art\": \"chat_gut\", \"hl\": [\"Preis-Leistungs-Sieger\"]},\n    {\"art\": \"wort\", \"hl\": [\"TABELLE\"]}\n  ],\n  \"hook_text\": [\n    \"DREI GRÜNDE,\",\n    \"CHATGPT\",\n    \"NERVT\"\n  ],\n  \"cta\": {\n    \"frage\": \"Willst du mehr Profi-Prompts?\",\n    \"a\": \"Schreib TABELLE\",\n    \"b\": \"für mehr Tipps\"\n  },\n  \"caption\": \"Hör auf, ChatGPT allgemeine Fragen zu stellen! So bekommst du mit einem einfachen Befehl sofort den perfekten Vergleich.\"\n}"
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Crash forced first carriage into tunnel roof, crushed\"}"
  },
  {
-  "rolle": "Kritiker",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"note\": 3, \"fixes\": [\"Hook-Schwäche: Der Hook ist eine Belehrung, kein Stopp-Signal. Ersetze ihn durch einen harten Befehl oder eine Warnung, z.B.: 'Hör auf ChatGPT nach Meinungen zu fragen!'\", \"Fehlender Sofort-Nutzen: Der 'Tabellen-Befehl' wird nur erwähnt, aber nicht gezeigt. Der Zuschauer muss den Prompt im Video sehen (Text-Overlay), um ihn in Sekunden abzutippen.\", \"Struktur: Zu viel 'Blabla'-Analyse, zu wenig Tempo. Direkt mit dem Fehler starten, Schnitt nach spätestens 2 Sekunden zum Prompt-Ergebnis.\"]}"
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": true, \"nummern\": [2, 3]}"
  },
  {
-  "rolle": "Kritiker",
+  "rolle": "Rechercheur",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "antwort": "{\"fakten\": [4, 9, 5, 1, 6], \"offen\": []}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
   "model": "nvidia/nemotron-3-ultra-550b-a55b",
-  "antwort": "{\"note\": 3, \"fixes\": [\"Hook ersetzt durch Stopp-Befehl + Ergebnis im Frame 0 (z. B. „Hör auf, ‚was ist besser?‘ zu fragen – nutz diesen Prompt:“ und direkt die fertige Tabelle zeigen)\", \"Exakten Kopier-Prompt als Overlay-Text einblenden (z. B. „Vergleich X vs. Y: Tabelle mit Spalten Vorteil, Nachteil, Preis, Sieger – nur Fakten“), damit Anfänger 1:1 übernehmen können\", \"„Drei Gründe“-Struktur komplett streichen, stattdessen: Frame 0 = schlechte Antwort rot markiert, Schnitt, Frame 1 = deine Tabelle grün – fertig in ≤ 25 s\"]}"
+  "antwort": "{\"wahl\": 0, \"begruendung\": \"Boy in the Box scores 9/10 scroll-stopping power (specific child victim, visceral 'bruised boy in cardboard box' image, unsolved murder mystery fits niche) and 9/10 fact safety (extensively documented police case, forensic records, Wikipedia primary source). Ourang Medan scores 10/10 scroll-stop but 3/10 fact safety (widely regarded as maritime legend/hoax, not verified history). Hindenburg scores 8/10 fact safety but only 7/10 scroll-stop (accident not mystery, less 'physical violence' focus per MD direction).\"}"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"zeilen\": [\"Hör auf, „was ist besser“ zu fragen – nutz diesen Prompt:\", \"Wenn du nur „was ist besser“ schreibst, kriegst du nur bla bla.\", \"Das hier ist der Prompt, der dir echte Klarheit verschafft.\", \"Erstelle eine Vergleichstabelle mit Vor- und Nachteilen und bewerte nach Preis-Leistung.\", \"Schwupps – du hast alle Fakten direkt in einer Übersicht.\", \"Kein Suchen mehr, nur noch die harten Fakten auf einen Blick.\", \"Schreib „VERGLEICH“ in die Kommentare, wenn du das für dein nächstes Handy-Upgrade nutzt.\"], \"beats\": [{\"art\": \"hook\", \"hl\": [\"Stop\", \"Prompt\"]}, {\"art\": \"chat_schlecht\", \"stempel\": \"NAJA\"}, {\"art\": \"prompt\", \"hl\": [\"Klarheit\"]}, {\"art\": \"chat_gut\", \"stempel\": \"VIEL BESSER\"}, {\"art\": \"vergleich\", \"worte\": [\"echte\", \"Fakten\"]}, {\"art\": \"zahl\", \"zahl\": \"1\", \"zahlKlein\": \"Blick\"}, {\"art\": \"wort\", \"hl\": [\"VERGLEICH\"]}], \"hook_text\": [\"STOPP!\", \"NUTZ DIESEN\", \"PROMPT\"], \"cta\": {\"frage\": \"Willst du den Prompt?\", \"a\": \"Kommentiere VERGLEICH\"}, \"caption\": \"Hör auf, ChatGPT allgemeine Fragen zu stellen. Mit diesem Prompt bekommst du sofort eine Vergleichstabelle für deine Kaufentscheidung.\"}"
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Boy in the Box (Philadelphia)\"}"
  },
  {
-  "rolle": "Kritiker",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\n  \"note\": 4,\n  \"fixes\": [\n    \"Hook-Schärfe: 'Hör auf... zu fragen' ist zu generisch. Ersetze es durch einen konkreten Schmerzpunkt wie 'ChatGPT lügt dich bei Produktvergleichen an' oder 'So hörst du auf, generischen KI-Müll zu lesen'.\",\n    \"Pacing: Die ersten 2 Sekunden müssen sofort das Ergebnis (die Tabelle) zeigen. Dein Skript verliert wertvolle Zeit mit Erklärungen statt das Visuelle (Vorher/Nachher) zu liefern.\",\n    \"CTA-Relevanz: 'Schreib VERGLEICH' ist ein schwacher Anreiz. Biete stattdessen an, die vollständige, kopierfertige Prompt-Struktur per DM oder als Kommentar-Antwort zu schicken, damit der Zuschauer sofort einen Mehrwert zum Kopieren hat.\"\n  ]\n}"
+  "rolle": "Rechercheur",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"titel\": \"Villisca axe murders\"}\n```"
  },
  {
-  "rolle": "Kritiker",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "```json\n{\n  \"note\": 6,\n  \"fixes\": [\n    \"Hook-Stärke (1. Sekunde): Der Satz ist zu lang. Kürze auf: 'Hör auf, ChatGPT so zu fragen!' als Voiceover und Text im Bild, sofort gefolgt von der Lösung.\",\n    \"Kopierbarkeit: Die Vergleichstabelle ist ein super Ansatz, aber zeig im Video kurz das visuelle Ergebnis (die Tabelle), statt es nur zu beschreiben – das erhöht die Save-Rate massiv.\",\n    \"Struktur-Optimierung: Schneide den 'bla bla'-Satz komplett raus. Geh direkt von 'Hör auf zu fragen' zu 'Nutze stattdessen diesen Prompt' und blende den prompt-Text für 2 Sekunden groß ein, damit er lesbar ist.\"\n  ]\n}\n```"
+  "rolle": "Beleg-Pruefer",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
  },
  {
-  "rolle": "Ehrlichkeits-Pruefer",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"probleme\": [{\"zeile\": 0, \"warum\": \"Das Skript bewirbt einen Prompt-Trick, bezieht sich aber inhaltlich auf ein Handy-Duell, das den 'Try AI'-Regeln widerspricht (keine englischsprachigen Devlogs/Game-Videos, Fokus auf ChatGPT-Prompts, nicht Hardware-Vergleiche).\"}, {\"zeile\": 3, \"warum\": \"Der Prompt 'Erstelle eine Vergleichstabelle...' ist sehr generisch. Die 'Trick Answer' enthält technisch faktische Hardware-Daten (60Hz vs 120Hz), die das Skript ignoriert und den Zuschauer mit einem oberflächlichen Prompt abspeist, statt den versprochenen echten Mehrwert der Daten zu liefern.\"}, {\"zeile\": 3, \"warum\": \"Das Skript behauptet im Hook, dass man nur 'was ist besser' fragen darf, um 'bla bla' zu vermeiden. Der Prompt in Zeile 3 ist jedoch nur eine Anweisung für eine Tabelle, aber ohne den spezifischen Kontext der 'Trick Answer' (Hardware-Specs) liefert ChatGPT auch hier nur allgemeine Phrasen statt konkreter Fakten.\"}]}"
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Villisca axe murders: eight bludgeoned in Moore residence\"}"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\n  \"zeilen\": [\n    \"Drei Gründe, warum KI-Vergleiche oft nerven.\",\n    \"Der normale Prompt liefert nur bla-bla, ohne echten Kern.\",\n    \"ChatGPT verliert sich in Floskeln, statt Fakten zu liefern.\",\n    \"Doch dieser Prompt-Trick zwingt KI sofort in Tabellen.\",\n    \"Erstelle eine Vergleichstabelle mit Vor- und Nachteilen.\",\n    \"Jetzt hast du 120 Hertz gegen 60 Hertz direkt sichtbar.\",\n    \"Du siehst sofort, welches Handy sein Geld wirklich wert ist.\",\n    \"Schreib TABELLE in die Kommentare für den Prompt.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Drei\", \"Gründe\"],\n      \"stempel\": \"KEIN\\nBLA BLA\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"bla-bla\"]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Floskeln\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Tabellen\"]\n    },\n    {\n      \"art\": \"prompt\",\n      \"worte\": \"Vergleichstabelle Vor-Nachteile\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"zahl\": \"120\",\n      \"zahlKlein\": \"60\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": \"TABELLE\"\n    }\n  ],\n  \"hook_text\": [\n    \"DREI GRÜNDE\",\n    \"WARUM KI\",\n    \"OFT NERVT\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welches Handy gewinnt?\",\n    \"a\": \"iPhone\",\n    \"b\": \"Samsung\"\n  },\n  \"caption\": \"Vergleiche Handys nicht mit blöden Fragen, sondern mit Tabellen. So holst du echte Daten aus ChatGPT. Schreib TABELLE für den Prompt.\"\n}"
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"wahl\": 1, \"begruendung\": \"The Night of the Grizzlies scores high on both dimensions (scroll‑stopping ~7/10 for the visceral image of campers being torn apart, and fact safety ~9/10 because the 1967 bear attacks are well documented on Wikipedia). Lizzie Borden’s hook is factually off (skulls aren’t mentioned in the case) and the Texas City disaster exaggerates \\\"vaporized\\\" people, lowering factual safety. Therefore option 1 offers the best viral potential while staying true to reliable sources.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-flash-latest",
+  "antwort": "{\"titel\": \"Night of the Grizzlies\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\"belegt\": true, \"zitate\": [\"Two young women were separately attacked and killed in Glacier National Park, Montana, by grizzly bears. Both women, Julie Helgeson, 19, of Albert Lea, Minnesota, and Michele Koons, 19, of San Diego, California, died of their injuries.\", \"The first attack was reported around midnight at the Granite Park Chalet... The second attack was reported around 4 AM at Trout Lake...\", \"On orders from park management, rangers were armed and told to shoot any bear they found at Trout Lake and Granite Park Chalet.\"]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"fakten\": [\n    \"Night of the Grizzlies (1969) is a book by Jack Olsen which details events surrounding the night of August 13, 1967, when two young women were separately attacked and killed in Glacier National Park, Montana, by grizzly bears.\",\n    \"The victims were Julie Helgeson, 19, of Albert Lea, Minnesota, and Michele Koons, 19, of San Diego, California.\",\n    \"The first attack was reported around midnight at the Granite Park Chalet; Helgeson was camping with her boyfriend Roy Ducat approximately 1⁄4 mile (0.40 km) away from the Chalet.\",\n    \"Helgeson was eventually found alive 400 feet (120 m) from their original campsite, but later died of her wounds at the Chalet.\",\n    \"The second attack was reported around 4 AM at Trout Lake; Koons had gone camping there with four friends, and all five worked at the Lake McDonald Lodge.\",\n    \"A post‑mortem examination of the stomach contents of the bear shot near Trout Lake on August 14 identified it as the bear that had killed Koons; the bear was emaciated and was also found to have glass in its gums.\",\n    \"In total, four bears were shot and killed by Monday, August 14; the first two, which had become habituated to rummage through the Granite Park Chalet trash, were killed on August 13.\",\n    \"Two rangers shot a bear at a ranger station near Trout Lake on August 14; the last bear was killed at the Chalet; she was a sow with two cubs, and was blamed for Helgeson's death because of the presence of blood on her claws.\",\n    \"Park rangers filed a report after observing on August 9 that bears were feeding on garbage generated by the Granite Park Chalet; a gas‑fired incinerator had been installed in 1966, but it was inadequately sized.\",\n    \"As a result of the attacks, the first modern bear‑management policies were implemented, installing bear‑proof garbage cans, separating campsite cooking areas from sleeping areas, stringing wire cables to allow campers to hang their food, and establishing a permitting process to track and limit the number of campers in the park.\"\n  ],\n  \"offen\": [\n    \"Whether bears were attracted by odors associated with menstruation – brochures warned menstruating women, but no anecdotal evidence was provided and a 1991 study found no bear interest in menstrual odors.\",\n    \"The precise cause of the bears' aggression – speculation includes lightning‑storm agitation and bears mistaking sleeping bags for food containers, but no definitive cause was established.\",\n    \"Whether the caretaker’s continued dumping of garbage behind the Chalet was a deliberate attempt to attract tourists, as suggested but not confirmed.\",\n    \"The exact statistical odds of two fatal attacks in a 4‑hour span – a specialist calculated odds greater than 1 in a million for a single attack, but the calculation for two attacks was described as “beyond measure” and may be contested.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"The Hindenburg disaster combines a high‑impact visual (a massive airship engulfed in flames) with solid, verifiable data (36 fatalities, widely documented by contemporary news, photographs, and official reports). It offers strong scroll‑stopping power while maintaining excellent factual safety, making it the optimal choice for a viral yet reliable TikTok short.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai",
+  "antwort": "This request needs about $0.0154 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\":\"Hindenburg disaster\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"The Hindenburg disaster was an airship accident\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai",
+  "antwort": "This request needs about $0.0156 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai",
+  "antwort": "This request needs about $0.0157 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
  }
 ]
