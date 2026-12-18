@@ -11,3 +11,5 @@
 {"zeit": "14:22", "ereignis": "fehler", "nische": "geschichte", "fehler": "Rechercheur: kein JSON nach 2 Versuchen", "versuch": 2}
 {"zeit": "15:48", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "kein Trick-Experiment mit klarem Gewinner", "versuch": 1}
 {"zeit": "15:52", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "Experiment-Richter: kein JSON nach 2 Versuchen", "versuch": 2}
+{"zeit": "17:13", "ereignis": "fehler", "nische": "geschichte", "fehler": "keine belastbare Quelle fuer: Cleveland Torso Murderer: Twelve headless bodies dumped in a creek. (Kernaussage nicht belegt in 'Cleveland Torso Murderer')", "versuch": 1}
+{"zeit": "17:19", "ereignis": "fehler", "nische": "geschichte", "fehler": "Chefredakteur: kein JSON nach 3 Versuchen", "versuch": 2}

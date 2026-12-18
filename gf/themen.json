@@ -1,19 +1,14 @@
 {
  "geschichte": {
   "offen": [
-   "Green River Killer: Forty-nine bodies dumped along riverbanks.",
+   "Black Hope Baker: Twelve children poisoned with arsenic-laced cake.",
+   "Murders of the Wright family: Five throats slit in a locked bedroom.",
    "Shark Arm case: A regurgitated arm reveals murder.",
-   "Battle of the Somme: 57,000 British soldiers killed in the first day.",
    "Philadelphia Poison Ring: Arsenic crystals found inside the victims' stomachs.",
    "Hinterkaifeck murders: Six crushed skulls in the barn.",
    "Hinterkaifeck murders: Six skulls shattered in a farmhouse.",
-   "Cleveland Torso Murderer: Twelve headless bodies dumped in a creek.",
-   "Black Dahlia: Torso severed, internal organs completely drained of blood.",
    "Yogztown murders: Seven bullet wounds tore through locked doors.",
-   "Villisca axe murders: Eight family members bludgeoned with a heavy iron wedge.",
-   "Black Hope Baker: Twelve children poisoned with arsenic-laced cake.",
-   "Murders of the Wright family: Five throats slit in a locked bedroom.",
-   "Son of Sam: Six victims shot down in parked cars."
+   "Villisca axe murders: Eight family members bludgeoned with a heavy iron wedge."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -291,7 +286,12 @@
    "West Memphis three: Three boys beaten and bound in a muddy ditch.",
    "Boston Strangler: Thirteen women strangled with their own stockings.",
    "Servant Girl Annihilator: Eight women hacked apart in their beds.",
-   "Hinckley fire disaster: Twelve bodies fused together inside concrete walls."
+   "Hinckley fire disaster: Twelve bodies fused together inside concrete walls.",
+   "Green River Killer: Forty-nine bodies dumped along riverbanks.",
+   "Black Dahlia: Torso severed, internal organs completely drained of blood.",
+   "Son of Sam: Six victims shot down in parked cars.",
+   "Cleveland Torso Murderer: Twelve headless bodies dumped in a creek.",
+   "Battle of the Somme: 57,000 British soldiers killed in the first day."
   ]
  },
  "ai-tricks": {

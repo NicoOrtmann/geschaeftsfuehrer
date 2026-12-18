@@ -1,27 +1,72 @@
 [
  {
-  "rolle": "Themen-Kritiker",
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Battle of the Somme\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"were the worst in the history of the British Army\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": true, \"nummern\": [2,3]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\"fakten\": [4, 11, 12], \"offen\": []}\n```"
+ },
+ {
+  "rolle": "Autor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Somme's Bloodiest Day – The Brutal Numbers\",\n      \"zeilen\": [\n        \"Three savage acts: 19,240 ripped, 57,470 maimed, morale shattered\",\n        \"You are on the Somme, July 1, 1916, British lines\",\n        \"German artillery shatters trenches, sending earth into the sky\",\n        \"Shells explode so fast they create a thunderous wall of fire\",\n        \"Over 10,000 soldiers drown in mud as the ground opens\",\n        \"But the British losses dwarf any other single day\",\n        \"Official records show 57,470 casualties, 19,240 of them dead\",\n        \"Comment BLOOD if you think that day reshaped war forever?\"\n      ],\n      \"caption\": \"July 1, 1916: 57,470 British casualties in a single day.\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"Never Underestimate the Somme’s First Day\",\n      \"zeilen\": [\n        \"Never underestimate a single day that tears 19,240 throats\",\n        \"You watch the British front between Albert–Bapaume road and Gommecourt\",\n        \"Morning artillery fails, leaving soldiers exposed in open fields\",\n        \"German machine guns sweep the trench line, cutting men like wheat\",\n        \"Fog rolls in, masking the cries of the fallen\",\n        \"But the British command still orders another wave of attacks\",\n        \"The tally reaches 57,470 casualties, a record scar for Britain\",\n        \"Comment SHOCK if you would have survived that onslaught?\"\n      ],\n      \"caption\": \"Never underestimate a day that claims 19,240 lives on the Somme.\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"How Could 19,240 Vanish at Sunrise?\",\n      \"zeilen\": [\n        \"How could 19,240 souls vanish in a single sunrise\",\n        \"You stand on the Somme, British troops poised for attack\",\n        \"Enemy shells rain down, turning earth into a blood‑red sea\",\n        \"Soldiers sprint across no‑man's land, only to be cut down\",\n        \"Mines explode beneath feet, swallowing men whole\",\n        \"But the British command claims the advance is necessary\",\n        \"Official count shows 57,470 casualties, the deadliest day ever for Britain\",\n        \"Comment MYSTERY if you think the strategy was doomed?\"\n      ],\n      \"caption\": \"How could 19,240 soldiers vanish at sunrise on the Somme?\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Hook-Kritiker",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\"scores\": [7, 4, 1], \"kritik\": [\"Remove the introductory phrase 'Three savage acts' and start immediately with the casualty count as the very first words, e.g., '19,240 soldiers ripped apart.'\", \"Cut the passive setup 'Never underestimate a single day' entirely; the first sentence must open directly with the physical damage count in under six words.\", \"Do not use a question format or the passive word 'vanish' in the hook; replace it entirely with a raw count of trauma to prevent early viewer drop-off.\"]}\n```"
+ },
+ {
+  "rolle": "Retention-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"scores\": [\n9,\n8,\n4\n],\n\"kritik\": [\n\"Remove the question at the end; replace the open loop with a stark, closed statement like 'War never looked so human' to anchor the emotional payoff without begging for engagement.\",\n\"Fix the historical inaccuracy in line 3; the British artillery barrage heavily damaged German defenses, so change 'artillery fails' to 'artillery breaks lines' to maintain factual integrity while keeping the pacing tight.\",\n\"Hook fails retention rules by using a question and passive language; replace with active violence like '19,240 killed before the sun set' and cut the vague 'souls vanish' phrasing to match the channel's high-performing style.\"\n]\n}"
+ },
+ {
+  "rolle": "Fakten-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"scores\": [3, 4, 2],\n\"kritik\": [\n\"Claim 'Over 10,000 soldiers drown in mud' is not in the source text and is physically implausible/factionally incorrect; remove this specific injury mechanism and stick to the verified casualty numbers.\",\n\"Specific tactical details like 'Morning artillery fails' and 'Fog rolls in' are not present in the provided source text; replace with general descriptions of the heavy casualties to ensure factual accuracy against the sheet.\",\n\"The phrase 'drown in mud' and other graphic specifics are unsupported by the source; furthermore, the hook asks a question in the first sentence ('How could...'), which violates the strict rule to never ask questions or prompt theories in the opening seconds.\"\n]\n}"
+ },
+ {
+  "rolle": "Stil-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"scores\": [6, 7, 5],\n  \"kritik\": [\n    \"Replace the vague opener \\\"Three savage acts\\\" with a concrete, factual hook that directly mentions the 57,470 casualties (e.g., \\\"57,470 British fell on July 1\\\").\",\n    \"Swap the unclear \\\"Morning artillery fails\\\" for a specific, visual detail (e.g., \\\"Morning artillery misfires, leaving gaps in the barrage\\\").\",\n    \"Remove the opening question and start with a hard fact; e.g., \\\"19,240 men vanished before sunrise on July 1\\\" instead of \\\"How could 19,240 souls vanish in a single sunrise\\\".\"\n  ]\n}"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "Mistral-Small-3.2-24B-Instruct-2506",
+  "antwort": "```json\n{\n  \"titel\": \"Somme's Bloodiest Day – The Brutal Numbers\",\n  \"zeilen\": [\n    \"19,240 killed before the sun set.\",\n    \"You are on the Somme, July 1, 1916, British lines.\",\n    \"German defenses shattered by British artillery.\",\n    \"Shells explode in a wall of fire.\",\n    \"57,470 casualties in a single day.\",\n    \"Officials record it as the deadliest day for the British Army.\",\n    \"Comment BLOOD if you think that day reshaped war forever.\"\n  ],\n  \"caption\": \"July 1, 1916: 57,470 British casualties in a single day.\"\n}\n```"
+ },
+ {
+  "rolle": "Chefredakteur",
   "model": "openai",
-  "antwort": "This request needs about $0.0158 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+  "antwort": "This request needs about $0.0161 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
  },
  {
-  "rolle": "Themen-Kritiker",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "antwort": "{\"wahl\": 0, \"begruendung\": \"Option 0 (Berlin-Reiseplan Halluzinationen vermeiden) trifft den bewährten Viral-Hook des Kanals (Top-Video: 'KI lügt dich beim Berlin-Trip an' mit 666 Views, 37% 3s-Retention) und bietet hohe Faktensicherheit durch dokumentierte Prompt-Techniken (Chain-of-Thought, Few-Shot, explizite Verifikations-Schritte). Scroll-Stop: 9/10, Fact-Safety: 9/10. Die Alternativen sind entweder spoiler-anfällig (1), überversprechen bei Bildung (2) oder weniger viral im Reise-Kontext (3).\"}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\n  \"titel\": \"Serien-Zusammenfassung ohne langweiliges Gelaber\",\n  \"prompt_schlecht\": \"Fasse die Handlung von Dark Staffel 1 zusammen.\",\n  \"trick\": \"Füge am Ende hinzu: 'Liste NUR die 5 krassesten Plot-Twists chronologisch auf. Keine Einleitung, kein Vorgeplänkel.'\",\n  \"schritte\": [\n    \"Prompt für Serie eingeben\",\n    \"Den Zusatz-Befehl anhängen\",\n    \"Nur die Twists erhalten\"\n  ],\n  \"hook\": [\n    \"Serien-Spoiler\",\n    \"ohne Gelaber\",\n    \"KI-Hack für dich\"\n  ]\n}"
- },
- {
-  "rolle": "Experiment-Richter",
+  "rolle": "Chefredakteur",
   "model": "openai",
-  "antwort": "This request needs about $0.0159 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+  "antwort": "This request needs about $0.0161 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
  },
  {
-  "rolle": "Experiment-Richter",
+  "rolle": "Chefredakteur",
   "model": "openai",
-  "antwort": "This request needs about $0.0159 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+  "antwort": "This request needs about $0.0161 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
  }
 ]
