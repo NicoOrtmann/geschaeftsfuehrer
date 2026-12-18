@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17 20:50",
+ "stand": "2026-12-18 08:09",
  "videos": [
   {
    "id": "6b23a5a3dacb8f4ff1aeaa22",
@@ -57,7 +57,7 @@
    "mechanismus": "pov",
    "sehdauer_s": 3.2,
    "dauer_s": 36.8,
-   "anteil_de": null,
+   "anteil_de": 0.763,
    "url": "https://www.tiktok.com/@tryai.nico/video/7719933271735373089?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {
@@ -195,12 +195,12 @@
    "halt_1s": 0.58,
    "halt_3s": 0.39,
    "halt_ende": 0.037749999999999985,
-   "abschluss": 0.0324,
+   "abschluss": 0.0323,
    "post_id": "6b1c54bb13fc784df944fa99",
    "mechanismus": null,
    "sehdauer_s": 6.4,
    "dauer_s": 28.2,
-   "anteil_de": 0.844,
+   "anteil_de": 0.842,
    "url": "https://www.tiktok.com/@tryai.nico/video/7718137078097251617?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {
@@ -749,9 +749,9 @@
    "abschluss": 0.0316,
    "post_id": "6b18727cce46ffe23aff47ae",
    "mechanismus": null,
-   "sehdauer_s": 5.4,
+   "sehdauer_s": 4.6,
    "dauer_s": 26.2,
-   "anteil_de": 0.868,
+   "anteil_de": 0.825,
    "url": "https://www.tiktok.com/@tryai.nico/video/7717043877886135585?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {
@@ -824,7 +824,7 @@
     "erzaehlung": "ergebnis_zuerst"
    },
    "eigen": true,
-   "views": 715,
+   "views": 716,
    "likes": 11,
    "kommentare": 0,
    "shares": 0,
@@ -834,12 +834,12 @@
    "halt_1s": 0.67,
    "halt_3s": 0.44,
    "halt_ende": 0.03669000000000001,
-   "abschluss": 0.0388,
+   "abschluss": 0.0386,
    "post_id": "6b1853331850be9a2a49bee1",
    "mechanismus": null,
    "sehdauer_s": 5.4,
    "dauer_s": 28.3,
-   "anteil_de": 0.872,
+   "anteil_de": 0.874,
    "url": "https://www.tiktok.com/@tryai.nico/video/7717009510442781985?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {
@@ -983,9 +983,9 @@
    "abschluss": 0.0123,
    "post_id": "6b17c80a6b377ffe4c7d817e",
    "mechanismus": null,
-   "sehdauer_s": 4.5,
+   "sehdauer_s": 3.9,
    "dauer_s": 33.6,
-   "anteil_de": 0.31,
+   "anteil_de": 0.302,
    "url": "https://www.tiktok.com/@tryai.nico/video/7716856491218586913?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {
