@@ -99,6 +99,8 @@ GEMINI_TEXT_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/
 GEMINI_TEXT_MODELL = os.environ.get("GF_GEMINI_TEXT_MODELL", "gemini-flash-latest")
 if GEMINI_TEXT_MODELL == "gemini-flash-lite-latest":   # Primaermodell des Video-Kritikers -> Autor waere = Kritiker
     GEMINI_TEXT_MODELL = "gemini-flash-latest"
+NVIDIA_TEXT_URL = "https://integrate.api.nvidia.com/v1/chat/completions"   # NIM, OpenAI-kompatibel, Gratis-Developer-Key
+NVIDIA_TEXT_MODELL = os.environ.get("GF_NVIDIA_TEXT_MODELL", "meta/llama-3.3-70b-instruct")
 GEMINI_RESERVE_S = 90      # Review 13.12.: haengt Pollinations (502/Timeout), bleibt diese Restzeit fuer den Gemini-Rueckfall
 MIN_ANFRAGE_S = 8          # S2 13.12.: unter dieser Restzeit keine neue Anfrage mehr starten
 SPERRE_TIMEOUT_S = 300     # Modell, das in den Timeout lief, 5 Min. ueberspringen (lokal 13.12.: "auto" hing zeitweise 75 s)
@@ -197,6 +199,26 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen,
         return True
 
     def gemini_rueckfall(grund):
+        """Gemini, danach (Waechter 19.12.) NVIDIA NIM mit dem vorhandenen Gratis-Key (bisher nur fuer Bilder genutzt):
+        am 18./19.12. waren FreeLLMAPI (429/Timeout), Pollinations (kein Guthaben) und Gemini (429) gleichzeitig dicht."""
+        try:
+            return _nur_gemini(grund)
+        except RuntimeError as e:
+            nk = env_key("NVIDIA_API_KEY")
+            if not nk or _GESPERRT.get(NVIDIA_TEXT_MODELL, 0) >= time.time() or rest() < MIN_ANFRAGE_S:
+                raise
+            try:
+                txt = _chat(NVIDIA_TEXT_URL, p_s[0], {"Authorization": "Bearer " + nk}, NVIDIA_TEXT_MODELL, p_s[1],
+                            timeout=min(75, rest()))
+                print(f"  NVIDIA {NVIDIA_TEXT_MODELL} antwortet (Rueckfall nach Gemini)")
+                return txt
+            except Exception as e2:
+                print(f"  NVIDIA {NVIDIA_TEXT_MODELL} Fehler: {str(e2)[:120]}")
+                if _http_code(e2) == 429 or _ist_timeout(e2):
+                    _GESPERRT[NVIDIA_TEXT_MODELL] = time.time() + SPERRE_429_S
+                raise RuntimeError(f"{e}; NVIDIA: {str(e2)[:80]}") from e2
+
+    def _nur_gemini(grund):
         """13.12. abends (Lauf 49147926867): FreeLLMAPI gpt-oss-120b 429, auto/auto:smart Timeout/502, Pollinations 402 ->
         alle Gratis-Wege dicht. Letzter Rueckfall: vorhandener Gratis-Gemini-Key (OpenAI-kompatibler Endpunkt). Modell
         bewusst 'gemini-flash-latest', der Video-Kritiker nutzt zuerst 'flash-lite' -> Kritiker != Autor bleibt pruefbar."""
