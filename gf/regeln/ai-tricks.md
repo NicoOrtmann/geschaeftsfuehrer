@@ -1,9 +1,9 @@
-- **Videolänge strikt zwischen 25 und 28 Sekunden halten**: Videos über 40 s stürzen auf 2,4–2,8 s Watch-Time und 12–20 % 3s-Retention ab; die Top-Performer liegen alle bei 26,2–28,3 s mit 5,4–7,0 s Watch-Time.
-- **Hook mit klarem Stopp-Befehl oder Zwang eröffnen**: „Hör auf, ChatGPT so zu fragen!“ und „So zwingst du ChatGPT...“ erzielen die Spitzenwerte bei 1s- (67–77 %) und 3s-Retention (44–45 %) sowie über 700 Views.
-- **Vage Versprechen („Dieser Trick / Zusatz spart dir...“) komplett streichen**: Phrasen wie „Dieser Trick spart dir Stunden“ oder „Dieser eine Zusatz rettet...“ erzeugen die schlechtesten Werte des Kanals (nur 36–43 % nach 1 s, 15–18 % nach 3 s).
-- **Keine englischsprachigen Devlogs oder Game-Videos**: Englische Videos brechen bei den Views ein (202–210 Views) oder haben minimale Retention (12 % bei 3 s); Content bleibt zu 100 % auf Deutsch mit Fokus auf ChatGPT-Prompts.
-- **Konkreter Task statt abstrakter Meta-Tipp**: Spezifische Probleme (Quellen prüfen, Berlin-Trip, Einkaufsliste, 3 Fragen) schlagen generische Phrasen wie „nutzlose KI-Antworten“ (nur 22 % nach 3 s).
-- **Keine Episoden- oder Serien-Labels („Ep 4“, „Teil 5“)**: Episoden-Titel im Hook senken die Retention drastisch auf 16–19 % nach 3 s.
-- **Frame 0 stumm lesbar mit Hook-Aussage starten**: Der Text im ersten Frame muss Wort für Wort den Hook abbilden, um die 1s-Retention über 65 % zu halten (Spitzenwert 77 % bei exaktem Textmatch).
-- **Greifbare Schmerzpunkte statt Heilsversprechen**: Warnungen mit konkretem Bezug („KI lügt dich beim Berlin-Trip an“) halten 68 % nach 1 s und 37 % nach 3 s – deutlich besser als unkonkrete Produktivitätsversprechen.
-- **Direkt kopierbare Prompt-Lösung für Like-Conversion**: Zweistellige Like-Zahlen (10–11 Likes) entstehen nur bei sofort anwendbaren Prompt-Strukturen (3-Fragen-Format, Quellenerzwingung, Tabellenformat).
+- 0,0 s: Hook direkt, kein Intro, Logo, Begrüßung, Fade-in.
+- Frame 0: Hook als großer Text, stumm lesbar, max. 8 Wörter.
+- Hook: Stopp, Zwang oder konkrete Warnung („Hör auf...“, „So zwingst du...“, „KI lügt dich...“).
+- Kein vager Nutzen-Hook: „Dieser Trick/Zusatz spart/rettet/liefert“ vermeiden.
+- Konkrete ChatGPT-Aufgabe im Hook: Quellen, 3 Fragen, Einkaufsliste, Lernplan, Tag.
+- Länge: 25–30 s; keine 40–80 s Devlogs.
+- Keine englischen Game-/Devlog-Videos, keine „Ep/Teil“-Labels; ChatGPT-Prompt-Hook auf Deutsch.
+- Prompt früh zeigen: kopierbar, max. 2–3 Zeilen, direkt nach Hook.
+- Keine Lade- oder Pause-Szenen; nach Prompt sofort Ergebnis.
