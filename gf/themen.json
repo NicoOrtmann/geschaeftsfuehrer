@@ -1,11 +1,19 @@
 {
  "geschichte": {
   "offen": [
-   "Gatton murders: Three siblings beaten and shot.",
+   "Green River Killer: Forty-nine bodies dumped along riverbanks.",
    "Shark Arm case: A regurgitated arm reveals murder.",
    "Battle of the Somme: 57,000 British soldiers killed in the first day.",
    "Philadelphia Poison Ring: Arsenic crystals found inside the victims' stomachs.",
-   "Hinterkaifeck murders: Six crushed skulls in the barn."
+   "Hinterkaifeck murders: Six crushed skulls in the barn.",
+   "Hinterkaifeck murders: Six skulls shattered in a farmhouse.",
+   "Cleveland Torso Murderer: Twelve headless bodies dumped in a creek.",
+   "Black Dahlia: Torso severed, internal organs completely drained of blood.",
+   "Yogztown murders: Seven bullet wounds tore through locked doors.",
+   "Villisca axe murders: Eight family members bludgeoned with a heavy iron wedge.",
+   "Black Hope Baker: Twelve children poisoned with arsenic-laced cake.",
+   "Murders of the Wright family: Five throats slit in a locked bedroom.",
+   "Son of Sam: Six victims shot down in parked cars."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -276,7 +284,14 @@
    "Elmhurst Street murders: A body wrapped in carpet with no face.",
    "Mad Gasser of Mattoon: Invisible gas chokes victims in sleep.",
    "Lead Masks Case: Two corpses wearing lead masks.",
-   "Villisca axe murders: Eight skulls bludgeoned with an axe."
+   "Villisca axe murders: Eight skulls bludgeoned with an axe.",
+   "Gatton murders: Three siblings beaten and shot.",
+   "Axeman of New Orleans: Skulls cracked open with an iron axe.",
+   "Benders of Kansas: Eleven bodies buried beneath a cabin floorboards.",
+   "West Memphis three: Three boys beaten and bound in a muddy ditch.",
+   "Boston Strangler: Thirteen women strangled with their own stockings.",
+   "Servant Girl Annihilator: Eight women hacked apart in their beds.",
+   "Hinckley fire disaster: Twelve bodies fused together inside concrete walls."
   ]
  },
  "ai-tricks": {
