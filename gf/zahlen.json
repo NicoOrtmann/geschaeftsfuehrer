@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-18 14:08",
+ "stand": "2026-12-18 15:39",
  "videos": [
   {
    "id": "6b23a5a3dacb8f4ff1aeaa22",
@@ -42,20 +42,20 @@
     "look": "neon"
    },
    "eigen": true,
-   "views": 209,
+   "views": 210,
    "likes": 3,
    "kommentare": 0,
    "shares": 0,
    "saves": 1,
    "follows": 0,
-   "like_quote": 0.0144,
+   "like_quote": 0.0143,
    "halt_1s": 0.48,
    "halt_3s": 0.18,
    "halt_ende": 0.0,
    "abschluss": 0.004,
    "post_id": "6b22b654166adef22fcef234",
    "mechanismus": "pov",
-   "sehdauer_s": 3.2,
+   "sehdauer_s": 3.1,
    "dauer_s": 36.8,
    "anteil_de": 0.763,
    "url": "https://www.tiktok.com/@tryai.nico/video/7719933271735373089?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
@@ -637,9 +637,9 @@
    "abschluss": 0.0285,
    "post_id": "6b194f44886106d256540110",
    "mechanismus": null,
-   "sehdauer_s": 5.9,
+   "sehdauer_s": 5.2,
    "dauer_s": 32.9,
-   "anteil_de": 0.86,
+   "anteil_de": 0.842,
    "url": "https://www.tiktok.com/@tryai.nico/video/7717286640716123431?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {
@@ -855,7 +855,7 @@
     "tracker": "ampeln"
    },
    "eigen": true,
-   "views": 759,
+   "views": 760,
    "likes": 10,
    "kommentare": 0,
    "shares": 0,
@@ -868,9 +868,9 @@
    "abschluss": 0.0505,
    "post_id": "6b1828039e01c91614fc3fba",
    "mechanismus": null,
-   "sehdauer_s": 7.0,
+   "sehdauer_s": 6.1,
    "dauer_s": 26.2,
-   "anteil_de": 0.782,
+   "anteil_de": 0.754,
    "url": "https://www.tiktok.com/@tryai.nico/video/7716962000030534945?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {
@@ -926,12 +926,12 @@
    "halt_1s": 0.67,
    "halt_3s": 0.45,
    "halt_ende": 0.027569999999999976,
-   "abschluss": 0.0237,
+   "abschluss": 0.0236,
    "post_id": "6b18118a4633cc68612a7934",
    "mechanismus": null,
-   "sehdauer_s": 9.1,
+   "sehdauer_s": 8.0,
    "dauer_s": 35.2,
-   "anteil_de": 0.874,
+   "anteil_de": 0.839,
    "url": "https://www.tiktok.com/@tryai.nico/video/7716937302114651425?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {

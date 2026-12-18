@@ -296,12 +296,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "Erstelle eine 4‑Spalten‑Übersicht für deine Monatsausgaben mit KI",
-   "Prompt, der jede Produktidee in eine Mini‑Pitch‑Slide wandelt",
-   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
-   "Lass die KI deine Lieblingsserie zusammenfassen – nur die wichtigsten Plot‑Twists",
-   "Erstelle ein 2‑Minuten‑Lernvideo‑Skript zu jedem Schulfach mit einem Prompt",
-   "Prompt, der deine To‑Do‑Liste nach Aufwand und Dringlichkeit sortiert",
    "Schnelle Faktenprüfung: KI vergleicht zwei Zahlenangaben auf Plausibilität",
    "Erstelle in einer Zeile einen überzeugenden Elevator‑Pitch für deine Startup‑Idee",
    "Prompt für sofortige Übersetzung eines Fachtexts mit Erklärungen für schwierige Begriffe",
@@ -312,7 +306,11 @@
    "Erkläre komplexe Themen wie einem 5‑Jährigen – KI vereinfacht sofort",
    "Stoppt falsche Fakten: Prompt, der jede Aussage mit einer Quelle belegt",
    "Schnell‑Rezept: Prompt für ein 3‑Zutaten‑Abendessen in 30 Sekunden",
-   "Korrigiere Rechtschreibung und Tonfall gleichzeitig – ein einziger Prompt"
+   "Korrigiere Rechtschreibung und Tonfall gleichzeitig – ein einziger Prompt",
+   "Prompt, der jede Produktidee in eine Mini‑Pitch‑Slide wandelt",
+   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
+   "Erstelle ein 2‑Minuten‑Lernvideo‑Skript zu jedem Schulfach mit einem Prompt",
+   "Prompt, der deine To‑Do‑Liste nach Aufwand und Dringlichkeit sortiert"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -404,7 +402,9 @@
    "Plane deine Woche: KI erstellt in 30 Sekunden einen Essensplan mit Kalorienangaben",
    "Generiere 5 kreative Video‑Ideen für deinen Kanal mit einem Prompt",
    "Hook: \"Hör auf, ChatGPT so zu fragen!\"\n0‑2 s: Text im Bild = Hör auf, ChatGPT so zu fragen!\n2‑6 s: Du stellst Fragen wie „Wie schreibe ich einen guten Lebenslauf?“ – KI gibt lange Floskeln.\n6‑12 s: Trick: Prompt‑Muster „Erstelle eine Schritt‑für‑Schritt‑Checkliste für [Thema] und gib zu jedem Schritt ein konkretes Beispiel.“\n12‑20 s: Beispiel‑Prompt: „Erstelle eine Schritt‑für‑Schritt‑Checkliste für einen überzeugenden Lebenslauf, gib zu jedem Schritt ein Beispiel.“\nKI‑Antwort zeigt 5 klare Schritte + Mini‑Beispiel.\n20‑26 s: CTA – „Probier den Prompt jetzt selbst, schreib ihn in die Kommentare und sag, welcher Schritt dir am meisten geholfen hat!“",
-   "Vermeide Spam‑E‑Mails: KI filtert sofort alle Werbe‑Betreffzeilen"
+   "Vermeide Spam‑E‑Mails: KI filtert sofort alle Werbe‑Betreffzeilen",
+   "Erstelle eine 4‑Spalten‑Übersicht für deine Monatsausgaben mit KI",
+   "Lass die KI deine Lieblingsserie zusammenfassen – nur die wichtigsten Plot‑Twists"
   ]
  }
 }
