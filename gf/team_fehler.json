@@ -1,72 +1,72 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Battle of the Somme\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
+  "rolle": "Themen-Kritiker",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"were the worst in the history of the British Army\"}"
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Ein Bild‑Prompt, der exakt eine Produktidee visualisiert, liefert sofort ein auffälliges, visuell ansprechendes Ergebnis, das in den ersten Sekunden des TikToks die Aufmerksamkeit fesselt (hohe Scroll‑Stopping‑Power). Die Erklärung, wie man einen präzisen Prompt erstellt, lässt sich anhand klar dokumentierter Prompt‑Best Practices aus KI‑Guidelines belegen, sodass die Fakten‑Sicherheit hoch bleibt.\"\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": true, \"nummern\": [2,3]}"
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\n  \"titel\": \"Bessere Entscheidungen mit KI\",\n  \"prompt_schlecht\": \"Soll ich heute Sport machen oder für die Klausur lernen?\",\n  \"trick\": \"Füge hinzu: 'Erstelle eine Tabelle mit Vor- und Nachteilen beider Optionen und gib mir eine Empfehlung.'\",\n  \"schritte\": [\n    \"Sende den normalen Prompt\",\n    \"Füge meinen Zusatz hinzu\",\n    \"Entscheidung sofort treffen\"\n  ],\n  \"hook\": [\n    \"Du entscheidest\",\n    \"dich falsch?\",\n    \"Frag die KI so!\"\n  ]\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"fakten\": [4, 11, 12], \"offen\": []}\n```"
+  "rolle": "Ideen-Chef",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"titel\": \"KI kritisiert ihre eigene Antwort\",\n\"prompt_schlecht\": \"Erkläre mir, warum die Erde rotiert\",\n\"trick\": \"Kritisiere deine Antwort jetzt. Sag dir selbst, wo du zu oberflächlich warst. Verbessere sie.\",\n\"schritte\": [\n\"Prompt eingeben\",\n\"Zusatz einkleben\",\n\"Ergebnis vergleichen\"\n],\n\"hook\": [\n\"Deine Antwort\",\n\"ist zu doof?\",\n\"Fix das.\"\n]\n}"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\n  \"titel\": \"Entscheide dich schneller mit KI\",\n  \"prompt_schlecht\": \"Welches Handy soll ich kaufen: iPhone 15 oder Samsung S24? Bitte sag mir, was besser ist.\",\n  \"trick\": \"Erstelle eine Vergleichstabelle mit Vor- und Nachteilen und bewerte beide Modelle basierend auf Preis-Leistung.\",\n  \"schritte\": [\n    \"Handy-Modelle kurz nennen\",\n    \"Vergleichstabelle generieren lassen\",\n    \"Klare Empfehlung abholen\"\n  ],\n  \"hook\": [\n    \"Handykauf?\",\n    \"Hör auf zu raten!\",\n    \"Lass KI entscheiden\"\n  ]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Both answers address the prompt. Answer A provides a generic overview with a table starting with OS and design but lacks specific technical specs like refresh rate or detailed pros/cons in a structured list format visible in the snippet. Answer B directly implements the 'trick' implied by the task comparison (though the prompt text provided for B is identical to A, the output shows the result of a more structured request): it includes specific hardware details (120Hz vs 60Hz, Exynos vs A16), a clear table, and explicit 'Vor- und Nachteile' (Pros and Cons) sections, which is significantly more actionable and visually superior for a user making a purchase decision.\"}"
  },
  {
   "rolle": "Autor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Somme's Bloodiest Day – The Brutal Numbers\",\n      \"zeilen\": [\n        \"Three savage acts: 19,240 ripped, 57,470 maimed, morale shattered\",\n        \"You are on the Somme, July 1, 1916, British lines\",\n        \"German artillery shatters trenches, sending earth into the sky\",\n        \"Shells explode so fast they create a thunderous wall of fire\",\n        \"Over 10,000 soldiers drown in mud as the ground opens\",\n        \"But the British losses dwarf any other single day\",\n        \"Official records show 57,470 casualties, 19,240 of them dead\",\n        \"Comment BLOOD if you think that day reshaped war forever?\"\n      ],\n      \"caption\": \"July 1, 1916: 57,470 British casualties in a single day.\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"Never Underestimate the Somme’s First Day\",\n      \"zeilen\": [\n        \"Never underestimate a single day that tears 19,240 throats\",\n        \"You watch the British front between Albert–Bapaume road and Gommecourt\",\n        \"Morning artillery fails, leaving soldiers exposed in open fields\",\n        \"German machine guns sweep the trench line, cutting men like wheat\",\n        \"Fog rolls in, masking the cries of the fallen\",\n        \"But the British command still orders another wave of attacks\",\n        \"The tally reaches 57,470 casualties, a record scar for Britain\",\n        \"Comment SHOCK if you would have survived that onslaught?\"\n      ],\n      \"caption\": \"Never underestimate a day that claims 19,240 lives on the Somme.\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"How Could 19,240 Vanish at Sunrise?\",\n      \"zeilen\": [\n        \"How could 19,240 souls vanish in a single sunrise\",\n        \"You stand on the Somme, British troops poised for attack\",\n        \"Enemy shells rain down, turning earth into a blood‑red sea\",\n        \"Soldiers sprint across no‑man's land, only to be cut down\",\n        \"Mines explode beneath feet, swallowing men whole\",\n        \"But the British command claims the advance is necessary\",\n        \"Official count shows 57,470 casualties, the deadliest day ever for Britain\",\n        \"Comment MYSTERY if you think the strategy was doomed?\"\n      ],\n      \"caption\": \"How could 19,240 soldiers vanish at sunrise on the Somme?\"\n    }\n  ]\n}"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"zeilen\": [\n    \"Drei Details, die deinen Handy-Kauf retten – Nummer 3 entscheidet.\",\n    \"Der normale Prompt liefert nur einen lahmen Überblick.\",\n    \"Mit diesem Trick baut ChatGPT eine echte Vergleichstabelle.\",\n    \"Einfach nach Vor- und Nachteilen plus Preis-Leistung fragen.\",\n    \"Schon siehst du alle technischen Unterschiede sofort.\",\n    \"Kommentiere „HANDY“, wenn du vergleichst.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"sticker\": [\"VORHER:\", \"VERGLEICH\"],\n      \"hl\": [\"Nummer 3\", \"retten\"],\n      \"stempel\": \"ACHTUNG\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"normale Prompt\", \"lahmen\"],\n      \"stempel\": \"NAJA\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"sticker\": [\"JETZT:\", \"TRICK\"],\n      \"hl\": [\"ChatGPT\", \"Tabelle\"],\n      \"stempel\": \"BESSER\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Vor- und Nachteilen\", \"Preis-Leistung\"],\n      \"zahl\": 2,\n      \"zahlKlein\": \"Tipps\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"technischen\", \"Unterschiede\"],\n      \"stempel\": \"TOP\"\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\"Kommentiere\", \"HANDY\"],\n      \"hl\": [\"HANDY\"]\n    }\n  ],\n  \"hook_text\": [\n    \"3 HANDY-TIPPS,\",\n    \"DIE ALLES\",\n    \"KLÄREN\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welches Handy nimmst du?\",\n    \"a\": \"iPhone 15\",\n    \"b\": \"Samsung S24\"\n  },\n  \"caption\": \"Schluss mit raten: So zwingst du ChatGPT zum echten Handy-Vergleich mit Tabelle.\"\n}\n```"
  },
  {
-  "rolle": "Hook-Kritiker",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"scores\": [7, 4, 1], \"kritik\": [\"Remove the introductory phrase 'Three savage acts' and start immediately with the casualty count as the very first words, e.g., '19,240 soldiers ripped apart.'\", \"Cut the passive setup 'Never underestimate a single day' entirely; the first sentence must open directly with the physical damage count in under six words.\", \"Do not use a question format or the passive word 'vanish' in the hook; replace it entirely with a raw count of trauma to prevent early viewer drop-off.\"]}\n```"
+  "rolle": "Autor",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\n  \"zeilen\": [\n    \"Drei Gründe, warum dein ChatGPT-Vergleich nervt.\",\n    \"Du fragst einfach nur, was besser ist.\",\n    \"ChatGPT gibt dir dann nur allgemeines Blabla.\",\n    \"Stattdessen brauchst du den Tabellen-Befehl.\",\n    \"Frag konkret nach Vor- und Nachteilen.\",\n    \"So erhältst du sofort eine echte Übersicht.\",\n    \"Die Tabelle zeigt dir den Preis-Leistungs-Sieger.\",\n    \"Kommentiere TABELLE, wenn du das testest.\"\n  ],\n  \"beats\": [\n    {\"art\": \"hook\", \"hl\": [\"Drei Gründe\"]},\n    {\"art\": \"chat_schlecht\", \"hl\": [\"was besser ist\"]},\n    {\"art\": \"chat_schlecht\", \"hl\": [\"allgemeines Blabla\"]},\n    {\"art\": \"prompt\", \"hl\": [\"Tabellen-Befehl\"]},\n    {\"art\": \"prompt\", \"hl\": [\"Vor- und Nachteile\"]},\n    {\"art\": \"chat_gut\", \"hl\": [\"echte Übersicht\"]},\n    {\"art\": \"chat_gut\", \"hl\": [\"Preis-Leistungs-Sieger\"]},\n    {\"art\": \"wort\", \"hl\": [\"TABELLE\"]}\n  ],\n  \"hook_text\": [\n    \"DREI GRÜNDE,\",\n    \"CHATGPT\",\n    \"NERVT\"\n  ],\n  \"cta\": {\n    \"frage\": \"Willst du mehr Profi-Prompts?\",\n    \"a\": \"Schreib TABELLE\",\n    \"b\": \"für mehr Tipps\"\n  },\n  \"caption\": \"Hör auf, ChatGPT allgemeine Fragen zu stellen! So bekommst du mit einem einfachen Befehl sofort den perfekten Vergleich.\"\n}"
  },
  {
-  "rolle": "Retention-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"scores\": [\n9,\n8,\n4\n],\n\"kritik\": [\n\"Remove the question at the end; replace the open loop with a stark, closed statement like 'War never looked so human' to anchor the emotional payoff without begging for engagement.\",\n\"Fix the historical inaccuracy in line 3; the British artillery barrage heavily damaged German defenses, so change 'artillery fails' to 'artillery breaks lines' to maintain factual integrity while keeping the pacing tight.\",\n\"Hook fails retention rules by using a question and passive language; replace with active violence like '19,240 killed before the sun set' and cut the vague 'souls vanish' phrasing to match the channel's high-performing style.\"\n]\n}"
+  "rolle": "Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"note\": 3, \"fixes\": [\"Hook-Schwäche: Der Hook ist eine Belehrung, kein Stopp-Signal. Ersetze ihn durch einen harten Befehl oder eine Warnung, z.B.: 'Hör auf ChatGPT nach Meinungen zu fragen!'\", \"Fehlender Sofort-Nutzen: Der 'Tabellen-Befehl' wird nur erwähnt, aber nicht gezeigt. Der Zuschauer muss den Prompt im Video sehen (Text-Overlay), um ihn in Sekunden abzutippen.\", \"Struktur: Zu viel 'Blabla'-Analyse, zu wenig Tempo. Direkt mit dem Fehler starten, Schnitt nach spätestens 2 Sekunden zum Prompt-Ergebnis.\"]}"
  },
  {
-  "rolle": "Fakten-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"scores\": [3, 4, 2],\n\"kritik\": [\n\"Claim 'Over 10,000 soldiers drown in mud' is not in the source text and is physically implausible/factionally incorrect; remove this specific injury mechanism and stick to the verified casualty numbers.\",\n\"Specific tactical details like 'Morning artillery fails' and 'Fog rolls in' are not present in the provided source text; replace with general descriptions of the heavy casualties to ensure factual accuracy against the sheet.\",\n\"The phrase 'drown in mud' and other graphic specifics are unsupported by the source; furthermore, the hook asks a question in the first sentence ('How could...'), which violates the strict rule to never ask questions or prompt theories in the opening seconds.\"\n]\n}"
+  "rolle": "Kritiker",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"note\": 3, \"fixes\": [\"Hook ersetzt durch Stopp-Befehl + Ergebnis im Frame 0 (z. B. „Hör auf, ‚was ist besser?‘ zu fragen – nutz diesen Prompt:“ und direkt die fertige Tabelle zeigen)\", \"Exakten Kopier-Prompt als Overlay-Text einblenden (z. B. „Vergleich X vs. Y: Tabelle mit Spalten Vorteil, Nachteil, Preis, Sieger – nur Fakten“), damit Anfänger 1:1 übernehmen können\", \"„Drei Gründe“-Struktur komplett streichen, stattdessen: Frame 0 = schlechte Antwort rot markiert, Schnitt, Frame 1 = deine Tabelle grün – fertig in ≤ 25 s\"]}"
  },
  {
-  "rolle": "Stil-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"scores\": [6, 7, 5],\n  \"kritik\": [\n    \"Replace the vague opener \\\"Three savage acts\\\" with a concrete, factual hook that directly mentions the 57,470 casualties (e.g., \\\"57,470 British fell on July 1\\\").\",\n    \"Swap the unclear \\\"Morning artillery fails\\\" for a specific, visual detail (e.g., \\\"Morning artillery misfires, leaving gaps in the barrage\\\").\",\n    \"Remove the opening question and start with a hard fact; e.g., \\\"19,240 men vanished before sunrise on July 1\\\" instead of \\\"How could 19,240 souls vanish in a single sunrise\\\".\"\n  ]\n}"
+  "rolle": "Autor",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"zeilen\": [\"Hör auf, „was ist besser“ zu fragen – nutz diesen Prompt:\", \"Wenn du nur „was ist besser“ schreibst, kriegst du nur bla bla.\", \"Das hier ist der Prompt, der dir echte Klarheit verschafft.\", \"Erstelle eine Vergleichstabelle mit Vor- und Nachteilen und bewerte nach Preis-Leistung.\", \"Schwupps – du hast alle Fakten direkt in einer Übersicht.\", \"Kein Suchen mehr, nur noch die harten Fakten auf einen Blick.\", \"Schreib „VERGLEICH“ in die Kommentare, wenn du das für dein nächstes Handy-Upgrade nutzt.\"], \"beats\": [{\"art\": \"hook\", \"hl\": [\"Stop\", \"Prompt\"]}, {\"art\": \"chat_schlecht\", \"stempel\": \"NAJA\"}, {\"art\": \"prompt\", \"hl\": [\"Klarheit\"]}, {\"art\": \"chat_gut\", \"stempel\": \"VIEL BESSER\"}, {\"art\": \"vergleich\", \"worte\": [\"echte\", \"Fakten\"]}, {\"art\": \"zahl\", \"zahl\": \"1\", \"zahlKlein\": \"Blick\"}, {\"art\": \"wort\", \"hl\": [\"VERGLEICH\"]}], \"hook_text\": [\"STOPP!\", \"NUTZ DIESEN\", \"PROMPT\"], \"cta\": {\"frage\": \"Willst du den Prompt?\", \"a\": \"Kommentiere VERGLEICH\"}, \"caption\": \"Hör auf, ChatGPT allgemeine Fragen zu stellen. Mit diesem Prompt bekommst du sofort eine Vergleichstabelle für deine Kaufentscheidung.\"}"
  },
  {
-  "rolle": "Chefredakteur",
-  "model": "Mistral-Small-3.2-24B-Instruct-2506",
-  "antwort": "```json\n{\n  \"titel\": \"Somme's Bloodiest Day – The Brutal Numbers\",\n  \"zeilen\": [\n    \"19,240 killed before the sun set.\",\n    \"You are on the Somme, July 1, 1916, British lines.\",\n    \"German defenses shattered by British artillery.\",\n    \"Shells explode in a wall of fire.\",\n    \"57,470 casualties in a single day.\",\n    \"Officials record it as the deadliest day for the British Army.\",\n    \"Comment BLOOD if you think that day reshaped war forever.\"\n  ],\n  \"caption\": \"July 1, 1916: 57,470 British casualties in a single day.\"\n}\n```"
+  "rolle": "Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\n  \"note\": 4,\n  \"fixes\": [\n    \"Hook-Schärfe: 'Hör auf... zu fragen' ist zu generisch. Ersetze es durch einen konkreten Schmerzpunkt wie 'ChatGPT lügt dich bei Produktvergleichen an' oder 'So hörst du auf, generischen KI-Müll zu lesen'.\",\n    \"Pacing: Die ersten 2 Sekunden müssen sofort das Ergebnis (die Tabelle) zeigen. Dein Skript verliert wertvolle Zeit mit Erklärungen statt das Visuelle (Vorher/Nachher) zu liefern.\",\n    \"CTA-Relevanz: 'Schreib VERGLEICH' ist ein schwacher Anreiz. Biete stattdessen an, die vollständige, kopierfertige Prompt-Struktur per DM oder als Kommentar-Antwort zu schicken, damit der Zuschauer sofort einen Mehrwert zum Kopieren hat.\"\n  ]\n}"
  },
  {
-  "rolle": "Chefredakteur",
-  "model": "openai",
-  "antwort": "This request needs about $0.0161 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+  "rolle": "Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "```json\n{\n  \"note\": 6,\n  \"fixes\": [\n    \"Hook-Stärke (1. Sekunde): Der Satz ist zu lang. Kürze auf: 'Hör auf, ChatGPT so zu fragen!' als Voiceover und Text im Bild, sofort gefolgt von der Lösung.\",\n    \"Kopierbarkeit: Die Vergleichstabelle ist ein super Ansatz, aber zeig im Video kurz das visuelle Ergebnis (die Tabelle), statt es nur zu beschreiben – das erhöht die Save-Rate massiv.\",\n    \"Struktur-Optimierung: Schneide den 'bla bla'-Satz komplett raus. Geh direkt von 'Hör auf zu fragen' zu 'Nutze stattdessen diesen Prompt' und blende den prompt-Text für 2 Sekunden groß ein, damit er lesbar ist.\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Chefredakteur",
-  "model": "openai",
-  "antwort": "This request needs about $0.0161 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+  "rolle": "Ehrlichkeits-Pruefer",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"probleme\": [{\"zeile\": 0, \"warum\": \"Das Skript bewirbt einen Prompt-Trick, bezieht sich aber inhaltlich auf ein Handy-Duell, das den 'Try AI'-Regeln widerspricht (keine englischsprachigen Devlogs/Game-Videos, Fokus auf ChatGPT-Prompts, nicht Hardware-Vergleiche).\"}, {\"zeile\": 3, \"warum\": \"Der Prompt 'Erstelle eine Vergleichstabelle...' ist sehr generisch. Die 'Trick Answer' enthält technisch faktische Hardware-Daten (60Hz vs 120Hz), die das Skript ignoriert und den Zuschauer mit einem oberflächlichen Prompt abspeist, statt den versprochenen echten Mehrwert der Daten zu liefern.\"}, {\"zeile\": 3, \"warum\": \"Das Skript behauptet im Hook, dass man nur 'was ist besser' fragen darf, um 'bla bla' zu vermeiden. Der Prompt in Zeile 3 ist jedoch nur eine Anweisung für eine Tabelle, aber ohne den spezifischen Kontext der 'Trick Answer' (Hardware-Specs) liefert ChatGPT auch hier nur allgemeine Phrasen statt konkreter Fakten.\"}]}"
  },
  {
-  "rolle": "Chefredakteur",
-  "model": "openai",
-  "antwort": "This request needs about $0.0161 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+  "rolle": "Autor",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\n  \"zeilen\": [\n    \"Drei Gründe, warum KI-Vergleiche oft nerven.\",\n    \"Der normale Prompt liefert nur bla-bla, ohne echten Kern.\",\n    \"ChatGPT verliert sich in Floskeln, statt Fakten zu liefern.\",\n    \"Doch dieser Prompt-Trick zwingt KI sofort in Tabellen.\",\n    \"Erstelle eine Vergleichstabelle mit Vor- und Nachteilen.\",\n    \"Jetzt hast du 120 Hertz gegen 60 Hertz direkt sichtbar.\",\n    \"Du siehst sofort, welches Handy sein Geld wirklich wert ist.\",\n    \"Schreib TABELLE in die Kommentare für den Prompt.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Drei\", \"Gründe\"],\n      \"stempel\": \"KEIN\\nBLA BLA\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"bla-bla\"]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Floskeln\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Tabellen\"]\n    },\n    {\n      \"art\": \"prompt\",\n      \"worte\": \"Vergleichstabelle Vor-Nachteile\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"zahl\": \"120\",\n      \"zahlKlein\": \"60\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": \"TABELLE\"\n    }\n  ],\n  \"hook_text\": [\n    \"DREI GRÜNDE\",\n    \"WARUM KI\",\n    \"OFT NERVT\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welches Handy gewinnt?\",\n    \"a\": \"iPhone\",\n    \"b\": \"Samsung\"\n  },\n  \"caption\": \"Vergleiche Handys nicht mit blöden Fragen, sondern mit Tabellen. So holst du echte Daten aus ChatGPT. Schreib TABELLE für den Prompt.\"\n}"
  }
 ]
