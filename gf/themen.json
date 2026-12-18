@@ -1,20 +1,16 @@
 {
  "geschichte": {
   "offen": [
-   "Murders of the Wright family: Five throats slit in a locked bedroom.",
-   "Shark Arm case: A regurgitated arm reveals murder.",
-   "Philadelphia Poison Ring: Arsenic crystals found inside the victims' stomachs.",
-   "Hinterkaifeck murders: Six crushed skulls in the barn.",
-   "Keddie cabin murders: Three bound bodies stabbed with kitchen knives.",
    "Lake Bodom murders: Three teenagers bludgeoned inside a collapsed tent.",
    "Babes in the Wood murders (Stanley Park): Two skulls fractured with a heavy hatchet.",
-   "Lizzie Borden: Two skulls smashed with a sharp hatchet.",
-   "Texas City disaster: Five hundred people vaporized by a cargo explosion.",
    "Atlanta child murders: Twenty-eight victims strangled and dumped in rivers.",
    "Smuttynose Island murders: Two women hacked with a heavy wood axe.",
    "Screaming mummy: One mummified corpse frozen in an eternal scream.",
-   "Dancing plague of 1518: Four hundred citizens danced until their hearts burst.",
-   "Ourang Medan: Thirty dead sailors frozen with terrified eyes."
+   "Lizzie Borden: Two skulls smashed with a sharp hatchet.",
+   "Shark Arm case: A regurgitated arm reveals murder.",
+   "Philadelphia Poison Ring: Arsenic crystals found inside the victims' stomachs.",
+   "Hinterkaifeck murders: Six crushed skulls in the barn.",
+   "Keddie cabin murders: Three bound bodies stabbed with kitchen knives."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -306,7 +302,11 @@
    "Boy in the Box (Philadelphia): One bruised boy packed inside a cardboard box.",
    "Villisca axe murders: Eight family members bludgeoned with a heavy iron wedge.",
    "Night of the Grizzlies: Two campers torn apart by rogue grizzly bears.",
-   "Hindenburg disaster: Thirty-six passengers burned as a giant airship melted."
+   "Hindenburg disaster: Thirty-six passengers burned as a giant airship melted.",
+   "Murders of the Wright family: Five throats slit in a locked bedroom.",
+   "Texas City disaster: Five hundred people vaporized by a cargo explosion.",
+   "Dancing plague of 1518: Four hundred citizens danced until their hearts burst.",
+   "Ourang Medan: Thirty dead sailors frozen with terrified eyes."
   ]
  },
  "ai-tricks": {

@@ -19,3 +19,5 @@
 {"zeit": "20:49", "ereignis": "lernen"}
 {"zeit": "23:36", "ereignis": "fehler", "nische": "geschichte", "fehler": "keine belastbare Quelle fuer: Hinterkaifeck murders: Six skulls shattered in a farmhouse. (Kernaussage nicht belegt in 'Hinterkaifeck murders')", "versuch": 1}
 {"zeit": "23:44", "ereignis": "fehler", "nische": "geschichte", "fehler": "Rechercheur: kein JSON nach 2 Versuchen", "versuch": 2}
+{"zeit": "23:52", "ereignis": "fehler", "nische": "geschichte", "fehler": "LLM nicht erreichbar: Pollinations lehnt ab (Pollinations: HTTP Error 402: Pollinations-Guthaben leer (Antwort mit Status 200)) - nicht wiederholt; Gemini: Gemini gemini-flash-latest: HTTP Error 429: Too Many Requests", "versuch": 1}
+{"zeit": "23:53", "ereignis": "fehler", "nische": "geschichte", "fehler": "LLM nicht erreichbar (FreeLLMAPI: FreeLLMAPI gpt-oss-120b: HTTP Error 429: Too Many Requests; Pollinations lehnt in diesem Lauf ab); Gemini: Gemini gemini-flash-latest: HTTP Error 429: Too Many Requests", "versuch": 2}
