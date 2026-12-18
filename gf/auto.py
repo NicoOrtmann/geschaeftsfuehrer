@@ -83,6 +83,10 @@ def _chat(url, prompt, headers, model, system=None, timeout=75):
     inhalt = j["choices"][0]["message"].get("content")
     if not (inhalt or "").strip():   # Waechter 19.12.: Denk-Modelle liefern content=null -> als Fehler, naechstes Modell
         raise RuntimeError(f"leere Antwort von {LETZTES_MODELL[0]}")
+    # Waechter 19.12.: Pollinations-Gen-Endpunkt meldet leeres Guthaben mit HTTP 200 + Text ("more than your balance")
+    # -> galt als Antwort, alle Rollen "kein JSON" (17./18.12. 0 Posts). Als 402 werten -> Pollinations aus, Gemini.
+    if "more than your balance" in inhalt[:300].lower() or "enter.pollinations.ai/quests" in inhalt[:400]:
+        raise RuntimeError("HTTP Error 402: Pollinations-Guthaben leer (Antwort mit Status 200)")
     return inhalt
 
 
