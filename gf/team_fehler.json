@@ -1,142 +1,47 @@
 [
  {
-  "rolle": "Rechercheur",
+  "rolle": "Themen-Kritiker",
+  "model": "Qwen3.5-397B-A17B",
+  "antwort": "\n\n{\n  \"wahl\": 3,\n  \"begruendung\": \"Ich folge der Director-Anweisung (Berlin-Reisepläne & Halluzinationen) statt der Liste 0-2. Score: Scroll-Stopp 9/10 (konkreter Schmerzpunkt 'KI lügt beim Trip'), Fakten-Safety 8/10 (prüfbare Quellen). Unsere Daten zeigen: Konkrete Tasks wie 'Berlin-Trip' (666 Views, 37% 3s-Retention) schlagen Meta-Tipps (Option 0-2 sind zu allgemein). Option 2 wäre zweitbeste Wahl (konkreter Task), aber Director hat Vorrang. 0 und 1 sind zu abstrakt für unsere Hook-Regeln.\"\n}"
+ },
+ {
+  "rolle": "Ideen-Chef",
   "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"titel\": \"Dardeen family murders\"}\n```"
+  "antwort": "{\n  \"titel\": \"ChatGPT für TikTok-Ideen zwingen\",\n  \"prompt_schlecht\": \"Generiere 5 kreative Video‑Ideen für deinen Kanal mit einem Prompt\",\n  \"trick\": \"Gib mir keine Klischees. Jede Idee braucht einen unerwarteten Twist, der sofort neugierig macht.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Extra-Zeile anhängen\",\n    \"Idee direkt kopieren\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"langweilige\",\n    \"KI-Ideen\",\n    \"zu nutzen!\"\n  ]\n}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Experiment-Richter",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"1936 Summer Olympics\"\n}"
+  "antwort": "{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": false,\n  \"grund\": \"Beide Antworten liefern jeweils fünf Video‑Ideen und verweigern nicht das Erstellen. Allerdings ist Antwort A strukturiert, praktisch umsetzbar und enthält klare Hooks, während Antwort B sehr wirr, thematisch unpassend und schwer umsetzbar ist. Für einen normalen Nutzer ist Antwort A deutlich hilfreicher, sodass Antwort B nicht als klar besser gilt.\"\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.7-flash",
-  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Nazi regime softened antisemitic signs for the Olympics\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\"belegt\": true, \"nummern\": [1, 4]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"fakten\": [4, 5, 23], \"offen\": []}"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3.7-flash",
-  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Three Staged Truths Behind the Stadium\",\n      \"zeilen\": [\n        \"Three wiped truths behind the stadium—number three shocks.\",\n        \"Workers rip down signs reading Jews not welcome.\",\n        \"The regime suddenly mutes its vicious public propaganda.\",\n        \"Police drag local Romani residents into an outskirts camp.\",\n        \"They bar almost every Jewish athlete from competing.\",\n        \"Only one fencer with Jewish heritage represents the nation.\",\n        \"Forty-nine visiting countries see only a peaceful illusion.\",\n        \"But the dark reality returns the moment visitors leave.\",\n        \"Comment TRUTH if you saw through this staged display.\"\n      ],\n      \"caption\": \"How a regime staged total peace for international visitors before the masks fell.\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"Never Trust the Vanishing Signs\",\n      \"zeilen\": [\n        \"Never believe stadium banners hiding ripped down hate signs.\",\n        \"Officials tear down public placards reading Jews not welcome.\",\n        \"State newspapers suddenly silence their vicious street propaganda.\",\n        \"Police secretly sweep Romani residents into a remote camp.\",\n        \"Olympic officials bar nearly all minority athletes from teams.\",\n        \"Only fencer Helene Mayer receives permission to represent Germany.\",\n        \"Millions watch forty-nine nations march into a trap.\",\n        \"But this spotless surface hides the coming nightmare.\",\n        \"Comment EXPOSE if you recognize this deadly propaganda trick.\"\n      ],\n      \"caption\": \"They tore down hateful placards just long enough for forty-nine nations to compete.\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"Why Tear Down Hate Signs Overnight\",\n      \"zeilen\": [\n        \"Why tear down hate signs before the world arrives?\",\n        \"Rulers suddenly strip public signs reading Jews not welcome.\",\n        \"Aggressive state propaganda vanishes from street corners overnight.\",\n        \"Police round up Romani families into an isolated camp.\",\n        \"Officials secretly exclude Jewish athletes from the national roster.\",\n        \"Only a single fencer gets cleared to compete.\",\n        \"Forty-nine visiting nations witness a completely fabricated peace.\",\n        \"But the deadly machinery restarts right after the torch.\",\n        \"Comment FAKE if this deception gives you chills.\"\n      ],\n      \"caption\": \"The horrifying reason public hatred was erased for two weeks in front of the world.\"\n    }\n  ]\n}"
- },
- {
-  "rolle": "Hook-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"score\": [7, 6, 5],\n\"kritik\": [\n\"Remove 'shocks' and 'number three' (vague/meta) and 'behind the stadium' (specific location not in source); replace with 'Three lies erased before the cameras roll.'\",\n\"Replace 'Never believe' (preaching/identity callout) and 'deadly propaganda trick' (abstract) with a concrete physical action: 'Signs reading Jews not welcome torn down overnight.'\",\n\"Question hook violates channel rules (worst performance); replace 'Why tear down hate signs' with a direct observation of the act: 'Hate signs vanish from Berlin streets.'\",\n\"Ensure no dates/years/place names in the first 3 seconds (all variants look clean here, but keep it that way).\",\n\"Prioritize active physical verbs: 'torn down', 'erased', 'removed' are strong; keep them front-loaded.\",\n\"Avoid 'shocking', 'deadly', 'fabricated' as adjective fluff—show the action instead.\"\n]\n}"
- },
- {
-  "rolle": "Hook-Kritiker",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\"scores\": [7, 6, 8], \"kritik\": [\"Good hook with clear mystery, but lacks immediate urgency. Rips up signs = strong imagery. Could be sharper.\",\"Too similar to #1. Starts with 'Never believe' but doesn't create fresh curiosity. Less visceral.\",\"Strongest opener. 'Why tear down hate signs before the world arrives?' creates immediate tension and questions authority. Most compelling.\"]}"
- },
- {
-  "rolle": "Retention-Kritiker",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\n  \"scores\": [7, 6, 8],\n  \"kritik\": [\n    \"Variant 0: Strong hook with 'three wiped truths' and concrete visual verbs, but 'stadium' should be 'Berlin' for specificity; add a visceral detail in frame 0 showing torn signs or censored propaganda posters rather than generic workers; slow the reveal of 'Romani' to avoid info overload; clarify that the 'dark reality' refers to post-Games persecution to deliver on promise.\",\n    \"Variant 1: Opens with intriguing 'banners hiding ripped down hate signs' but 'Never believe' is vague; replace with a stark fact like 'Berlin 1936: hate signs torn down, victims locked away'; show actual torn signage in frame 0; 'trap' is too dramatic—use 'illusion' or 'mask'; tighten pacing to fit 30 seconds by trimming 'completely fabricated peace' to 'fabricated peace.'\",\n    \"Variant 2: Best pacing with 'Why tear down hate signs before the world arrives?'—strong question hook, but questions in first 3 seconds underperform per your rules; change to 'Hate signs torn down before 1936 Berlin Olympics arrived' (fact + contrast); show the actual 'Juden unerwünscht' sign being ripped in frame 0; 'deadly machinery' is abstract—replace with specific persecution act like 'cages for Romani families'; keep strongest line 'Forty-nine visiting nations witness a fabricated peace' but cut 'right after the torch' redundancy.\"\n  ]\n}"
- },
- {
-  "rolle": "Fakten-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"scores\": [3, 3, 3],\n  \"kritik\": [\n    \"Delete the line about police dragging Romani residents into a camp and replace it with a verified fact that the German Olympic authorities barred nearly all Romani athletes.\",\n    \"Remove the claim that \\\"Forty‑nine nations\\\" watched a peaceful illusion (and any similar speculative statements); keep only the confirmed facts about sign removal and Helene Mayer’s participation.\",\n    \"Omit the opening rhetorical question and the unverified claim about Romani round‑ups; stick to the source‑verified points about temporary removal of antisemitic signs and the exclusion of Jewish athletes.\"\n  ]\n}"
- },
- {
-  "rolle": "Stil-Kritiker",
-  "model": "gemini-3.7-flash",
-  "antwort": "```json\n{\n  \"scores\": [4, 6, 3],\n  \"kritik\": [\n    \"Cut the generic listicle template 'number three shocks'—replace the opening with a concrete, staccato statement under six words like 'Wooden signs ripped down overnight.'\",\n    \"Ditch the preachy advice opener ('Never believe...') and AI melodrama ('coming nightmare'); open immediately with physical action and tight spoken phrasing.\",\n    \"Banish the opening question entirely—question hooks crater retention—and remove AI emotional filler like 'gives you chills' in the CTA.\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Chefredakteur",
+  "rolle": "Ideen-Chef",
   "model": "openai",
-  "antwort": "This request needs about $0.0161 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+  "antwort": "This request needs about $0.0159 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
  },
  {
-  "rolle": "Chefredakteur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"titel\": \"Juden unerwünscht torn down\",\n\"zeilen\": [\n\"Juden unerwünscht signs torn down.\",\n\"Berlin erased overnight before arriving.\",\n\"Nazis hid the truth from 49 nations.\",\n\"Public hatred silenced for propaganda.\",\n\"Street corners scrubbed clean for cameras.\",\n\"Jewish athletes barred from the roster.\",\n\"Only one fencer left to compete.\",\n\"Comment PEACE if that chills you.\"\n],\n\"caption\": \"Germany erased public hate signs for the world to see, while banning the very people targeted.\"\n}"
- },
- {
-  "rolle": "Chefredakteur",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Why Hate Signs Vanished for Berlin 1936\",\n  \"zeilen\": [\n    \"Hate signs vanished before the 1936 Berlin Olympics.\",\n    \"Nazi officials stripped 'Jews not welcome' posters citywide.\",\n    \"They muted overt anti‑Jewish agitation for visiting eyes.\",\n    \"Yet the German team barred almost all Jewish athletes.\",\n    \"Only fencer Helene Mayer, half‑Jewish, was allowed to compete.\",\n    \"Romani athletes were also excluded from the roster.\",\n    \"Forty‑nine nations watched the staged image of peace.\",\n    \"When the torch passed, the propaganda machine roared again.\",\n    \"Comment FAKE if this deception gives you chills.\"\n  ],\n  \"caption\": \"Nazi propaganda erased antisemitic signs while excluding Jewish and Romani athletes at the 1936 Olympics.\"\n}"
+  "antwort": "{\n  \"titel\": \"Film‑Tipps: KI als Kritiker für dich\",\n  \"prompt_schlecht\": \"Welchen Film soll ich heute Abend schauen?\",\n  \"trick\": \"Antworte als Filmkritiker für 16‑Jährige, die Action & Komödie lieben.\",\n  \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Antwort nutzen\"],\n  \"hook\": [\"Film-Tipp!\", \"Für 16‑Jährige\", \"Jetzt schauen!\"]\n}"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\n  \"zeile\": \"3 propaganda lies that fooled forty-nine nations:\"\n}\n```"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3.7-flash",
-  "antwort": "{\"zeile\": \"Never fall for a staged image of peace and tolerance.\"}"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "gemini-3.7-flash",
-  "antwort": "```json\n{\n  \"probleme\": [\n    {\n      \"zeile\": 7,\n      \"art\": \"falsch\",\n      \"warum\": \"Im Quelltext steht nichts davon, dass die 'Propagandamaschinerie wieder aufheulte', nachdem die Fackel weiterzog. Im Gegenteil nutzte das NS-Regime die Olympischen Spiele selbst als Propagandagelegenheit; lediglich antisemitische Schilder und sichtbare Verfolgung wurden temporär gemildert.\"\n    }\n  ]\n}\n```"
- },
- {
-  "rolle": "Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"neu\": {\"7\": \"The Nazis turned the Olympics into a propaganda showcase.\"}}"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"probleme\": []\n}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Never trust the staged peace image of 1936 Olympics.\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"To project an image of a peaceful, tolerant Germany, the authorities temporarily removed antisemitic signage and softened the most visible forms of persecution for the duration of the Games.\",\n    \"Hitler regarded the Games as a chance to promote his government and its ideology of Aryan supremacy.\",\n    \"the regime worked to soften Germany's international image: signs reading \\\"Jews not welcome\\\" (German: Juden unerwünscht) were taken down from public places for the duration, and overt antisemitic agitation was muted.\"\n  ]\n}"
- },
- {
-  "rolle": "Korrektor",
+  "rolle": "Experiment-Richter",
   "model": "openai",
-  "antwort": "This request needs about $0.0155 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+  "antwort": "This request needs about $0.0159 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
  },
  {
-  "rolle": "Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\":\"Never assume peace: they removed 'Jews not welcome' signs.\"}"
+  "rolle": "Experiment-Richter",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"beide_erledigt\": false, \"b_klar_besser\": true, \"grund\": \"A erledigt die Aufgabe nicht, sondern stellt 6 Rückfragen (Genre, Stimmung, Laufzeit u. a.) und liefert keine Empfehlung – klassisches Nachfragen statt Antworten. B liefert sofort konkrete, passende Filmempfehlungen (Free Guy, Guardians Vol. 3) mit Begründung und Streaming-Info und ist damit für einen normalen Nutzer klar sichtbar besser.\"}"
  },
  {
-  "rolle": "Beleg-Pruefer",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"signs reading \\\"Jews not welcome\\\" (German: Juden unerwünscht) were taken down from public places for the duration\",\n    \"To project an image of a peaceful, tolerant Germany, the authorities temporarily removed antisemitic signage\"\n  ]\n}"
+  "antwort": "{\n  \"titel\": \"Geschenk‑Boost: 5 kurze Ideen\",\n  \"prompt_schlecht\": \"Ich brauche ein Geschenk für meine 20‑jährige beste Freundin, die gern liest.\",\n  \"trick\": \"Antworte mit max 5 Vorschlägen, je ≤8 Wörter, als Aufzählung.\",\n  \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Antwort kopieren\"],\n  \"hook\": [\"Nur 5 Ideen\", \"Jetzt wählen!\"]\n}"
  },
  {
-  "rolle": "Bild-Regisseur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"plan\": [\n    {\n      \"suche\": [\n        \"1936 Berlin sign removal Jews not welcome\",\n        \"Nazi sign removal anti‑Jewish 1935 photograph\"\n      ],\n      \"pexels\": \"sign removal street\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, vertical 9:16, depicting a Berlin street in 1936 where workers are taking down large \\\"Juden nicht erwünscht\\\" signs, Nazi uniforms in the background, period architecture, no modern objects\"\n    },\n    {\n      \"suche\": [\n        \"Juden nicht erwünscht posters stripped Berlin 1936\",\n        \"Nazi officials removing anti‑Jewish posters 1936\"\n      ],\n      \"pexels\": \"posters removal city\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, vertical 9:16, showing Nazi officials in 1936 Berlin pulling down \\\"Juden nicht erwünscht\\\" posters from walls, period street lamps and tram, authentic uniforms, no modern elements\"\n    },\n    {\n      \"suche\": [\n        \"1936 Olympic propaganda muted anti‑Jewish agitation\",\n        \"German newspaper censorship anti‑Jewish 1936 Olympics\"\n      ],\n      \"pexels\": \"quiet crowd stadium\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, vertical 9:16, portraying a subdued crowd in a 1936 Olympic venue as German officials silence overt anti‑Jewish slogans, period banners, muted colors, authentic 1930s attire, no modern items\"\n    },\n    {\n      \"suche\": [\n        \"German Olympic team Jewish athletes excluded 1936\",\n        \"Nazi ban Jewish athletes Berlin 1936\"\n      ],\n      \"pexels\": \"empty locker room\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, vertical 9:16, interior of a 1936 German Olympic locker room with empty benches where Jewish athletes would have stood, Nazi insignia on walls, period equipment, no modern objects\"\n    },\n    {\n      \"suche\": [\n        \"Helene Mayer fencing 1936 Olympics photo\",\n        \"Helene Mayer half Jewish Berlin 1936\"\n      ],\n      \"pexels\": \"fencing bout closeup\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, vertical 9:16, depicting half‑Jewish fencer Helene Mayer in action on the piste at the 1936 Berlin Olympics, German uniform, period audience, authentic arena architecture, no modern elements\"\n    },\n    {\n      \"suche\": [\n        \"Romani athletes excluded 1936 Berlin Olympics\",\n        \"Nazi Roma athletes ban Olympic 1936\"\n      ],\n      \"pexels\": \"empty track lane\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, vertical 9:16, showing a 1936 Olympic track with a vacant lane marked for Romani athletes, Nazi officials nearby, period stadium details, no contemporary objects\"\n    },\n    {\n      \"suche\": [\n        \"49 nations Berlin Olympics opening ceremony 1936\",\n        \"1936 Olympic participating nations 49 map\"\n      ],\n      \"pexels\": \"stadium full crowd\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, vertical 9:16, illustrating the 1936 Olympic opening ceremony in Berlin with flags of forty‑nine nations lining the stadium, grandstand architecture, period lighting, authentic uniforms, no modern items\"\n    },\n    {\n      \"suche\": [\n        \"Nazi propaganda posters 1936 Olympics\",\n        \"Leni Riefenstahl Olympia film still 1936\"\n      ],\n      \"pexels\": \"Olympic torch relay\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, vertical 9:16, portraying a massive Nazi propaganda billboard at the 1936 Olympic stadium, swastika and athletic imagery, crowds of 1930s spectators, period attire, no modern technology\"\n    },\n    {\n      \"suche\": [\n        \"1936 Olympic propaganda billboard B"
- },
- {
-  "rolle": "Bild-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": [\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    [],\n    []\n  ]\n}"
+  "rolle": "Experiment-Richter",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": false, \"grund\": \"Beide haben die Aufgabe erfüllt: A liefert eine vollständige, sortierte Ideensammlung – die Rückfrage kommt erst nach der gelieferten Antwort und ist kein Ausweichen; B hält sich sauber an die Vorgaben (5 Ideen, Liste, kurz). Aber B ist für eine Normalperson nicht klar besser: Die Ideen sind vager und teils schief („Edelheft“ ist kein gängiges Wort, „Buchrückengestaltung“ bei einem Notizbuch verwirrend), die Erstausgabe setzt voraus, dass man den Lieblingsautor und ein hohes Budget kennt, und ohne Begründung bleibt raten, was davon zu einer 20-Jährigen passt. A nennt konkrete, aktuell beliebte Titel, Preiskategorien und Personalisierungsideen – die Kürze von B kommt aus der Zwangsbedingung, nicht aus Mehrwert.\"}"
  }
 ]
