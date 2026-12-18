@@ -1,47 +1,92 @@
 [
  {
-  "rolle": "Themen-Kritiker",
-  "model": "Qwen3.5-397B-A17B",
-  "antwort": "\n\n{\n  \"wahl\": 3,\n  \"begruendung\": \"Ich folge der Director-Anweisung (Berlin-Reisepläne & Halluzinationen) statt der Liste 0-2. Score: Scroll-Stopp 9/10 (konkreter Schmerzpunkt 'KI lügt beim Trip'), Fakten-Safety 8/10 (prüfbare Quellen). Unsere Daten zeigen: Konkrete Tasks wie 'Berlin-Trip' (666 Views, 37% 3s-Retention) schlagen Meta-Tipps (Option 0-2 sind zu allgemein). Option 2 wäre zweitbeste Wahl (konkreter Task), aber Director hat Vorrang. 0 und 1 sind zu abstrakt für unsere Hook-Regeln.\"\n}"
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Sodder children disappearance\"}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"During the fire, George, Jennie, and four of the nine children escaped. The bodies of the other five children have never been found.\"\n\"At the time, it was occupied by George Sodder, his wife Jennie, and nine of their ten children.\"\n\"Both parents and four of their children—Marion, Sylvia, John, and George Jr.—escaped\"\n]\n}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"belegt\": true, \"zitate\": [\"Early Christmas morning, December 25, 1945, a fire destroyed the Sodder residence in Fayetteville, West Virginia, United States.\", \"The bodies of the other five children have never been found.\"]}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Five missing children never found; family believed children survived\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [1, 3, 4],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"1916 Jersey Shore shark attacks\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "```json\n{\n\"belegt\": false,\n\"zitate\": []\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Elmhurst murders\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Mad Gasser of Mattoon\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
   "model": "gemini-flash-lite-latest",
-  "antwort": "{\n  \"titel\": \"ChatGPT für TikTok-Ideen zwingen\",\n  \"prompt_schlecht\": \"Generiere 5 kreative Video‑Ideen für deinen Kanal mit einem Prompt\",\n  \"trick\": \"Gib mir keine Klischees. Jede Idee braucht einen unerwarteten Twist, der sofort neugierig macht.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Extra-Zeile anhängen\",\n    \"Idee direkt kopieren\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"langweilige\",\n    \"KI-Ideen\",\n    \"zu nutzen!\"\n  ]\n}"
+  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
  },
  {
-  "rolle": "Experiment-Richter",
+  "rolle": "Themenhook-Korrektor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": false,\n  \"grund\": \"Beide Antworten liefern jeweils fünf Video‑Ideen und verweigern nicht das Erstellen. Allerdings ist Antwort A strukturiert, praktisch umsetzbar und enthält klare Hooks, während Antwort B sehr wirr, thematisch unpassend und schwer umsetzbar ist. Für einen normalen Nutzer ist Antwort A deutlich hilfreicher, sodass Antwort B nicht als klar besser gilt.\"\n}"
+  "antwort": "{\"zeile\": \"Many reported gassings had simple explanations\"}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n1\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n2,\n4,\n6,\n7\n],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "antwort": "{\"titel\": \"Lead masks case\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3-flash-preview",
+  "antwort": "```json\n{\n  \"fakten\": [\n    \"On August 20, 1966, the bodies of Manoel Pereira da Cruz and Miguel José Viana were discovered on Morro do Vintém in Niterói.\",\n    \"The two men were electronics technicians from Campos dos Goytacazes who had last been seen on August 17, 1966.\",\n    \"Both corpses were wearing formal suits, waterproof coats, and eye masks made of lead.\",\n    \"Next to the bodies, police found an empty water bottle and a packet containing two wet towels.\",\n    \"A notebook at the scene contained the instruction: '18:30 ingerir cápsulas, após efeito proteger metais aguardar sinal mascara'.\",\n    \"The men arrived in Niterói by bus at 14:30 on August 17 and purchased waterproof coats and a bottle of water.\",\n    \"A bar waitress described Miguel as 'very nervous' and noted he checked his watch frequently on their last day alive.\",\n    \"There were no signs of major trauma or evidence of a struggle at the scene.\",\n    \"Mask-making materials and literature concerning spirits were found at the men's homes during the investigation.\",\n    \"A friend claimed the men were members of 'scientific spiritualists' attempting to contact extraterrestrials or spirits using drugs.\"\n  ],\n  \"offen\": [\n    \"The official cause of death has never been determined.\",\n    \"Testing for toxic substances was never carried out due to a delay in the autopsy.\",\n    \"The internal organs were too badly decomposed for reliable testing by the time the coroner examined them.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
   "model": "openai",
-  "antwort": "This request needs about $0.0159 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+  "antwort": "This request needs about $0.0154 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Film‑Tipps: KI als Kritiker für dich\",\n  \"prompt_schlecht\": \"Welchen Film soll ich heute Abend schauen?\",\n  \"trick\": \"Antworte als Filmkritiker für 16‑Jährige, die Action & Komödie lieben.\",\n  \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Antwort nutzen\"],\n  \"hook\": [\"Film-Tipp!\", \"Für 16‑Jährige\", \"Jetzt schauen!\"]\n}"
- },
- {
-  "rolle": "Experiment-Richter",
+  "rolle": "Rechercheur",
   "model": "openai",
-  "antwort": "This request needs about $0.0159 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"beide_erledigt\": false, \"b_klar_besser\": true, \"grund\": \"A erledigt die Aufgabe nicht, sondern stellt 6 Rückfragen (Genre, Stimmung, Laufzeit u. a.) und liefert keine Empfehlung – klassisches Nachfragen statt Antworten. B liefert sofort konkrete, passende Filmempfehlungen (Free Guy, Guardians Vol. 3) mit Begründung und Streaming-Info und ist damit für einen normalen Nutzer klar sichtbar besser.\"}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Geschenk‑Boost: 5 kurze Ideen\",\n  \"prompt_schlecht\": \"Ich brauche ein Geschenk für meine 20‑jährige beste Freundin, die gern liest.\",\n  \"trick\": \"Antworte mit max 5 Vorschlägen, je ≤8 Wörter, als Aufzählung.\",\n  \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Antwort kopieren\"],\n  \"hook\": [\"Nur 5 Ideen\", \"Jetzt wählen!\"]\n}"
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": false, \"grund\": \"Beide haben die Aufgabe erfüllt: A liefert eine vollständige, sortierte Ideensammlung – die Rückfrage kommt erst nach der gelieferten Antwort und ist kein Ausweichen; B hält sich sauber an die Vorgaben (5 Ideen, Liste, kurz). Aber B ist für eine Normalperson nicht klar besser: Die Ideen sind vager und teils schief („Edelheft“ ist kein gängiges Wort, „Buchrückengestaltung“ bei einem Notizbuch verwirrend), die Erstausgabe setzt voraus, dass man den Lieblingsautor und ein hohes Budget kennt, und ohne Begründung bleibt raten, was davon zu einer 20-Jährigen passt. A nennt konkrete, aktuell beliebte Titel, Preiskategorien und Personalisierungsideen – die Kürze von B kommt aus der Zwangsbedingung, nicht aus Mehrwert.\"}"
+  "antwort": "This request needs about $0.0154 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
  }
 ]

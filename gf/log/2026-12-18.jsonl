@@ -3,3 +3,5 @@
 {"zeit": "08:44", "ereignis": "fehler", "nische": "geschichte", "fehler": "Video-Kritiker nicht erreichbar oder ohne Note -> Slot-Fehler", "versuch": 2}
 {"zeit": "09:47", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "kein Trick-Experiment mit klarem Gewinner", "versuch": 1}
 {"zeit": "09:54", "ereignis": "fehler", "nische": "ai-tricks", "fehler": "kein Trick-Experiment mit klarem Gewinner", "versuch": 2}
+{"zeit": "11:19", "ereignis": "fehler", "nische": "geschichte", "fehler": "Rechercheur: kein JSON nach 2 Versuchen", "versuch": 1}
+{"zeit": "11:29", "ereignis": "fehler", "nische": "geschichte", "fehler": "Rechercheur: kein JSON nach 2 Versuchen", "versuch": 2}

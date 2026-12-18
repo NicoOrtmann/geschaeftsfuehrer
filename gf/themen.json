@@ -1,26 +1,11 @@
 {
  "geschichte": {
   "offen": [
-   "Beast of Gévaudan: 113 throats ripped out.",
-   "Hinterkaifeck murders: Six crushed skulls in the barn.",
-   "Villisca axe murders: Eight skulls bludgeoned with an axe.",
-   "Dyatlov Pass incident: Nine frozen corpses with crushed ribs.",
-   "Tsavo Man-Eaters: 135 railway workers dragged away.",
-   "1916 Jersey Shore shark attacks: Four swimmers torn apart by beasts.",
-   "Flannan Isles Lighthouse: Three men vanished from locked island.",
-   "Lead Masks Case: Two corpses wearing lead masks.",
    "Gatton murders: Three siblings beaten and shot.",
-   "New England Vampire Panic: Decapitated bodies dug up and burned.",
-   "Sodder children disappearance: Five children vanish from burning home.",
-   "Tunguska event: Eighty million trees flattened.",
-   "Mad Gasser of Mattoon: Invisible gas chokes victims in sleep.",
-   "Bermeja: A mapped island completely disappears.",
    "Shark Arm case: A regurgitated arm reveals murder.",
-   "Monster of Florence: Fourteen lovers shot and mutilated in cars.",
    "Battle of the Somme: 57,000 British soldiers killed in the first day.",
-   "Elmhurst Street murders: A body wrapped in carpet with no face.",
-   "Serial Killer of the West: A body inside a freezer full of meat.",
-   "Philadelphia Poison Ring: Arsenic crystals found inside the victims' stomachs."
+   "Philadelphia Poison Ring: Arsenic crystals found inside the victims' stomachs.",
+   "Hinterkaifeck murders: Six crushed skulls in the barn."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -276,7 +261,22 @@
    "Battle of Thermopylae: 300 Spartans holding a pass against thousands.",
    "Bikini Atoll nuclear test: 239 sailors suffered radiation burns and sickness.",
    "Dardeen family murders: A baseball bat left beside the shattered skulls.",
-   "Riot at the 1936 Olympic Games: German soldiers bayoneted Polish athletes."
+   "Riot at the 1936 Olympic Games: German soldiers bayoneted Polish athletes.",
+   "Beast of Gévaudan: 113 throats ripped out.",
+   "Tsavo Man-Eaters: 135 railway workers dragged away.",
+   "Flannan Isles Lighthouse: Three men vanished from locked island.",
+   "New England Vampire Panic: Decapitated bodies dug up and burned.",
+   "Bermeja: A mapped island completely disappears.",
+   "Serial Killer of the West: A body inside a freezer full of meat.",
+   "Tunguska event: Eighty million trees flattened.",
+   "Monster of Florence: Fourteen lovers shot and mutilated in cars.",
+   "Dyatlov Pass incident: Nine frozen corpses with crushed ribs.",
+   "Sodder children disappearance: Five children vanish from burning home.",
+   "1916 Jersey Shore shark attacks: Four swimmers torn apart by beasts.",
+   "Elmhurst Street murders: A body wrapped in carpet with no face.",
+   "Mad Gasser of Mattoon: Invisible gas chokes victims in sleep.",
+   "Lead Masks Case: Two corpses wearing lead masks.",
+   "Villisca axe murders: Eight skulls bludgeoned with an axe."
   ]
  },
  "ai-tricks": {
