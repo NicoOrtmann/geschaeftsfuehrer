@@ -281,12 +281,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "Erkläre komplexe Themen wie einem 5‑Jährigen – KI vereinfacht sofort",
-   "Hook: \"Hör auf, ChatGPT so zu fragen!\"\n0‑2 s: Text im Bild = Hör auf, ChatGPT so zu fragen!\n2‑6 s: Du stellst Fragen wie „Wie schreibe ich einen guten Lebenslauf?“ – KI gibt lange Floskeln.\n6‑12 s: Trick: Prompt‑Muster „Erstelle eine Schritt‑für‑Schritt‑Checkliste für [Thema] und gib zu jedem Schritt ein konkretes Beispiel.“\n12‑20 s: Beispiel‑Prompt: „Erstelle eine Schritt‑für‑Schritt‑Checkliste für einen überzeugenden Lebenslauf, gib zu jedem Schritt ein Beispiel.“\nKI‑Antwort zeigt 5 klare Schritte + Mini‑Beispiel.\n20‑26 s: CTA – „Probier den Prompt jetzt selbst, schreib ihn in die Kommentare und sag, welcher Schritt dir am meisten geholfen hat!“",
-   "Stoppt falsche Fakten: Prompt, der jede Aussage mit einer Quelle belegt",
-   "Vermeide Spam‑E‑Mails: KI filtert sofort alle Werbe‑Betreffzeilen",
-   "Schnell‑Rezept: Prompt für ein 3‑Zutaten‑Abendessen in 30 Sekunden",
-   "Korrigiere Rechtschreibung und Tonfall gleichzeitig – ein einziger Prompt",
    "Erstelle eine 4‑Spalten‑Übersicht für deine Monatsausgaben mit KI",
    "Prompt, der jede Produktidee in eine Mini‑Pitch‑Slide wandelt",
    "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
@@ -299,7 +293,11 @@
    "Lass die KI ein Bild‑Prompt generieren, das exakt deine Produktidee visualisiert",
    "Erstelle eine 5‑Punkte‑Checkliste für den perfekten Video‑Upload auf TikTok",
    "Erhalte das beste SEO‑Keyword für deinen Blogpost in einem Satz",
-   "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren"
+   "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren",
+   "Erkläre komplexe Themen wie einem 5‑Jährigen – KI vereinfacht sofort",
+   "Stoppt falsche Fakten: Prompt, der jede Aussage mit einer Quelle belegt",
+   "Schnell‑Rezept: Prompt für ein 3‑Zutaten‑Abendessen in 30 Sekunden",
+   "Korrigiere Rechtschreibung und Tonfall gleichzeitig – ein einziger Prompt"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -389,7 +387,9 @@
    "Verwandle deine Aufzählung in ein Pitch‑Deck‑Outline in 5 Punkten",
    "Lass die KI deine Lieblingssongs in einer 3‑Spalten‑Playlist mit Genre, Stimmung und Dauer ordnen",
    "Plane deine Woche: KI erstellt in 30 Sekunden einen Essensplan mit Kalorienangaben",
-   "Generiere 5 kreative Video‑Ideen für deinen Kanal mit einem Prompt"
+   "Generiere 5 kreative Video‑Ideen für deinen Kanal mit einem Prompt",
+   "Hook: \"Hör auf, ChatGPT so zu fragen!\"\n0‑2 s: Text im Bild = Hör auf, ChatGPT so zu fragen!\n2‑6 s: Du stellst Fragen wie „Wie schreibe ich einen guten Lebenslauf?“ – KI gibt lange Floskeln.\n6‑12 s: Trick: Prompt‑Muster „Erstelle eine Schritt‑für‑Schritt‑Checkliste für [Thema] und gib zu jedem Schritt ein konkretes Beispiel.“\n12‑20 s: Beispiel‑Prompt: „Erstelle eine Schritt‑für‑Schritt‑Checkliste für einen überzeugenden Lebenslauf, gib zu jedem Schritt ein Beispiel.“\nKI‑Antwort zeigt 5 klare Schritte + Mini‑Beispiel.\n20‑26 s: CTA – „Probier den Prompt jetzt selbst, schreib ihn in die Kommentare und sag, welcher Schritt dir am meisten geholfen hat!“",
+   "Vermeide Spam‑E‑Mails: KI filtert sofort alle Werbe‑Betreffzeilen"
   ]
  }
 }

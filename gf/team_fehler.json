@@ -1,92 +1,22 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Sodder children disappearance\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
+  "rolle": "Themen-Kritiker",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"During the fire, George, Jennie, and four of the nine children escaped. The bodies of the other five children have never been found.\"\n\"At the time, it was occupied by George Sodder, his wife Jennie, and nine of their ten children.\"\n\"Both parents and four of their children—Marion, Sylvia, John, and George Jr.—escaped\"\n]\n}"
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Die Wahl von Option 0 ist zwingend, da sie exakt die Vorgabe des Geschäftsführers ('Prompt‑Technik zur Vermeidung von Halluzinationen bei Berlin‑Reiseplänen') umsetzt. Zudem ist 'Halluzinationen stoppen' der bewährte Top-Performer des Kanals (Top-3-Video) und bietet eine hocheffiziente, faktisch sichere Lösung (E-Mail-Spam-Filter) gegenüber den anderen Optionen, die eher generisch sind.\"\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"belegt\": true, \"zitate\": [\"Early Christmas morning, December 25, 1945, a fire destroyed the Sodder residence in Fayetteville, West Virginia, United States.\", \"The bodies of the other five children have never been found.\"]}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Five missing children never found; family believed children survived\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [1, 3, 4],\n\"offen\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"1916 Jersey Shore shark attacks\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "```json\n{\n\"belegt\": false,\n\"zitate\": []\n}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Elmhurst murders\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Mad Gasser of Mattoon\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Many reported gassings had simple explanations\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n1\n]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n2,\n4,\n6,\n7\n],\n\"offen\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "antwort": "{\"titel\": \"Lead masks case\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3-flash-preview",
-  "antwort": "```json\n{\n  \"fakten\": [\n    \"On August 20, 1966, the bodies of Manoel Pereira da Cruz and Miguel José Viana were discovered on Morro do Vintém in Niterói.\",\n    \"The two men were electronics technicians from Campos dos Goytacazes who had last been seen on August 17, 1966.\",\n    \"Both corpses were wearing formal suits, waterproof coats, and eye masks made of lead.\",\n    \"Next to the bodies, police found an empty water bottle and a packet containing two wet towels.\",\n    \"A notebook at the scene contained the instruction: '18:30 ingerir cápsulas, após efeito proteger metais aguardar sinal mascara'.\",\n    \"The men arrived in Niterói by bus at 14:30 on August 17 and purchased waterproof coats and a bottle of water.\",\n    \"A bar waitress described Miguel as 'very nervous' and noted he checked his watch frequently on their last day alive.\",\n    \"There were no signs of major trauma or evidence of a struggle at the scene.\",\n    \"Mask-making materials and literature concerning spirits were found at the men's homes during the investigation.\",\n    \"A friend claimed the men were members of 'scientific spiritualists' attempting to contact extraterrestrials or spirits using drugs.\"\n  ],\n  \"offen\": [\n    \"The official cause of death has never been determined.\",\n    \"Testing for toxic substances was never carried out due to a delay in the autopsy.\",\n    \"The internal organs were too badly decomposed for reliable testing by the time the coroner examined them.\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Rechercheur",
+  "rolle": "Ideen-Chef",
   "model": "openai",
-  "antwort": "This request needs about $0.0154 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+  "antwort": "This request needs about $0.0159 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Ideen-Chef",
   "model": "openai",
-  "antwort": "This request needs about $0.0154 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+  "antwort": "This request needs about $0.0159 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "openai",
+  "antwort": "This request needs about $0.0159 available. That is more than your balance. [Complete a Quest](<https://enter.pollinations.ai/quests?ref=agent_low_balance_quests>) or [top up](<https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup>).\n\nIf this isn’t your Pollinations account, contact whoever runs the app or service you’re using."
  }
 ]
