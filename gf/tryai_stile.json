@@ -1,13 +1,5 @@
 [
  {
-  "palette": "candy",
-  "hook": "tippen",
-  "uebergang": "zoom",
-  "chat": "dunkel",
-  "muster": "kreise",
-  "erzaehlung": "klassisch"
- },
- {
   "palette": "neon",
   "hook": "zoom",
   "uebergang": "pixel",
@@ -158,5 +150,13 @@
   "chat": "hell",
   "muster": "punkte",
   "erzaehlung": "ergebnis_zuerst"
+ },
+ {
+  "palette": "lime",
+  "hook": "tippen",
+  "uebergang": "zoom",
+  "chat": "terminal",
+  "muster": "kreise",
+  "erzaehlung": "klassisch"
  }
 ]

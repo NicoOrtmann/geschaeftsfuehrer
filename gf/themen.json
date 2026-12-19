@@ -343,15 +343,14 @@
  },
  "ai-tricks": {
   "offen": [
-   "Erhalte das beste SEO‑Keyword für deinen Blogpost in einem Satz",
-   "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren",
-   "Erkläre komplexe Themen wie einem 5‑Jährigen – KI vereinfacht sofort",
    "Schnell‑Rezept: Prompt für ein 3‑Zutaten‑Abendessen in 30 Sekunden",
    "Prompt, der jede Produktidee in eine Mini‑Pitch‑Slide wandelt",
    "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
    "Erstelle ein 2‑Minuten‑Lernvideo‑Skript zu jedem Schulfach mit einem Prompt",
    "Erstelle in einer Zeile einen überzeugenden Elevator‑Pitch für deine Startup‑Idee",
-   "Prompt für sofortige Übersetzung eines Fachtexts mit Erklärungen für schwierige Begriffe"
+   "Prompt für sofortige Übersetzung eines Fachtexts mit Erklärungen für schwierige Begriffe",
+   "Erhalte das beste SEO‑Keyword für deinen Blogpost in einem Satz",
+   "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -451,7 +450,8 @@
    "Stoppt falsche Fakten: Prompt, der jede Aussage mit einer Quelle belegt",
    "Korrigiere Rechtschreibung und Tonfall gleichzeitig – ein einziger Prompt",
    "Prompt, der deine To‑Do‑Liste nach Aufwand und Dringlichkeit sortiert",
-   "Erstelle eine 5‑Punkte‑Checkliste für den perfekten Video‑Upload auf TikTok"
+   "Erstelle eine 5‑Punkte‑Checkliste für den perfekten Video‑Upload auf TikTok",
+   "Erkläre komplexe Themen wie einem 5‑Jährigen – KI vereinfacht sofort"
   ]
  }
 }
