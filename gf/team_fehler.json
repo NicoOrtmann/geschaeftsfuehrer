@@ -1,42 +1,27 @@
 [
  {
   "rolle": "Themen-Kritiker",
+  "model": "Qwen3.6-27B",
+  "antwort": "\n\n{\n  \"wahl\": 1,\n  \"begruendung\": \"0 (Scroll: 3/10, Fakt: 6/10) – Rezept-Prompts sind Lifestyle, liefern keinen harten KI-Hack und passen nicht zur Coding/Tool-Nische. 1 (Scroll: 9/10, Fakt: 9/10) – klarer Prompt-Trick, sofort visuell kopierbar, exakt im Format deines Kanals (konkrete Aufgabe, Prompt nach 2s, direktes Ergebnis ohne Ladezeit). 2 (Scroll: 4/10, Fakt: 3/10) – Hashtag-Mythos ist 2024 kaum noch relevant, kein echtes KI-Tool. Wahl 1 gewinnt: erfüllt alle Learnings (Stop/Zwang-Hook, stumm lesbar, konkrete Ausgabe), ist 100 % nachvollziehbar und lebt genau die Director-Direction 'Kurz-Trick mit Prompt direkt nach dem Hook'. Ich baue es als 25‑s Video mit direktem Pitch-Resultat im Feed.\"\n}"
+ },
+ {
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Mary Celeste scores higher on scroll‑stopping power (7/10) due to its eerie ghost‑ship mystery, while still being well‑documented (fact safety 8/10). Pell's disease is factually solid (9/10) but less visually compelling (5/10), making it less likely to go viral on TikTok.\"\n}"
+  "antwort": "{\n  \"titel\": \"Produktidee → Mini‑Pitch‑Slide in 1 Prompt\",\n  \"prompt_schlecht\": \"Beschreibe meine Produktidee ausführlich.\",\n  \"trick\": \"Formatiere die Antwort als 4‑teilige Mini‑Pitch‑Slide: Titel, Problem, Lösung, Marktpotenzial, je ein kurzer Satz.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Ergebnis kopieren\"\n  ],\n  \"hook\": [\n    \"Deine Idee\",\n    \"Wird\",\n    \"Slide‑Power!\"\n  ]\n}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Experiment-Richter",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Mary Celeste\"}"
+  "antwort": "{\"beide_erledigt\": false, \"b_klar_besser\": false, \"grund\": \"Weder Antwort A noch Antwort B liefern eine eigentliche Beschreibung der Produktidee, sondern beide fordern weitere Informationen an und erfüllen damit die gestellte Aufgabe nicht. Da beide das Ziel verfehlen, ist Antwort B nicht klar besser.\"}"
  },
  {
-  "rolle": "Beleg-Pruefer",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"Mary Celeste ... was discovered adrift and deserted in the Atlantic Ocean off the Azores on December 4, 1872.\",\n    \"The Canadian brigantine Dei Gratia found the Mary Celeste in a dishevelled but seaworthy condition under partial sail and with the lifeboat missing.\",\n    \"None of those who had been on board were ever seen or heard from again.\"\n  ]\n}"
+  "antwort": "{\n  \"titel\": \"Geschenk-Entscheidung: KI als Freund\",\n  \"prompt_schlecht\": \"Ich brauche ein Geschenk für meine 20‑jährige Freundin, die gerne liest.\",\n  \"trick\": \"Antworte als persönlicher Geschenkspezialist, der die Freundin gut kennt, und gib 3 konkrete Vorschläge inkl. Preis.\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"Trick anhängen\",\n    \"Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"Kein Plan?\",\n    \"KI wählt!\",\n    \"Top Geschenk!\"\n  ]\n}"
  },
  {
-  "rolle": "Themenhook-Korrektor",
-  "model": "gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Ship found intact, cargo intact, crew's belongings undisturbed\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"titel\": \"Rumford fireplace\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "Qwen3.5-397B-A17B",
-  "antwort": "\n\n{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Themen-Kritiker",
+  "rolle": "Experiment-Richter",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Pell's disease is a real, documented medical condition with clear, verifiable sources (medical literature and Wikipedia), guaranteeing factual safety. While a fictional mystery like the Hound of the Baskervilles would spark curiosity, it lacks factual grounding, violating the 100% fact safety rule. Pell's disease still offers a strong visual hook (yellow, blind eyes) that can be presented dramatically, giving it decent scroll‑stopping power while remaining fully reliable.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Pellagra\"}"
+  "antwort": "{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": true,\n  \"grund\": \"Beide Antworten liefern Geschenkideen, aber B präsentiert drei klar abgegrenzte, sofort umsetzbare Vorschläge mit Preisangaben, Bezugsquellen und kurzer Begründung in einer übersichtlichen Tabelle, während A unstrukturierter ist, keine Preise nennt und weniger fokussiert wirkt.\"\n}"
  }
 ]
