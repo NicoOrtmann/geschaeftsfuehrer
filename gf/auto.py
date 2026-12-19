@@ -101,7 +101,7 @@ if GEMINI_TEXT_MODELL == "gemini-flash-lite-latest":   # Primaermodell des Video
     GEMINI_TEXT_MODELL = "gemini-flash-latest"
 NVIDIA_TEXT_URL = "https://integrate.api.nvidia.com/v1/chat/completions"   # NIM, OpenAI-kompatibel, Gratis-Developer-Key
 NVIDIA_TEXT_MODELL = os.environ.get("GF_NVIDIA_TEXT_MODELL", "qwen/qwen4-35b-a3b")
-NVIDIA_KRITIK = "google/gemma-3-12b-it"
+NVIDIA_KRITIK = os.environ.get("GF_NVIDIA_KRITIK", "nvidia/nemotron-3.5-lightning-30b-a3b")  # gemma-3-12b-it: 404 am 19.12.
 GEMINI_RESERVE_S = 90      # Review 13.12.: haengt Pollinations (502/Timeout), bleibt diese Restzeit fuer den Gemini-Rueckfall
 MIN_ANFRAGE_S = 8          # S2 13.12.: unter dieser Restzeit keine neue Anfrage mehr starten
 SPERRE_TIMEOUT_S = 300     # Modell, das in den Timeout lief, 5 Min. ueberspringen (lokal 13.12.: "auto" hing zeitweise 75 s)

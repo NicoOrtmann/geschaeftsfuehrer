@@ -1,0 +1,100 @@
+diff --git a/.github/workflows/geschaeftsfuehrer.yml b/.github/workflows/geschaeftsfuehrer.yml
+index 4e54cdd..96d1c17 100644
+--- a/.github/workflows/geschaeftsfuehrer.yml
++++ b/.github/workflows/geschaeftsfuehrer.yml
+@@ -4,8 +4,11 @@ on:
+   # Zeitplan kommt vom Workflow "Takt" (GitHub-Cron feuerte hier nie). Keine eigenen Crons -> keine Doppel-Laeufe.
+   workflow_dispatch:
+     inputs:
++      geplant:
++        description: "Geplante Berliner Ortszeit mit Offset (ISO 8601)"
++        default: ""
+       aufgabe:
+-        description: "plan | produziere | bericht | lernen (mit + kombinierbar)"
++        description: "plan | produziere | bericht | lernen oder verbindungstest"
+         default: plan+produziere
+       nischen:
+         description: "Abteilungen (Leerzeichen getrennt)"
+@@ -22,7 +25,49 @@ concurrency:
+   cancel-in-progress: false
+ 
+ jobs:
++  verbindungstest:
++    if: github.event.inputs.aufgabe == 'verbindungstest'
++    runs-on: ubuntu-latest
++    permissions:
++      contents: read
++    timeout-minutes: 7
++    steps:
++      - uses: actions/checkout@v4
++        with:
++          persist-credentials: false
++      - uses: actions/setup-python@v5
++        with:
++          python-version: "3.12"
++      - run: pip install -q -r requirements.txt
++      - name: Text und Recherche ohne Upload testen
++        env:
++          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
++          GF_POSTEN: "0"
++        run: |
++          cd gf
++          python - <<'PY'
++          import auto, medien, json
++          fehler = []
++          for rolle in ("Autor", "Kritik"):
++              try:
++                  text = auto.llm('Return ONLY the JSON object {"ok":true}', nur_gemini=True, kritik=rolle=="Kritik")
++                  if json.loads(text[text.index("{"):text.rindex("}")+1]).get("ok") is not True:
++                      raise ValueError()
++                  print(rolle, "OK")
++              except Exception as e:
++                  print(rolle, type(e).__name__)
++                  fehler.append(rolle)
++          q = medien.wikipedia("Apollo 11")
++          if not q or len(q[1]) < 800:
++              fehler.append("Recherche")
++          else:
++              print("Recherche OK")
++          if fehler:
++              raise SystemExit(", ".join(fehler))
++          PY
++
+   arbeit:
++    if: github.event.inputs.aufgabe != 'verbindungstest'
+     runs-on: ubuntu-latest
+     timeout-minutes: 150   # S1: Job-Grenze; Gesamtbudget Arbeit 125 Min., je Slot 60 Min.
+     env:
+@@ -35,6 +80,7 @@ jobs:
+       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
++      GF_GEPLANT: ${{ github.event.inputs.geplant }}
+       GF_POSTEN: ${{ github.event.inputs.posten || vars.GF_POSTEN || '0' }}
+       PYTHONUNBUFFERED: "1"
+       HAS_VAULT: ${{ secrets.VAULT_TOKEN != '' }}
+@@ -115,10 +161,10 @@ jobs:
+             # S1: je Slot hoechstens 60 Min. und gemeinsames Restbudget; fehlgeschlagener Slot -> Push, Zeile im Tagesbericht (gf/log) und am Ende Exit != 0
+             for n in ${{ steps.auf.outputs.nischen }}; do
+               REST=$(( 115 - SECONDS / 60 )); [ "$REST" -gt 60 ] && REST=60   # Gesamtbudget 115 Min. (Rest fuer Bericht), je Slot max. 60
+-              if [ "$REST" -lt 15 ]; then FEHL=1; echo "::error::$n ausgelassen: Laufbudget aufgebraucht"; python -c "import sys; sys.path.insert(0, 'gf'); import gf; gf.log('fehler', nische='$n', fehler='Laufbudget aufgebraucht')" || true; continue; fi
++              if [ "$REST" -lt 15 ]; then FEHL=1; echo "::error::$n ausgelassen: Laufbudget aufgebraucht"; NISCHE="$n" python -c "import sys, os; sys.path.insert(0, 'gf'); import gf; gf.log('fehler', **gf.laufdaten(os.environ['NISCHE'], 1), nische=os.environ['NISCHE'], fehler='Laufbudget aufgebraucht')" || true; continue; fi
+               timeout "${REST}m" python gf/gf.py produziere "$n" || { RC=$?; FEHL=1; echo "::error::$n fehlgeschlagen (Exit $RC)"; push "Video fehlgeschlagen" "$n konnte nicht produziert werden."
+               # gf.py schreibt seine Fehlerzeile selbst; nur beim Zeit-Abbruch (124) fehlt sie
+-              [ "$RC" = "124" ] && python -c "import sys; sys.path.insert(0, 'gf'); import gf; gf.log('fehler', nische='$n', fehler='60-Min-Budget je Slot ueberschritten')" || true; }
++              [ "$RC" = "124" ] && NISCHE="$n" python -c "import sys, os; sys.path.insert(0, 'gf'); import gf; gf.log('fehler', **gf.timeoutdaten(os.environ['NISCHE']), nische=os.environ['NISCHE'], fehler='60-Min-Budget je Slot ueberschritten')" || true; }
+             done;;
+           esac
+           # S1: Kritiker-Kalibrierung woechentlich (Sonntag) VOR dem Bericht, damit der Bericht das neue Ergebnis meldet
+diff --git a/.github/workflows/takt.yml b/.github/workflows/takt.yml
+index a9d9971..02bb7ee 100644
+--- a/.github/workflows/takt.yml
++++ b/.github/workflows/takt.yml
+@@ -84,6 +84,6 @@ jobs:
+           if frisch:
+               print("Geschaeftsfuehrer-Lauf schon vorhanden -> nicht doppelt starten")
+           else:
+-              gh("workflow", "run", "geschaeftsfuehrer.yml", "-f", f"aufgabe={a}", "-f", f"nischen={n}", "-f", "posten=1")
++              gh("workflow", "run", "geschaeftsfuehrer.yml", "-f", f"aufgabe={a}", "-f", f"nischen={n}", "-f", "posten=1", "-f", f"geplant={t.isoformat()}")
+           gh("workflow", "run", "takt.yml", "-f", f"nach={t.isoformat()}")
+           PY
