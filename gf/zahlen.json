@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19 08:08",
+ "stand": "2026-12-19 09:40",
  "videos": [
   {
    "id": "6b23a5a3dacb8f4ff1aeaa22",
@@ -664,9 +664,9 @@
    "abschluss": 0.0284,
    "post_id": "6b1939fff1a9b80f3e4c8b3f",
    "mechanismus": null,
-   "sehdauer_s": 4.8,
+   "sehdauer_s": 4.5,
    "dauer_s": 33.6,
-   "anteil_de": 0.018,
+   "anteil_de": 0.021,
    "url": "https://www.tiktok.com/@echoesofthepast.ai/video/7717263278128270625?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {
@@ -722,7 +722,7 @@
    "abschluss": 0.075,
    "post_id": "6b19104b0a19d5dbbe5f1cee",
    "mechanismus": null,
-   "sehdauer_s": 6.3,
+   "sehdauer_s": 5.7,
    "dauer_s": 32.8,
    "anteil_de": null,
    "url": "https://www.tiktok.com/@echoesofthepast.ai/video/7717217426559094049?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"

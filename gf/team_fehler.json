@@ -2,16 +2,6 @@
  {
   "rolle": "Themen-Kritiker",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"The Yorkshire Ripper (13 strangulations) scores 9/10 for scroll‑stopping power due to its extreme violence and notoriety, and 9/10 for fact safety because the events are thoroughly documented in reliable sources. The Titchfield Rector is far less known (4/10 scroll‑stopping) and its details are sparse (5/10 fact safety), making the Ripper the stronger, safer viral choice.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Yorkshire Ripper\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Great Mortuary Mysteries\"}"
+  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Option 1 (Korrigiere Rechtschreibung und Tonfall gleichzeitig – ein einziger Prompt) erzielt die höchste kombinierte Bewertung: Scroll‑Stopping‑Power 8/10 (starke Nachfrage bei Schüler*innen, Berufstätigen und Content‑Creator*innen) und Fact‑Safety 9/10 (es geht ausschließlich um die Funktionsweise von Prompt‑Engineering, was gut dokumentiert und unverfälscht ist). Im Vergleich zu den anderen Ideen (Rezept‑Prompt: 7/10 & 9/10; Produkt‑Pitch‑Prompt: 6/10 & 9/10) bietet dieser Kurz‑Trick das beste virale Potenzial und ist gleichzeitig völlig faktenbasiert.\"\n}"
  }
 ]
