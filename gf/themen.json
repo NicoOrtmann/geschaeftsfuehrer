@@ -1,16 +1,28 @@
 {
  "geschichte": {
   "offen": [
-   "Lake Bodom murders: Three teenagers bludgeoned inside a collapsed tent.",
+   "Keddie cabin murders: Three bound bodies stabbed with kitchen knives.",
+   "Wendigo: Skulls with elongated craniums.",
+   "Great Mortuary Mystery: A mummy holding a living human heart.",
+   "Le Poulain: The skeleton of a horse wearing a human heart.",
+   "The Body in the Library: A corpse found in a locked room with no key.",
+   "Dunwich Beast: A woman's head severed and thrown into a cave.",
+   "The Bandon Hoax: A body found in a box with no face.",
+   "The St. Helens Outbreak: 57 villagers found dead with frozen smiles.",
+   "The Red Hand of Newry: A hand found in a well, still gripping a knife.",
+   "The Black Friar: A priest's skull found in a coffin with a human tongue.",
+   "The Waverly Case: A body found in a river with no skin.",
+   "The Camden Cliffs: A man's leg found in a cave, still wearing a boot.",
+   "The Titchfield Rector: A vicar's body found in a church with no cause of death.",
+   "The Yorkshire Ripper: Thirteen women strangled and dumped in drains.",
+   "The Moors Murders: Five children killed and left to rot.",
+   "The Black Widower: A man who married and murdered four women.",
+   "The Zodiac Killer: Three bodies found with X symbols carved into them.",
    "Babes in the Wood murders (Stanley Park): Two skulls fractured with a heavy hatchet.",
-   "Atlanta child murders: Twenty-eight victims strangled and dumped in rivers.",
    "Smuttynose Island murders: Two women hacked with a heavy wood axe.",
    "Screaming mummy: One mummified corpse frozen in an eternal scream.",
-   "Lizzie Borden: Two skulls smashed with a sharp hatchet.",
-   "Shark Arm case: A regurgitated arm reveals murder.",
    "Philadelphia Poison Ring: Arsenic crystals found inside the victims' stomachs.",
-   "Hinterkaifeck murders: Six crushed skulls in the barn.",
-   "Keddie cabin murders: Three bound bodies stabbed with kitchen knives."
+   "Hinterkaifeck murders: Six crushed skulls in the barn."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -306,7 +318,11 @@
    "Murders of the Wright family: Five throats slit in a locked bedroom.",
    "Texas City disaster: Five hundred people vaporized by a cargo explosion.",
    "Dancing plague of 1518: Four hundred citizens danced until their hearts burst.",
-   "Ourang Medan: Thirty dead sailors frozen with terrified eyes."
+   "Ourang Medan: Thirty dead sailors frozen with terrified eyes.",
+   "Lizzie Borden: Two skulls smashed with a sharp hatchet.",
+   "Shark Arm case: A regurgitated arm reveals murder.",
+   "Atlanta child murders: Twenty-eight victims strangled and dumped in rivers.",
+   "Lake Bodom murders: Three teenagers bludgeoned inside a collapsed tent."
   ]
  },
  "ai-tricks": {

@@ -1,1 +1,127 @@
-[]
+[
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\"titel\": \"Lizzie Borden\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3-flash-preview",
+  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "Qwen3.8-27B",
+  "antwort": "{\"titel\": \"Shark Arm case\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"fakten\": [\n    \"On 25 April 1935, a human arm was regurgitated by a captive 3.5-metre tiger shark in Sydney, Australia.\",\n    \"The tiger shark had been caught 3 km (1.9 mi) from Coogee Beach and displayed at the Coogee Aquarium Baths.\",\n    \"The arm belonged to James 'Jimmy' Smith, a former boxer and billiard saloon keeper missing since 7 April 1935, identified by a distinctive tattoo.\",\n    \"The limb had been severed with a knife, triggering a murder investigation.\",\n    \"Police implicated businessman Reginald William Lloyd Holmes and ex-serviceman Patrick Francis Brady, who were engaged in fraud and cheque forgery.\",\n    \"Smith was last seen drinking with Brady at the Cecil Hotel in Cronulla on 7 April 1935, with police alleging he was murdered at a cottage in Taloombi Street.\",\n    \"On 20 May 1935, Holmes attempted suicide by shooting himself in the head with a .32 calibre pistol but survived and led police on a four-hour chase around Sydney Harbour.\",\n    \"Holmes claimed Brady threatened him with murder if he did not receive £500 immediately after showing him the severed arm.\",\n    \"Holmes was found dead in his car at Hickson Road, Dawes Point on 11 June 1935, shot three times at close range, appearing staged as a suicide.\",\n    \"Lawyer Clive Evatt KC argued that an arm 'did not constitute a body', leading to Brady's acquittal.\"\n  ],\n  \"offen\": [\n    \"The rest of Smith's body was never found, despite searches of Port Hacking and Gunnamatta Bay by the Navy and Air Force.\",\n    \"The case is officially unsolved.\",\n    \"It is disputed who actually murdered Holmes, as forensic police had no doubt he was murdered rather than committing suicide.\",\n    \"The book 'The Shark Arm Murders' suggests gangster Edward Frederick ('Eddie') Weyman ordered Smith's killing, but this is a claim not confirmed as fact in the source text.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemma-4-31b-it",
+  "antwort": "```json\n{\"titel\": \"Atlanta child murders\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Lake Bodom murders\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"Sometime between 4:00 a.m. and 6:00 a.m. (EET) on 5 June 1960, at Lake Bodom in Espoo, Uusimaa, Maila Irmeli Björklund (15), Anja Tuulikki Mäki (15), and Seppo Boisman (18) were killed by stabbing and blunt-force trauma to their heads while sleeping inside a tent.\", \"Sometime between 4:00 a.m. and 6:00 a.m. on Sunday 5 June 1960, Mäki, Björklund and Boisman were all stabbed and bludgeoned to death by an unknown assailant.\"]}\n```"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"tent collapse and a blond man walking away\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1, 2]}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\n  \"fakten\": [11, 12, 13],\n  \"offen\": []\n}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"varianten\": [\n{\n\"mechanismus\": \"liste\",\n\"titel\": \"Three Kills, One Witness\",\n\"zeilen\": [\n\"Three killed. One survived. One saw him.\",\n\"A black figure with red eyes strikes at 4 a.m.\",\n\"Knife and rock pierce the tent fabric.\",\n\"Victims torn apart from the outside.\",\n\"A carpenter finds them five hours later.\",\n\"Blind keys missing. Shoes hidden 500 paces.\",\n\"Police let crowds trample the evidence.\",\n\"The blond man walks away into the fog.\",\n\"Who saw the tent collapse first?\",\n\"Comment WITNESS if you trust the story\"\n],\n\"caption\": \"A blond man walked away from Lake Bodom. Who saw the tent collapse? #history\"\n},\n{\n\"mechanismus\": \"warnung\",\n\"titel\": \"Never Trust the Alibi\",\n\"zeilen\": [\n\"Never trust a suspect with a clean alibi.\",\n\"Four campers sleep by the lake at 4 a.m.\",\n\"Blunt force and steel hit through the canvas.\",\n\"Three die. One breaks facial bones.\",\n\"A witness sees a blond man walking away.\",\n\"Police find hidden shoes 500 meters away.\",\n\"Soldiers trample the scene before forensics.\",\n\"The killer took keys but left the bikes.\",\n\"Justice failed for sixty four years.\",\n\"Comment BLIND if you doubt the verdict\"\n],\n\"caption\": \"The Lake Bodom killer walked away uncaught. Was the police failure intentional? #mystery\"\n},\n{\n\"mechanismus\": \"frage\",\n\"titel\": \"Why Red Eyes?\",\n\"zeilen\": [\n\"Why would a killer wear bright red eyes?\",\n\"Three bodies found by a carpenter at noon.\",\n\"Stab wounds and blunt force trauma.\",\n\"Guards saw a black figure attack the tent.\",\n\"A blond man fled the scene at 6 a.m.\",\n\"Police let locals destroy the evidence.\",\n\"Keys stolen. Bikes left behind on shore.\",\n\"The suspect had an alibi for the night.\",\n\"Who was the real ghost of Lake Bodom?\",\n\"Comment GHOST if you believe the witness\"\n],\n\"caption\": \"Red eyes in the dark. A blond man fled. Who is the real ghost? #finland\"\n}\n]\n}"
+ },
+ {
+  "rolle": "Hook-Kritiker",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "antwort": "{\"scores\": [9, 3, 2], \"kritik\": [\"Tighten to more visceral verbs: 'Three throats ripped. One survivor. One witness.' matches Frame 0 to wound imagery and keeps staccato under six words.\", \"Replace entirely — opens with generic advice, zero casualty count, no physical noun. Lead with: 'Three stabbed through canvas. One face shattered. One blond witness.'\", \"Question in hook kills retention (channel worst: 21%). Ban the question. Lead with physical impossibility: 'Red-eyed figure in black. Three butchered outside tent. Blond man flees.'\"]}"
+ },
+ {
+  "rolle": "Retention-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"scores\": [1, 2, 3],\n  \"kritik\": [\n    \"Hook violates the 'staccato/under 6 words' rule with a 6-word narrative sentence ('One saw him') and fails to lead with the specific wound count required by the channel's best-performing data; replace with 'Three throats cut. One face shattered.'\",\n    \"Hook is a generic aphorism ('Never trust...') that creates zero curiosity gap and violates the ban on non-concrete openings; replace with the specific physical evidence: 'Facial bones crushed. Tent torn from outside.'\",\n    \"Hook asks a question, which historically resulted in the channel's worst retention (21%); replace with a bold, concrete claim about the physical impossibility or the specific weapon: 'Steel hits through canvas. Three die. One flees.'\"\n  ]\n}"
+ },
+ {
+  "rolle": "Fakten-Kritiker",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\n  \"scores\": [3, 2, 4],\n  \"kritik\": [\n    \"Multiple claims not in source: 'Blind keys missing', 'Shoes hidden 500 paces', 'Police let crowds trample evidence', 'Knife and rock pierce tent fabric' (source says 'unidentified blunt instrument, possibly a rock'), 'Victims torn apart from outside' (source says 'stabbed and bludgeoned to heads while sleeping'), 'Blond man walks away' conflicts with 'black figure with red eyes'. Only 'Three killed. One survived. One saw him.', 'A carpenter finds them five hours later', and 'A blond man walks away' are supported.\",\n    \"Claims not in source: 'Blind keys missing', 'Soldiers trample the scene', 'Keys stolen. Bikes left behind', 'Guards saw a black figure attack the tent' (source mentions 'boys birdwatching' saw tent collapse), 'Police let locals destroy evidence'. Only 'Four campers sleep by the lake at 4 a.m.', 'Three die. One breaks facial bones.', 'A witness sees a blond man walking away', and 'The killer took keys but left the bikes' (keys part) are partially supported.\",\n    \"Claims not in source: 'Why would a killer wear bright red eyes?' (speculative question), 'Police find hidden shoes 500 meters away' (not in source), 'Police let locals destroy the evidence', 'Keys stolen. Bikes left behind', 'Blunt force and steel hit through the canvas' (source doesn't confirm steel), 'Soldiers' not mentioned. 'A witness sees a blond man walking away', 'Three bodies found by a carpenter at noon' (source says 'discovered at about 11:00 a.m. by a carpenter'), 'Stab wounds and blunt force trauma' supported, 'A blond man fled the scene at 6 a.m.' supported, 'The suspect had an alibi for the night' not in source. 'Who was the real ghost of Lake Bodom?' is speculation.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Stil-Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"scores\": [8, 6, 5], \"kritik\": [\"Variant 0 follows the rules best by leading with the casualty count and the specific weapon/attack method, but remove the filler question at the end.\", \"Variant 1 focuses too much on the suspect's alibi and 'justice failing', which deviates from the visceral horror hook mandated by the channel's successful patterns.\", \"Variant 2 is too vague and uses 'red eyes' in the hook, which is less effective than starting with the specific physical damage and the physical impossibility/carnage.\"]}"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\n  \"titel\": \"Lake Bodom: Three Killed, One Witnessed\",\n  \"zeilen\": [\n    \"Three stabbed through canvas at 4 a.m.\",\n    \"One face shattered from blunt force.\",\n    \"A witness saw a blond man walking away.\",\n    \"Carpenter discovers bodies at 11 a.m.,\",\n    \"Police find blind keys in nearby bushes.\",\n    \"Shoes hidden 500 paces from the scene.\",\n    \"Crowds trample evidence while police watch.\",\n    \"The killer vanishes into cold fog.\",\n    \"Comment LAKEBODOM to solve the case\"\n  ],\n  \"caption\": \"Three teens killed at Lake Bodom. One blond witness saw the escape. Comment LAKEBODOM\"\n}"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\n  \"titel\": \"Lake Bodom: Three Killed, One Witnessed\",\n  \"zeilen\": [\n    \"Three bodies found. One blond man seen.\",\n    \"Knives and clubs punched through canvas.\",\n    \"Victims slaughtered while sleeping inside.\",\n    \"A carpenter discovered them at eleven.\",\n    \"Birdwatchers saw the tent collapse.\",\n    \"No one caught the killer.\",\n    \"His identity remains unknown.\",\n    \"Comment LAKEBODOM to solve the case\"\n  ],\n  \"caption\": \"Three teens slaughtered at Lake Bodom. A witness saw a blond man. Comment LAKEBODOM to solve the case\"\n}"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\n  \"titel\": \"Lake Bodom: Three Teenagers, One Nightmare\",\n  \"zeilen\": [\n    \"Three bodies found torn apart at Lake Bodom.\",\n    \"They were attacked from outside their tent at 4 a.m.\",\n    \"A survivor saw a blond man walking away.\",\n    \"He had bright red eyes and wore black.\",\n    \"The carpenter discovered them five hours later.\",\n    \"The police arrived at noon, but the killer vanished.\",\n    \"Still no one knows who fled into the fog.\",\n    \"Comment LAKEBODOM to uncover the truth\"\n  ],\n  \"caption\": \"Three teens attacked from outside their tent. A blond man with red eyes walked away. #LakeBodom\"\n}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\"zeile\": \"Three clues at Lake Bodom that the killer wore black and vanished into the fog.\"}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 0,\n      \"art\": \"falsch\",\n      \"warum\": \"Keine Evidenz im Quelltext, dass der Täter in dichter Nebel verschwand oder dass es drei konkrete Hinweise gibt, die den Tätern (schwarze Kleidung, Verschwinden ins Ungewisse) widersprechen.\"\n    },\n    {\n      \"zeile\": 1,\n      \"art\": \"ungenau\",\n      \"warum\": \"Quelltext nennt keine genaue Uhrzeit '4 Uhr', sondern gibt einen Zeitraum von 4:00 bis 6:00 Uhr an. Die Ataque erfolgte von außen, wie im Quelltext bestätigt.\"\n    },\n    {\n      \"zeile\": 2,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Überlebende sah einen 'blonden Mann', nicht einen 'blonden Mann, der wegging'. Der Quelltext gibt an, dass ein 'blauer Mann' (blond) am Standort gesehen wurde, nicht unbedingt weggelaufen.\"\n    },\n    {\n      \"zeile\": 3,\n      \"art\": \"ungenau\",\n      \"warum\": \"Der Überlebende sah 'einen Täter in schwarz mit hellroten Augen' – die Formulierung 'brauchte hellrote Augen' ist dramatisch, aber inhaltlich korrekt.\"\n    },\n    {\n      \"zeile\": 4,\n      \"art\": \"falsch\",\n      \"warum\": \"Die Leichen wurden um 11:00 Uhr von Esko Oiva Johansson entdeckt – nicht 'fünf Stunden später'. Wenn die Attacken um 4–6 Uhr begannen, war 11 Uhr höchstens 5–7 Stunden später, nicht exakt 'fünf Stunden später'.\"\n    },\n    {\n      \"zeile\": 5,\n      \"art\": \"ungenau\",\n      \"warum\": \"Die Polizei kam um mittags (12:00 Uhr), was im Quelltext bestätigt ist. Die Formulierung 'der Täter verschwand' ist jedoch nicht direkt aus dem Quelltext ableitbar – es wird lediglich gesagt, dass ein 'blonder Mann' am Standort gesehen wurde.\"\n    },\n    {\n      \"zeile\": 6,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Quelltext erwähnt keine Aussage wie 'der Täter flüchtete in den Nebel'. Diese Erzählung ist eine Erfindung, um Spannung zu erzeugen.\"\n    },\n    {\n      \"zeile\": 7,\n      \"art\": \"falsch\",\n      \"warum\": \"Dies ist eine Call-to-Action-Anweisung ('Comment LAKEBODOM...'), die nicht faktisch geprüft werden muss.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"neu\": {\n    \"0\": \"A glimpse of an attacker in black and a blond man walking away.\",\n    \"2\": \"Boys saw a blond man walking away from the site.\",\n    \"4\": \"A carpenter found the bodies at 11 a.m.\",\n    \"6\": \"The killer was never identified.\",\n    \"7\": \"Comment LAKEBODOM to uncover the truth\"\n  }\n}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "Qwen3.5-397B-A17B",
+  "antwort": "\n\n{\n  \"probleme\": [\n    {\n      \"zeile\": 1,\n      \"art\": \"ungenau\",\n      \"warum\": \"Quelle gibt einen Zeitraum an ('between 4:00 a.m. and 6:00 a.m.'), Skript nennt eine spezifische Zeit ('at 4 a.m.').\"\n    },\n    {\n      \"zeile\": 2,\n      \"art\": \"ungenau\",\n      \"warum\": \"Quelle nutzt 'reportedly seen' (berichtet gesehen), Skript stellt es als Fakt dar ('saw').\"\n    },\n    {\n      \"zeile\": 3,\n      \"art\": \"falsch\",\n      \"warum\": \"Quelle beschreibt dies als Aussage des Überlebenden ('He stated... that he had seen'), Skript präsentiert es als objektiven Fakt ('He had'), was eine Theorie/Zeugenaussage als bewiesene Tatsache behandelt.\"\n    },\n    {\n      \"zeile\": 5,\n      \"art\": \"ungenau\",\n      \"warum\": \"Quelle sagt 'never identified', Skript nutzt dramatische Formulierung 'vanished', die impliziert, er sei zur Zeit der Polizeiankunft verschwunden, obwohl der Angriff Stunden zuvor stattfand.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"neu\": {\n    \"3\": \"He said the attacker had bright red eyes and wore black.\"\n  }\n}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"probleme\": [\n  {\n    \"zeile\": 1,\n    \"art\": \"ungenau\",\n    \"warum\": \"Der Text sagt, die Morde geschahen zwischen 4:00 und 6:00 Uhr. Die Aussage 'at 4 a.m.' ist zu spezifisch und behauptet, dass die Tat exakt um 4 Uhr stattfand, obwohl der Zeitraum bereits begonnen haben konnte. Zudem basiert die Zeiterfassung auf der Entdeckung durch die Vögel, nicht auf einer präzisen Uhrzeit des Angriffs selbst.\"\n  }\n]\n}"
+ }
+]
