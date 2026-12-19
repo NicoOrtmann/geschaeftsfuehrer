@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19 11:09",
+ "stand": "2026-12-19 12:40",
  "videos": [
   {
    "id": "6b23a5a3dacb8f4ff1aeaa22",
@@ -518,9 +518,9 @@
    "abschluss": 0.0374,
    "post_id": "6b1a75e0a2abac3edc240760",
    "mechanismus": null,
-   "sehdauer_s": 6.0,
+   "sehdauer_s": 5.3,
    "dauer_s": 27.6,
-   "anteil_de": 0.721,
+   "anteil_de": 0.677,
    "url": "https://www.tiktok.com/@tryai.nico/video/7717610533960060199?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {
@@ -692,12 +692,12 @@
    "halt_1s": 0.42999999999999994,
    "halt_3s": 0.18,
    "halt_ende": 0.02,
-   "abschluss": 0.0178,
+   "abschluss": 0.0177,
    "post_id": "6b1924f54dbad4c1b134c1d0",
    "mechanismus": null,
-   "sehdauer_s": 3.8,
+   "sehdauer_s": 3.4,
    "dauer_s": 33.1,
-   "anteil_de": 0.852,
+   "anteil_de": 0.811,
    "url": "https://www.tiktok.com/@tryai.nico/video/7717240122911018273?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {

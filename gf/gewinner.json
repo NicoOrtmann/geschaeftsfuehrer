@@ -18,7 +18,7 @@
   "stil": {}
  },
  "ai-tricks": {
-  "lage": "REAL NUMBERS of your last 21 videos (median): 635 views, like rate 1.0%, viewers still watching after 1 s: 56%, after 3 s: 28%, average watch time 4.0 s of 33 s. 82% of viewers are from Germany. Biggest problems right now: most viewers swipe away in the FIRST SECOND: frame 1 must already show a bold, readable, surprising statement or image - no intro, no logo, no slow fade-in, the voice starts at 0.0 s with the hook; the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
+  "lage": "REAL NUMBERS of your last 21 videos (median): 635 views, like rate 1.0%, viewers still watching after 1 s: 56%, after 3 s: 28%, average watch time 4.0 s of 33 s. 81% of viewers are from Germany. Biggest problems right now: most viewers swipe away in the FIRST SECOND: frame 1 must already show a bold, readable, surprising statement or image - no intro, no logo, no slow fade-in, the voice starts at 0.0 s with the hook; the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
   "top": [
    "Der 3-Fragen-Trick | hook: Hör auf, ChatGPT so zu fragen! | 760 views, watched to the end: 5%, kept after 3 s: 45%",
    "Halluzinationen stoppen – Quellen prüfen | hook: So zwingst du ChatGPT zu echten Quellen! | 716 views, watched to the end: 4%, kept after 3 s: 44%",
@@ -37,18 +37,18 @@
    "format": {
     "tages_sprint": 0.2,
     "kinetic_canvas": 0.242,
-    "split_explainer": 0.123,
-    "ampel_countdown": 0.3
+    "split_explainer": 0.122,
+    "ampel_countdown": 0.298
    },
    "theme": {
     "creme": 0.169,
     "slate": 0.242,
-    "oled": 0.3
+    "oled": 0.298
    },
    "tracker": {
     "zeitleiste": 0.221,
-    "brotkrumen": 0.123,
-    "ampeln": 0.3
+    "brotkrumen": 0.122,
+    "ampeln": 0.298
    },
    "look": {},
    "palette": {},

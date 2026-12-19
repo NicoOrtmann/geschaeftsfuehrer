@@ -1,17 +1,17 @@
 [
  {
-  "rolle": "Rechercheur",
+  "rolle": "Themen-Kritiker",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"The Black Friar\"\n}"
+  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Ein 5‑Punkte‑Checkliste‑Video zum perfekten TikTok‑Upload hat das höchste virale Potenzial, weil es direkt die Plattform‑Zielgruppe anspricht und sofort umsetzbare Tipps liefert (Scroll‑Stopping‑Power ≈8). Die Punkte basieren auf klar dokumentierten Best‑Practices (z. B. Auflösung, Untertitel, Hook‑Platzierung), sodass die Faktenlage sicher ist (Fact‑Safety ≈9).\"\n}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"The Dunwich Beast\"}"
+  "antwort": "{\n  \"titel\": \"Filmempfehlung per KI: kein Horror‑Flop\",\n  \"prompt_schlecht\": \"Welchen Film soll ich am Samstagabend schauen?\",\n  \"trick\": \"Berücksichtige, dass ich keine Horrorfilme mag und die Laufzeit maximal 2 Stunden beträgt.\",\n  \"schritte\": [\n    \"Prompt tippen\",\n    \"Zusatz anhängen\",\n    \"Ergebnis nutzen\"\n  ],\n  \"hook\": [\n    \"Stoppe das\",\n    \"KI wählt mies\"\n  ]\n}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Experiment-Richter",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Screaming Mummy\"}"
+  "antwort": "{\n  \"beide_erledigt\": false,\n  \"b_klar_besser\": true,\n  \"grund\": \"Antwort A gibt Empfehlungen, berücksichtigt aber die Laufzeit‑Beschränkung nicht (z. B. Top Gun: Maverick > 2 Stunden) und erwähnt die Horror‑Präferenz nur implizit. Antwort B liefert eine klare, tabellarische Liste, alle Filme sind unter 2 Stunden, kein Horror und mit kurzen Beschreibungen und Gründen, sodass sie die Vorgaben vollständig erfüllt und für den Nutzer verständlicher ist.\"\n}"
  }
 ]
