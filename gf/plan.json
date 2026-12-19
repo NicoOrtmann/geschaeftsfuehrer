@@ -1,17 +1,17 @@
 {
  "abteilungen": {
   "ai-tricks": {
-   "videos": 2,
-   "experiment": "Wechsel des Hook‑Stils von einem direkten Befehl zu einer dringenden Warnung (z. B. „Achtung: ChatGPT lügt dich bei Reise‑Planungen!“) bei ansonsten identischem Skript, Bild‑ und Audio‑Design.",
-   "themen": "Prompt‑Technik zur Vermeidung von Halluzinationen bei Berlin‑Reiseplänen – konkrete, sofort anwendbare Prompt‑Struktur."
+   "videos": 1,
+   "experiment": "Ändere den Hook‑Typ von einem Warn‑Hook zu einem Überraschungs‑Hook (z. B. „Du glaubst nicht, was ChatGPT gerade getan hat!“) und halte die Länge bei 27 s konstant.",
+   "themen": "Kurz‑Trick: Wie du ChatGPT zwingst, nur überprüfte Quellen zu zitieren (mit Prompt‑Beispiel sofort nach dem Hook)."
   },
   "geschichte": {
-   "videos": 2,
-   "experiment": "Ersetzen des numerischen Casualty‑Hooks durch einen aktiven Akt‑Hook (z. B. „Ripped off 113 throats“) und synchrones Bildmaterial im Frame 0, alles andere unverändert.",
-   "themen": "Der Beast of Gévaudan – Fokus auf physische Gewalt, alle Fakten aus dem Wikipedia‑Eintrag, Legenden klar als Legenden gekennzeichnet."
+   "videos": 1,
+   "experiment": "Ändere den visuellen Stil des Frame‑0: Zeige das reale Verletzungsobjekt (z. B. ein zerfetztes Fell) exakt zu Wort 1, während die vorherige Hook‑Version nur Text nutzte.",
+   "themen": "Rätsel: 112 Zähne gerissen – das rätselhafte Tier des Amazonas, basierend auf gesicherten Wikipedia‑Einträgen."
   }
  },
- "fokus_des_tages": "Stabilisierung der JSON‑Workflows und API‑Keys, Durchführung der Hook‑Experimente in beiden Kanälen, und Sicherstellung vollständiger Wikipedia‑Quellen.",
- "risiken": "Instabile API‑Keys, erneuter Hook‑Block durch verbotene Zahlen, fehlende oder unzureichende Quellen, Überschreiten des Limits von 3 Posts pro Kanal.",
- "datum": "2026-12-18"
+ "fokus_des_tages": "Stabilisierung der JSON‑Pipeline und API‑Keys, während jeweils ein kontrolliertes Experiment pro Kanal durchgeführt wird, um sofortige Verbesserungen bei Hook‑Wirksamkeit und Frame‑0‑Visuellem zu messen.",
+ "risiken": "Mögliche API‑Key‑Ausfälle, ungesicherte Wikipedia‑Quellen für das Geschichts‑Thema, erneut fehlerhafte JSON‑Ausgabe, Überschreitung des 3‑Posts‑Limits bei unvorhergesehenen Wiederholungen.",
+ "datum": "2026-12-19"
 }
