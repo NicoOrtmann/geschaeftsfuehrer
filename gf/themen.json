@@ -1,22 +1,16 @@
 {
  "geschichte": {
   "offen": [
-   "Central Park Five: Five teens beaten for a rape they didn't commit.",
-   "Flintshire curse: Thirty children dead from one poisoned well.",
-   "Isle of Man murders: A bride found with thirty-eight stab wounds.",
-   "Mary Celeste: A ship found floating with the crew gone.",
-   "Pell's disease: Eyes turned yellow and blind without a cure.",
-   "Plague of 1665: A child locked in a house with no food.",
-   "Rumford fireplace: Heat trapped in a room with zero ventilation.",
-   "The Black Widower: A man who married and murdered four women.",
-   "Babes in the Wood murders (Stanley Park): Two skulls fractured with a heavy hatchet.",
-   "Smuttynose Island murders: Two women hacked with a heavy wood axe.",
    "Philadelphia Poison Ring: Arsenic crystals found inside the victims' stomachs.",
    "Hinterkaifeck murders: Six crushed skulls in the barn.",
    "Keddie cabin murders: Three bound bodies stabbed with kitchen knives.",
    "Dunwich Monster: A headless corpse clawing at a sealed door.",
-   "Hound of the Baskervilles (novel): Forty-seven years of missing bodies.",
-   "Three Mile Island disaster: A reactor core melted into a silent pool."
+   "Flintshire curse: Thirty children dead from one poisoned well.",
+   "Isle of Man murders: A bride found with thirty-eight stab wounds.",
+   "The Black Widower: A man who married and murdered four women.",
+   "Babes in the Wood murders (Stanley Park): Two skulls fractured with a heavy hatchet.",
+   "Smuttynose Island murders: Two women hacked with a heavy wood axe.",
+   "Hound of the Baskervilles (novel): Forty-seven years of missing bodies."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -338,7 +332,13 @@
    "Green Children of Woolpit: Two green-skinned kids speaking an unknown language.",
    "San Francisco earthquake of 1906: A street split in half by fire.",
    "Somerton Man: A body found with a code on his chest.",
-   "Bodmin Moor standing stones: A full skeleton found inside a cracked stone."
+   "Bodmin Moor standing stones: A full skeleton found inside a cracked stone.",
+   "Central Park Five: Five teens beaten for a rape they didn't commit.",
+   "Plague of 1665: A child locked in a house with no food.",
+   "Three Mile Island disaster: A reactor core melted into a silent pool.",
+   "Mary Celeste: A ship found floating with the crew gone.",
+   "Rumford fireplace: Heat trapped in a room with zero ventilation.",
+   "Pell's disease: Eyes turned yellow and blind without a cure."
   ]
  },
  "ai-tricks": {

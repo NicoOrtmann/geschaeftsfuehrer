@@ -1,72 +1,42 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\"wahl\": 2, \"begruendung\": \"Option 2 (ELI5) hat das höchste virale Potenzial (Scroll-Stopping: 9/10, Fact-Safety: 10/10). Es löst ein universelles Problem (komplexe Infos verstehen) und ermöglicht den bewährten 'Hör auf...'-Hook ('Hör auf, ChatGPT normal nach Erklärungen zu fragen!'). Im Vergleich zu SEO (zu nischig) oder Buchzusammenfassungen (etwas trocken) bietet es den stärksten visuellen 'Aha-Effekt', was laut Kanal-Daten für höhere Retention sorgt.\"}"
- },
- {
-  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Buchwahl: 5‑Jährige Erklärungen\",\n  \"prompt_schlecht\": \"Nenne drei Bücher für einen 15‑Jährigen.\",\n  \"trick\": \"Erkläre jedes Buch, als würdest du einem 5‑Jährigen das Thema einfach erklären.\",\n  \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Antwort lesen\"],\n  \"hook\": [\"Buchwahl?\", \"Wie ein Kind!\"]\n}"
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Mary Celeste scores higher on scroll‑stopping power (7/10) due to its eerie ghost‑ship mystery, while still being well‑documented (fact safety 8/10). Pell's disease is factually solid (9/10) but less visually compelling (5/10), making it less likely to go viral on TikTok.\"\n}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Mary Celeste\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"Mary Celeste ... was discovered adrift and deserted in the Atlantic Ocean off the Azores on December 4, 1872.\",\n    \"The Canadian brigantine Dei Gratia found the Mary Celeste in a dishevelled but seaworthy condition under partial sail and with the lifeboat missing.\",\n    \"None of those who had been on board were ever seen or heard from again.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
   "model": "gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Artikel in 3 Mini‑Bulletpoints zusammenfassen\",\n  \"prompt_schlecht\": \"Fasse den folgenden Text zusammen:\",\n  \"trick\": \"Gib die Zusammenfassung als 3 Stichpunkte, jeder höchstens 20 Wörter, mit der Überschrift 'Wichtig'.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"Kurz und klar\",\n    \"Nur 3 Punkte\",\n    \"Boom, fertig!\"\n  ]\n}"
+  "antwort": "{\"zeile\": \"Ship found intact, cargo intact, crew's belongings undisturbed\"}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Rechercheur",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\"titel\": \"Rumford fireplace\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "Qwen3.5-397B-A17B",
+  "antwort": "\n\n{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Perfektes Geschenk in 1 Prompt\",\n  \"prompt_schlecht\": \"Wähle ein Geschenk für meine beste Freundin.\",\n  \"trick\": \"Füge hinzu: Du bist ein kreativer Geschenkberater für 15‑jährige Mädchen.\",\n  \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Antwort copy‑pasten\"],\n  \"hook\": [\"Geschenk‑Idee?\", \"Für deine BFF\", \"Boom!\"]\n}"
+  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Pell's disease is a real, documented medical condition with clear, verifiable sources (medical literature and Wikipedia), guaranteeing factual safety. While a fictional mystery like the Hound of the Baskervilles would spark curiosity, it lacks factual grounding, violating the 100% fact safety rule. Pell's disease still offers a strong visual hook (yellow, blind eyes) that can be presented dramatically, giving it decent scroll‑stopping power while remaining fully reliable.\"\n}"
  },
  {
-  "rolle": "Experiment-Richter",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": true,\n  \"grund\": \"Antwort A liefert nur ein generisches Konzept (Erinnerungsbox) und fragt am Ende nach Budget und Interessen, was für einen schnellen Tipp zu umständlich ist. Antwort B liefert sofort konkrete, trendige Produktideen (Jellycat, Skincare), die der Zielgruppe (15-Jährige) entsprechen, und strukturiert die Optionen nach 'Vibes', was für einen normalen Nutzer direkt umsetzbar ist und deutlich mehr Mehrwert bietet.\"\n}"
- },
- {
-  "rolle": "Autor",
+  "rolle": "Rechercheur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "We need to produce JSON with fields: \"zeilen\": list of spoken lines (7-10 lines), \"beats\": list of objects each with \"art\": ..., \"hl\": [] maybe others optional. Also \"hook_text\": array of 2-3 screen lines, max 14 chars each, same message as spoken line 1, punch word last. \"cta\": with \"frage\", \"a\", \"b\". \"caption\": max 120 chars.\n\nWe must follow constraints:\n\n- Hook mechanism: list promise pattern: \"<Zahl> <Dinge>, die <Ergebnis> - <Nr. 3> ist <Wertung>\". Must be a list promise with small number of items, the last one is strongest. For example: \"Drei Geschenk‑Ideen, die beeindrucken – die dritte ist der Hammer\". Must be max 8 words, under 2.5 seconds. Must not copy previous openings.\n\n- Provide 7-10 spoken lines, 65-90 words total.\n\n- Content: talk about normal prompt (Wähle ein Geschenk für meine beste Freundin.) and its weak answer (the \"normal answer\" given). Then trick: add \"Du bist ein kreativer Geschenkberater für 15‑jährige Mädchen.\" and the better answer (the \"trick answer\").\n\n- Then how to copy it (instructions). Then question CTA.\n\n- Each line must have visual 'art' assigned accordingly: line 1 hook => art \"hook\". Next line normal prompt => \"chat_schlecht\". Next line the trick? Actually \"chat_gut\" for trick prompt + real answer. Then \"prompt\" for the trick prompt to copy. Then \"vergleich\" for both answers. Then \"schritte\" for the 3 steps? Actually we need line that says \"wie du's kopierst\" maybe steps. Then final line question CTA.\n\nWe need to assign each line's beat with appropriate art. Provide optional fields: \"sticker\", \"stempel\", \"robo\", \"hl\". Must include \"zahl\" if line contains number.\n\nWe need \"hook_text\": 2-3 screen lines, max 14 chars each, same message as spoken line 1, punch word last. So we need to break hook phrase into short lines, each <=14 chars. The punch word last (likely \"Hammer\").\n\nLet's craft hook: \"Drei Geschenk‑Ideen, die begeistern – die dritte ist der Hammer\". Count words: \"Drei\" (1), \"Geschenk‑Ideen,\" (2), \"die\" (3), \"begeistern\" (4), \"–\" maybe not counted, \"die\" (5), \"dritte\" (6), \"ist\" (7), \"der\" (8), \"Hammer\" (9). That's 9 words, exceeds 8. Need max 8 words. Let's shorten: \"Drei Ideen, die beeindrucken – die dritte ist Hammer\". Count: \"Drei\"(1) \"Ideen,\"(2) \"die\"(3) \"beeindrucken\"(4) \"–\"(skip) \"die\"(5) \"dritte\"(6) \"ist\"(7) \"Hammer\"(8). That's 8 words. Good. Hook must be list promise: \"Drei Ideen, die beeindrucken – die dritte ist Hammer\". Good.\n\nNow ensure it's within 2.5 seconds spoken, okay.\n\nNow lines:\n\n1. Hook (as above). (8 words)\n\n2. Normal prompt and weak answer description: maybe \"Normal: 'Wähle ein Geschenk für meine beste Freundin.' ChatGPT schlägt eine Erinnerungs‑Box vor.\" Let's count words. Need total 65-90 words across all lines. Let's plan.\n\nLine 2: \"Normaler Prompt: 'Wähle ein Geschenk für meine beste Freundin.' Die KI gibt eine Erinnerungs‑Box als Idee.\" Words: Normaler(1) Prompt:(2) 'Wähle(3) ein(4) Geschenk(5) für(6) meine(7) beste(8) Freundin.'(9) Die(10) KI(11) gibt(12) eine(13) Erinnerungs‑Box(14) als(15) Idee(16). 16 words.\n\nLine 3: Trick prompt with added instruction: \"Trick‑Prompt: plus 'Du bist ein kreativer Geschenkberater für 15‑jährige Mädchen.'\" Words: Trick‑Prompt:(1) plus(2) 'Du(3) bist(4) ein(5) kreativer(6) Geschenkberater(7) für(8) 15‑jährige(9) Mädchen.'(10). That's 10.\n\nLine 4: Better answer summary: \"Jetzt liefert die KI coole Vibe‑Ideen: Self‑Care‑Box, DIY‑Spa‑Set, trendiges Plüschtier.\" Count: Jetzt(1) liefert(2) die(3) KI(4) coole(5) Vibe‑Ideen:(6) Self‑Care‑Box,(7) DIY‑Spa‑Set,(8) trendiges(9) Plüschtier.(10). 10 words.\n\nLine 5: How to copy: \"Einfach Prompt tippen, KI antwortet sofort – copy & mach das Geschenk.\" Count: Einfach(1) Prompt(2) tippen,(3) KI(4) antwortet(5) sofort(6) –(skip) copy(7) & (8) mach(9) das(10) Geschenk.(11). 11 words.\n\nLine 6: CTA: \"Kommentiere 'GIFT', wenn du das ausprobierst.\" Count: Kommentiere(1) 'GIFT',(2) wenn(3) du(4) das(5) ausprobierst.(6). 6 words.\n\nWe have 6 lines; requirement 7-10 lines. Need 1-4 more lines, maybe"
- },
- {
-  "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"3 Geschenk-Ideen, Nr. 3 ist echt gut.\",\n    \"ChatGPT: Box mit Notizen und Schmuck.\",\n    \"Einfach lang und generisch. Na ja.\",\n    \"Aber mit diesem Zusatz wird es zum Hit.\",\n    \"Sag: Du bist Geschenkerberater für 15-Jährige.\",\n    \"Jetzt: Vibes, Jellycat und Spa-Kits.\",\n    \"Einfach diesen Satz ans Ende hängen.\",\n    \"Kopier den Trick für alle Fragen.\",\n    \"Kommentiere VIBES, wenn du das testen willst.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"3 Ideen\"\n      ],\n      \"sticker\": [\n        \"GESSCHENK-HACK\"\n      ]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\n        \"Box\",\n        \"Schmuck\"\n      ],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\n        \"generisch\"\n      ],\n      \"stempel\": [\n        \"NAJA\"\n      ],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Zusatz\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Geschenkberater\"\n      ],\n      \"sticker\": [\n        \"DER TRICK\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"Vibes\",\n        \"Jellycat\"\n      ],\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": \"Zusatz\",\n      \"hl\": [\n        \"aneinander\"\n      ]\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\n        \"kopieren\"\n      ]\n    },\n    {\n      \"art\": \"haken\",\n      \"hl\": [\n        \"VIBES\"\n      ]\n    }\n  ],\n  \"hook_text\": [\n    \"3 IDEEN\",\n    \"NR. 3\",\n    \"IST TOP\"\n  ],\n  \"cta\": {\n    \"frage\": \"Testest du das?\",\n    \"a\": \"Ja\",\n    \"b\": \"Nein\"\n  },\n  \"caption\": \"So macht ChatGPT aus schwachen Geschenk-Ideen echte Vibe-Maker. Trick ist simpel. #tryai #chatgpt #geschenk\"\n}\n```"
- },
- {
-  "rolle": "Kritiker",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "```json\n{\n  \"note\": 3,\n  \"fixes\": [\n    \"Hook massiv schärfen: '3 Geschenk-Ideen' ist zu vage; starte direkt mit dem Problem oder dem krassen Ergebnis (z.B. 'ChatGPT gibt dir nur Müll-Geschenke?').\",\n    \"Konkretheit: Der 'Zusatz' muss im Video sofort lesbar/kopierbar eingeblendet werden, nicht nur 'Sag: ...' als Fließtext.\",\n    \"Tempo: Der Aufbau ist zu langsam; der 'Hit'-Effekt (die konkrete Liste) muss in den ersten 5 Sekunden gezeigt werden, um die Drop-Off-Rate zu senken.\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Autor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"zeilen\": [\n    \"3 Geschenk‑Ideen, die Freundin lieben – #3 ist Volltreffer\",\n    \"Du schreibst: „Wähle ein Geschenk für meine beste Freundin.“ ChatGPT meint nur: „Eine hübsche Box mit Notizen.“\",\n    \"Jetzt ergänze: Du bist ein kreativer Geschenkberater für 15‑jährige Mädchen.\",\n    \"ChatGPT liefert sofort drei Vibes: Self‑Care‑Kit, DIY‑Foto‑Album, personalisiertes Armband.\",\n    \"Im Vergleich: das erste Ergebnis ist vage, das zweite gibt dir klare Ideen.\",\n    \"Kopiere den Prompt: „Wähle ein Geschenk… + Du bist ein kreativer Geschenkberater für 15‑jährige Mädchen.“\",\n    \"Kommentiere „GIFT“, wenn du das probierst.\"\n  ],\n  \"beats\": [\n    {\"art\": \"hook\", \"hl\": []},\n    {\"art\": \"chat_schlecht\", \"hl\": []},\n    {\"art\": \"prompt\", \"hl\": []},\n    {\"art\": \"chat_gut\", \"hl\": []},\n    {\"art\": \"vergleich\", \"hl\": []},\n    {\"art\": \"schritte\", \"hl\": []},\n    {\"art\": \"wort\", \"hl\": [\"GIFT\"]}\n  ],\n  \"hook_text\": [\n    \"3 Ideen, die\",\n    \"Freundin lieben\",\n    \"Volltreffer\"\n  ],\n  \"cta\": {\n    \"frage\": \"Wenn du das probierst?\",\n    \"a\": \"GIFT\",\n    \"b\": \"\"\n  },\n  \"caption\": \"ChatGPT gibt dir 3 perfekte Geschenk‑Ideen für deine beste Freundin – #3 ist ein Volltreffer. Probier den Prompt!\"\n}"
- },
- {
-  "rolle": "Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"note\": 4, \"fixes\": [\"Hook ist zu generisch ('3 Geschenk-Ideen') und erzeugt keinen Stopp-Effekt; er muss eine konkrete Warnung oder einen starken Widerspruch enthalten, z. B. 'Stop sending generic gifts: ChatGPT has 3 ideas she actually loves'.\", \"Das eigentliche 'Trick' (der Prompt) erscheint zu spät (Beat 3/4); der kopierbare Prompt muss in den ersten 3-5 Sekunden visuell und auditiv klar als Lösung etabliert werden, nicht erst nach dem 'Bad Example'.\", \"Der 'Bad Example' (Beat 2) dauert zu lang und hält den Zuschauer nicht; kürze den negativen Beispiele auf einen schnellen Schnapschuss (max. 1-1,5s), um sofort zu den konkreten 3 guten Ergebnissen zu kommen, da die 'Gute Antwort' das eigentliche Hook-Element ist.\"] }"
- },
- {
-  "rolle": "Ehrlichkeits-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"probleme\": [{\"zeile\": 3, \"warum\": \"Das Skript behauptet, ChatGPT liefere ein 'DIY-Foto-Album'. Der Trick-Ausschnitt zeigt jedoch 'Selfcare & Aesthetic' (Spa-Kit, Jellycat). Das DIY-Foto-Album wird weder im Normal- noch im Trick-Text erwähnt. Das ist eine erfundene Antwort.\"}]}"
- },
- {
-  "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"zeilen\": [\n    \"3 Geschenk-Ideen, Nr. 3 ist Gold.\",\n    \"Normaler Prompt: Geschenk für Freundin.\",\n    \"ChatGPT liefert nur eine fade Box.\",\n    \"Der Trick: Rolle als Berater für 15-Jährige.\",\n    \"Jetzt gibt’s Vibes: Spa-Kit und Jellycat.\",\n    \"Persönlicher als jede generische Liste.\",\n    \"Seh dir die Vibe-Liste direkt an.\",\n    \"Kommentiere PROMPT, probier es aus.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"Nr. 3\"\n      ]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"sticker\": [\n        \"NORMAL PROMPT\"\n      ],\n      \"stempel\": \"NAJA\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\n        \"Box\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Berater\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"stempel\": \"BESSER\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\n        \"Vibes\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\"\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\n        \"PROMPT\"\n      ]\n    }\n  ],\n  \"hook_text\": [\n    \"3 IDEEN\",\n    \"NR. 3\",\n    \"GOLD\"\n  ],\n  \"cta\": {\n    \"frage\": \"Probierst du es aus?\",\n    \"a\": \"PROMPT\",\n    \"b\": \"SANTÄUS\"\n  },\n  \"caption\": \"ChatGPT weiß nicht, was 15-Jährige wollen. Dieser eine Satz ändert alles. Kommentar PROMPT.\"\n}"
- },
- {
-  "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"zeile\": \"Drei Geschenk-Ideen, die sie lieben – #3 ist Gold\"}"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"zeile\": \"Laut einer ChatGPT-Studie ist dein Prompt zu vage.\"}"
+  "antwort": "{\"titel\": \"Pellagra\"}"
  }
 ]
