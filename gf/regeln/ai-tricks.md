@@ -1,9 +1,9 @@
 - 0,0 s: Hook direkt, kein Intro, Logo, Begrüßung, Fade-in.
 - Frame 0: Hook als großer Text, stumm lesbar, max. 8 Wörter.
-- Hook: Stopp, Zwang oder konkrete Warnung („Hör auf...“, „So zwingst du...“, „KI lügt dich...“).
-- Kein vager Nutzen-Hook: „Dieser Trick/Zusatz spart/rettet/liefert“ vermeiden.
+- Hook-Typ: Stopp („Hör auf..."), Zwang („So zwingst du...") oder Warnung („KI lügt dich...").
+- Keine vagen Nutzen-Hooks („Dieser Trick spart...") und keine POV-Hooks.
 - Konkrete ChatGPT-Aufgabe im Hook: Quellen, 3 Fragen, Einkaufsliste, Lernplan, Tag.
-- Länge: 25–30 s; keine 40–80 s Devlogs.
-- Keine englischen Game-/Devlog-Videos, keine „Ep/Teil“-Labels; ChatGPT-Prompt-Hook auf Deutsch.
+- Länge: 25–30 s. Über 33 s verliert Watch-Time.
+- Deutsch. Keine englischen Videos, keine Game-/Devlog-Videos, keine „Ep/Teil"-Labels.
 - Prompt früh zeigen: kopierbar, max. 2–3 Zeilen, direkt nach Hook.
 - Keine Lade- oder Pause-Szenen; nach Prompt sofort Ergebnis.
