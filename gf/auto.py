@@ -100,7 +100,8 @@ GEMINI_TEXT_MODELL = os.environ.get("GF_GEMINI_TEXT_MODELL", "gemini-flash-lates
 if GEMINI_TEXT_MODELL == "gemini-flash-lite-latest":   # Primaermodell des Video-Kritikers -> Autor waere = Kritiker
     GEMINI_TEXT_MODELL = "gemini-flash-latest"
 NVIDIA_TEXT_URL = "https://integrate.api.nvidia.com/v1/chat/completions"   # NIM, OpenAI-kompatibel, Gratis-Developer-Key
-NVIDIA_TEXT_MODELL = os.environ.get("GF_NVIDIA_TEXT_MODELL", "meta/llama-3.3-70b-instruct")
+NVIDIA_TEXT_MODELL = os.environ.get("GF_NVIDIA_TEXT_MODELL", "qwen/qwen4-35b-a3b")
+NVIDIA_KRITIK = "google/gemma-3-12b-it"
 GEMINI_RESERVE_S = 90      # Review 13.12.: haengt Pollinations (502/Timeout), bleibt diese Restzeit fuer den Gemini-Rueckfall
 MIN_ANFRAGE_S = 8          # S2 13.12.: unter dieser Restzeit keine neue Anfrage mehr starten
 SPERRE_TIMEOUT_S = 300     # Modell, das in den Timeout lief, 5 Min. ueberspringen (lokal 13.12.: "auto" hing zeitweise 75 s)
@@ -161,7 +162,7 @@ def standard_kuerzen(prompt, system):
     return ohne_quelltext(prompt), kurz_system(system)
 
 
-def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen, nur_gemini=False):
+def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen, nur_gemini=False, kritik=False):
     """1. FreeLLMAPI (lokal/Cloud-Docker, Key FREELLMAPI_KEY)  2. Rueckfall Pollinations ohne Key.
     S2 13.12. (Codex-Abnahme: 492 s bei 420 s Budget, 7 identische 413-Versuche):
     - jede Anfrage bekommt hoechstens die Restzeit als Timeout, Pausen werden auf die Restzeit gekappt,
@@ -204,18 +205,19 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen,
         try:
             return _nur_gemini(grund)
         except RuntimeError as e:
+            nim = NVIDIA_KRITIK if kritik else NVIDIA_TEXT_MODELL
             nk = env_key("NVIDIA_API_KEY")
-            if not nk or _GESPERRT.get(NVIDIA_TEXT_MODELL, 0) >= time.time() or rest() < MIN_ANFRAGE_S:
+            if not nk or _GESPERRT.get(nim, 0) >= time.time() or rest() < MIN_ANFRAGE_S:
                 raise
             try:
-                txt = _chat(NVIDIA_TEXT_URL, p_s[0], {"Authorization": "Bearer " + nk}, NVIDIA_TEXT_MODELL, p_s[1],
+                txt = _chat(NVIDIA_TEXT_URL, p_s[0], {"Authorization": "Bearer " + nk}, nim, p_s[1],
                             timeout=min(75, rest()))
-                print(f"  NVIDIA {NVIDIA_TEXT_MODELL} antwortet (Rueckfall nach Gemini)")
+                print(f"  NVIDIA {nim} antwortet (Rueckfall nach Gemini)")
                 return txt
             except Exception as e2:
-                print(f"  NVIDIA {NVIDIA_TEXT_MODELL} Fehler: {str(e2)[:120]}")
-                if _http_code(e2) == 429 or _ist_timeout(e2):
-                    _GESPERRT[NVIDIA_TEXT_MODELL] = time.time() + SPERRE_429_S
+                print(f"  NVIDIA {nim} Fehler: {str(e2)[:120]}")
+                if _http_code(e2) in (404, 410, 429) or _ist_timeout(e2):
+                    _GESPERRT[nim] = time.time() + SPERRE_429_S
                 raise RuntimeError(f"{e}; NVIDIA: {str(e2)[:80]}") from e2
 
     def _nur_gemini(grund):
@@ -253,6 +255,8 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen,
     if nur_gemini:   # Waechter 19.12.: team.ruf fragt Gemini direkt, wenn alle FreeLLMAPI-Modelle kein JSON lieferten
         return gemini_rueckfall("Gemini direkt nicht verfuegbar (kein Key oder gesperrt)")
     reserve = min(GEMINI_RESERVE_S, LLM_BUDGET_S / 4) if env_key("GEMINI_API_KEY") else 0
+    if env_key("NVIDIA_API_KEY"):
+        reserve = min(LLM_BUDGET_S / 2, reserve + 80)
     k = env_key("FREELLMAPI_KEY")
     if k:
         kette = list(dict.fromkeys([model, "auto:smart", "auto", RUECKFALL_MODELL]))

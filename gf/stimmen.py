@@ -204,7 +204,10 @@ def stimme(zeilen, cfg, ordner, thema, skript_note=None):
     """Erzeugt alle verfuegbaren Fassungen, Kritiker waehlt, schreibt voice.mp3. Liefert (woerter, art, kritik).
     Mit cfg["elevenlabs"] spricht ElevenLabs (Nicos Abo, echte Wortzeiten), aber nur bei Skript-Note >= 8 und im Tageslimit (S1);
     sonst Ausweichstimme (Gemini-TTS, sonst bisheriger Fallback), in LETZTE_INFO["ausweichstimme"] markiert."""
+    import tonabnahme
+    soll_motor = "elevenlabs" if cfg.get("elevenlabs") else "gemini"
     LETZTE_INFO.clear()
+    LETZTE_INFO.update(soll_motor=soll_motor, soll_profil=tonabnahme.profil(soll_motor, cfg))
     LETZTE_INFO.update(el_zeichen=0, ausweichstimme=None, skript_note=skript_note)
     if cfg.get("elevenlabs"):
         try:
@@ -216,6 +219,7 @@ def stimme(zeilen, cfg, ordner, thema, skript_note=None):
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
                             "-ar", "44100", "-b:a", "192k", "voice.mp3"], cwd=ordner, check=True)
             print(f"  Stimme elevenlabs ({cfg['elevenlabs'].get('name', '')}): ok, {LETZTE_INFO['el_zeichen']} Zeichen")
+            LETZTE_INFO["stimmprofil"] = tonabnahme.profil("elevenlabs", cfg)
             return w, "elevenlabs", "ElevenLabs " + cfg["elevenlabs"].get("name", "")
         except Exception as e:
             if cfg.get("nur_elevenlabs"):
@@ -243,4 +247,7 @@ def stimme(zeilen, cfg, ordner, thema, skript_note=None):
     print(f"  Hoer-Kritiker waehlt: {wahl} ({grund[:120]})")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(kandidaten[wahl]), "-b:a", "192k", "voice.mp3"],
                    cwd=ordner, check=True)
+    LETZTE_INFO["stimmprofil"] = tonabnahme.profil(wahl, cfg)
+    if wahl != soll_motor and not LETZTE_INFO["ausweichstimme"]:
+        LETZTE_INFO["ausweichstimme"] = "motorwechsel"
     return zeiten[wahl], wahl, grund

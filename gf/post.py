@@ -47,12 +47,12 @@ def api(methode, pfad, daten=None):
         return e.code, {"fehler": e.read().decode(errors="replace")[:600]}
 
 
-def hochladen(video):
+def hochladen(video: bytes):
     st, d = api("POST", "/media/presign", {"filename": "video.mp4", "contentType": "video/mp4",
-                                            "size": video.stat().st_size})
+                                            "size": len(video)})
     if st != 200:
         raise RuntimeError(f"presign {st}: {d}")
-    req = urllib.request.Request(d["uploadUrl"], data=video.read_bytes(), method="PUT",
+    req = urllib.request.Request(d["uploadUrl"], data=video, method="PUT",
                                  headers={"Content-Type": "video/mp4"})
     with urllib.request.urlopen(req, timeout=300) as r:
         if r.status not in (200, 201):
@@ -74,6 +74,8 @@ def naechstes(konto, posted):
 
 
 def run():
+    if os.environ.get("GF_POSTEN") != "1":
+        return
     posted = json.loads(POSTED.read_text(encoding="utf-8")) if POSTED.exists() else {}
     heute = f"{datetime.date.today()}"
     for name, konto in KONTEN.items():
@@ -90,7 +92,12 @@ def run():
             continue
         caption = " ".join((ordner / "caption.txt").read_text(encoding="utf-8").split())
         try:
-            url = hochladen(ordner / "video.mp4")
+            import tonabnahme
+            video = tonabnahme.geprueft(ordner, ordner.parent.name)
+            if video is None:
+                log(f"[{name}] gesperrt (Stimmprofil oder finale Tonabnahme)")
+                continue
+            url = hochladen(video)
             body = {"content": caption, "mediaItems": [{"type": "video", "url": url}],
                     "platforms": [{"platform": "tiktok", "accountId": konto["accountId"]}],
                     "tiktokSettings": {"privacy_level": konto.get("privacy", "PUBLIC_TO_EVERYONE"),

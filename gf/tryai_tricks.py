@@ -2,7 +2,7 @@
 Ideen-Chef -> beide Prompts laufen wirklich ueber FreeLLM -> Autor (sieht die echten Antworten) -> Kritiker (+1 Ueberarbeitung, Neubewertung)
 -> Ehrlichkeits-Pruefer -> ElevenLabs (Noah) -> Remotion-Vorlage TryTricks -> Video-Kritiker auf Bildraster."""
 import datetime, json, pathlib, re, shutil, subprocess
-import auto, gehirn, kritiker_check, kritiker_video, stimmen
+import auto, gehirn, kritiker_check, kritiker_video, stimmen, demopruefung
 
 STUDIO = pathlib.Path(__file__).parent.parent / "studio"
 STARK = "gpt-oss-120b"
@@ -127,7 +127,7 @@ def _autor(k, a, b, nische, cfg, kritik="", erzaehlung="klassisch"):
                 + _hook_regel(cfg) +
                 " Never open with a topic label like 'Der Unterschied zwischen...', 'Heute zeige ich', 'So nutzt du'. No greeting, no "
                 "'hold on', no 'wait for it', no vague teaser. "
-                "Describe the two answers ONLY as they really are (you can read them above). Plain spoken language, no hype words. "
+                "Describe the two answers ONLY as they really are (you can read them above). Never invent quotes or put paraphrases in quotation marks. Plain spoken language, no hype words. "
                 "The last line is a keyword comment CTA with ONE keyword in capitals as a reaction or vote, e.g. 'Kommentiere „PROMPT“, wenn du es ausprobierst' / "
                 "'Comment PROMPT if you try it'. Never promise to send anything (no template, file, link, DM). No A/B vote, no generic question.\n"
                 + ERZAEHLUNG.get(erzaehlung, "") + "\n"
@@ -216,11 +216,17 @@ def skript(k, a, b, nische, cfg, erz="klassisch"):
              + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"]))
              + '\nReturn ONLY JSON: {"probleme": [{"zeile": <nr>, "warum": "..."}]}', nische, cfg, key="probleme", model="auto:smart")
     probleme = [x for x in (p.get("probleme") or []) if isinstance(x, dict)]
+    import looks
+    if looks.aktiv(nische):
+        probleme.extend({"warum": fehler} for fehler in looks.skript_ehrlich(
+            d["zeilen"], a, b, (k.get("prompt_schlecht", ""), k.get("prompt_gut", ""))))
     if probleme:
         print(f"  Ehrlichkeits-Pruefer: {len(probleme)} Stelle(n) -> Korrektur")
         neu = _autor(k, a, b, nische, cfg, kritik="These lines describe the answers wrongly, fix them: " + json.dumps(probleme)[:600], erzaehlung=erz)
         if _gueltig(neu):
             d = neu
+            modell = team.ROLLEN_LOG[-1]["model"] if team.ROLLEN_LOG else None
+            d["_skript_note"], _ = _skript_note(d, modell, nische, cfg)
     d["zeilen"] = [HYPE.sub("", str(z)).replace("  ", " ").strip() for z in d["zeilen"] if str(z).strip()]
     import team
     return team.cta_erzwingen(d, nische, cfg)   # Nico 12.12.: Keyword-CTA = harte Sperre, Umbau vor Stimme/Render
@@ -294,6 +300,7 @@ def _serie(sprache):
 
 
 def render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil=None, sprache="en"):
+    demopruefung.pruefen(d["zeilen"], b)
     job, ziel = _job_dateien(ordner)
     S = "sfx_el/tryai/"
     sfx, shakes = [], []
@@ -530,6 +537,7 @@ def bauen(nische, cfg, thema):
     d = skript(k, a, b, nische, cfg, erz=stil["erzaehlung"])
     cta_einmal(d)
     d = team.hook_erzwingen(d, nische, cfg)
+    demopruefung.pruefen(d["zeilen"], b)
     d["domaene"] = k["domaene"]
     # S1b/S2: Hook/Thema, Mechanismus, Domaene schon vor dem Rendern sperren (spart Laufbudget und Kritiker-Kontingent)
     gruende = serie.sperren(nische, {"hook": d["zeilen"][0], "thema": thema, "mechanismus": d["mechanismus"],
@@ -575,6 +583,7 @@ def bauen(nische, cfg, thema):
         import tryai_studio
         starts[1] = min(starts[1], tryai_studio.HOOK_MAX)   # Nico 12.12.: erster Bildwechsel spaetestens 2,0 s
     grenzen = starts + [dauer]
+    demopruefung.pruefen(d["zeilen"], b)
     render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, stil, cfg.get("sprache", "en"))
     # S1: Umbau-Schleife Autor <-> Kritiker bis Note >= Mindestnote (max. 4 Runden / 45 Min.), sonst sperren
     stile = {1: dict(stil)}
@@ -585,6 +594,7 @@ def bauen(nische, cfg, thema):
         zaehler[0] += 1
         st = stil_waehlen(behalten={"erzaehlung": stil["erzaehlung"]})
         stile[zaehler[0]] = st
+        demopruefung.pruefen(d["zeilen"], b)
         render(ordner, k, a, b, d, beats, woerter, grenzen, dauer, st, cfg.get("sprache", "en"))
 
     mindestnote = cfg.get("mindestnote", 8)
@@ -628,6 +638,7 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema, wahl=None):
         starts[1] = min(starts[1], tryai_studio.HOOK_MAX)   # Nico 12.12.: erster Bildwechsel spaetestens 2,0 s (vorher 2,2 s)
     grenzen = starts + [dauer]
     plan = tryai_studio.pruefen(tryai_studio.direktor(fmt, k, a, b, d, nische, cfg), fmt, k, a, b, d)
+    demopruefung.pruefen(d["zeilen"], b)
     tryai_studio.render(ordner, plan, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache, wahl=wahl)
     # S1: Umbau-Schleife: Kritik geht an den Direktor (Autor) zurueck, bis Note >= Mindestnote (max. 4 Runden / 45 Min.)
     plaene = {1: plan}
@@ -638,6 +649,7 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema, wahl=None):
         zaehler[0] += 1
         plan2 = tryai_studio.pruefen(tryai_studio.direktor(fmt, k, a, b, d, nische, cfg, kritik=probleme), fmt, k, a, b, d)
         plaene[zaehler[0]] = plan2
+        demopruefung.pruefen(d["zeilen"], b)
         tryai_studio.render(ordner, plan2, d, woerter, grenzen, dauer, serie=_serie(sprache), sprache=sprache, wahl=wahl)
 
     mindestnote = cfg.get("mindestnote", 8)

@@ -11,7 +11,7 @@ import datetime, json, os, pathlib, sys, traceback
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).parent
 sys.path.insert(0, str(ROOT))
-import auto, gehirn, post  # noqa: E402
+import auto, gehirn, post, termine  # noqa: E402
 
 VAULT = pathlib.Path(os.environ.get("VAULT_DIR", ROOT.parent / "vault"))
 GF_VAULT = VAULT / "02 Projekte" / "00 Aktiv" / "Geschaeftsfuehrer"
@@ -24,7 +24,8 @@ CI = os.environ.get("GITHUB_ACTIONS") == "true"   # oeffentliches Repo: in Actio
 
 def log(ereignis, **daten):
     LOG.mkdir(exist_ok=True)
-    with open(LOG / f"{HEUTE}.jsonl", "a", encoding="utf-8") as f:
+    tag = daten["geplant"][:10] if daten.get("termin_id") else HEUTE
+    with open(LOG / f"{tag}.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps({"zeit": datetime.datetime.now().strftime("%H:%M"), "ereignis": ereignis, **daten},
                            ensure_ascii=False) + "\n")
 
@@ -72,7 +73,32 @@ def plan():
 
 
 # ------------------------------------------------------------------ Produzieren
+def laufdaten(nische, nr):
+    import uuid
+    lauf = os.environ.get("GITHUB_RUN_ID") or f"lokal-{uuid.uuid4()}"
+    return termine.dispatch(nische, os.environ.get("GF_GEPLANT"),
+                            f"{lauf}/{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}/{nische}", nr)
+
+
+def timeoutdaten(nische):
+    daten = laufdaten(nische, 1)
+    tag = daten["geplant"][:10] if daten["termin_id"] else HEUTE
+    daten["versuch"] += max((z["versuch"] for z in _tag(tag)
+                            if z.get("lauf_id") == daten["lauf_id"] and isinstance(z.get("versuch"), int)), default=0)
+    return daten
+
+
 def produziere(nische):
+    daten = laufdaten(nische, 1)
+    try:
+        _produziere(nische, daten)
+    except Exception as e:
+        log("fehler", nische=nische, fehler=f"unerwartet: {str(e)[:300]}", **daten)
+        traceback.print_exc()
+        raise SystemExit(1)
+
+
+def _produziere(nische, daten):
     import team
     try:                      # Zahlen vor jedem Video frisch holen -> alle Rollen sehen den aktuellen Stand (Nico 08.12.)
         import lernen
@@ -87,20 +113,21 @@ def produziere(nische):
     bisher = state.setdefault(nische, [])
     import kritiker_check
     if os.environ.get("GF_POSTEN", "1") == "1" and tageslimit_erreicht(nische):
-        log("video", nische=nische, post="ausgelassen (Tageslimit erreicht, nicht gebaut)", sperrt=True)
+        log("video", **daten, nische=nische, post="ausgelassen (Tageslimit erreicht, nicht gebaut)", sperrt=True)
         print(f"{nische}: Tageslimit erreicht -> nicht gebaut")
         return
     # Wächter 11.12.: ein zweiter Versuch, statt den Slot bei LLM-Aussetzern/ungueltigem Skript zu verlieren
     for versuch in range(2):
+        daten["versuch"] = versuch + 1
         try:
             titel, q, sperrt = team.bauen(nische, bisher)
             break
         except kritiker_check.HarteSperre as e:   # Nico 12.12.: nach den Umbau-Runden weiter verletzt -> Slot auslassen, im Bericht melden (kein 2. Versuch)
-            log("video", nische=nische, post=f"ausgelassen (harte Sperre: {str(e)[:200]})", sperrt=True)
+            log("video", **daten, nische=nische, post=f"ausgelassen (harte Sperre: {str(e)[:200]})", sperrt=True)
             print(f"{nische}: Slot ausgelassen (harte Sperre)" if CI else f"Slot ausgelassen: harte Sperre: {e}")
             return
         except Exception as e:
-            log("fehler", nische=nische, fehler=str(e)[:500], versuch=versuch + 1)
+            log("fehler", nische=nische, fehler=str(e)[:500], **daten)
             traceback.print_exc()
             if versuch == 1:
                 raise SystemExit(1)
@@ -130,13 +157,13 @@ def produziere(nische):
         try:
             eintrag["post"] = poste(nische, ordner)
         except Exception as e:   # S1: auch Upload-/Push-Fehler landen im Tagesbericht und geben Exit != 0
-            log("fehler", nische=nische, fehler=f"Posten: {str(e)[:400]}", ordner=ordner.name)
+            log("fehler", nische=nische, fehler=f"Posten: {str(e)[:400]}", ordner=ordner.name, **daten)
             traceback.print_exc()
             raise SystemExit(1)
     if "gesperrt" in str(eintrag.get("post", "")).lower():   # Codex 13.12.: Sperre am letzten Tor auch im Feld 'sperrt'
         eintrag["sperrt"] = True
     eintrag["archiv"] = _archivieren(ordner, nische, str(eintrag.get("post", "")).startswith("gepostet"))
-    log("video", **eintrag)
+    log("video", **daten, **eintrag)
     print(json.dumps(eintrag, ensure_ascii=False) if not CI else f"{nische}: {str(eintrag.get('post'))[:40]}")   # oeffentliche Logs
     gh = os.environ.get("GITHUB_OUTPUT")
     if gh:
@@ -216,6 +243,17 @@ def poste(nische, ordner):
     if sperre:
         log("duplikat", nische=nische, grund=sperre, ordner=ordner.name)
         return f"Gesperrt (hart): {sperre}"
+    if (ordner / "SPERREN").exists():
+        return "gesperrt (bestehende Mediensperre)"
+    import tonabnahme
+    geplant = os.environ.get("GF_GEPLANT", "")
+    regulaer = CI and laufdaten(nische, 1)["termin_id"] in termine.tagesplan(HEUTE)
+    if regulaer and geplant.startswith(HEUTE):
+        video = tonabnahme.automatisch(ordner, nische, auto.NICHEN[nische])
+    else:
+        video = tonabnahme.geprueft(ordner, nische)
+    if video is None:
+        return "gesperrt (Stimmprofil oder finale Tonabnahme fehlt oder weicht ab)"
     # S1: Duplikat-Kennzeichen VOR dem Upload schreiben und (in der Cloud) committen -> ein paralleler/spaeterer Lauf sieht es sofort
     schluessel = ordner.relative_to(ROOT).as_posix()
     _posted_setzen(schluessel, {"konto": name, "zeit": datetime.datetime.now().isoformat(timespec="minutes"),
@@ -229,7 +267,7 @@ def poste(nische, ordner):
         raise
     caption = " ".join((ordner / "caption.txt").read_text(encoding="utf-8").split())
     try:
-        url = post.hochladen(ordner / "video.mp4")
+        url = post.hochladen(video)
     except Exception:
         _posted_setzen(schluessel, None)   # Upload sicher nicht passiert -> Kennzeichen zurueck
         raise
@@ -378,54 +416,55 @@ def kalibrierung_stand():
 
 
 def ueberwachung(datum=None, pushen=True):
-    """S1: Notenverteilung + Anteil ausgelassener Slots (gesperrt oder Fehler) in den Bericht.
-    ntfy-Push, wenn > 50 % ausgelassen oder der Noten-Median gegenueber den 2 Vortagen um > 1 steigt (Kritiker-Inflation)."""
+    """S1-Ereignisquote erhalten. Terminalarm nur bei vollständiger Zuordnung."""
     import statistics
     tag = datetime.date.fromisoformat(datum or HEUTE)
     zeilen = _tag(tag.isoformat())
     videos = [z for z in zeilen if z.get("ereignis") == "video"]
     fehler = [z for z in zeilen if z.get("ereignis") == "fehler"]
     gesperrt = [v for v in videos if not str(v.get("post", "")).startswith(("gepostet", "Posten aus", "kein aktives Konto"))]   # gesperrt, Duplikat, Limit
-    slots = len(videos) + len(fehler)
+    anzahl = len(videos) + len(fehler)
+    bilanz = termine.bilanz(termine.tagesplan(tag), zeilen)
     ausgelassen = len(gesperrt) + len(fehler)
-    anteil = ausgelassen / slots if slots else 0
+    anteil = ausgelassen / anzahl if anzahl else 0
     noten = _noten(zeilen)
     vorher = _noten(_tag((tag - datetime.timedelta(days=1)).isoformat())) + _noten(_tag((tag - datetime.timedelta(days=2)).isoformat()))
     med, med_vorher = (statistics.median(noten) if noten else None), (statistics.median(vorher) if vorher else None)
     ausweich = [v for v in videos if v.get("ausweichstimme")]
-    text = (f"S1-Ueberwachung {tag}: {slots} Slots, davon ausgelassen {ausgelassen} ({round(anteil * 100)} %: "
+    luecke = bilanz["ausfallquote"] is None
+    prozent = f"{round(anteil * 100)} %" if anzahl else "keine Laufdaten"
+    text = (f"S1-Ueberwachung {tag}. {termine.bericht(bilanz)}\n"
+            f"Technische Ereignisquote ({anzahl} Ereignisse), davon ausgelassen {ausgelassen} ({prozent}: "
             f"{len(gesperrt)} gesperrt/Duplikat/Limit, {len(fehler)} Fehler). Noten {sorted(noten)}"
             + (f", Median {med} (2 Vortage: {med_vorher})" if med is not None else "") + "."
             + (f" Ausweichstimme {len(ausweich)}x." if ausweich else "")
             + "".join(f"\n- FEHLER {z.get('nische')}: {str(z.get('fehler'))[:160]}" for z in fehler)
             + "".join(f"\n- HARTE SPERRE {v.get('nische')}: {str(v.get('post'))[:200]}" for v in videos if "harte Sperre" in str(v.get("post"))))
+    if luecke:
+        text += "\nDatenlücke: Terminbelege fehlen oder widersprechen sich. Dispatch und Laufdaten prüfen. Kein Terminalarm berechenbar."
     text += "\n" + kalibrierung_stand()
     if tag.isoweekday() == 7:   # Sonntagsbericht
         text += "\n" + repo_groesse()
     alarme = []
-    if slots and anteil > 0.5:
-        alarme.append(("S1: mehr als 50 % Slots ausgelassen", text))
+    if bilanz["ausfallquote"] is not None and bilanz["ausfallquote"] > 0.5:
+        alarme.append(("S1: mehr als 50 % Slots ausgelassen", termine.bericht(bilanz)))
     if med is not None and med_vorher is not None and med - med_vorher > 1:
         alarme.append(("S1: Kritiker-Inflation?", f"Noten-Median {med_vorher} -> {med} in 2 Tagen. Kritiker pruefen (kalibrieren.py)."))
     if pushen:
         for titel, msg in alarme:
             _push(titel, msg)
-    log("ueberwachung", anteil_ausgelassen=round(anteil, 2), noten=noten, median=med, median_vorher=med_vorher,
+    log("ueberwachung", anteil_ausgelassen=round(anteil, 2) if anzahl else None, datenluecke=luecke, bezug="Ereignisse", termine=bilanz,
+        noten=noten, median=med, median_vorher=med_vorher,
         alarme=[a[0] for a in alarme])
     print(text if os.environ.get("GITHUB_ACTIONS") != "true" else f"S1-Ueberwachung: {len(alarme)} Alarm(e)")   # oeffentliche Logs
+    if luecke and os.environ.get("GITHUB_ACTIONS") == "true":
+        print("::warning::S1 Datenlücke bei Terminbelegen. Terminalarm offen.")
     return text, alarme
 
 
 def bericht():
     ueber, _ = ueberwachung()
-    ereignisse = (LOG / f"{HEUTE}.jsonl").read_text(encoding="utf-8") if (LOG / f"{HEUTE}.jsonl").exists() else ""
-    prompt = (f"You are the managing director. Write today's short report ({HEUTE}) for the owner, IN GERMAN, informal 'du', "
-              "max 15 lines, result first: what was produced and posted, critic scores, failures and their cause, "
-              "what the experiments showed, ONE decision for tomorrow, and anything the owner must do (keys, quotas). "
-              f"No invented numbers.\n\nGOALS:\n{ziele()[:1500]}\n\nTODAY'S LOG:\n{ereignisse[:6000]}\n\n"
-              f"{ueber}\n\nRECENT POSTS AND VIEWS:\n{statistik_kurz()}\n\nReturn plain markdown.")
-    text = auto.llm(prompt, model=CHEF).strip()
-    text += "\n\n## Ueberwachung (S1, automatisch, ungekuerzt)\n" + ueber   # Fehlerzeilen nie dem LLM ueberlassen
+    text = f"## Tagesbericht {HEUTE}\n\n" + ueber
     GF_VAULT.mkdir(parents=True, exist_ok=True)
     (GF_VAULT / "Berichte").mkdir(exist_ok=True)
     kopf = f"---\nname: gf-bericht-{HEUTE}\ndescription: Tagesbericht des FreeLLM-Geschaeftsfuehrers vom {HEUTE}\n---\n"
@@ -443,11 +482,15 @@ def lernen():
 if __name__ == "__main__":
     a = sys.argv[1:] or ["plan"]
     sys.stdout.reconfigure(line_buffering=True)   # Log-Datei zeigt den Fortschritt sofort (12.12.: Lauf wirkte "haengend")
-    try:   # Nico 12.12.: vor jedem Lauf FreeLLMAPI pruefen (einmal starten, 30 s), sonst klarer Abbruch
-        auto.freellm_bereit()
+    try:
+        if a[0] != "bericht":  # Deterministischer Bericht auch bei Anbieterausfall.
+            auto.freellm_bereit()
     except RuntimeError as e:
         print(str(e))
-        log("fehler", nische=a[1] if len(a) > 1 else a[0], fehler=str(e)[:300])
+        if a[0] == "produziere" and len(a) > 1:
+            log("fehler", nische=a[1], fehler=str(e)[:300], **laufdaten(a[1], 1))
+        else:
+            log("fehler", nische=a[0], fehler=str(e)[:300])
         raise SystemExit(1)
     try:   # Review 12.12.: jede unerwartete Ausnahme -> Fehlerzeile im Tagesbericht + Exit 1 (nie still)
         {"plan": plan, "bericht": bericht, "lernen": lernen}.get(a[0], lambda: produziere(a[1]))()

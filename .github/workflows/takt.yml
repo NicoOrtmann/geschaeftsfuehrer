@@ -84,6 +84,6 @@ jobs:
           if frisch:
               print("Geschaeftsfuehrer-Lauf schon vorhanden -> nicht doppelt starten")
           else:
-              gh("workflow", "run", "geschaeftsfuehrer.yml", "-f", f"aufgabe={a}", "-f", f"nischen={n}", "-f", "posten=1")
+              gh("workflow", "run", "geschaeftsfuehrer.yml", "-f", f"aufgabe={a}", "-f", f"nischen={n}", "-f", "posten=1", "-f", f"geplant={t.isoformat()}")
           gh("workflow", "run", "takt.yml", "-f", f"nach={t.isoformat()}")
           PY

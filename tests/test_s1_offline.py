@@ -2,6 +2,8 @@
 Isoliert: posted.json wird vorher gesichert und am Ende byte-genau zurueckgeschrieben; Upload/API sind Attrappen."""
 import hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile, types
 
+if not getattr(sys, "offline_guard", False):
+    raise RuntimeError("Nur in der isolierten Testkopie aus tools/gf_offline.py")
 os.environ["ZERNIO_API_KEY"] = "ungueltig-test"      # selbst ein Fehler im Test kann nichts posten
 os.environ.pop("NTFY_TOPIC", None)
 sys.stdout.reconfigure(encoding="utf-8")
@@ -16,6 +18,8 @@ SICHERUNG = POSTED.read_bytes()
 HASH = hashlib.sha256(SICHERUNG).hexdigest()
 TMP = pathlib.Path(tempfile.mkdtemp(prefix="s1test_"))
 kritiker_check.ARCHIV = TMP / "archiv_gesamt"   # Test darf nie ins echte gf/archiv schreiben
+import termine, tonabnahme
+tonabnahme.REGISTER = TMP / "testbelege.json"
 ok_zahl = 0
 
 
@@ -26,12 +30,24 @@ def pruef(bed, text):
     ok_zahl += 1
 
 
-def ordner_mit(name, thema, titel, quelle):
+def ordner_mit(name, thema, titel, quelle, vorlage=None):
     o = gf.ROOT / "out" / "_s1test" / name
     o.mkdir(parents=True, exist_ok=True)
     (o / "script.json").write_text(json.dumps({"titel": titel, "thema": thema, "quelle": quelle, "zeilen": ["Hook " + name]}), encoding="utf-8")
     (o / "caption.txt").write_text("cap\n", encoding="utf-8")
-    shutil.copy(ECHT[len(list((gf.ROOT / "out" / "_s1test").iterdir())) % len(ECHT)], o / "video.mp4")
+    shutil.copy(vorlage or ECHT[len(list((gf.ROOT / "out" / "_s1test").iterdir())) % len(ECHT)], o / "video.mp4")
+    video, audio = o / "video.mp4", o / "voice.mp3"
+    subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vn", str(audio)], check=True)
+    profil = tonabnahme.profil("elevenlabs", {"elevenlabs": {"voice_id": "Test"}})
+    script = o / "script.json"
+    s = json.loads(script.read_text("utf-8"))
+    s.update(stimme="elevenlabs", soll_motor="elevenlabs", stimmprofil=profil, soll_profil=profil)
+    script.write_text(json.dumps(s), encoding="utf-8")
+    beleg = dict(abgenommen=True, zeit="2026-12-17T17:00:00+01:00", kanal="geschichte",
+                 motor="elevenlabs", profil=profil, stimme_sha256=hashlib.sha256(audio.read_bytes()).hexdigest(),
+                 ton_sha256=tonabnahme.tonspur(video), stimmprobe="Test 0s", pausen="Test 1s",
+                 untertitel="Test 2s", demo_oder_bildquelle="synthetisch", schluss="Test 34s")
+    tonabnahme.REGISTER.write_text(json.dumps({hashlib.sha256(video.read_bytes()).hexdigest(): beleg}), encoding="utf-8")
     return o
 
 
@@ -46,16 +62,17 @@ try:
 
     def fake_hochladen(video):
         p = json.loads(POSTED.read_text(encoding="utf-8"))
-        eintrag = next(v for k, v in p.items() if k.endswith(video.parent.name))
+        [eintrag] = [v for k, v in p.items() if v.get("status_s1") == "upload_laeuft"
+                     and (GF / k / "video.mp4").read_bytes() == video]
         hochgeladen.append(eintrag.get("status_s1"))
-        return "https://fake/" + video.parent.name
+        return "https://fake/probe"
 
     post.hochladen = fake_hochladen
     post.api = lambda m, p, d=None: (200, {"_id": "fake", "status": "ok"})
     o1 = ordner_mit("v1", "Die Tunguska-Explosion", "Tunguska 1908", "https://de.wikipedia.org/wiki/Tunguska")
     r1 = gf.poste("geschichte", o1)
     print("  1. Video:", r1)
-    pruef(not r1.startswith("Duplikat"), "erstes Video wird gepostet")
+    pruef(r1.startswith("gepostet"), "erstes Video wird gepostet")
     pruef(hochgeladen == ["upload_laeuft"], "Kennzeichen stand VOR dem Upload in posted.json (status upload_laeuft)")
     o2 = ordner_mit("v2", "die tunguska-explosion!", "Anderer Titel", "https://andere.quelle")
     r2 = gf.poste("geschichte", o2)
@@ -71,7 +88,10 @@ try:
     print("  5. derselbe Ordner nochmal:", r5)
     pruef(r5.startswith("Duplikat-Ordner"), "gleicher Ordner -> gesperrt")
     post.api = lambda m, p, d=None: (500, {"error": "kaputt"})
-    o6 = ordner_mit("v6", "Thema sechs", "Titel sechs", "https://sechs")
+    # Die drei flachen Offline-Fixtures haben fast denselben dHash; v6 braucht ein echt anderes Bild, sonst greift die Frame-0-Sperre
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=size=360x640:rate=10", "-f", "lavfi", "-i",
+                    "sine=frequency=300", "-t", "5", "-c:v", "libx264", str(TMP / "v6.mp4")], check=True)
+    o6 = ordner_mit("v6", "Thema sechs", "Titel sechs", "https://sechs", vorlage=TMP / "v6.mp4")
     try:   # seit Review 2: Zernio-Ablehnung = Fehler-Abbruch (Exit 1 + Fehlerzeile), kein stiller Rueckgabetext
         r6 = gf.poste("geschichte", o6)
     except RuntimeError as e:
@@ -706,6 +726,15 @@ try:
             {"ereignis": "video", "note": 9, "post": "gesperrt (Note 7 < 8)", "ausweichstimme": "Skript-Note 7 < 8"}])
     text, alarme = gf.ueberwachung(h.isoformat(), pushen=False)
     pruef("ausgelassen 3 (75 %" in text and "FEHLER ai-tricks" in text, "Anteil ausgelassen + Fehlerzeile im Bericht")
+    pruef("Terminquote offen" in text and [a[0] for a in alarme] == ["S1: Kritiker-Inflation?"],
+          "ohne Terminbelege nur Inflationsalarm")
+    daten = []
+    for i, (uhr, kanal) in enumerate(termine.PLAN):
+        zeit = datetime.datetime.fromisoformat(f"{h}T{uhr}").replace(tzinfo=termine.BERLIN)
+        daten.append(dict(ereignis="video", nische=kanal, note=9, post="gepostet" if i in (0, 4) else "gesperrt",
+                          **termine.dispatch(kanal, zeit.isoformat(), str(i+1), 1)))
+    tag(h, daten)
+    text, alarme = gf.ueberwachung(h.isoformat(), pushen=False)
     pruef([a[0] for a in alarme] == ["S1: mehr als 50 % Slots ausgelassen", "S1: Kritiker-Inflation?"], f"Alarme: {[a[0] for a in alarme]}")
     print(f"\nALLE {ok_zahl} PRUEFUNGEN BESTANDEN")
 finally:

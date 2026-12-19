@@ -84,11 +84,12 @@ def _als_objekt(obj, key=None):
 
 def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True, *, json_versuche=None):
     system = gehirn.system_prompt(nische, cfg, vorbilder=rolle in gehirn.VORBILD_ROLLEN) if mit_skills else None
+    optionen = {"kritik": True} if rolle == "Kritiker" or rolle in KRITIKER else {}
     modelle = ([model] + [m for m in ("auto:smart", "auto") if m != model])[:json_versuche]
     for v, mod in enumerate(modelle):
         auto.LETZTES_MODELL[0] = None
         txt = auto.llm(prompt if v == 0 else prompt + "\n\nIMPORTANT: answer with ONE compact JSON object only, no prose.",
-                       system=system, model=mod)
+                       system=system, model=mod, **optionen)
         ROLLEN_LOG.append({"rolle": rolle, "model": auto.LETZTES_MODELL[0] or mod, "antwort": (txt or "")[:4000]})
         try:
             return _als_objekt(gehirn._json(txt or "", key=key), key)
@@ -101,7 +102,7 @@ def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True, *, 
     try:
         auto.LETZTES_MODELL[0] = None
         txt = auto.llm(prompt + "\n\nIMPORTANT: answer with ONE compact JSON object only, no prose.",
-                       system=system, model=model, nur_gemini=True)
+                       system=system, model=model, nur_gemini=True, **optionen)
         ROLLEN_LOG.append({"rolle": rolle, "model": auto.LETZTES_MODELL[0] or "gemini", "antwort": (txt or "")[:4000]})
         obj = _als_objekt(gehirn._json(txt or "", key=key), key)
         print(f"  {rolle}: JSON per Gemini-Rueckfall")
@@ -390,6 +391,19 @@ def recherche_mit_ersatz(thema, nische, cfg, versuche=3):
             print(f"  {e} -> anderes Thema")
             BISHER.append(thema.lower())
             thema = themen_wahl(nische, cfg)
+            if thema and nische == "geschichte" and cfg.get("quelle") == "wikipedia":
+                thema = ersatz_aus_artikel(thema)
+
+
+def ersatz_aus_artikel(thema):
+    """Ersatzthema am Artikel aufbauen. Alle Beleg- und Bildprüfungen folgen unverändert."""
+    name = thema.split(":", 1)[0].strip()
+    q = medien.wikipedia(name)
+    if q and q[0].casefold() == name.casefold() and len(q[1]) >= 800:
+        for satz in beleg.saetze(q[1], abkuerzungen_schuetzen=True)[:3]:
+            if 8 <= len(satz.split()) <= 45 and ":" not in satz and not beleg.dementi(satz):
+                return f"{name}: {satz}"
+    return thema
 
 
 FORMAT = ("English. 7 to 11 spoken lines, 65 to 85 words in total (about 28-32 seconds). Line 1 is the hook (max 10 words). "
