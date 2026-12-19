@@ -2,16 +2,66 @@
  {
   "rolle": "Themen-Kritiker",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Ein 5‑Punkte‑Checkliste‑Video zum perfekten TikTok‑Upload hat das höchste virale Potenzial, weil es direkt die Plattform‑Zielgruppe anspricht und sofort umsetzbare Tipps liefert (Scroll‑Stopping‑Power ≈8). Die Punkte basieren auf klar dokumentierten Best‑Practices (z. B. Auflösung, Untertitel, Hook‑Platzierung), sodass die Faktenlage sicher ist (Fact‑Safety ≈9).\"\n}"
+  "antwort": "{\"wahl\": 2, \"begruendung\": \"El Dorado skull split by a gold hoop scores 8/10 for scroll‑stopping power (gory, mysterious, instantly visual) and 7/10 for fact safety (the incident is recorded in historical sources and Wikipedia, though some details are legendary). The Bodmin Moor skeleton (0) is less immediately shocking (5/10 scroll, 8/10 fact), while the Central Park Five case (1) is highly sensitive and risky for policy compliance (3/10 scroll, 4/10 fact).\"}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Rechercheur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Filmempfehlung per KI: kein Horror‑Flop\",\n  \"prompt_schlecht\": \"Welchen Film soll ich am Samstagabend schauen?\",\n  \"trick\": \"Berücksichtige, dass ich keine Horrorfilme mag und die Laufzeit maximal 2 Stunden beträgt.\",\n  \"schritte\": [\n    \"Prompt tippen\",\n    \"Zusatz anhängen\",\n    \"Ergebnis nutzen\"\n  ],\n  \"hook\": [\n    \"Stoppe das\",\n    \"KI wählt mies\"\n  ]\n}"
+  "antwort": "{\n  \"titel\": \"El Dorado: A miner's skull split by a gold hoop\"\n}"
  },
  {
-  "rolle": "Experiment-Richter",
+  "rolle": "Themen-Kritiker",
+  "model": "Qwen3.5-397B-A17B",
+  "antwort": "\n\n{\"wahl\": 0, \"begruendung\": \"Option 0 (Green Children) scores 8/10 for viral power and 7/10 for fact safety. It aligns best with channel learned rules: it offers a strong visual anomaly (green skin) for Frame 0 without violating the health topic ban (Option 2, Pell's disease) or the low-retention disappearance trope (Option 1, Mary Celeste, historically 23% retention). While the Director's '112 teeth' direction is ideal for hooks, Option 0 is the only listed topic that supports a physical mystery hook compliant with TikTok safety and channel performance data.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Green Children of Woolpit\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n  \"Two green-skinned children appeared in Woolpit, Suffolk, England, in the 12th century.\",\n  \"The event possibly occurred during the reign of King Stephen (r. 1135–1154).\",\n  \"The children were found beside one of the wolf pits that gave the village its name.\",\n  \"They spoke an unknown language and initially ate only raw broad beans.\",\n  \"The boy died around the time of his and his sister's baptism.\",\n  \"The girl stated they came from a land where the sun never shone and light was like twilight.\",\n  \"William of Newburgh's Historian rerum Anglicarum was written in about 1189.\",\n  \"Ralph of Coggeshall's Chronicum Anglicanum was written in the 1220s.\",\n  \"Ralph of Coggeshall was the abbot of Cistercian Coggeshall Abbey, located 26 miles south of Woolpit.\",\n  \"William of Newburgh was a canon at Augustinian Newburgh Priory in Yorkshire.\"\n],\n\"offen\": [\n  \"Two main explanations dominate: whether it is a folktale about imaginary inhabitants or a garbled real event.\",\n  \"It is disputed whether the land was called Saint Martin's Land or if everything there was simply green.\",\n  \"It is unknown how the children arrived: William says they heard a loud noise, Ralph says they followed cattle into a cave.\",\n  \"It is uncertain if William or Ralph copied the other's manuscript.\",\n  \"The specific identity of the girl's husband is given as Richard Barre by Duncan Lunan, but the general accounts vary on her final status.\"\n]\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"beide_erledigt\": false,\n  \"b_klar_besser\": true,\n  \"grund\": \"Antwort A gibt Empfehlungen, berücksichtigt aber die Laufzeit‑Beschränkung nicht (z. B. Top Gun: Maverick > 2 Stunden) und erwähnt die Horror‑Präferenz nur implizit. Antwort B liefert eine klare, tabellarische Liste, alle Filme sind unter 2 Stunden, kein Horror und mit kurzen Beschreibungen und Gründen, sodass sie die Vorgaben vollständig erfüllt und für den Nutzer verständlicher ist.\"\n}"
+  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Score: 0 – scroll 5 / safety 4 (child in plague is sensitive and poorly sourced). 1 – scroll 3 / safety 9 (technical fireplace detail, low drama). 2 – scroll 8 / safety 9 (iconic 1906 quake, dramatic visual of a street split by fire, well‑documented). The San Francisco earthquake combines high viral potential with strong factual backing, making it the best choice.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"1906 San Francisco earthquake\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-flash-latest",
+  "antwort": "{\"titel\": \"Tamam Shud case\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"The case is also known by the Persian phrase tamám shud (تمام شد), meaning \\\"It is over\\\" or \\\"It is finished\\\", which was printed on a scrap of paper found months later in the fob pocket of the man's trousers.\",\n    \"The text has not been deciphered or interpreted in a way that satisfies authorities on the case.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"wahl\": 2,\n\"begruendung\": \"Option 0 is a fictional novel and fails the strict factual requirement. Option 1 involves complex nuclear physics that is difficult to convey in 30 seconds without risk of inaccuracy or excessive length. Option 2 (Bodmin Moor standing stones) fits the 'physical impossibility/confined space' pattern which yields high watch time on this channel, allows for staccato 'body found in stone' hooks without dates, and is a well-documented archaeological mystery suitable for a 28-30 second video.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Brig o'Scott\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
  }
 ]
