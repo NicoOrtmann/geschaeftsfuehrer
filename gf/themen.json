@@ -1,16 +1,22 @@
 {
  "geschichte": {
   "offen": [
-   "Philadelphia Poison Ring: Arsenic crystals found inside the victims' stomachs.",
-   "Hinterkaifeck murders: Six crushed skulls in the barn.",
-   "Keddie cabin murders: Three bound bodies stabbed with kitchen knives.",
-   "Dunwich Monster: A headless corpse clawing at a sealed door.",
-   "Flintshire curse: Thirty children dead from one poisoned well.",
-   "Isle of Man murders: A bride found with thirty-eight stab wounds.",
    "The Black Widower: A man who married and murdered four women.",
    "Babes in the Wood murders (Stanley Park): Two skulls fractured with a heavy hatchet.",
    "Smuttynose Island murders: Two women hacked with a heavy wood axe.",
-   "Hound of the Baskervilles (novel): Forty-seven years of missing bodies."
+   "Cleveland Torso Murderer: Twelve severed torsos. Drained flesh.",
+   "Tsavo Man-Eaters: 135 devoured men. Night raids.",
+   "Axeman of New Orleans: Twelve hacked heads. Iron blades.",
+   "Texarkana Moonlight Murders: Five shot bodies. Tied hands.",
+   "Red Barn Murder: One shot head. Buried floor.",
+   "Murder of Julia Wallace: One shattered skull. Locked parlor.",
+   "Lead Masks Case: Two poisoned corpses. Lead eyeplates.",
+   "Ratcliff Highway murders: Seven bludgeoned heads. Slit throats.",
+   "Chicago Tylenol murders: Seven cyanide deaths. Poisoned bottles.",
+   "Murder of Ken McElroy: Two bullet wounds. Sixty silent men.",
+   "Smuttynose Island murders: Two hacked women. Broken axes.",
+   "Keddie cabin murders: Three bound bodies stabbed with kitchen knives.",
+   "Isle of Man murders: A bride found with thirty-eight stab wounds."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -338,7 +344,22 @@
    "Three Mile Island disaster: A reactor core melted into a silent pool.",
    "Mary Celeste: A ship found floating with the crew gone.",
    "Rumford fireplace: Heat trapped in a room with zero ventilation.",
-   "Pell's disease: Eyes turned yellow and blind without a cure."
+   "Pell's disease: Eyes turned yellow and blind without a cure.",
+   "Philadelphia Poison Ring: Arsenic crystals found inside the victims' stomachs.",
+   "Hound of the Baskervilles (novel): Forty-seven years of missing bodies.",
+   "Dunwich Monster: A headless corpse clawing at a sealed door.",
+   "Hinterkaifeck murders: Six crushed skulls in the barn.",
+   "Somerton Man: A dead sailor with a coded scrap tucked in his sock.",
+   "Hopewell Ghost: A smiling skeleton found in a locked bedroom.",
+   "Somerton Man: A sailor found on a beach with a coded scrap in his sock",
+   "Somerton Tamam Shud: Nine coded letters pressed against a dead man's body.",
+   "Hopewell Ghost: A smiling skeleton trapped in a locked bed",
+   "Flintshire curse: Thirty children dead from one poisoned well.",
+   "Hopewell Smiling Ghost: Four skulls trapped inside a sealed Victorian bed.",
+   "Beast of Gévaudan: One hundred torn throats. Devoured chests.",
+   "Jersey Shore shark attacks of 1916: Four torn bodies. Inland creek.",
+   "Dyatlov Pass incident: Nine frozen bodies. Broken ribs.",
+   "Monster of Florence: Sixteen mutilated bodies. Slashed wounds."
   ]
  },
  "ai-tricks": {
