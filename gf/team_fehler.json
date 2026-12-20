@@ -2,71 +2,96 @@
  {
   "rolle": "Themen-Kritiker",
   "model": "gemini-3-flash-preview",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Thema 0 nutzt das bewährte Muster 'KI lügt dich an', das bereits bei deinem Berlin-Video (beste 3s-Retention) funktioniert hat. Es adressiert direkt die größte Angst der Nutzer (Halluzinationen) und bietet eine konkrete, kopierbare Lösung. 'Hör auf' und 'So zwingst du' sind starke Trigger, die laut deiner Analytics deutlich besser performen als allgemeine Produktivitäts-Vorschläge wie Wochenpläne oder E-Mails.\"\n}"
+  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Option 1 (Uruguay Flight 571) has the highest scroll-stopping power (9/10) and matches our 'Learned Rules' for viral success better than the others. While not a Middle Ages animal attack, it allows us to lead with 'quantified physical trauma' (e.g., '29 dead, 16 survivors eating human flesh') which mirrors the MD's requested style. It offers the most visceral, individual physical detail compared to the environmental nature of the Smog or the large-scale vagueness of the earthquake.\"\n}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Kurswahl: Fakten, keine Lügen\",\n  \"prompt_schlecht\": \"Erstelle eine Pro‑Contra‑Liste für den Kurs 'Einführung in Informatik'.\",\n  \"trick\": \"Nur nachprüfbare Fakten, keine Vermutungen, Quellen angeben.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort prüfen\"\n  ],\n  \"hook\": [\n    \"KI lügt\",\n    \"bei Kurswahl\",\n    \"Fakten!\"\n  ]\n}"
+  "rolle": "Rechercheur",
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\"titel\": \"Uruguayan Air Force Flight 571\"}"
  },
  {
-  "rolle": "Experiment-Richter",
+  "rolle": "Beleg-Pruefer",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "Qwen3.5-397B-A17B",
+  "antwort": "\n\n{\"titel\": \"Attica Prison riot\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
   "model": "Qwen3.8-27B",
-  "antwort": "{\"beide_erledigt\": false, \"b_klar_besser\": false, \"grund\": \"A liefert die Pro-Contra-Liste direkt und vollständig. B verweigert die Aufgabe offen („Es ist nicht möglich … mit ausschließlich nachprüfbaren Fakten zu erstellen“), weil Pro/Contra subjektiv seien, und liefert stattdessen nur eine Tabelle von belegbaren Kurs-Fakten (z. B. Modul bei TH Köln) – keine Pro-Contra-Liste. B hat das Task also nicht erledigt und ist für eine normale Person, die genau diese Liste will, klar nicht besser.\"}"
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Themenhook-Korrektor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Geschenk‑Idee: KI fragt zuerst\",\n  \"prompt_schlecht\": \"Schlag mir ein Geschenk für meine beste Freundin vor.\",\n  \"trick\": \"Bitte stelle zuerst drei Fragen zu Hobbys, Alter und Budget, dann gib Geschenkideen.\",\n  \"schritte\": [\"Prompt schreiben\", \"Trick anhängen\", \"Antwort prüfen\"],\n  \"hook\": [\"Keine Idee?\", \"Frag zuerst!\"]\n}"
+  "antwort": "{\"zeile\": \"Attica Prison riot ended with highest United States prison fatalities\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Entscheidungs‑Trick: KI wählt für dich\",\n  \"prompt_schlecht\": \"Ich muss entscheiden, ob ich das neue Handy kaufen soll.\",\n  \"trick\": \"Begründe deine Empfehlung mit 3 Vor‑ und Nachteilen.\",\n  \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Ergebnis nutzen\"],\n  \"hook\": [\"Unentschlossen?\", \"KI hat Lösung\"]\n}"
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "gemini-3.6-flash",
-  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Beide Antworten beantworten die Frage ohne Rückfragen oder Verweigerung. Antwort B ist durch den Prompt-Zusatz deutlich übersichtlicher strukturiert: Statt allgemeiner Fragerunden (wie bei A) liefert B direkt eine klare Pro- und Contra-Gegenüberstellung mit 3 Vor- und Nachteilen.\"}"
- },
- {
-  "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"zeilen\": [\n    \"3 Vor- und Nachteile, Nr. 3 ist fatal.\",\n    \"So kriegst du eine klare Kauf-Empfehlung.\",\n    \"Normaler Prompt spuckt nur 5 Fragen aus.\",\n    \"Das ist kein Rat, nur ein Fragebogen.\",\n    \"Hier ist der Trick, kopier ihn genau.\",\n    \"Füge einfach diese zwei Sätze dazu.\",\n    \"'Begründe deine Empfehlung mit 3 Vor- und Nachteilen.'\",\n    \"Dann listet es pros und cons direkt auf.\",\n    \"Kein Schwachwasser mehr, nur harte Fakten.\",\n    \"Kommentiere 'JA' wenn du kaufst, 'NEIN' wenn nicht.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"fatal\"\n      ]\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\n        \"Kauf-Empfehlung\"\n      ]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\n        \"Fragen\"\n      ],\n      \"sticker\": \"NORMAL PROMPT\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"stempel\",\n      \"hl\": [\n        \"Fragebogen\"\n      ],\n      \"stempel\": \"NAJA\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Trick\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Sätze\"\n      ]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": \"3 Vor- und Nachteilen\",\n      \"hl\": [\n        \"Vor- und Nachteilen\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"pros und cons\"\n      ],\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"stempel\",\n      \"hl\": [\n        \"Fakten\"\n      ],\n      \"stempel\": \"VIEL BESSER\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\n        \"JA\",\n        \"NEIN\"\n      ]\n    }\n  ],\n  \"hook_text\": [\n    \"3 Vor- und\",\n    \"Nachteile\",\n    \"Nr.3 FATAL\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kaufst du das Handy?\",\n    \"a\": \"JA\",\n    \"b\": \"NEIN\"\n  },\n  \"caption\": \"Hör auf, ChatGPT nur Fragen zu stellen. Füge diesen Satz hinzu, um echte Argumente für deinen Handy-Kauf zu bekommen. Kommentiere JA oder NEIN.\"\n}"
- },
- {
-  "rolle": "Kritiker",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\"note\": 1, \"fixes\": [\"No script provided for evaluation. Please paste the TikTok script to receive a proper 1-10 score and concrete fixes.\"]}"
- },
- {
-  "rolle": "Ehrlichkeits-Pruefer",
-  "model": "gemini-flash-latest",
-  "antwort": "```json\n{\n  \"probleme\": [\n    {\n      \"zeile\": 0,\n      \"warum\": \"Erfindet ein Ergebnis: Die Behauptung 'Nr. 3 ist fatal' kommt in der echten KI-Antwort nicht vor und dramatisiert den Inhalt wahrheitswidrig.\"\n    },\n    {\n      \"zeile\": 1,\n      \"warum\": \"Beschreibt das Ergebnis falsch: Die Trick-Antwort gibt keine 'klare Kauf-Empfehlung', sondern betont ausdrücklich, dass sie Modell und Bedürfnisse nicht kennt und lediglich Vor- und Nachteile zur Abwägung liefert.\"\n    }\n  ]\n}\n```"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"3 Worte gegen KI-Gelaber – Nummer 3 entscheidet.\",\n    \"ChatGPT textet dich bei Kaufentscheidungen oft nur zu.\",\n    \"Du kriegst einen langen Aufsatz voller simpler Gegenfragen.\",\n    \"Mit diesem einfachen Zusatz zwingst du sie zu Struktur.\",\n    \"Schreibe dazu: Begründe mit 3 Vor- und Nachteilen.\",\n    \"Jetzt liefert ChatGPT dir eine saubere, neutrale Abwägung.\",\n    \"Damit siehst du sofort alle Fakten auf einen Blick.\",\n    \"Kommentiere SMART, wenn du es ausprobierst!\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Worte\", \"entscheidet\"],\n      \"robo\": \"wow\",\n      \"stempel\": \"BESSERE\\nANTWORT\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"textet\", \"zu\"],\n      \"sticker\": [\"VORHER:\", \"NORMALER PROMPT\"],\n      \"stempel\": \"NAJA\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Aufsatz\", \"Gegenfragen\"],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Zusatz\", \"Struktur\"],\n      \"sticker\": [\"DER TRICK:\", \"PROMPT-UPGRADE\"],\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"3 Vor-\", \"Nachteilen\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"saubere\", \"Abwägung\"],\n      \"stempel\": \"VIEL\\nBESSER\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"Fakten\", \"Blick\"]\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"SMART\"]\n    }\n  ],\n  \"hook_text\": [\n    \"3 Worte gegen\",\n    \"KI-Gelaber:\",\n    \"Wort 3 hilft\"\n  ],\n  \"cta\": {\n    \"frage\": \"Hilft dir das weiter?\",\n    \"a\": \"Ja\",\n    \"b\": \"Nein\"\n  },\n  \"caption\": \"Schluss mit ewigem KI-Text! So zwingst du ChatGPT zu einer klaren und sauberen Abwägung beim Handykauf.\"\n}\n```"
- },
- {
-  "rolle": "Kritiker",
+  "rolle": "Beleg-Pruefer",
   "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"note\": 4,\n  \"fixes\": [\n    \"Hook sofort schärfer machen: Weg mit der langsamen Einleitung, starte direkt mit dem Befehl oder einer Warnung (z.B. 'Hör auf, dir ChatGPT-Aufsätze bei Käufen anzusehen').\",\n    \"Konkreten Prompt sofort in Frame 0/1 einblenden (max. 8 Wörter), damit man den Trick in unter 2 Sekunden erfassen und kopieren kann.\",\n    \"Tempo erhöhen und Füllsätze ('Du kriegst einen langen Aufsatz...') streichen – zeige direkt das schlechte Ergebnis rot und das gute Ergebnis grün.\"\n  ]\n}\n```"
+  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1, 4]}\n```"
  },
  {
-  "rolle": "Autor",
+  "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"zeile\": \"3 ChatGPT-Zusätze, Nr. 3 ist der Hammer\"}"
+  "antwort": "{\n\"fakten\": [\n1,\n2,\n3,\n6,\n9,\n13\n],\n\"offen\": []\n}"
  },
  {
-  "rolle": "Autor",
+  "rolle": "Rechercheur",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"titel\": \"Great Smog of London\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"zeile\": \"Mein ChatGPT-Log zeigt: Nr. 3 schockt alle.\"}"
+  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"Government medical reports in the weeks following the event estimated that up to 4,000 people had died as a direct result of the smog\",\n\"More recent research suggests that the total number of fatalities was considerably greater, with estimates of between 10,000 and 12,000 deaths.\",\n\"On Sunday 7 December visibility was reduced to a foot, with one visitor stating that it was \\\"like you were blind\\\", rendering driving difficult or at times impossible.\"\n]\n}"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\n  \"zeile\": \"So liefert dir ChatGPT sofort eine glasklare Kaufentscheidung.\"\n}\n```"
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash",
+  "antwort": "```json\n{\n  \"titel\": \"1976 Tangshan earthquake\"\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"fakten\": [\n    \"The earthquake occurred at 19:42:55 UTC on 27 July 1976 (03:42:55, 28 July local time) in Tangshan, Hebei, China.\",\n    \"The maximum intensity of the Mw 7.6 earthquake around Tangshan, Hebei, China, was XI (Extreme) on the Mercalli scale.\",\n    \"In minutes, 85 percent of the buildings in Tangshan collapsed or were rendered unusable.\",\n    \"The official count stated 242,469 deaths, while historians accepted at least 300,000 died.\",\n    \"It is the deadliest earthquake in recorded history (excluding the famine deaths from the 1556 Shaanxi earthquake).\",\n    \"The first shock’s magnitude was initially estimated at 8.1, subsequently recalculated to be 7.6 on the standard Mw scale.\",\n    \"The first shock ruptured along a vertically dipping, northeast trending right‑lateral strike‑slip fault, displacing the crust on the southeast side of the fault by about 3 metres (9.8 ft) to the southwest.\",\n    \"Surface rupturing occurred in five en echelon segments extending 8 kilometres (5 mi) through the center of Tangshan.\",\n    \"The second main shock, with a magnitude 7.0 Mw, or 7.4 Ms, struck at 18:45:36 near Luanxian, about 70 kilometres (43 mi) to the east‑northeast.\",\n    \"A long sequence of aftershocks followed, with twelve of magnitude 6 or greater; the first aftershock struck at 7:17, three and a half hours after the initial shock, with a magnitude of 6.2 Ms.\"\n  ],\n  \"offen\": [\n    \"It is disputed whether the recent earthquakes (e.g., the 5.1 Ms quake on 12 July 2020) are aftershocks of the 1976 event or background seismicity.\",\n    \"The exact death toll remains uncertain, with the official count at 242,469 versus historians’ estimate of at least 300,000.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Murder of Julia Wallace\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Keddie cabin murders\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "```json\n{\n\"belegt\": false,\n\"zitate\": []\n}\n```"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Sheila discovered three bound bodies at #28.\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "```json\n{\"belegt\": false, \"nummern\": [2]}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Oklahoma City bombing\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakta\": [\n\"Am 19. April 1995 sprengte Timothy McVeigh mit Terry Nichols Hilfe eine improvisierte Bombe in einem Mietwagen vor dem Alfred P. Murrah Federal Building in Oklahoma City, Oklahoma.\",\n\"Der Anschlag tötete 167 Menschen und verletzte 684; ein Rettungshelfer starb an herabfallenden Trümmern, was die Gesamtzahl auf 168 Tote erhöhte.\",\n\"Über ein Drittel des Gebäudes wurde zerstört, 324 weitere Gebäude wurden beschädigt oder zerstört, und 86 Fahrzeuge wurden zerstört.\",\n\"Der geschätzte Sachschaden belief sich auf 652 Millionen Dollar.\",\n\"McVeigh wurde innerhalb von 90 Minuten nach der Explosion verhaftet, nachdem er wegen Fahrens ohne Kennzeichen angehalten worden war.\",\n\"Die Motivation war der Zorn über die US-Bundesregierung, insbesondere wegen Ruby Ridge (1992), der Belagerung in Waco (1993) und des Sturmwaffenverbots von 1994.\",\n\"Der Anschlag wurde auf den zweiten Jahrestag des Endes der Belagerung in Waco und die Battles of Lexington and Concord zeitlich gelegt.\",\n\"Der FBI-Report 'OKBOMB' umfasste 28.000 Interviews, 7.100 lbs (3.200 kg) Beweismittel und fast eine Milliarde Informationen.\",\n\"McVeigh wurde 1997 verurteilt und am 11. Juni 2001 in Terre Haute, Indiana, durch tödliche Injektion hingerichtet; Nichols wurde zu lebenslanger Haft ohne Bewährung verurteilt.\",\n\"Als Reaktion passierte der Kongress im Jahr 1996 das Antiterrorism and Effective Death Penalty Act.\"\n],\n\"offen\": [\n\"Es herrschen Rumoren, dass der Anschlag mit der geplanten Hinrichtung von Richard Snell an demselben Tag zusammenhing, was jedoch nicht als Motiv bestätigt wurde.\",\n\"Es ist in der Quelle nicht ausdrücklich festgelegt, ob Snells Hinrichtung tatsächlich stattfand, nur dass er für diesen Tag zum Tode verurteilt war ('due to be executed').\"\n]\n}"
  }
 ]
