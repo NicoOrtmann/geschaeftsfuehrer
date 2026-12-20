@@ -1,17 +1,17 @@
 {
  "abteilungen": {
   "ai-tricks": {
-   "videos": 1,
-   "experiment": "Ändere den Hook‑Typ von einem Warn‑Hook zu einem Überraschungs‑Hook (z. B. „Du glaubst nicht, was ChatGPT gerade getan hat!“) und halte die Länge bei 27 s konstant.",
-   "themen": "Kurz‑Trick: Wie du ChatGPT zwingst, nur überprüfte Quellen zu zitieren (mit Prompt‑Beispiel sofort nach dem Hook)."
+   "videos": 2,
+   "experiment": "Hook‑Typ von 'Stopp' zu 'Warnung' ändern (z. B. „KI lügt dich gerade!“) und die Hook‑Länge auf exakt 7 Wörter beschränken.",
+   "themen": "Sofortige Quellen‑Prüfung: Prompt, der ChatGPT zwingt, jede Aussage mit einem Wikipedia‑Link zu belegen."
   },
   "geschichte": {
-   "videos": 1,
-   "experiment": "Ändere den visuellen Stil des Frame‑0: Zeige das reale Verletzungsobjekt (z. B. ein zerfetztes Fell) exakt zu Wort 1, während die vorherige Hook‑Version nur Text nutzte.",
-   "themen": "Rätsel: 112 Zähne gerissen – das rätselhafte Tier des Amazonas, basierend auf gesicherten Wikipedia‑Einträgen."
+   "videos": 2,
+   "experiment": "Visuellen Stil anpassen: Frame 0 zeigt exakt das im Hook genannte physische Objekt (z. B. ein zerfetztes Tier) in Nahaufnahme, bevor Audio startet.",
+   "themen": "Blutige Tierangriffe im Mittelalter – Fokus auf quantifizierte Verletzungen (z. B. „27 zerfetzte Köpfe“, „14 gebrochene Rippen\")."
   }
  },
- "fokus_des_tages": "Stabilisierung der JSON‑Pipeline und API‑Keys, während jeweils ein kontrolliertes Experiment pro Kanal durchgeführt wird, um sofortige Verbesserungen bei Hook‑Wirksamkeit und Frame‑0‑Visuellem zu messen.",
- "risiken": "Mögliche API‑Key‑Ausfälle, ungesicherte Wikipedia‑Quellen für das Geschichts‑Thema, erneut fehlerhafte JSON‑Ausgabe, Überschreitung des 3‑Posts‑Limits bei unvorhergesehenen Wiederholungen.",
- "datum": "2026-12-19"
+ "fokus_des_tages": "Retention in den ersten 3 Sekunden steigern, indem Hooks sofortige Neugier wecken und Frame‑0‑Visuals das Schlüsselwort sofort illustrieren.",
+ "risiken": "Mehr als 3 Posts pro Kanal, fehlende oder unzureichende Quellen für historische Fakten, mögliche LLM‑Ausfälle beim Prompt‑Generieren.",
+ "datum": "2026-12-20"
 }
