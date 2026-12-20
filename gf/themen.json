@@ -379,9 +379,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "KI lügt dich bei der Kurswahl an: So verlangst du echte Fakten.",
-   "So zwingst du ChatGPT, dir den Wochenplan für dein Projekt zu erstellen.",
-   "Hör auf, deine E-Mails manuell zu glätten. Der Prompt macht es.",
    "KI lügt dich beim Preisvergleich an: So suchst du nach Belegen.",
    "So zwingst du ChatGPT, dir den besten Titel für dein Video zu geben.",
    "Hör auf, lange Listen zu erstellen. Gib der KI nur 3 Punkte.",
@@ -394,7 +391,9 @@
    "Erstelle in einer Zeile einen überzeugenden Elevator‑Pitch für deine Startup‑Idee",
    "Hör auf, deine Hausaufgaben einfach lösen zu lassen. So lernst du.",
    "KI lügt dich beim Wetter an: So prüfst du die Quelle in 5 Sek.",
-   "So zwingst du ChatGPT, dir den perfekten Lernplan für Klausur zu bauen."
+   "So zwingst du ChatGPT, dir den perfekten Lernplan für Klausur zu bauen.",
+   "So zwingst du ChatGPT, dir den Wochenplan für dein Projekt zu erstellen.",
+   "Hör auf, deine E-Mails manuell zu glätten. Der Prompt macht es."
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -502,7 +501,8 @@
    "Erstelle ein 2‑Minuten‑Lernvideo‑Skript zu jedem Schulfach mit einem Prompt",
    "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren",
    "So zwingst du ChatGPT, dir den Einkaufsliste-Optimierer zu geben.",
-   "Hör auf, Banale Fragen zu stellen. Gib der KI deine Ziele."
+   "Hör auf, Banale Fragen zu stellen. Gib der KI deine Ziele.",
+   "KI lügt dich bei der Kurswahl an: So verlangst du echte Fakten."
   ]
  }
 }
