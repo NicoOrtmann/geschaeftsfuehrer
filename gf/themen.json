@@ -364,10 +364,24 @@
  },
  "ai-tricks": {
   "offen": [
-   "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren",
+   "Erstelle in einer Zeile einen überzeugenden Elevator‑Pitch für deine Startup‑Idee",
+   "So zwingst du ChatGPT, dir den Einkaufsliste-Optimierer zu geben.",
+   "Hör auf, deine Hausaufgaben einfach lösen zu lassen. So lernst du.",
+   "KI lügt dich beim Wetter an: So prüfst du die Quelle in 5 Sek.",
+   "So zwingst du ChatGPT, dir den perfekten Lernplan für Klausur zu bauen.",
+   "Hör auf, Banale Fragen zu stellen. Gib der KI deine Ziele.",
+   "KI lügt dich bei der Kurswahl an: So verlangst du echte Fakten.",
+   "So zwingst du ChatGPT, dir den Wochenplan für dein Projekt zu erstellen.",
+   "Hör auf, deine E-Mails manuell zu glätten. Der Prompt macht es.",
+   "KI lügt dich beim Preisvergleich an: So suchst du nach Belegen.",
+   "So zwingst du ChatGPT, dir den besten Titel für dein Video zu geben.",
+   "Hör auf, lange Listen zu erstellen. Gib der KI nur 3 Punkte.",
+   "KI lügt dich beim Zeitbedarf an: So planst du realistisch.",
+   "So zwingst du ChatGPT, dir den perfektenlevator-Pitch in 2 Sätzen.",
+   "Hör auf, deine Notizen chaotisch zu lassen. Formatier sie sofort.",
+   "KI lügt dich beim Faktencheck an: So zwingst du dich zur Quelle.",
    "Schnell‑Rezept: Prompt für ein 3‑Zutaten‑Abendessen in 30 Sekunden",
-   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
-   "Erstelle in einer Zeile einen überzeugenden Elevator‑Pitch für deine Startup‑Idee"
+   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -472,7 +486,8 @@
    "Prompt, der jede Produktidee in eine Mini‑Pitch‑Slide wandelt",
    "Prompt für sofortige Übersetzung eines Fachtexts mit Erklärungen für schwierige Begriffe",
    "Erhalte das beste SEO‑Keyword für deinen Blogpost in einem Satz",
-   "Erstelle ein 2‑Minuten‑Lernvideo‑Skript zu jedem Schulfach mit einem Prompt"
+   "Erstelle ein 2‑Minuten‑Lernvideo‑Skript zu jedem Schulfach mit einem Prompt",
+   "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren"
   ]
  }
 }

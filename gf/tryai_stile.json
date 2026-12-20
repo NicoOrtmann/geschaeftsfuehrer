@@ -1,13 +1,5 @@
 [
  {
-  "palette": "ocean",
-  "hook": "stapel",
-  "uebergang": "wischer",
-  "chat": "hell",
-  "muster": "punkte",
-  "erzaehlung": "mythos"
- },
- {
   "palette": "candy",
   "hook": "tippen",
   "uebergang": "zoom",
@@ -158,5 +150,13 @@
   "chat": "terminal",
   "muster": "gitter",
   "erzaehlung": "ergebnis_zuerst"
+ },
+ {
+  "palette": "ocean",
+  "hook": "stapel",
+  "uebergang": "wischer",
+  "chat": "hell",
+  "muster": "punkte",
+  "erzaehlung": "klassisch"
  }
 ]
