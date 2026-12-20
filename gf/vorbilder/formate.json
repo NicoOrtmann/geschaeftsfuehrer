@@ -109,6 +109,38 @@
   ],
   "tracker": "brotkrumen"
  },
+ "geheimtipp_reveal": {
+  "vorbild": "@salii.jobtipps 'Personaler wollen NICHT, dass du das weisst' (269K Views, 436x Median, 18.12.2026, deutsch)",
+  "beschreibung": "Insider-reveal framing: frame 0 is one huge German warning line that names who does not want you to know the trick. Then the proof comes fast: the real normal answer, the real trick answer, a big before/after. Feels like a leaked tip, but every claim is shown on screen.",
+  "regeln": [
+   "open with titel: 5-7 word insider warning, voice starts at 0.0 s",
+   "chat scene with the real normal answer, then chat with the real trick answer",
+   "vorher_nachher as the payoff right after the second chat",
+   "wort scene with the one keyword the viewer must remember",
+   "no claim about companies or people that the chats do not prove"
+  ],
+  "themes": [
+   "oled",
+   "slate"
+  ],
+  "tracker": "keiner"
+ },
+ "zeitgewinn_rechner": {
+  "vorbild": "@laurenaitips Taschenrechner-Hook 'every day, every week, every month' (3.6M Views, 645x Median, 06.12.2026)",
+  "beschreibung": "Calculator hook: the video opens on a big counter that ticks up the time the trick saves per day, week and month, then shows the trick as numbered steps and proves the result. Numbers carry the hook instead of a face.",
+  "regeln": [
+   "open with zahl counting up minutes saved (Tag -> Woche -> Monat), only an honest estimate from the demo",
+   "klick or terminal scene that triggers the trick",
+   "slots for the 2-3 steps the viewer copies",
+   "balken comparing normal vs trick as proof",
+   "end with liste of the copy steps and a question to the viewer"
+  ],
+  "themes": [
+   "slate",
+   "creme"
+  ],
+  "tracker": "ampeln"
+ },
  "neon_klassik": {
   "vorbild": "eigene erste Vorlage (TryTricks, bunt/Neon)",
   "beschreibung": "Old colourful neon template, used rarely for variety.",
