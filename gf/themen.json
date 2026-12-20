@@ -410,9 +410,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "KI lügt dich beim Preisvergleich an: So suchst du nach Belegen.",
-   "So zwingst du ChatGPT, dir den besten Titel für dein Video zu geben.",
-   "Hör auf, lange Listen zu erstellen. Gib der KI nur 3 Punkte.",
    "KI lügt dich beim Zeitbedarf an: So planst du realistisch.",
    "So zwingst du ChatGPT, dir den perfektenlevator-Pitch in 2 Sätzen.",
    "Hör auf, deine Notizen chaotisch zu lassen. Formatier sie sofort.",
@@ -424,7 +421,9 @@
    "KI lügt dich beim Wetter an: So prüfst du die Quelle in 5 Sek.",
    "So zwingst du ChatGPT, dir den perfekten Lernplan für Klausur zu bauen.",
    "So zwingst du ChatGPT, dir den Wochenplan für dein Projekt zu erstellen.",
-   "Hör auf, deine E-Mails manuell zu glätten. Der Prompt macht es."
+   "Hör auf, deine E-Mails manuell zu glätten. Der Prompt macht es.",
+   "So zwingst du ChatGPT, dir den besten Titel für dein Video zu geben.",
+   "Hör auf, lange Listen zu erstellen. Gib der KI nur 3 Punkte."
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -533,7 +532,8 @@
    "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren",
    "So zwingst du ChatGPT, dir den Einkaufsliste-Optimierer zu geben.",
    "Hör auf, Banale Fragen zu stellen. Gib der KI deine Ziele.",
-   "KI lügt dich bei der Kurswahl an: So verlangst du echte Fakten."
+   "KI lügt dich bei der Kurswahl an: So verlangst du echte Fakten.",
+   "KI lügt dich beim Preisvergleich an: So suchst du nach Belegen."
   ]
  }
 }
