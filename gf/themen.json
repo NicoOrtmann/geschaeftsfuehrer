@@ -1,25 +1,20 @@
 {
  "geschichte": {
   "offen": [
+   "Great Smog of London: Thousands suffocated. Visibility zero.",
    "Jonestown massacre: 918 deaths. Poisoned punch.",
    "Oklahoma City bombing: 168 victims. Building collapses.",
-   "General Slocum: 1,021 drowned. Boiler fire.",
    "Columbine High School massacre: 13 victims. Twin shooters.",
    "Uruguay Air Force Flight 571: 29 survivors. Cannibalism forced.",
    "1976 Tangshan earthquake: 242,000 dead. Buildings vanish.",
    "Atomic bombing of Hiroshima: 140,000 killed. Shadow people.",
-   "1955 Le Mans disaster: 84 dead. Spectators crushed.",
-   "Attica Prison uprising: 43 dead. Prison walls breached.",
    "Keddie cabin murders: Three bound bodies stabbed with kitchen knives.",
    "The Black Widower: A man who married and murdered four women.",
    "Smuttynose Island murders: Two women hacked with a heavy wood axe.",
+   "Attica Prison uprising: 43 dead. Prison walls breached.",
    "Red Barn Murder: One shot head. Buried floor.",
    "Murder of Julia Wallace: One shattered skull. Locked parlor.",
-   "Lead Masks Case: Two poisoned corpses. Lead eyeplates.",
-   "Winchester Mystery House: Four rooms. Staircase ends in sky.",
-   "Black Dahlia: Four stab wounds. Face never found.",
-   "Flannan Isles lighthouse disaster: Three keepers. Lights out. No bodies.",
-   "Great Smog of London: Thousands suffocated. Visibility zero."
+   "Lead Masks Case: Two poisoned corpses. Lead eyeplates."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -374,7 +369,12 @@
    "Isle of Man murders: A bride found with thirty-eight stab wounds.",
    "Smuttynose Island murders: Two hacked women. Broken axes.",
    "Great Train Robbery (1963): Eight thieves. £2.6 million vanished.",
-   "Triangle Shirtwaist Factory fire: 146 workers. Flames trap. No escape."
+   "Triangle Shirtwaist Factory fire: 146 workers. Flames trap. No escape.",
+   "General Slocum: 1,021 drowned. Boiler fire.",
+   "1955 Le Mans disaster: 84 dead. Spectators crushed.",
+   "Winchester Mystery House: Four rooms. Staircase ends in sky.",
+   "Black Dahlia: Four stab wounds. Face never found.",
+   "Flannan Isles lighthouse disaster: Three keepers. Lights out. No bodies."
   ]
  },
  "ai-tricks": {

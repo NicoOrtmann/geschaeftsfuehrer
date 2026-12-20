@@ -1,12 +1,1 @@
-[
- {
-  "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Thema 2 („Hör auf, Banale Fragen zu stellen. Gib der KI deine Ziele.“) erreicht die höchste Gesamtnote: Scroll‑Stopping‑Power ca. 7 / 10 (starke Aufforderung, Ziel‑Fokussierung, leicht zu visualisieren) + Fakt‑Sicherheit ca. 9 / 10 (die Tipps basieren auf dokumentierten Prompt‑Strategien und lassen sich mit Wikipedia‑Quellen belegen). Damit kombiniert es virales Potenzial mit maximaler Fakten­sicherheit.\"\n}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Geschenk‑Entscheidung: KI wählt besser\",\n  \"prompt_schlecht\": \"Ich brauche ein Geschenk für meine Schwester, 20 Jahre alt, was schlägst du vor?\",\n  \"trick\": \"Füge hinzu: Budget 30 €, nachhaltig und praktisch.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Ziel und Budget hinzufügen\",\n    \"Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"Hör auf Fragen\",\n    \"Gib Ziele!\"\n  ]\n}"
- }
-]
+[]
