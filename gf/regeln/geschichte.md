@@ -1,10 +1,10 @@
-* **Lead with a specific casualty or wound count in the first three words:** Quantified physical damage (e.g., "113 throats," "Three puncture wounds," "150 animals") achieved the highest 3-second retention (47%–52%).
-* **Ban all dates, years, and place names from the opening sentence:** Removing markers like "In 1923" or "In 1924" prevents the 23%–32% retention drop seen in chronological hooks.
-* **Never ask questions or prompt theories in the hook:** Open questions (e.g., "Who do you think he was?") resulted in the channel's lowest retention (21%) and watch time (2.2s).
-* **Prioritize predator attacks and physical carnage over disappearances:** Focus on beast attacks and gore; predator topics reached 52% 3-second retention, while disappearances like "129 men vanished" stalled at 34%.
-* **Deliver the hook in staccato fragments under six words:** Rapid, broken statements (e.g., "Three puncture wounds. Eight sheep drained.") outperform multi-clause narrative sentences.
-* **Use violent, active physical verbs instead of passive markers:** Lead with active trauma ("ripped out," "drained," "dragged") and eliminate weak verbs like "vanished," "happened," or "they say."
-* **Anchor non-horror mysteries on a strict physical impossibility:** Leading with a physical contradiction (e.g., "a room locked from the inside") achieved the channel-best 10.0s average watch time.
-* **Cap video length strictly under 30 seconds:** Sub-30-second videos reached 10.0s watch time, whereas videos over 35 seconds dropped to a median of 4.9s.
-* **Match Frame 0 visually to the exact physical noun in word one:** Instantly show the wound, beast, or locked door so silent viewers get context before the audio begins.
-* **Withhold names and historical context until after second 5:** State the gruesome outcome or impossibility first; never lead with the name of the victim or the event (e.g., "George Mallory").
+*   **Lead with a specific casualty or wound count in the first three words:** Quantified physical damage (e.g., "113 throats," "Three puncture wounds," "150 animals") consistently produced the highest 3-second retention (43%–52%) and watch time.
+*   **Cap video length strictly under 30 seconds:** Videos under 30 seconds achieved significantly higher average watch time (10.0s max) compared to videos over 35 seconds, which dropped to a median of 4.9s.
+*   **Ban all dates, years, and place names from the opening sentence:** Hooks starting with "In 1923," "In 565," or "In 1924" showed poor retention (21%–32%) compared to hooks leading with physical details.
+*   **Never ask questions or prompt theories in the hook:** Open questions (e.g., "Who do you think he was?") resulted in the channel's lowest retention (21%) and watch time (2.2s).
+*   **Anchor non-horror mysteries on a strict physical impossibility:** Leading with a physical contradiction (e.g., "a room locked from the inside") achieved the channel-best 10.0s average watch time.
+*   **Prioritize predator attacks and physical carnage over disappearances:** Focus on beast attacks and gore; predator topics reached 52% 3-second retention, while disappearance-focused hooks stalled at 34% or lower.
+*   **Deliver the hook in staccato fragments under six words:** Rapid, broken statements (e.g., "Three puncture wounds. Eight sheep reportedly drained...") outperformed multi-clause narrative sentences.
+*   **Use violent, active physical verbs instead of passive markers:** Lead with active trauma ("ripped out," "drained," "locked") and eliminate weak verbs like "vanished," "happened," or "they say."
+*   **Match Frame 0 visually to the exact physical noun in word one:** Instantly show the wound, beast, or locked door so silent viewers get context before the audio begins.
+*   **Withhold names and historical context until after second 5:** State the gruesome outcome or impossibility first; never lead with the name of the victim (e.g., "George Mallory") or the event date.
