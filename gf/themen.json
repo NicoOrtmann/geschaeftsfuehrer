@@ -364,11 +364,9 @@
  },
  "ai-tricks": {
   "offen": [
-   "Erhalte das beste SEO‑Keyword für deinen Blogpost in einem Satz",
    "Lass die KI deine Buchzusammenfassung in 5 Kernaussagen komprimieren",
    "Schnell‑Rezept: Prompt für ein 3‑Zutaten‑Abendessen in 30 Sekunden",
    "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
-   "Erstelle ein 2‑Minuten‑Lernvideo‑Skript zu jedem Schulfach mit einem Prompt",
    "Erstelle in einer Zeile einen überzeugenden Elevator‑Pitch für deine Startup‑Idee"
   ],
   "erledigt": [
@@ -472,7 +470,9 @@
    "Erstelle eine 5‑Punkte‑Checkliste für den perfekten Video‑Upload auf TikTok",
    "Erkläre komplexe Themen wie einem 5‑Jährigen – KI vereinfacht sofort",
    "Prompt, der jede Produktidee in eine Mini‑Pitch‑Slide wandelt",
-   "Prompt für sofortige Übersetzung eines Fachtexts mit Erklärungen für schwierige Begriffe"
+   "Prompt für sofortige Übersetzung eines Fachtexts mit Erklärungen für schwierige Begriffe",
+   "Erhalte das beste SEO‑Keyword für deinen Blogpost in einem Satz",
+   "Erstelle ein 2‑Minuten‑Lernvideo‑Skript zu jedem Schulfach mit einem Prompt"
   ]
  }
 }

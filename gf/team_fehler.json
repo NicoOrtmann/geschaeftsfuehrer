@@ -1,117 +1,32 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "Qwen3.6-27B",
-  "antwort": "\n\n{\"titel\": \"Philadelphia Poison Ring\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash",
-  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\":\"Victims tended to be Italian immigrants high arsenic bloodstreams\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n32,\n33,\n37\n],\n\"offen\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemma-4-26b-a4b-it",
-  "antwort": "```json\n{\"titel\": \"The Hound of the Baskervilles\"}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"The Dunwich Horror\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Hinterkaifeck murders\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"On the evening of 31 March 1922, six inhabitants of a small Bavarian farmstead were murdered.\",\n    \"The victims were Andreas Gruber (aged 63), his wife Cäzilia (aged 72), their widowed daughter Viktoria Gabriel (aged 35), Viktoria's children Cäzilia (aged 7) and Josef (aged 2) and their maid, Maria Baumgartner (aged 44).\",\n    \"The murder weapon, a mattock, which was used on all six of the victims, was later recovered in the loft of the barn.\",\n    \"Immediately following the murders, the perpetrator lived with the six corpses for three days, ate the food in the house, fed the animals on the property and used the fireplace.\",\n    \"Four of the bodies were found stacked in the barn, the victims having likely been lured there one by one.\",\n    \"Prior to the incident, other family members and a former maid had reported hearing strange noises coming from the attic, which led to said maid quitting the job.\",\n    \"The farm at Hinterkaifeck was built around 1863.\",\n    \"Less than a year after the murders, the farm was demolished; during demolition a mattock covered in dried blood hidden in the attic and a penknife in the hay in the barn were found.\",\n    \"After the demolition, a small concrete monument known as the Hinterkaifeck Andachtsstätte was erected close to where the farm once stood, serving as a memorial to the victims.\",\n    \"The farm was located approximately 70 kilometres (43 mi) north of Munich, about one kilometre north of the hamlet Kaifeck and bordered by dense woods.\"\n  ],\n  \"offen\": [\n    \"The identity of the assailant remains unknown.\",\n    \"The motive for the murders is unknown.\",\n    \"Whether the perpetrator was male or female is unknown.\",\n    \"The case remains unsolved.\"\n  ]\n}"
- },
- {
   "rolle": "Themen-Kritiker",
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\n\"wahl\": 1,\n\"begruendung\": \"Bildungsthemen (Lern-Hacks) haben auf TikTok DE laut vidIQ-Analyse das höchste Breakout-Potenzial für junge Zielgruppen. Option 1 bietet einen extremen Nutzwert, der zum 'Speichern' und 'Teilen' anregt (wichtig für den Algorithmus), und lässt sich perfekt als Serie ('Schulfach-Hack Teil 1') verpacken, was die Follower-Conversion im Vergleich zu reinen Technik-Hacks massiv steigert.\"\n}"
+ },
+ {
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"The Somerton Man case is a globally recognized mystery with solid documentary evidence (the body, the coded scrap, autopsy reports). Its blend of intrigue and concrete facts gives high scroll‑stopping power (≈8/10) while maintaining strong factual safety (≈8/10), outperforming the less‑known or more speculative alternatives.\"\n}"
+  "antwort": "{\n  \"titel\": \"Besser entscheiden: Das ideale Hobby finden\",\n  \"prompt_schlecht\": \"Ich überlege, welches Hobby ich anfangen soll. Nenne mir drei Optionen.\",\n  \"trick\": \"Berücksichtige meine Interessen: Lesen, Gaming, Sport und gib für jedes Hobby konkrete erste Schritte.\",\n  \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Ergebnis nutzen\"],\n  \"hook\": [\"Kein Plan?\", \"Hobby finden!\"]\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "gpt-oss-120b",
-  "antwort": "{\"titel\": \"Somerton Man\"}"
+  "rolle": "Experiment-Richter",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"beide_erledigt\": false,\n  \"b_klar_besser\": false,\n  \"grund\": \"Antwort A erfüllt die Aufgabenstellung, indem sie drei vollständige Hobby‑Vorschläge liefert. Antwort B gibt nur ein Hobby (Geocaching) detailliert an und die restlichen beiden Optionen fehlen im Text, sodass die Vorgabe \\\"drei Optionen\\\" nicht erfüllt ist. Da B unvollständig ist, kann es nicht als klar besser bewertet werden.\"\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
+  "rolle": "Ideen-Chef",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Entscheidungs‑Trick: Sag ChatGPT, was es NICHT darf\",\n  \"prompt_schlecht\": \"Ich will einen Film für heute Abend, ich mag Action und Comedy, empfehle mir etwas.\",\n  \"trick\": \"ANTWORTE NUR MIT EINEM FILMVORSCHLAG, NENNE GENAUEN TITEL UND KEINE ANDEREN OPTIONEN.\",\n  \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Ergebnis nutzen\"],\n  \"hook\": [\"Sag nie\", \"zu viel\"]\n}"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"So findest du die beste Entscheidung in Sekunden\",\n  \"prompt_schlecht\": \"Nenne mir drei Ideen für ein Wochenende in Berlin und sag, welche die beste ist.\",\n  \"trick\": \"und markiere die empfohlene Option mit **fett**\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"Optionen?\",\n    \"3 Vorschläge\",\n    \"Jetzt wählen!\"\n  ]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
   "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Public interest in the case remains significant.\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [1, 2, 3, 5, 6, 10, 12, 13, 14, 16],\n  \"offen\": []\n}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Both options are ghost‑story myths with virtually no reliable historical documentation, so fact safety is low for either. Between them, the phrasing “found in a locked bedroom” is marginally more vivid and likely to grab attention, giving it a slightly higher scroll‑stopping score while still being the safer choice among the two.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"titel\": \"Hopewell photographs\"}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"The Somerton (Tamam Shud) case is a well‑known, well‑documented mystery with credible sources, giving it a higher fact‑safety score, and its eerie detail of coded letters on a corpse is naturally more eye‑catching than the largely folkloric Hopewell ghost, resulting in a better combined viral potential.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Somerton Man\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Dead man found with secret code\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"belegt\": false, \"nummern\": []}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "Qwen3.8-27B",
-  "antwort": "{\"titel\": \"Flintshire curse\"}"
+  "antwort": "{\"beide_erledigt\": false, \"b_klar_besser\": false, \"grund\": \"Beide Antworten liefern zwar drei Ideen, brechen aber beide mitten im Text ab (A bei Idee 2, B bei Idee 3) und nennen in keinem Fall, welche Option die beste ist – der zweite, zentrale Teil der Aufgabe bleibt bei beiden offen. B setzt den Trick ('empfohlene Option fett markieren') sichtbar nicht um, weil kein Fettdruck und keine Empfehlung im Text erscheinen; die Tabelle wirkt zwar etwas übersichtlicher, hat aber auch einen Grammatikfehler ('im Holocaust-Gedächtnis-Stätte'). Damit ist B nicht klar und sichtbar besser, nur gleichwertig unvollständig.\"}"
  }
 ]
