@@ -1,10 +1,10 @@
-- 0,0 s: Stimme startet sofort mit dem Hook; kein Intro, Logo, Begrüßung oder Fade-in.
-- Frame 0 (0–1 s): Hook als großer Text, stumm lesbar, max. 8 Wörter.
-- Hook beginnt mit „Hör auf“, „So zwingst du“ oder einer klaren Warnung wie „KI lügt dich“.
-- Hook nennt ein konkretes ChatGPT-Problem oder -Ergebnis: Quellen, Fragen, Halluzinationen, Plan, Einkaufsliste, Tag, Erklärung.
-- Keine vagen Nutzen-Hooks („spart“, „liefert sofort“, „besserer“) und keine POV-/Story-Hooks.
-- Kein „Dieser Trick“, „Dieser Zusatz“ oder „Dieser Prompt“ als Hook-Start; konkretes Problem zuerst.
-- Alles auf Deutsch: Hook, Voice, Titel, Overlay; keine Ep-/Teil-Labels, keine Game-/Devlog-Formate.
-- Länge 25–30 s.
-- Prompt direkt nach Hook zeigen: kopierbar, max. 3 Zeilen, kein Ladebild.
-- Nach Prompt sofort fertiges Ergebnis im Bild; keine Pause, keine neue Erklärung vor dem Ergebnis.
+- **0 s – Voice** : Die Stimme spricht sofort den Hook, ohne Intro, Logo oder Stille.  
+- **Frame 0 – Text** : Hook als große, lesbare deutsche Überschrift, max. 8 Wörter, verständlich ohne Ton.  
+- **Hook‑Start** : Beginnt mit einer Warn‑/Imperativ‑Formel („Hör auf“, „So zwingst du“, „KI lügt dich“).  
+- **Hook‑Inhalt** : Nennen Sie ein konkretes ChatGPT‑Problem oder -Ergebnis (z. B. Halluzinationen, Einkaufsliste, Lernplan, Berlin‑Trip).  
+- **Kein Vage** : Keine vagen Nutzen‑Phrasen („spart“, „besser“, „sofort“) und kein „Dieser Trick/Prompt/Zusatz“.  
+- **Deutsch‑Only** : Hook, Overlay‑Text und Voice dürfen nur Deutsch enthalten; englische Hooks werden verworfen.  
+- **Länge** : Gesamtdauer 25 – 30 Sekunden.  
+- **Prompt‑Platzierung** : Prompt wird unmittelbar nach dem Hook eingeblendet (innerhalb der ersten 2 Sekunden), höchstens 3 Zeilen, kopier‑fertig.  
+- **Sofort‑Ergebnis** : Das fertige KI‑Ergebnis erscheint sofort nach dem Prompt – kein Lade‑ oder Erklärungs‑Zwischenschritt.  
+- **Visuelle Rhythmik** : Bildwechsel alle 2‑3 Sekunde, jeder Beat enthält Bild + Overlay‑Text, das allein die Geschichte erzählt.
