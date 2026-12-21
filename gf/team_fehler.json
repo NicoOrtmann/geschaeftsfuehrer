@@ -1,17 +1,37 @@
 [
  {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Somerton Man\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"fakten\": [\n    \"Body found on 1 December 1948 at 6:30 am on Somerton Park beach, Adelaide, South Australia\",\n    \"Scratch of paper in fob pocket printed with Persian phrase 'tamám shud' meaning 'It is over'\",\n    \"Scratch torn from final page of Rubáiyát of Omar Khayyám poetry book\",\n    \"Inside back cover of book contained indentations of a local telephone number and coded text\",\n    \"Coded text has not been deciphered or interpreted in a way that satisfies authorities\",\n    \"Pathologist John Burton Cleland estimated victim was aged 40–45 and 'top physical condition'\",\n    \"Victim was 180 centimetres (5 ft 11 in) tall with grey eyes and fair to ginger-coloured hair\",\n    \"Autopsy estimated time of death at around 2 am on 1 December 1948\",\n    \"Pathologist John Dwyer concluded death was not natural, suggesting a barbiturate or soluble hypnotic\",\n    \"On 26 July 2022, Derek Abbott and Colleen M. Fitzpatrick claimed victim was Carl 'Charles' Webb based on DNA\"\n  ],\n  \"offen\": [\n    \"Identity of the victim remains officially unidentified by authorities\",\n    \"Cause of death not conclusively determined despite poisoning suspicion\",\n    \"Whether the man seen alive on the evening of 30 November was the same individual\",\n    \"Verification of the 2022 genetic genealogy claim by South Australia Police and Forensic Science South Australia\"\n  ]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"titel\": \"The Black Widower: A man who married and murdered four women\"\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"wahl\": 0, \"begruendung\": \"Highest scroll-stopping power due to visceral infant casualty counts and occult shock value, backed by documented 18th-century parish and court records of the infamous mass child murders. It outperforms the other options by instantly triggering the top-performing physical carnage and predator-style casualty metrics required by channel rules.\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Ritual of the Lamb\"}"
+ },
+ {
   "rolle": "Themen-Kritiker",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"wahl\": -1,\n\"begruendung\": \"Ich verwende den von der Geschäftsführung angesprochenen Themenfokus (Quellen-Prompt), da er die beste Chance auf Viralität (hohe View-Zahlen bei ähnlichen Videos) und maximale Faktentreue bietet, da ich kein externes Markup-Tool habe, das die Optionen 0-2 als überlegen markiert, und die MD-Richtlinie Vorrang hat.\"\n}"
+  "antwort": "{\"wahl\": 1, \"begruendung\": \"This option perfectly aligns with the channel's highest-performing data points: it leads with a specific casualty count (200), uses active physical trauma ('teeth missing', 'skulls in piles') as the hook mechanism, and avoids dates/locations in the opening. It scores high on scroll-stopping power (10/10) due to the visceral detail and high on fact safety (9/10) as the 1187 Siege of Tyre is well-documented historically, fitting the '100 Days of Night' directive for stark, minimal narration without fluff.\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Nie wieder chaotische Notizen – sofort formatieren\",\n  \"prompt_schlecht\": \"Fasse meine Notizen zum Thema Photosynthese zusammen.\",\n  \"trick\": \"Formatiere die Antwort mit Fettdruck‑Überschriften und nummerierten Stichpunkten.\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"Trick anhängen\",\n    \"Antwort prüfen\"\n  ],\n  \"hook\": [\n    \"Hör auf\",\n    \"chaotisch\",\n    \"Format jetzt!\"\n  ]\n}"
- },
- {
-  "rolle": "Ideen-Chef",
+  "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"titel\": \"Notizen Chaos: So fixt du das\",\n  \"prompt_schlecht\": \"Fasse diese Schritte zum Pizza backen zusammen: Teig kneten, Belag, 10 Min 250 Grad.\",\n  \"trick\": \"Nutze für jede Stufe genau zwei Zeilen: erst das Hauptereignis fett, dann ein kurzer Tipp dazu.\",\n  \"schritte\": [\n    \"Prompt kopieren\",\n    \"Tipp anhängen\",\n    \"Ergebnis prüfen\"\n  ],\n  \"hook\": [\n    \"Deine Notizen\",\n    \"sind Chaos?\",\n    \"So fixt es.\"\n  ]\n}"
+  "antwort": "{\n\"titel\": \"Saydnaya massacre\"\n}"
  }
 ]

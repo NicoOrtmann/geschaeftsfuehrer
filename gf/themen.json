@@ -1,13 +1,24 @@
 {
  "geschichte": {
   "offen": [
-   "Hinterkaifeck murders: Six crushed skulls. Meal for six. No bodies.",
+   "1918 Spanish Flu: One hospital. Full beds. No doctors left",
+   "1953 Erciyes eruption: 100 hikers frozen. Ice 20 meters high. No escape",
+   "1940 Chios massacre: 3,000 civilians. Shot in square. No trial",
+   "1976 Tangshan earthquake: 200,000 crushed. Glass rained down. Total destruction",
+   "1987 Halifax Explosion: One ship hit. 1,600 dead. Water tower moved",
+   "1943 Battle of Midway: 293 aces. Zero survivors. Plane wrecks floating",
+   "1912 Titanic sinking: One ship. 1,500 bodies. Ice 100 feet thick",
+   "1962 La Condesa: One mine. 133 trapped. Dark for months",
+   "Villisca axe murders: Eight bashed skulls. Bloody axe left on the floor.",
+   "Villisca axe murders: Mirrors covered with cloth. Doors bolted tight.",
    "Philadelphia Poison Ring: Arsenic crystals. Stomachs filled. Multiple deaths.",
-   "Murder of Julia Wallace: One shattered skull. Locked parlor. No weapon.",
-   "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison found.",
    "Columbine High School massacre: 13 victims. Twin shooters.",
    "Atomic bombing of Hiroshima: 140,000 killed. Shadow people.",
-   "The Black Widower: A man who married and murdered four women."
+   "Woodend murders: Three throats slit. Blood everywhere. Van",
+   "1964 Mount Merapi eruption: 23 people buried. 30 meters of ash. Trapped alive",
+   "London Beer Flood: 8,000 gallons leaked. One woman buried. Floor collapsed",
+   "100 Days of Night: 40 days dark. Total blackout. No light source",
+   "1981 Blue Whale: One pod. All dead. Stranded on beach"
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -405,7 +416,26 @@
    "Keddie cabin murders: Three bound bodies. Kitchen knives. Slashed throats.",
    "Red Barn Murder: One shot head. Buried floor.",
    "Jonestown massacre: 918 deaths. Poisoned punch. Cyanide capsules.",
-   "Dunwich Beast: Head severed. Thrown into cave. No body found."
+   "Dunwich Beast: Head severed. Thrown into cave. No body found.",
+   "Hinterkaifeck murders: Six crushed skulls. Meal for six. No bodies.",
+   "Hinterkaifeck murders: Six crushed skulls. Barn doors locked from the inside.",
+   "Dyatlov Pass incident: Nine crushed ribs. Tent ripped from the inside.",
+   "Wow! signal: 72-second radio burst. Never repeated from deep space.",
+   "Dyatlov Pass incident: Radioactive clothing. Skulls fractured with zero external wounds.",
+   "Hinterkaifeck murders: Footprints leading into forest. None coming back out.",
+   "Bloop: Icequake signature matched. Deep ocean source left unexplained.",
+   "Wow! signal: Narrowband frequency. Natural source completely ruled out.",
+   "Dyatlov Pass incident: Tongue ripped out post-mortem. Snow shoes left behind.",
+   "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison found.",
+   "Bloop: Ultra-low frequency sound. Louder than any known whale.",
+   "Somerton Man: Torn slip of Persian text. Hidden pocket sewn into trousers.",
+   "Somerton Man: Undigested poison in stomach. No ticket in any pocket.",
+   "Murder of Julia Wallace: One shattered skull. Locked parlor. No weapon.",
+   "Tamam Shud case: Unidentified corpse on beach. Secret code in pocket.",
+   "Tamam Shud case: Poisoned liver. Police found no trace of venom in blood.",
+   "The Black Widower: A man who married and murdered four women.",
+   "Ritual of the Lamb: 60 babies slaughtered. Ground open. No adults found",
+   "Tyre massacre: 200 people killed. Teeth missing. Skulls in piles"
   ]
  },
  "ai-tricks": {

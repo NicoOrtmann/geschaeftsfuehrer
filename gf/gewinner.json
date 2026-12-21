@@ -53,19 +53,19 @@
    "look": {},
    "palette": {},
    "hook": {
-    "stapel": 0.259
+    "stapel": 0.258
    },
    "uebergang": {
-    "wischer": 0.259
+    "wischer": 0.258
    },
    "chat": {
-    "dunkel": 0.259
+    "dunkel": 0.258
    },
    "muster": {
-    "punkte": 0.259
+    "punkte": 0.258
    },
    "erzaehlung": {
-    "ergebnis_zuerst": 0.295
+    "ergebnis_zuerst": 0.294
    }
   }
  },
