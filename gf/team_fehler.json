@@ -1,27 +1,27 @@
 [
  {
-  "rolle": "Themen-Kritiker",
+  "rolle": "Rechercheur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Scroll‑Stop‑Power: 9/10 – Der Hook „Hör auf, ChatGPT Quellen zu erfinden!“ ist provokativ, direkt und spricht ein großes Problem an, das sofort Neugier weckt. Fakt‑Sicherheit: 10/10 – Das Video kann ausschließlich mit nachprüfbaren Quellen (z. B. OpenAI‑Docs, Studien zu Halluzinationen) arbeiten, weil es exakt zeigt, wie man ChatGPT zwingt, echte Quellen anzugeben. Die anderen Optionen (Rezept‑Prompt, Hashtag‑Mix) sind zwar praktisch, aber weniger virale Hooks und bei Hashtag‑Mix gibt es keine objektiven Fakten, beim Rezept ist Geschmack subjektiv.\"\n}"
+  "antwort": "{\"titel\": \"Attica Prison riot\"}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Beleg-Pruefer",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"KI lügt beim Faktencheck – So zwingst du Quellen\",\n  \"prompt_schlecht\": \"Fasse den Wikipedia-Artikel über Klimawandel zusammen.\",\n  \"trick\": \"Gib für jede Aussage die Quelle mit Titel und URL an.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort mit Quellen\"\n  ],\n  \"hook\": [\n    \"KI lügt\",\n    \"bei Fakten\",\n    \"Quellen!\"\n  ]\n}"
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
  },
  {
-  "rolle": "Experiment-Richter",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"beide_erledigt\": false, \"b_klar_besser\": false, \"grund\": \"Beide Antworten scheitern an der Kernaufgabe: Sie verweigern den direkten Zugriff auf den Wikipedia-Artikel und liefern stattdessen generisches Wissen. Der 'Trick-Prompt' führt nicht zum Ziel, da die KI durch die Quellenforderung lediglich eine weitere Absage rechtfertigen muss. Keine Antwort ist für einen Nutzer 'besser', da beide die Erwartung (aktueller Wiki-Inhalt) enttäuschen.\"}"
- },
- {
-  "rolle": "Ideen-Chef",
+  "rolle": "Themenhook-Korrektor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"5‑Minuten‑Wochenende‑Plan mit KI\",\n  \"prompt_schlecht\": \"Erstelle einen Wochenend‑Plan mit Zeiten für jede Aktivität.\",\n  \"trick\": \"Füge zu jedem Schritt eine geschätzte Dauer von 30 Minuten hinzu.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Plan kopieren\"\n  ],\n  \"hook\": [\n    \"Planlos?\",\n    \"5 Min.\",\n    \"Wochenende top\"\n  ]\n}"
+  "antwort": "{\"zeile\": \"\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "{\"titel\": \"Nie wieder falsche Geschenke\", \"prompt_schlecht\": \"Schreib mir 5 Geschenkideen für meine Mutter zum 50. Geburtstag.\", \"trick\": \"Stelle mir zuerst 3 Fragen zu ihren Hobbys und meinem Budget, bevor du mir Vorschläge machst.\", \"schritte\": [\"Schlechten Prompt tippen\", \"Trick-Satz anhängen\", \"Perfekte Ideen bekommen\"], \"hook\": [\"Hör auf\", \"so zu\", \"fragen!\"]}"
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"The Black Widower (serial killer)\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"The Mummy (1999 film)\"\n}"
  }
 ]
