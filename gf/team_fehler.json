@@ -1,27 +1,17 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Attica Prison riot\"}"
+  "rolle": "Themen-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"wahl\": 3,\n  \"begruendung\": \"Vorgabe-Priorität: Topic 3 ist die explizite Richtlinie des Managements. Data-Fit: Es nutzt den 'Hör auf' + 'Warnung' Mechanismus, der in den Top-Performern (56% After 1s, 45% After 3s) am besten funktioniert. Es ist visuell verifizierbar (Rotes Falsch / Grünes Richtig bei Quellen) und löst ein konkretes, häufiges Problem (Halluzinationen), das 100% faktisch als Basis für den Hook darstellt, ohne erfundene Zahlen wie in den anderen Optionen.\"\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
+  "rolle": "Ideen-Chef",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"titel\": \"KI lügt dich beim Kochen an\",\n  \"prompt_schlecht\": \"Erkläre mir die Photosynthese einfach, als wäre ich 12 Jahre alt.\",\n  \"trick\": \"Sprich wie ein Freund auf der Party. Keine Fachbegriffe. Wenn du unsicher bist, sag es direkt.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Zusatz anhängen\",\n    \"Ehrlichkeit prüfen\"\n  ],\n  \"hook\": [\n    \"KI\",\n    \"erfindet\",\n    \"Sachen!\"\n  ]\n}"
  },
  {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"The Black Widower (serial killer)\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"The Mummy (1999 film)\"\n}"
+  "rolle": "Ideen-Chef",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\n  \"titel\": \"Der 3-Optionen-Trick für ChatGPT\",\n  \"prompt_schlecht\": \"Was soll ich meiner Schwester zum 18. Geburtstag schenken? Budget 50 Euro.\",\n  \"trick\": \"Gib mir genau 3 konkrete Geschenkideen und sprich eine klare Empfehlung für die beste Option aus.\",\n  \"schritte\": [\n    \"Schlechten Prompt eingeben\",\n    \"Zusatz-Trick anhängen\",\n    \"Klare Entscheidung bekommen\"\n  ],\n  \"hook\": [\n    \"Hör auf\",\n    \"ChatGPT zu\",\n    \"fragen!\"\n  ]\n}\n```"
  }
 ]
