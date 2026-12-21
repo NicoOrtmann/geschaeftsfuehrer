@@ -440,14 +440,10 @@
  },
  "ai-tricks": {
   "offen": [
-   "Erstelle in einer Zeile einen überzeugenden Elevator‑Pitch für deine Startup‑Idee",
-   "Hör auf, deine Hausaufgaben einfach lösen zu lassen. So lernst du.",
-   "So zwingst du ChatGPT, dir den Wochenplan für dein Projekt zu erstellen.",
-   "Hör auf, deine E-Mails manuell zu glätten. Der Prompt macht es.",
-   "Hör auf, lange Listen zu erstellen. Gib der KI nur 3 Punkte.",
-   "So zwingst du ChatGPT, dir den perfektenlevator-Pitch in 2 Sätzen.",
    "Schnell‑Rezept: Prompt für ein 3‑Zutaten‑Abendessen in 30 Sekunden",
-   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post"
+   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
+   "Erstelle in einer Zeile einen überzeugenden Elevator‑Pitch für deine Startup‑Idee",
+   "Hör auf, deine Hausaufgaben einfach lösen zu lassen. So lernst du."
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -563,7 +559,11 @@
    "KI lügt dich beim Wetter an: So prüfst du die Quelle in 5 Sek.",
    "So zwingst du ChatGPT, dir den perfekten Lernplan für Klausur zu bauen.",
    "So zwingst du ChatGPT, dir den besten Titel für dein Video zu geben.",
-   "Hör auf, deine Notizen chaotisch zu lassen. Formatier sie sofort."
+   "Hör auf, deine Notizen chaotisch zu lassen. Formatier sie sofort.",
+   "So zwingst du ChatGPT, dir den Wochenplan für dein Projekt zu erstellen.",
+   "Hör auf, deine E-Mails manuell zu glätten. Der Prompt macht es.",
+   "Hör auf, lange Listen zu erstellen. Gib der KI nur 3 Punkte.",
+   "So zwingst du ChatGPT, dir den perfektenlevator-Pitch in 2 Sätzen."
   ]
  }
 }
