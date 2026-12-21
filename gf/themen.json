@@ -1,24 +1,15 @@
 {
  "geschichte": {
   "offen": [
-   "1918 Spanish Flu: One hospital. Full beds. No doctors left",
    "1953 Erciyes eruption: 100 hikers frozen. Ice 20 meters high. No escape",
    "1940 Chios massacre: 3,000 civilians. Shot in square. No trial",
-   "1976 Tangshan earthquake: 200,000 crushed. Glass rained down. Total destruction",
-   "1987 Halifax Explosion: One ship hit. 1,600 dead. Water tower moved",
-   "1943 Battle of Midway: 293 aces. Zero survivors. Plane wrecks floating",
-   "1912 Titanic sinking: One ship. 1,500 bodies. Ice 100 feet thick",
-   "1962 La Condesa: One mine. 133 trapped. Dark for months",
    "Villisca axe murders: Eight bashed skulls. Bloody axe left on the floor.",
    "Villisca axe murders: Mirrors covered with cloth. Doors bolted tight.",
    "Philadelphia Poison Ring: Arsenic crystals. Stomachs filled. Multiple deaths.",
    "Columbine High School massacre: 13 victims. Twin shooters.",
+   "1943 Battle of Midway: 293 aces. Zero survivors. Plane wrecks floating",
    "Atomic bombing of Hiroshima: 140,000 killed. Shadow people.",
-   "Woodend murders: Three throats slit. Blood everywhere. Van",
-   "1964 Mount Merapi eruption: 23 people buried. 30 meters of ash. Trapped alive",
-   "London Beer Flood: 8,000 gallons leaked. One woman buried. Floor collapsed",
-   "100 Days of Night: 40 days dark. Total blackout. No light source",
-   "1981 Blue Whale: One pod. All dead. Stranded on beach"
+   "Woodend murders: Three throats slit. Blood everywhere. Van"
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -435,7 +426,16 @@
    "Tamam Shud case: Poisoned liver. Police found no trace of venom in blood.",
    "The Black Widower: A man who married and murdered four women.",
    "Ritual of the Lamb: 60 babies slaughtered. Ground open. No adults found",
-   "Tyre massacre: 200 people killed. Teeth missing. Skulls in piles"
+   "Tyre massacre: 200 people killed. Teeth missing. Skulls in piles",
+   "1918 Spanish Flu: One hospital. Full beds. No doctors left",
+   "1976 Tangshan earthquake: 200,000 crushed. Glass rained down. Total destruction",
+   "1912 Titanic sinking: One ship. 1,500 bodies. Ice 100 feet thick",
+   "London Beer Flood: 8,000 gallons leaked. One woman buried. Floor collapsed",
+   "1981 Blue Whale: One pod. All dead. Stranded on beach",
+   "1987 Halifax Explosion: One ship hit. 1,600 dead. Water tower moved",
+   "1962 La Condesa: One mine. 133 trapped. Dark for months",
+   "1964 Mount Merapi eruption: 23 people buried. 30 meters of ash. Trapped alive",
+   "100 Days of Night: 40 days dark. Total blackout. No light source"
   ]
  },
  "ai-tricks": {
