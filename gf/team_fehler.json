@@ -1,112 +1,27 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\"titel\": \"1976 Tangshan earthquake\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"The official count stated 242,469 deaths, while historians accepted at least 300,000 died, making it the deadliest earthquake in recorded history (excluding the famine deaths from the 1556 Shaanxi earthquake) and one of the worst disasters in China by death toll.\",\n\"In minutes, 85 percent of the buildings in Tangshan collapsed or were rendered unusable, all services failed, and most of the highway and railway bridges collapsed or were seriously damaged.\"\n]\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"In minutes, buildings collapsed, services failed, bridges collapsed.\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "Qwen3.8-27B",
-  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"fakten\": [3, 4, 31], \"offen\": []}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Columbine High School massacre\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Fifteen crosses erected; later removed after many objected\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1, 2]}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"fakten\": [1, 2, 3, 8, 14], \"offen\": []}"
- },
- {
   "rolle": "Themen-Kritiker",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Dyatlov Pass scores 9/10 for scroll‑stopping power (iconic, mysterious deaths, visual gore) and 9/10 for fact safety (well‑documented investigations, forensic reports, no invented lore). The sealed knight room, while sensational, scores only about 7/10 for hook impact and 4/10 for factual reliability because it relies on medieval legend with scarce primary sources.\"\n}"
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Scroll‑Stop‑Power: 9/10 – Der Hook „Hör auf, ChatGPT Quellen zu erfinden!“ ist provokativ, direkt und spricht ein großes Problem an, das sofort Neugier weckt. Fakt‑Sicherheit: 10/10 – Das Video kann ausschließlich mit nachprüfbaren Quellen (z. B. OpenAI‑Docs, Studien zu Halluzinationen) arbeiten, weil es exakt zeigt, wie man ChatGPT zwingt, echte Quellen anzugeben. Die anderen Optionen (Rezept‑Prompt, Hashtag‑Mix) sind zwar praktisch, aber weniger virale Hooks und bei Hashtag‑Mix gibt es keine objektiven Fakten, beim Rezept ist Geschmack subjektiv.\"\n}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Dyatlov Pass incident\"}"
+  "antwort": "{\n  \"titel\": \"KI lügt beim Faktencheck – So zwingst du Quellen\",\n  \"prompt_schlecht\": \"Fasse den Wikipedia-Artikel über Klimawandel zusammen.\",\n  \"trick\": \"Gib für jede Aussage die Quelle mit Titel und URL an.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort mit Quellen\"\n  ],\n  \"hook\": [\n    \"KI lügt\",\n    \"bei Fakten\",\n    \"Quellen!\"\n  ]\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
+  "rolle": "Experiment-Richter",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"beide_erledigt\": false, \"b_klar_besser\": false, \"grund\": \"Beide Antworten scheitern an der Kernaufgabe: Sie verweigern den direkten Zugriff auf den Wikipedia-Artikel und liefern stattdessen generisches Wissen. Der 'Trick-Prompt' führt nicht zum Ziel, da die KI durch die Quellenforderung lediglich eine weitere Absage rechtfertigen muss. Keine Antwort ist für einen Nutzer 'besser', da beide die Erwartung (aktueller Wiki-Inhalt) enttäuschen.\"}"
  },
  {
-  "rolle": "Themenhook-Korrektor",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"cut their way out of tent, fled inadequately dressed\"}"
+  "antwort": "{\n  \"titel\": \"5‑Minuten‑Wochenende‑Plan mit KI\",\n  \"prompt_schlecht\": \"Erstelle einen Wochenend‑Plan mit Zeiten für jede Aktivität.\",\n  \"trick\": \"Füge zu jedem Schritt eine geschätzte Dauer von 30 Minuten hinzu.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Plan kopieren\"\n  ],\n  \"hook\": [\n    \"Planlos?\",\n    \"5 Min.\",\n    \"Wochenende top\"\n  ]\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": true, \"nummern\": [2]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"fakten\": [4, 5, 6, 7, 8, 10], \"offen\": []}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Scores – Scroll‑stopping power: 8 (the idea of a fireplace that can’t vent heat is visually shocking and fits the channel’s love for impossible physical setups). Fact safety: 9 (Rumford fireplaces are well‑documented historical artifacts; the claim of ‘zero ventilation’ can be verified through engineering sources). Combined, this topic offers the highest viral potential while staying firmly grounded in reliable documentation.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"titel\": \"Rumford fireplace\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Shallow angled sides reflect heat, minimizes smoke loss\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [1, 2, 3, 5, 9, 10, 12, 13, 14, 16],\n  \"offen\": []\n}"
+  "rolle": "Ideen-Chef",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "{\"titel\": \"Nie wieder falsche Geschenke\", \"prompt_schlecht\": \"Schreib mir 5 Geschenkideen für meine Mutter zum 50. Geburtstag.\", \"trick\": \"Stelle mir zuerst 3 Fragen zu ihren Hobbys und meinem Budget, bevor du mir Vorschläge machst.\", \"schritte\": [\"Schlechten Prompt tippen\", \"Trick-Satz anhängen\", \"Perfekte Ideen bekommen\"], \"hook\": [\"Hör auf\", \"so zu\", \"fragen!\"]}"
  }
 ]
