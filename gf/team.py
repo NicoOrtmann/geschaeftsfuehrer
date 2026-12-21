@@ -865,7 +865,17 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
     except Exception:
         schon = []
     for versuch in range(vorcheck_versuche):
-        thema, url, quelle = recherche_mit_ersatz(thema, nische, cfg)
+        try:
+            thema, url, quelle = recherche_mit_ersatz(thema, nische, cfg)
+        except RuntimeError as e:
+            # Waechter 21.12.: 3 Themen ohne Beleg beendeten den ganzen Slot (3 Echoes-Slots an einem Tag) -> die
+            # aeussere Themen-Schleife darf weitersuchen; Belegpruefung selbst bleibt unveraendert streng
+            if not str(e).startswith("keine belastbare Quelle") or versuch == vorcheck_versuche - 1:
+                raise
+            print(f"  {e} -> neue Themenrunde ({versuch + 2}/{vorcheck_versuche})")
+            BISHER.append(str(thema).lower())
+            thema = themen_wahl(nische, cfg)
+            continue
         tor(thema, "quelle_neu", QUELL_TITEL.lower() not in schon, QUELL_TITEL)
         if QUELL_TITEL.lower() in schon:
             if versuch == vorcheck_versuche - 1:

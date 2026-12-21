@@ -163,6 +163,28 @@ def standard_kuerzen(prompt, system):
 
 
 def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen, nur_gemini=False, kritik=False):
+    """Waechter 21.12.: 0 Posts, 5 von 9 Slots am selben Tag an "LLM nicht erreichbar" (FreeLLMAPI/Gemini 429,
+    Pollinations 402, NVIDIA Timeout gleichzeitig). Gratis-Limits erholen sich meist binnen einer Minute ->
+    scheitert die ganze Kette schnell an 429/Timeouts, einmal 60 s warten und die Kette im RESTbudget neu starten
+    (Gesamtdauer bleibt <= LLM_BUDGET_S; 401/402/403/400 und Budget-Ende werden nicht wiederholt)."""
+    t0 = time.time()
+    try:
+        return _llm_lauf(prompt, versuche, system, model, kuerzen, nur_gemini, kritik)
+    except LLMZuGross:
+        raise
+    except RuntimeError as e:
+        s = str(e)
+        rest2 = LLM_BUDGET_S - (time.time() - t0) - 60
+        if ("LLM nicht erreichbar" not in s or "Zeitbudget" in s or not ("429" in s or "timed out" in s.lower())
+                or rest2 < MIN_ANFRAGE_S + 30):
+            raise
+        print(f"  LLM-Kette komplett dicht ({s[:100]}) -> 60 s Pause, dann zweiter Durchgang ({rest2:.0f} s Rest)")
+        time.sleep(60)
+        return _llm_lauf(prompt, versuche, system, model, kuerzen, nur_gemini, kritik, budget=rest2)
+
+
+def _llm_lauf(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen, nur_gemini=False, kritik=False,
+              budget=None):
     """1. FreeLLMAPI (lokal/Cloud-Docker, Key FREELLMAPI_KEY)  2. Rueckfall Pollinations ohne Key.
     S2 13.12. (Codex-Abnahme: 492 s bei 420 s Budget, 7 identische 413-Versuche):
     - jede Anfrage bekommt hoechstens die Restzeit als Timeout, Pausen werden auf die Restzeit gekappt,
@@ -170,7 +192,7 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen,
     - Timeout/429 -> dieses Modell fuer diesen Lauf eine Weile ueberspringen, sofort naechstes Modell
     - 413 -> nie derselbe Request nochmal: einmal gekuerzt (Quelltext weg, Faktenblatt + Belege bleiben), sonst Abbruch
       mit Ursache (LLMZuGross)."""
-    ende = time.time() + LLM_BUDGET_S
+    ende = time.time() + (budget if budget is not None else LLM_BUDGET_S)
     ursache = []
 
     def rest():
@@ -218,6 +240,19 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen,
                 print(f"  NVIDIA {nim} Fehler: {str(e2)[:120]}")
                 if _http_code(e2) in (404, 410, 429) or _ist_timeout(e2):
                     _GESPERRT[nim] = time.time() + SPERRE_429_S
+                # Waechter 21.12.: qwen4-35b lief mehrfach in den 75-s-Timeout -> einmal das schnelle zweite NIM-Modell
+                anders = NVIDIA_TEXT_MODELL if nim == NVIDIA_KRITIK else NVIDIA_KRITIK
+                if anders != nim and _GESPERRT.get(anders, 0) < time.time() and rest() >= MIN_ANFRAGE_S:
+                    try:
+                        txt = _chat(NVIDIA_TEXT_URL, p_s[0], {"Authorization": "Bearer " + nk}, anders, p_s[1],
+                                    timeout=min(75, rest()))
+                        GENUTZTE_MODELLE.add(anders)
+                        print(f"  NVIDIA {anders} antwortet (zweites NIM-Modell)")
+                        return txt
+                    except Exception as e3:
+                        print(f"  NVIDIA {anders} Fehler: {str(e3)[:120]}")
+                        if _http_code(e3) in (404, 410, 429) or _ist_timeout(e3):
+                            _GESPERRT[anders] = time.time() + SPERRE_429_S
                 raise RuntimeError(f"{e}; NVIDIA: {str(e2)[:80]}") from e2
 
     def _nur_gemini(grund):

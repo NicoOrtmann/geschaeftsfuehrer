@@ -517,7 +517,12 @@ def bauen(nische, cfg, thema):
     import serie, kritiker_check
     frueher = serie.gedaechtnis(kritiker_check.konto_von(nische))
     dom_gesperrt = sorted({e["domaene"] for e in frueher[-serie.SPERRE_DOMAENE:] if e.get("domaene")})
-    for versuch in range(3):
+    # Waechter 21.12.: gesperrte Domaene/Anhang-Konzepte verbrauchten 2 von 3 Versuchen -> nur echte Experimente zaehlen (max. 3),
+    # insgesamt hoechstens 6 Konzepte
+    experimente = 0
+    for versuch in range(6):
+        if experimente >= 3:
+            raise RuntimeError("kein Trick-Experiment mit klarem Gewinner")
         k = konzept(thema, nische, cfg, dom_gesperrt, [e["titel"] for e in frueher[-8:] if e.get("titel")])
         print(f"  Trick: {k['titel']} | {k['trick']}")
         if FREMD.search(k["prompt_schlecht"] + " " + k["prompt_gut"]):
@@ -527,6 +532,7 @@ def bauen(nische, cfg, thema):
             print(f"  Aufgaben-Domaene '{k['domaene']}' gerade gesperrt {dom_gesperrt} -> neues Konzept")
             thema = random.choice(IDEEN)
             continue
+        experimente += 1
         a, b = ausfuehren(k)
         if richter(k, a, b, nische, cfg):
             break

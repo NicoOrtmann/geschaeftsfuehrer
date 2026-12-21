@@ -55,7 +55,13 @@ class GeminiRueckfall(unittest.TestCase):
             raise http(429)
         r = simuliere(auto, produktion_13_12(g))
         self.assertIn("Gemini", str(r.get("fehler")))
-        self.assertEqual(sum(1 for a in r["anfragen"] if a[3] == auto.GEMINI_TEXT_MODELL), 1, "429 nicht wiederholen")
+        # Waechter 21.12.: innerhalb eines Durchgangs kein 429-Wiederholen; llm() startet nach 60 s Pause hoechstens
+        # einen zweiten Durchgang im Restbudget -> hoechstens 1 Gemini-Anfrage je Durchgang, Gesamtdauer <= Budget
+        gem = [a for a in r["anfragen"] if a[3] == auto.GEMINI_TEXT_MODELL]
+        self.assertLessEqual(len(gem), 2, "429 nicht wiederholen")
+        if len(gem) == 2:
+            self.assertGreaterEqual(gem[1][0] - gem[0][0], 60, "zweiter Durchgang erst nach Pause")
+        self.assertLessEqual(r["dauer"], auto.LLM_BUDGET_S)
 
     def test_ohne_gemini_key_alter_fehler(self):
         alt = auto.env_key
