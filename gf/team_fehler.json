@@ -1,1 +1,12 @@
-[]
+[
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "Qwen3.8-27B",
+  "antwort": "{\"wahl\":1,\"begruendung\":\"Option 1 hat die beste Kombination aus Scroll-Stopp-Potenzial und Faktenbasis. Sie ist konkret, messbar und sofort im Video sichtbar: 50-Seiten-PDF, ein kopierbarer Prompt, ein fertiges Ergebnis. Scroll-Stopp: 8/10, Fakten-Sicherheit: 8/10. Sie lässt sich live testen und ohne erfundene Zahlen zeigen, und sie kann direkt die Quellen-Regel aufnehmen, indem ChatGPT Seitenzahlen oder Zitate aus dem PDF nennen muss. Option 0 ist weniger konkret und wirkt erzieherisch: Scroll-Stopp 5/10, Fakten-Sicherheit 6/10. Option 2 ist fakten sicher, aber weniger viral und weniger nah an der Quellen-Richtung: Scroll-Stopp 6/10, Fakten-Sicherheit 9/10.\"}"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"ChatGPT erklärt Mathe ohne Fachchinesisch\",\n  \"prompt_schlecht\": \"Erkläre mir das Prinzip der Quantenphysik einfach.\",\n  \"trick\": \"Antworte nur mit maximal drei kurzen Sätzen, nummeriert.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Ergebnis checken\"\n  ],\n  \"hook\": [\n    \"Hör\",\n    \"auf\",\n    \"Bullshit\"\n  ]\n}"
+ }
+]
