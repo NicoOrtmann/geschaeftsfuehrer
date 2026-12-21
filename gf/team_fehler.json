@@ -1,57 +1,17 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"titel\": \"Oklahoma City bombing\"}\n```"
+  "rolle": "Themen-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"wahl\": -1,\n\"begruendung\": \"Ich verwende den von der Geschäftsführung angesprochenen Themenfokus (Quellen-Prompt), da er die beste Chance auf Viralität (hohe View-Zahlen bei ähnlichen Videos) und maximale Faktentreue bietet, da ich kein externes Markup-Tool habe, das die Optionen 0-2 als überlegen markiert, und die MD-Richtlinie Vorrang hat.\"\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Smuttynose Island murders\"}"
+  "antwort": "{\n  \"titel\": \"Nie wieder chaotische Notizen – sofort formatieren\",\n  \"prompt_schlecht\": \"Fasse meine Notizen zum Thema Photosynthese zusammen.\",\n  \"trick\": \"Formatiere die Antwort mit Fettdruck‑Überschriften und nummerierten Stichpunkten.\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"Trick anhängen\",\n    \"Antwort prüfen\"\n  ],\n  \"hook\": [\n    \"Hör auf\",\n    \"chaotisch\",\n    \"Format jetzt!\"\n  ]\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Keddie murders\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"All three had been bound with medical tape and electrical cords.\",\n    \"The murders of Sue, John and Dana were especially vicious: two bloodied knives and one hammer were found at the scene.\",\n    \"John's throat was slashed.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"The Keddie murders were an unsolved quadruple homicide that occurred over the night of April 11–12, 1981, in Keddie, California, United States.\",\n    \"The victims were Glenna Susan \\\"Sue\\\" Sharp (née Davis; born March 29, 1945), daughter Tina Louise Sharp (born July 22, 1968), son John Steven Sharp (born November 16, 1965) and John's friend Dana Hall Wingate (born February 8, 1964).\",\n    \"The bodies of Wingate, Sue and John Sharp were found on the morning of April 12 by Sue's 14-year-old daughter Sheila.\",\n    \"Tina remained a missing person until April 1984, when her skull and several other bones were recovered at Camp 18, California, near Feather Falls in Butte County, about 62 miles (100 km) from Keddie.\",\n    \"Two bloodied knives and one hammer were found at the scene, and all three victims had been bound with medical tape and electrical cords.\",\n    \"Sue was discovered nude from the waist down, gagged with a blue bandana and her own underwear, stabbed in the chest and throat, and an imprint matching the butt of a Daisy 880 Powerline BB/pellet rifle was found on the side of her head.\",\n    \"John's throat was slashed; Dana had multiple head injuries, was manually strangled to death, and suffered blunt‑force trauma from one or more hammers.\",\n    \"Neighbor Martin Smartt, Justin's stepfather, claimed that a claw hammer had inexplicably gone missing from his home.\",\n    \"Several locals, including members of the Seabolt family, recalled seeing a green van parked at the Sharps' house at around 9:00 p.m.\",\n    \"Composite sketches of two unknown men were produced by Harlan Embry, describing one man 5 feet 11 inches (1.80 m) to 6 feet 2 inches (1.88 m) tall with dark‑blonde hair, and the other 5 feet 6 inches (1.68 m) to 5 feet 10 inches (1.78 m) tall with black, greased hair, both wearing gold‑framed sunglasses.\"\n  ],\n  \"offen\": [\n    \"The identity of the perpetrator(s) remains unknown.\",\n    \"The motive behind the murders has not been determined.\",\n    \"Whether the hammer discovered in a pond in 2016 is linked to the crime is unresolved.\",\n    \"The significance of the new DNA evidence announced in the 21st century is still uncertain.\",\n    \"The connection, if any, between the green van sighting and the killer(s) has not been established.\",\n    \"Potential evidence contamination due to Jamie Seabolt briefly entering the home is disputed.\",\n    \"The exact location where Tina Sharp was killed remains unknown despite her remains being found 62 miles away.\",\n    \"The reliability of Justin Smartt's hypnosis‑induced testimony about seeing Sue with two men is contested.\",\n    \"The reason for the imprint matching a Daisy 880 Powerline BB/pellet rifle on Sue's head is unexplained.\",\n    \"Whether the two men described in the composite sketches were involved in the murders is unproven.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"titel\": \"The Red Barn Murder\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Jonestown massacre\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Dunwich Beast\"}"
+  "rolle": "Ideen-Chef",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"titel\": \"Notizen Chaos: So fixt du das\",\n  \"prompt_schlecht\": \"Fasse diese Schritte zum Pizza backen zusammen: Teig kneten, Belag, 10 Min 250 Grad.\",\n  \"trick\": \"Nutze für jede Stufe genau zwei Zeilen: erst das Hauptereignis fett, dann ein kurzer Tipp dazu.\",\n  \"schritte\": [\n    \"Prompt kopieren\",\n    \"Tipp anhängen\",\n    \"Ergebnis prüfen\"\n  ],\n  \"hook\": [\n    \"Deine Notizen\",\n    \"sind Chaos?\",\n    \"So fixt es.\"\n  ]\n}"
  }
 ]
