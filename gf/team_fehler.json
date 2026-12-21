@@ -1,97 +1,112 @@
 [
  {
-  "rolle": "Themen-Kritiker",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Option 1 (Uruguay Flight 571) has the highest scroll-stopping power (9/10) and matches our 'Learned Rules' for viral success better than the others. While not a Middle Ages animal attack, it allows us to lead with 'quantified physical trauma' (e.g., '29 dead, 16 survivors eating human flesh') which mirrors the MD's requested style. It offers the most visceral, individual physical detail compared to the environmental nature of the Smog or the large-scale vagueness of the earthquake.\"\n}"
- },
- {
   "rolle": "Rechercheur",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\"titel\": \"Uruguayan Air Force Flight 571\"}"
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\"titel\": \"1976 Tangshan earthquake\"}\n```"
  },
  {
   "rolle": "Beleg-Pruefer",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"The official count stated 242,469 deaths, while historians accepted at least 300,000 died, making it the deadliest earthquake in recorded history (excluding the famine deaths from the 1556 Shaanxi earthquake) and one of the worst disasters in China by death toll.\",\n\"In minutes, 85 percent of the buildings in Tangshan collapsed or were rendered unusable, all services failed, and most of the highway and railway bridges collapsed or were seriously damaged.\"\n]\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "Qwen3.5-397B-A17B",
-  "antwort": "\n\n{\"titel\": \"Attica Prison riot\"}"
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"In minutes, buildings collapsed, services failed, bridges collapsed.\"}"
  },
  {
   "rolle": "Beleg-Pruefer",
   "model": "Qwen3.8-27B",
+  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"fakten\": [3, 4, 31], \"offen\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Columbine High School massacre\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Fifteen crosses erected; later removed after many objected\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1, 2]}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"fakten\": [1, 2, 3, 8, 14], \"offen\": []}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Dyatlov Pass scores 9/10 for scroll‑stopping power (iconic, mysterious deaths, visual gore) and 9/10 for fact safety (well‑documented investigations, forensic reports, no invented lore). The sealed knight room, while sensational, scores only about 7/10 for hook impact and 4/10 for factual reliability because it relies on medieval legend with scarce primary sources.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Dyatlov Pass incident\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen4-35b-a3b",
   "antwort": "{\"belegt\": false, \"zitate\": []}"
  },
  {
   "rolle": "Themenhook-Korrektor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Attica Prison riot ended with highest United States prison fatalities\"}"
+  "antwort": "{\"zeile\": \"cut their way out of tent, fled inadequately dressed\"}"
  },
  {
   "rolle": "Beleg-Pruefer",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1, 4]}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n1,\n2,\n3,\n6,\n9,\n13\n],\n\"offen\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"titel\": \"Great Smog of London\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"Government medical reports in the weeks following the event estimated that up to 4,000 people had died as a direct result of the smog\",\n\"More recent research suggests that the total number of fatalities was considerably greater, with estimates of between 10,000 and 12,000 deaths.\",\n\"On Sunday 7 December visibility was reduced to a foot, with one visitor stating that it was \\\"like you were blind\\\", rendering driving difficult or at times impossible.\"\n]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash",
-  "antwort": "```json\n{\n  \"titel\": \"1976 Tangshan earthquake\"\n}\n```"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": true, \"nummern\": [2]}"
  },
  {
   "rolle": "Rechercheur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"The earthquake occurred at 19:42:55 UTC on 27 July 1976 (03:42:55, 28 July local time) in Tangshan, Hebei, China.\",\n    \"The maximum intensity of the Mw 7.6 earthquake around Tangshan, Hebei, China, was XI (Extreme) on the Mercalli scale.\",\n    \"In minutes, 85 percent of the buildings in Tangshan collapsed or were rendered unusable.\",\n    \"The official count stated 242,469 deaths, while historians accepted at least 300,000 died.\",\n    \"It is the deadliest earthquake in recorded history (excluding the famine deaths from the 1556 Shaanxi earthquake).\",\n    \"The first shock’s magnitude was initially estimated at 8.1, subsequently recalculated to be 7.6 on the standard Mw scale.\",\n    \"The first shock ruptured along a vertically dipping, northeast trending right‑lateral strike‑slip fault, displacing the crust on the southeast side of the fault by about 3 metres (9.8 ft) to the southwest.\",\n    \"Surface rupturing occurred in five en echelon segments extending 8 kilometres (5 mi) through the center of Tangshan.\",\n    \"The second main shock, with a magnitude 7.0 Mw, or 7.4 Ms, struck at 18:45:36 near Luanxian, about 70 kilometres (43 mi) to the east‑northeast.\",\n    \"A long sequence of aftershocks followed, with twelve of magnitude 6 or greater; the first aftershock struck at 7:17, three and a half hours after the initial shock, with a magnitude of 6.2 Ms.\"\n  ],\n  \"offen\": [\n    \"It is disputed whether the recent earthquakes (e.g., the 5.1 Ms quake on 12 July 2020) are aftershocks of the 1976 event or background seismicity.\",\n    \"The exact death toll remains uncertain, with the official count at 242,469 versus historians’ estimate of at least 300,000.\"\n  ]\n}"
+  "antwort": "{\"fakten\": [4, 5, 6, 7, 8, 10], \"offen\": []}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Scores – Scroll‑stopping power: 8 (the idea of a fireplace that can’t vent heat is visually shocking and fits the channel’s love for impossible physical setups). Fact safety: 9 (Rumford fireplaces are well‑documented historical artifacts; the claim of ‘zero ventilation’ can be verified through engineering sources). Combined, this topic offers the highest viral potential while staying firmly grounded in reliable documentation.\"\n}"
  },
  {
   "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Murder of Julia Wallace\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Keddie cabin murders\"}"
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"titel\": \"Rumford fireplace\"}"
  },
  {
   "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "```json\n{\n\"belegt\": false,\n\"zitate\": []\n}\n```"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
  },
  {
   "rolle": "Themenhook-Korrektor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Sheila discovered three bound bodies at #28.\"}"
+  "antwort": "{\"zeile\": \"Shallow angled sides reflect heat, minimizes smoke loss\"}"
  },
  {
   "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "```json\n{\"belegt\": false, \"nummern\": [2]}\n```"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
  },
  {
   "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Oklahoma City bombing\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakta\": [\n\"Am 19. April 1995 sprengte Timothy McVeigh mit Terry Nichols Hilfe eine improvisierte Bombe in einem Mietwagen vor dem Alfred P. Murrah Federal Building in Oklahoma City, Oklahoma.\",\n\"Der Anschlag tötete 167 Menschen und verletzte 684; ein Rettungshelfer starb an herabfallenden Trümmern, was die Gesamtzahl auf 168 Tote erhöhte.\",\n\"Über ein Drittel des Gebäudes wurde zerstört, 324 weitere Gebäude wurden beschädigt oder zerstört, und 86 Fahrzeuge wurden zerstört.\",\n\"Der geschätzte Sachschaden belief sich auf 652 Millionen Dollar.\",\n\"McVeigh wurde innerhalb von 90 Minuten nach der Explosion verhaftet, nachdem er wegen Fahrens ohne Kennzeichen angehalten worden war.\",\n\"Die Motivation war der Zorn über die US-Bundesregierung, insbesondere wegen Ruby Ridge (1992), der Belagerung in Waco (1993) und des Sturmwaffenverbots von 1994.\",\n\"Der Anschlag wurde auf den zweiten Jahrestag des Endes der Belagerung in Waco und die Battles of Lexington and Concord zeitlich gelegt.\",\n\"Der FBI-Report 'OKBOMB' umfasste 28.000 Interviews, 7.100 lbs (3.200 kg) Beweismittel und fast eine Milliarde Informationen.\",\n\"McVeigh wurde 1997 verurteilt und am 11. Juni 2001 in Terre Haute, Indiana, durch tödliche Injektion hingerichtet; Nichols wurde zu lebenslanger Haft ohne Bewährung verurteilt.\",\n\"Als Reaktion passierte der Kongress im Jahr 1996 das Antiterrorism and Effective Death Penalty Act.\"\n],\n\"offen\": [\n\"Es herrschen Rumoren, dass der Anschlag mit der geplanten Hinrichtung von Richard Snell an demselben Tag zusammenhing, was jedoch nicht als Motiv bestätigt wurde.\",\n\"Es ist in der Quelle nicht ausdrücklich festgelegt, ob Snells Hinrichtung tatsächlich stattfand, nur dass er für diesen Tag zum Tode verurteilt war ('due to be executed').\"\n]\n}"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"fakten\": [1, 2, 3, 5, 9, 10, 12, 13, 14, 16],\n  \"offen\": []\n}"
  }
 ]

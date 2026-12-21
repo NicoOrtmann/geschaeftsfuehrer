@@ -1,16 +1,15 @@
 {
  "geschichte": {
   "offen": [
-   "1955 Le Mans disaster: 84 dead. Spectators crushed. Track wall breach.",
+   "Winchester Mystery House: Staircase ends in sky. Four rooms. No exit.",
+   "General Slocum: 1,021 drowned. Boiler fire. No lifeboats.",
    "Attica Prison uprising: 43 dead. Walls breached. Hostages held.",
    "Great Smog of London: Zero visibility. Thousands suffocated. Air invisible.",
-   "1976 Tangshan earthquake: 242,000 dead. Buildings vanish. Ground swallows.",
    "Murder of Julia Wallace: One shattered skull. Locked parlor. No weapon.",
    "Keddie cabin murders: Three bound bodies. Kitchen knives. Slashed throats.",
    "Oklahoma City bombing: 168 victims. Building collapses. Sandstorm smoke.",
    "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison found.",
    "Jonestown massacre: 918 deaths. Poisoned punch. Cyanide capsules.",
-   "Columbine High School massacre: 13 victims. Twin shooters. Locked doors.",
    "Atomic bombing of Hiroshima: 140,000 killed. Shadow people. Glass melted.",
    "The Black Widower: Four widows. Married. Murdered. Insurance claims.",
    "Jonestown massacre: 918 deaths. Poisoned punch.",
@@ -19,20 +18,13 @@
    "The Black Widower: A man who married and murdered four women.",
    "Smuttynose Island murders: Two women hacked with a heavy wood axe.",
    "Red Barn Murder: One shot head. Buried floor.",
-   "Wind_gap: A hanged man. Floating feet. Locked cell.",
-   "Dyatlov Pass incident: Nine frozen bodies. Torn tent. Radio destroyed.",
    "Zodiac Killer: X-shaped cuts. Ribs exposed. Code unsolved.",
+   "Wind_gap: A hanged man. Floating feet. Locked cell.",
    "Hinterkaifeck murders: Six crushed skulls. Meal for six. No bodies.",
-   "Screaming mummy: Jaw frozen. Eyes open. Painful expression.",
-   "Rumford fireplace: Heat trapped. Zero ventilation. Impossible design.",
    "Philadelphia Poison Ring: Arsenic crystals. Stomachs filled. Multiple deaths.",
    "Dunwich Beast: Head severed. Thrown into cave. No body found.",
-   "El Dorado: Miner's skull. Split by gold hoop. One death.",
-   "Green Children of Woolpit: Green skin. Unknown language. Two children.",
-   "Mary Celeste: Ship floating. Crew gone. Cargo intact.",
-   "Jersey Shore shark attacks of 1916: Four torn bodies. Inland creek. Freshwater.",
-   "Winchester Mystery House: Staircase ends in sky. Four rooms. No exit.",
-   "General Slocum: 1,021 drowned. Boiler fire. No lifeboats."
+   "Screaming mummy: Jaw frozen. Eyes open. Painful expression.",
+   "El Dorado: Miner's skull. Split by gold hoop. One death."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -405,7 +397,15 @@
    "Black Dahlia: Face shredded. Body split. No skin found.",
    "Pell's disease: Eyes yellow. Total blindness. No cure.",
    "Tsavo Man-Eaters: 135 devoured men. Night raids. Built bridge.",
-   "Triangle Shirtwaist Factory fire: 146 workers. Doors locked. Flames trap."
+   "Triangle Shirtwaist Factory fire: 146 workers. Doors locked. Flames trap.",
+   "1955 Le Mans disaster: 84 dead. Spectators crushed. Track wall breach.",
+   "1976 Tangshan earthquake: 242,000 dead. Buildings vanish. Ground swallows.",
+   "Columbine High School massacre: 13 victims. Twin shooters. Locked doors.",
+   "Dyatlov Pass incident: Nine frozen bodies. Torn tent. Radio destroyed.",
+   "Rumford fireplace: Heat trapped. Zero ventilation. Impossible design.",
+   "Green Children of Woolpit: Green skin. Unknown language. Two children.",
+   "Mary Celeste: Ship floating. Crew gone. Cargo intact.",
+   "Jersey Shore shark attacks of 1916: Four torn bodies. Inland creek. Freshwater."
   ]
  },
  "ai-tricks": {
