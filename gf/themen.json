@@ -1,22 +1,13 @@
 {
  "geschichte": {
   "offen": [
-   "El Dorado: Miner's skull. Split by gold hoop. One death.",
-   "Murder of Julia Wallace: One shattered skull. Locked parlor. No weapon.",
-   "Keddie cabin murders: Three bound bodies. Kitchen knives. Slashed throats.",
-   "Oklahoma City bombing: 168 victims. Building collapses. Sandstorm smoke.",
-   "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison found.",
-   "Jonestown massacre: 918 deaths. Poisoned punch. Cyanide capsules.",
-   "Jonestown massacre: 918 deaths. Poisoned punch.",
-   "Columbine High School massacre: 13 victims. Twin shooters.",
-   "Atomic bombing of Hiroshima: 140,000 killed. Shadow people.",
-   "The Black Widower: A man who married and murdered four women.",
-   "Smuttynose Island murders: Two women hacked with a heavy wood axe.",
-   "Red Barn Murder: One shot head. Buried floor.",
-   "Zodiac Killer: X-shaped cuts. Ribs exposed. Code unsolved.",
    "Hinterkaifeck murders: Six crushed skulls. Meal for six. No bodies.",
    "Philadelphia Poison Ring: Arsenic crystals. Stomachs filled. Multiple deaths.",
-   "Dunwich Beast: Head severed. Thrown into cave. No body found."
+   "Murder of Julia Wallace: One shattered skull. Locked parlor. No weapon.",
+   "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison found.",
+   "Columbine High School massacre: 13 victims. Twin shooters.",
+   "Atomic bombing of Hiroshima: 140,000 killed. Shadow people.",
+   "The Black Widower: A man who married and murdered four women."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -405,7 +396,16 @@
    "General Slocum: 1,021 drowned. Boiler fire. No lifeboats.",
    "Attica Prison uprising: 43 dead. Walls breached. Hostages held.",
    "The Black Widower: Four widows. Married. Murdered. Insurance claims.",
-   "Screaming mummy: Jaw frozen. Eyes open. Painful expression."
+   "Screaming mummy: Jaw frozen. Eyes open. Painful expression.",
+   "El Dorado: Miner's skull. Split by gold hoop. One death.",
+   "Jonestown massacre: 918 deaths. Poisoned punch.",
+   "Zodiac Killer: X-shaped cuts. Ribs exposed. Code unsolved.",
+   "Oklahoma City bombing: 168 victims. Building collapses. Sandstorm smoke.",
+   "Smuttynose Island murders: Two women hacked with a heavy wood axe.",
+   "Keddie cabin murders: Three bound bodies. Kitchen knives. Slashed throats.",
+   "Red Barn Murder: One shot head. Buried floor.",
+   "Jonestown massacre: 918 deaths. Poisoned punch. Cyanide capsules.",
+   "Dunwich Beast: Head severed. Thrown into cave. No body found."
   ]
  },
  "ai-tricks": {

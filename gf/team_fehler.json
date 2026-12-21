@@ -1,17 +1,57 @@
 [
  {
-  "rolle": "Themen-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"wahl\": 3,\n  \"begruendung\": \"Vorgabe-Priorität: Topic 3 ist die explizite Richtlinie des Managements. Data-Fit: Es nutzt den 'Hör auf' + 'Warnung' Mechanismus, der in den Top-Performern (56% After 1s, 45% After 3s) am besten funktioniert. Es ist visuell verifizierbar (Rotes Falsch / Grünes Richtig bei Quellen) und löst ein konkretes, häufiges Problem (Halluzinationen), das 100% faktisch als Basis für den Hook darstellt, ohne erfundene Zahlen wie in den anderen Optionen.\"\n}"
+  "rolle": "Rechercheur",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"titel\": \"Oklahoma City bombing\"}\n```"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"titel\": \"KI lügt dich beim Kochen an\",\n  \"prompt_schlecht\": \"Erkläre mir die Photosynthese einfach, als wäre ich 12 Jahre alt.\",\n  \"trick\": \"Sprich wie ein Freund auf der Party. Keine Fachbegriffe. Wenn du unsicher bist, sag es direkt.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Zusatz anhängen\",\n    \"Ehrlichkeit prüfen\"\n  ],\n  \"hook\": [\n    \"KI\",\n    \"erfindet\",\n    \"Sachen!\"\n  ]\n}"
+  "rolle": "Beleg-Pruefer",
+  "model": "gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\n  \"titel\": \"Der 3-Optionen-Trick für ChatGPT\",\n  \"prompt_schlecht\": \"Was soll ich meiner Schwester zum 18. Geburtstag schenken? Budget 50 Euro.\",\n  \"trick\": \"Gib mir genau 3 konkrete Geschenkideen und sprich eine klare Empfehlung für die beste Option aus.\",\n  \"schritte\": [\n    \"Schlechten Prompt eingeben\",\n    \"Zusatz-Trick anhängen\",\n    \"Klare Entscheidung bekommen\"\n  ],\n  \"hook\": [\n    \"Hör auf\",\n    \"ChatGPT zu\",\n    \"fragen!\"\n  ]\n}\n```"
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Smuttynose Island murders\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Keddie murders\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"All three had been bound with medical tape and electrical cords.\",\n    \"The murders of Sue, John and Dana were especially vicious: two bloodied knives and one hammer were found at the scene.\",\n    \"John's throat was slashed.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"fakten\": [\n    \"The Keddie murders were an unsolved quadruple homicide that occurred over the night of April 11–12, 1981, in Keddie, California, United States.\",\n    \"The victims were Glenna Susan \\\"Sue\\\" Sharp (née Davis; born March 29, 1945), daughter Tina Louise Sharp (born July 22, 1968), son John Steven Sharp (born November 16, 1965) and John's friend Dana Hall Wingate (born February 8, 1964).\",\n    \"The bodies of Wingate, Sue and John Sharp were found on the morning of April 12 by Sue's 14-year-old daughter Sheila.\",\n    \"Tina remained a missing person until April 1984, when her skull and several other bones were recovered at Camp 18, California, near Feather Falls in Butte County, about 62 miles (100 km) from Keddie.\",\n    \"Two bloodied knives and one hammer were found at the scene, and all three victims had been bound with medical tape and electrical cords.\",\n    \"Sue was discovered nude from the waist down, gagged with a blue bandana and her own underwear, stabbed in the chest and throat, and an imprint matching the butt of a Daisy 880 Powerline BB/pellet rifle was found on the side of her head.\",\n    \"John's throat was slashed; Dana had multiple head injuries, was manually strangled to death, and suffered blunt‑force trauma from one or more hammers.\",\n    \"Neighbor Martin Smartt, Justin's stepfather, claimed that a claw hammer had inexplicably gone missing from his home.\",\n    \"Several locals, including members of the Seabolt family, recalled seeing a green van parked at the Sharps' house at around 9:00 p.m.\",\n    \"Composite sketches of two unknown men were produced by Harlan Embry, describing one man 5 feet 11 inches (1.80 m) to 6 feet 2 inches (1.88 m) tall with dark‑blonde hair, and the other 5 feet 6 inches (1.68 m) to 5 feet 10 inches (1.78 m) tall with black, greased hair, both wearing gold‑framed sunglasses.\"\n  ],\n  \"offen\": [\n    \"The identity of the perpetrator(s) remains unknown.\",\n    \"The motive behind the murders has not been determined.\",\n    \"Whether the hammer discovered in a pond in 2016 is linked to the crime is unresolved.\",\n    \"The significance of the new DNA evidence announced in the 21st century is still uncertain.\",\n    \"The connection, if any, between the green van sighting and the killer(s) has not been established.\",\n    \"Potential evidence contamination due to Jamie Seabolt briefly entering the home is disputed.\",\n    \"The exact location where Tina Sharp was killed remains unknown despite her remains being found 62 miles away.\",\n    \"The reliability of Justin Smartt's hypnosis‑induced testimony about seeing Sue with two men is contested.\",\n    \"The reason for the imprint matching a Daisy 880 Powerline BB/pellet rifle on Sue's head is unexplained.\",\n    \"Whether the two men described in the composite sketches were involved in the murders is unproven.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"titel\": \"The Red Barn Murder\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Jonestown massacre\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Dunwich Beast\"}"
  }
 ]
