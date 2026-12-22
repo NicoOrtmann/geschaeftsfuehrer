@@ -1,15 +1,22 @@
 {
  "geschichte": {
   "offen": [
-   "1953 Erciyes eruption: 100 hikers frozen. Ice 20 meters high. No escape",
-   "1940 Chios massacre: 3,000 civilians. Shot in square. No trial",
-   "Villisca axe murders: Eight bashed skulls. Bloody axe left on the floor.",
-   "Villisca axe murders: Mirrors covered with cloth. Doors bolted tight.",
    "Philadelphia Poison Ring: Arsenic crystals. Stomachs filled. Multiple deaths.",
+   "Dunwich Beast: Head severed. Thrown into cave. No body found. Who pulled it up?",
+   "Smuttynose Island murders: Two women hacked. Heavy wood axe. No other injuries. Why the spare?",
+   "Keddie cabin murders: Three bound bodies. Kitchen knives. Slashed throats. Who woke up first?",
+   "Red Barn Murder: One shot to the head. Buried under floor. No gun found. Where did it go?",
+   "Hinterkaifeck murders: Six crushed skulls. Meal for six. No bodies found. Who cooked dinner?",
+   "Hinterkaifeck murders: Footprints in snow. Leading into forest. None coming back out. Who left?",
+   "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison detected. What did they eat?",
+   "Tamam Shud case: Unidentified corpse. Secret code in pocket. No ID found. Who is he?",
+   "Great Smog of London: Zero visibility. Thousands suffocated. Air invisible. What killed them?",
+   "Winchester Mystery House: Staircase ends in sky. Four rooms. No exits. Who built this?",
+   "Jonestown massacre: 918 deaths. Poisoned punch. Cyanide capsules. Who poured it first?",
    "Columbine High School massacre: 13 victims. Twin shooters.",
-   "1943 Battle of Midway: 293 aces. Zero survivors. Plane wrecks floating",
-   "Atomic bombing of Hiroshima: 140,000 killed. Shadow people.",
-   "Woodend murders: Three throats slit. Blood everywhere. Van"
+   "Woodend murders: Three throats slit. Blood everywhere. Van",
+   "Villisca axe murders: Eight bashed skulls. Bloody axe left on the floor.",
+   "Villisca axe murders: Mirrors covered with cloth. Doors bolted tight."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -435,7 +442,19 @@
    "1987 Halifax Explosion: One ship hit. 1,600 dead. Water tower moved",
    "1962 La Condesa: One mine. 133 trapped. Dark for months",
    "1964 Mount Merapi eruption: 23 people buried. 30 meters of ash. Trapped alive",
-   "100 Days of Night: 40 days dark. Total blackout. No light source"
+   "100 Days of Night: 40 days dark. Total blackout. No light source",
+   "1953 Erciyes eruption: 100 hikers frozen. Ice 20 meters high. No escape",
+   "1943 Battle of Midway: 293 aces. Zero survivors. Plane wrecks floating",
+   "1940 Chios massacre: 3,000 civilians. Shot in square. No trial",
+   "Screaming mummy: Jaw frozen. Eyes wide open. Trapped in agony. What did she see?",
+   "Somerton Man: Torn slip of Persian. Sewn into trousers. Unidentified dead. Who wrote it?",
+   "Jersey Shore shark attacks of 1916: Four torn bodies. Freshwater creek. No sharks in river. How?",
+   "1976 Tangshan earthquake: 242,000 dead. Buildings vanish. Ground swallows. What hit first?",
+   "Atomic bombing of Hiroshima: 140,000 killed. Shadow people.",
+   "Wind_gap: Hanged man. Feet floating. Cell door locked. How did he escape?",
+   "Dyatlov Pass incident: Nine frozen bodies. Tent torn from inside. Radio destroyed. Who woke them?",
+   "Atomic bombing of Hiroshima: 140,000 killed. Shadow people on walls. Glass melted. Why are they there?",
+   "Columbine High School massacre: 13 victims. Twin shooters. Locked doors. Who opened them?"
   ]
  },
  "ai-tricks": {

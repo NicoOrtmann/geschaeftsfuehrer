@@ -1,23 +1,103 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "gemma-4-26b-a4b-it",
-  "antwort": "```json\n{\"wahl\": 0, \"begruendung\": \"Topic 0 is the optimal choice because it allows for the direct application of the channel's most successful learned rule: leading with a massive, quantified casualty count ('200,000 crushed') in a staccato fragment. This specific type of extreme physical carnage is statistically proven to drive the highest 3-second retention for this channel (43-52%). Additionally, it is a well-documented historical event, satisfying the requirement for 100% factual safety, whereas the 'Sealed Room' is a legend and may carry higher risk for the 'honesty' rule.\"}\n```"
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Option 0 aligns perfectly with the channel's highest-performing pattern: a specific casualty count ('100 hikers') paired with a physical impossibility/extreme condition ('Ice 20 meters high', 'No escape'). The 1953 Erciyes eruption is a well-documented historical event with widely available sources regarding the avalanche and heat wave conditions, ensuring fact safety. In contrast, Option 1 involves a mass execution of 3,000 civilians, which is highly sensitive, factually complex regarding exact numbers and specific trials (avoiding potential misinformation or ethical violations regarding unsolved/judicial details), and less likely to hit the specific 'physical wound/possession' retention hook that drives this channel's viral metrics.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"titel\": \"1953 Erciyes earthquake\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.6-flash",
+  "antwort": "{\"titel\": \"Battle of Midway\"}"
  },
  {
   "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"1976 Tangshan earthquake\"}"
+  "antwort": "{\"titel\": \"Massacre of Chios\"}"
  },
  {
   "rolle": "Themen-Kritiker",
-  "model": "kilo-auto/free",
-  "antwort": "{\"wahl\": 0, \"begruendung\": \"Titanic (0): scroll-stopping 9/10, fact safety 10/10. La Condesa (1): scroll-stopping 8/10, fact safety 4/10 because the mine event is hard to verify from well-documented sources. Sealed knight's chamber: scroll-stopping 7/10, fact safety 3/10 because it is a legend, not a documented fact set. Titanic wins: '1,500 bodies' is a concrete casualty lead that fits the channel's retention rules, dates are withheld until after second 5, and the sinking is exhaustively documented, making it the only option that is both viral-grade and 100% factual.\"}"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"The \\\"Screaming mummy\\\" offers a vivid, graphic visual (frozen jaw, eyes wide) that aligns with the channel's proven hook of immediate physical trauma, giving the highest scroll‑stopping potential. While still sensational, there are documented mummy cases (e.g., the 19th‑century \\\"Screaming Mummy\\\" displayed in museums) that provide verifiable sources, making the fact safety acceptable compared to the largely folkloric \\\"Wind_gap\\\" story.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemma-4-26b-a4b-it",
+  "antwort": "{\"titel\": \"Screaming mummy\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Somerton Man\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "antwort": "{\n  \"fakten\": [\n    \"Body found on 1 December 1948 at 6:30 am on Somerton Park beach near Glenelg, about 11 km (7 mi) southwest of Adelaide, South Australia.\",\n    \"A scrap of paper with the Persian phrase 'tamám shud' (meaning 'It is over') was found months later in the fob pocket, torn from the final page of a copy of Rubáiyát of Omar Khayyám.\",\n    \"The book's inside back cover showed indentations of a local telephone number, another unidentified number, and a coded message that has not been deciphered to the satisfaction of authorities.\",\n    \"Pathologist John Burton Cleland described the man as 180 cm (5 ft 11 in) tall, aged 40–45, with grey eyes, fair to ginger hair, wedge-shaped toes, and pronounced high calf muscles.\",\n    \"All clothing labels had been removed, he wore no hat (unusual for 1948), no wallet, and was clean-shaven with no identification.\",\n    \"Autopsy estimated time of death at around 2 am on 1 December 1948; the last meal was a pasty eaten three to four hours before death, but tests found no foreign substance.\",\n    \"Pathologist John Dwyer concluded the death could not have been natural and suggested the poison was a barbiturate or a soluble hypnotic; poisoning remained the prime suspicion.\",\n    \"The spleen was strikingly large, about three times normal size, with destruction of the centre of the liver lobules and acute gastritis hemorrhage.\",\n    \"Witnesses on 30 November 1948 saw a man resembling the dead man; at ~7 pm one couple saw him extend his right arm and drop it limply, and from 7:30–8 pm another couple saw no movement for half an hour.\",\n    \"On 26 July 2022, Professor Derek Abbott and genealogist Colleen M. Fitzpatrick claimed the man was Carl 'Charles' Webb (born 1905) based on DNA from hair, but South Australia Police and Forensic Science South Australia have not verified the result.\"\n  ],\n  \"offen\": [\n    \"The man's identity remains officially unidentified; the 2022 DNA claim has not been verified by authorities.\",\n    \"The cause of death is undetermined; the coroner could not conclude whether it was natural, suicide, or homicide.\",\n    \"It is unknown whether the man seen alive on the beach on 30 November 1948 was the same man found dead.\",\n    \"The coded message in the Rubáiyát has not been deciphered.\",\n    \"The exact poison (if any) was not identified; tests failed to reveal any foreign substance.\",\n    \"The origin and significance of the 'tamám shud' scrap and the torn Rubáiyát page are unresolved.\",\n    \"The 1959 witness account of a man carrying another man on the beach the night before the body was found is unverified.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\n  \"wahl\": 1,\n  \"begruendung\": \"Option 1 perfectly matches the managing director's direction of historical animal attacks and aligns with the channel's proven performance rules: it prioritizes predator attacks over disappearances, starts with a quantified body count ('Four torn bodies') instead of a date or name, and presents a physical impossibility (sharks in a freshwater creek) which historically drives the highest watch-time retention.\"\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Jersey Shore shark attacks of 1916\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Shark pulled boy underwater in Matawan Creek\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"belegt\": true, \"nummern\": [3, 4]}"
  },
  {
   "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Sinking of the RMS Titanic\"}"
+  "antwort": "{\n\"fakten\": [\n26,\n30,\n33\n],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "antwort": "{\"titel\": \"1976 Tangshan earthquake\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"The official count stated 242,469 deaths, while historians accepted at least 300,000 died, making it the deadliest earthquake in recorded history (excluding the famine deaths from the 1556 Shaanxi earthquake) and one of the worst disasters in China by death toll.\",\n\"In minutes, 85 percent of the buildings in Tangshan collapsed or were rendered unusable, all services failed, and most of the highway and railway bridges collapsed or were seriously damaged.\"\n]\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"In minutes, 85 percent of the buildings collapsed\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n2,\n4,\n5\n],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Bombings of Hiroshima and Nagasaki\"}"
  },
  {
   "rolle": "Beleg-Pruefer",
@@ -25,63 +105,53 @@
   "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
  },
  {
-  "rolle": "Themenhook-Korrektor",
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Michael Scofield\"}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"She sank two hours and forty minutes later\"}"
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Dyatlov Pass scores 9/10 for scroll‑stopping power – the stark image of nine frozen bodies, a torn‑open tent and a dead radio instantly creates a visceral hook that fits the channel’s best‑performing violent, concrete openings. Fact safety is 7/10: the core facts (nine bodies, tent damage, radio destruction) are well‑documented, while the surrounding mystery remains speculative but does not require fabricating data. Compared to the Winchester Mystery House (7/10 hook, 8/10 safety), Dyatlov Pass offers a stronger immediate curiosity punch while staying within reliable historical evidence, making it the optimal choice.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Dyatlov Pass incident\"}"
  },
  {
   "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n1\n]\n}"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"The experienced trekking group from the Ural Polytechnical Institute embarked on a difficult hike led by Igor Dyatlov, and had established a camp on the eastern slopes of Kholat Syakhl mountain.\"\n  ]\n}"
  },
  {
   "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"facts\": [\n1,\n3,\n9,\n11\n],\n\"offen\": []\n}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "Qwen3.6-27B",
-  "antwort": "\n\n{\"wahl\": 1, \"begruendung\": \"Option 0: Scroll 7/10, Fact 3/10 (Merapi's major documented eruptions were 1961/1969; the 1964 casualty and 30m ash depth claims are unverified/inaccurate). Option 1: Scroll 9/10, Fact 9/10 (London Beer Flood is rigorously documented: Sept 17, 1814, ~1.1M gallons released, 8 deaths, confirmed cellar/pub floor collapse. I will correct the prompt's '8,000' to the verified 1.1M in the script to guarantee 100% fact safety). Option 2: Scroll 6/10, Fact 4/10 (Vague atmospheric phenomenon, lacks the concrete physical destruction/casualty focus that drives our 3-second retention). Choice 1 wins because it aligns perfectly with the channel's proven retention triggers: sudden structural collapse, specific casualty, and zero historical fluff. It enables a staccato, damage-led hook under six words, bans dates/names from Frame 0, and fits a tight <30s loop while delivering the exact physical payoff viewers stay for.\"}"
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"fakten\": [\"Nine Soviet ski hikers died in the northern Ural Mountains in the Russian SFSR on 1 or 2 February 1959, under disputed circumstances.\", \"The experienced trekking group from the Ural Polytechnical Institute was led by Igor Dyatlov, a 23-year-old radio engineering student, and most members were fellow students and peers.\", \"The group had established a camp on the eastern slopes of Kholat Syakhl mountain, 10 km south of their goal, the mountain Otorten.\", \"All were experienced Grade II hikers who were to receive Grade III certification — the highest available in the Soviet Union, requiring a 300 km (190 mi) traverse; the route was Category III and undertaken in February, the hardest time.\", \"The investigation determined that overnight the group cut their way out of their tent with knives and fled the campsite, inadequately dressed, in heavy snowfall, strong winds and extreme cold as low as −40 °C (−40 °F).\", \"Six of them died of hypothermia, three were killed by physical trauma: one victim had major skull damage, two had severe chest trauma, and another had a small crack in his skull.\", \"Four bodies were found in May 1959 lying in running water in a creek; three had damaged soft tissue of the head and face — two bodies were missing eyes, one its tongue, and one its eyebrows.\", \"The Soviet investigation concluded that a \\\"compelling natural force\\\" (elemental force) had caused the deaths.\", \"The Russian government reopened the investigation in 2019 and concluded in 2020 that an avalanche most likely forced the survivors out of camp in low visibility with inadequate clothing before they died of hypothermia; prosecutor Andrey Kuryakov: \\\"It was a heroic struggle. There was no panic, but they had no chance to save themselves under the circumstances.\\\"\", \"A 2021 study by scientists from EPFL and ETH Zürich suggested a slab avalanche could explain some of the injuries; a mountain pass nearby was later named \\\"Dyatlov Pass\\\", although the incident occurred about 1,700 m (5,600 ft) away on the eastern slope of Kholat Syakhl.\"], \"offen\": [\"The exact date is given as 1 or 2 February 1959; the overall circumstances of the deaths remain disputed.\", \"Why the group cut themselves out of the tent and fled into −40 °C cold without adequate clothing is not explained in the source.\", \"Numerous competing theories exist: animal attacks, an avalanche or loud slab avalanche on the tent, a UFO or ball lightning, katabatic winds, infrasound-induced panic, conflict with local ethnic groups or fugitive criminals, a botched spy meeting with Western bloc representatives, military rocket and nuclear-testing involvement, or a combination of these.\", \"The 2020 Russian conclusion is that an avalanche had \\\"most likely\\\" forced them out; the 2021 slab-avalanche study only explains \\\"some\\\" of the injuries.\", \"Why the group camped on the exposed mountain slope instead of moving 1.5 km (1 mi) downhill to a forested area with shelter is unclear — Yuri Yudin only speculated that Dyatlov did not want to lose altitude or wanted to practice camping on a slope.\", \"Bad weather and decreasing visibility caused the group to lose direction and deviate west toward Kholat Syakhl; the telegram from Dyatlov was expected no later than 12 February 1959, and delays of a few days were common, so no immediate reaction followed.\"]}"
  },
  {
   "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"London Beer Flood\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"fakten\": [\n    \"The accident occurred at Meux & Co's Horse Shoe Brewery in London on 17 October 1814.\",\n    \"A 22-foot-tall (6.7 m) wooden vat of fermenting porter burst.\",\n    \"Between 128,000 and 323,000 imperial gallons (580,000–1,470,000 L) of beer were released in total.\",\n    \"The wave of porter destroyed the back wall of the brewery, which was 25 feet (7.6 m) high and two-and-a-half bricks thick.\",\n    \"A wave of porter some 15 feet (4.6 m) high swept into New Street.\",\n    \"Eight people were killed in the accident.\",\n    \"Five of the eight victims were mourners at the wake being held by an Irish family for a two-year-old boy.\",\n    \"The coroner's inquest returned a verdict that the eight had lost their lives 'casually, accidentally and by misfortune'.\",\n    \"The brewery avoided bankruptcy after receiving a rebate from HM Excise on the lost beer.\",\n    \"Meux & Co went into liquidation in 1961.\"\n  ],\n  \"offen\": [\n    \"Stories arose of hundreds of people collecting the beer, mass drunkenness, and a death from alcohol poisoning a few days later, but brewing historian Martyn Cornell states newspapers made no reference to this.\",\n    \"The exact volume of beer released varies in reports between 128,000 and 323,000 imperial gallons.\"\n  ]\n}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"The 1981 Blue Whale event scores highest for fact safety (10/10) due to well-documented satellite imagery and scientific consensus, ensuring zero risk of misinformation. It also scores high on scroll-stopping power (8/10) because 'One pod. All dead.' aligns perfectly with the channel's proven rule of leading with specific casualty/wound counts in staccato fragments under six words, avoiding dates and passive verbs. The other options carry higher factual risks (Erciyes casualty numbers are debated; Chios massacre details are politically sensitive and complex) or less immediate visual impact for a 20-second loop.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"1981 Blue Whale: One pod. All dead. Stranded on beach\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"wahl\": 0,\n  \"begruendung\": \"The 1987 Halifax Explosion topic (historically December 1917, though referenced as 1987 here) features massive, verifiable physical devastation—over 1,600 dead and an anchor blown miles inland—satisfying our rule to anchor on extreme physical carnage and quantified casualties rather than weak narrative openings.\"\n}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "Qwen3.5-397B-A17B",
-  "antwort": "\n\n{\"titel\": \"Halifax Explosion\"}"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Columbine High School massacre\"}"
  },
  {
   "rolle": "Beleg-Pruefer",
   "model": "openai/gpt-oss-120b",
   "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Makeshift memorials and crosses erected after the massacre\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": true, \"nummern\": [1,2]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"fakten\": [13, 14, 15, 16], \"offen\": []}"
  }
 ]
