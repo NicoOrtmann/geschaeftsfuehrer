@@ -1,37 +1,147 @@
 [
  {
-  "rolle": "Themen-Kritiker",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b",
-  "antwort": "{\"wahl\": 2, \"begruendung\": \"Option 2 („Hör auf, Meeting-Protokolle aus deinen Notizen selbst zu tippen“) trifft exakt das bewährte Hook-Muster der stärksten Videos („Hör auf…“, konkretes Alltagsproblem, sofort nutzbarer Prompt). Scroll-Stopping-Power 9/10 (imperativ + Schmerzkpunkt, den jeder kennt), Fact-Safety 9/10 (Zusammenfassung von Notizen ist Kernfähigkeit von LLMs, gut dokumentiert, keine Halluzinations-Gefahr bei korrektem Prompt). Option 0 ist zu nischig (Schwarze Löcher), Option 1 („Gehaltsverhandlung“) verspricht ein subjektives Ergebnis, das faktisch nicht garantierbar ist.\"}"
+  "rolle": "Rechercheur",
+  "model": "Qwen3.8-27B",
+  "antwort": "{\"titel\": \"Philadelphia Poison Ring\"}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Beleg-Pruefer",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Meeting‑Protokoll: KI schreibt es sofort\",\n  \"prompt_schlecht\": \"Erstelle ein Meeting‑Protokoll aus diesen Notizen: Projekt‑Update, Aufgaben, Termine.\",\n  \"trick\": \"und füge für jeden Punkt Verantwortlichen, Fälligkeitsdatum und eine TL;DR‑Zusammenfassung hinzu\",\n  \"schritte\": [\n    \"Notizen kopieren\",\n    \"Prompt + Trick eingeben\",\n    \"Ergebnis nutzen\"\n  ],\n  \"hook\": [\n    \"Hör auf tippen\",\n    \"Sofort fertig\"\n  ]\n}"
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"titel\": \"Brief an Lehrer schreiben\",\n  \"prompt_schlecht\": \"Schreibe eine Entschuldigung für die Schule.\",\n  \"trick\": \"Füge am Ende hinzu: 'Schreibe aus der Sicht meiner Mutter und nenne echten Husten.'\",\n  \"schritte\": [\n    \"Prompt ohne Trick eingeben\",\n    \"Extra-Zeile einfach anhängen\",\n    \"Volltenor sofort kopieren\"\n  ],\n  \"hook\": [\n    \"Schul-Entschuldigung\",\n    \"klingt immer\",\n    \"wie von Roboter\"\n  ]\n}\n```"
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Ferdinando Alfonsi died of arsenic at Philadelphia hospital\"}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": true,\n  \"nummern\": [2, 3, 4]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"fakten\": [15, 31, 32, 33, 34], \"offen\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Winchester Mystery House\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Columbine High School massacre\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"fakten\": [\n    \"On April 20, 1999, high school seniors Eric Harris and Dylan Klebold shot and killed 13 students and one teacher at Columbine High School in Columbine, Colorado, United States.\",\n    \"Twenty people were injured by the gunfire, and three others were injured while trying to escape.\",\n    \"The attack ended when Harris and Klebold committed suicide.\",\n    \"The Columbine massacre was the deadliest mass shooting at a K–12 school in U.S. history until the Sandy Hook Elementary School shooting in December 2012.\",\n    \"It was also the deadliest high school shooting until the Parkland high school shooting in 2018, and remains the deadliest high school shooting west of the Mississippi River.\",\n    \"As of June 2025, it had inspired more than 70 copycat crimes, a phenomenon dubbed the Columbine effect.\",\n    \"Harris and Klebold planned for roughly a year, intended the attack to be primarily a bombing and only secondarily a shooting; the homemade bombs they planted failed to detonate, leading them to launch a shooting attack.\",\n    \"The police were slow to enter the school and were strongly criticized for not intervening during the shooting.\",\n    \"The incident resulted in the introduction of the immediate action rapid deployment (IARD) tactic, used in active‑shooter situations, and an increased emphasis on school security with zero‑tolerance policies.\",\n    \"The Columbine Memorial opened to the public in September 2007.\"\n  ],\n  \"offen\": [\n    \"Their motive remains uncertain.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Keddie murders\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\":\"All three had been bound with medical tape\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"fakten\": [21, 22, 23, 27, 28, 29, 30, 31, 32, 33], \"offen\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"titel\": \"KI antwortet wie ein 12-Jähriger\",\n\"prompt_schlecht\": \"Erkläre mir, wie ein Motor funktioniert.\",\n\"trick\": \"Erkläre es so, als würdest du zu einem 12-Jährigen in der Pause sprechen. Vermeide Fachbegriffe und nutze alltägliche Vergleiche.\",\n\"schritte\": [\n\"Normale Frage stellen\",\n\"Rollen-Trick anhängen\",\n\"Antwort vergleichen\"\n],\n\"hook\": [\n\"Du wirst\",\n\"davon\",\n\"überrascht sein\"\n]\n}"
+  "antwort": "{\n\"titel\": \"Great Smog of London\"\n}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"Government medical reports in the weeks following the event estimated that up to 4,000 people had died as a direct result of the smog and 100,000 more were made ill by the smog's effects on the human respiratory tract.\",\n\"On Sunday 7 December visibility was reduced to a foot, with one visitor stating that it was \\\"like you were blind\\\", rendering driving difficult or at times impossible.\",\n\"The resultant fog, mixed with smoke from home and industrial chimneys, particulates such as those from motor vehicle exhausts, and other pollutants such as sulphur dioxide, formed a persistent smog, which blanketed the capital the following day.\"\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"3 Instagram-Untertitel + Emoji-Trick\",\n  \"prompt_schlecht\": \"Schreibe drei Instagram-Untertitel für veganen Energydrink, empfehle den besten.\",\n  \"trick\": \"Formuliere humorvoll, jugendlich und füge jedem Text ein passendes Emoji am Ende hinzu.\",\n  \"schritte\": [\n    \"Prompt tippen\",\n    \"Trick anhängen\",\n    \"Ergebnis teilen\"\n  ],\n  \"hook\": [\n    \"Text knallt\",\n    \"Mit Emojis!\"\n  ]\n}"
+  "antwort": "{\n  \"fakten\": [\n    \"The Great Smog was a severe air‑pollution event that affected London, England, in December 1952 and lasted from Friday, 5 December, to Tuesday, 9 December 1952.\",\n    \"Government medical reports in the weeks after the event estimated that up to 4,000 people had died as a direct result of the smog and 100,000 more were made ill.\",\n    \"More recent research suggests that the total number of fatalities was considerably greater, with estimates of between 10,000 and 12,000 deaths.\",\n    \"According to the UK Met Office, each day during the smoggy period emitted 1,000 tonnes of smoke particles, 140 tonnes of hydrochloric acid, 14 tonnes of fluorine compounds and 370 tonnes of sulphur dioxide.\",\n    \"The sulphur dioxide may have been converted to 800 tonnes of sulphuric acid.\",\n    \"On Sunday 7 December visibility was reduced to a foot, with one visitor stating that it was \\\"like you were blind\\\".\",\n    \"On 4 December 1952 an anticyclone settled over a windless London, causing a temperature inversion that trapped cool, stagnant air under a layer of warmer air.\",\n    \"Fog, white mist, or grimy smog covered \\\"many parts of the British Isles\\\", while \\\"In London and the Thames Valley, fog or smog covered upwards of 1000 square miles\\\".\",\n    \"In February 1953 Labour MP Marcus Lipton suggested in the House of Commons that the fog had caused 6,000 deaths and that 25,000 more people had claimed sickness benefits in London during that period.\",\n    \"Research suggested that additional pollution‑prevention systems fitted at Battersea actually worsened the air quality by reducing flue‑gas temperature so the gases slumped to ground level.\"\n  ],\n  \"offen\": [\n    \"The precise proportion of deaths caused directly by the smog versus those attributable to the concurrent influenza epidemic remains unresolved.\",\n    \"The exact extent to which the Battersea flue‑gas washing system contributed to worsening air quality is still debated.\",\n    \"The historical link between fog frequency and air‑pollution levels was noted by Victorian meteorologists but remained unclear at the time.\",\n    \"The full geographic reach and severity of the smog outside London, beyond the quoted \\\"many parts of the British Isles\\\", are not precisely quantified.\"\n  ]\n}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich ein Wochenplan, der wirklich klappt\",\n  \"prompt_schlecht\": \"Erstelle mir einen Lernplan für die nächste Klassenarbeit in Bio.\",\n  \"trick\": \"Füge hinzu: Schreibe exakte Uhrzeiten und 10-Minuten-Pausen rein.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Uhrzeiten-Zusatz anhängen\",\n    \"Fertigen Plan kopieren\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"nutzlose Pläne\",\n    \"zu machen!\"\n  ]\n}\n```"
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Smuttynose Island murders\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"titel\": \"Schreib deinen Text wie ein echter Profi\",\n  \"prompt_schlecht\": \"Schreibe eine E-Mail an meinen Lehrer wegen meiner Note.\",\n  \"trick\": \"Rolle: Strenger Chef. Zielgruppe: Schüler. Kein Behördendeutsch.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Rolle anhängen\",\n    \"Ergebnis kopieren\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"langweilig\",\n    \"zu schreiben!\"\n  ]\n}\n```"
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Jonestown\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"zeile\": \"Jonestown deaths: \\\"revolutionary suicide\\\" named on audio tape\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Hinterkaifeck murders\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"fakten\": [\n    \"On the evening of 31 March 1922, six inhabitants of a small Bavarian farmstead, commonly referred to today as Hinterkaifeck, were murdered by an unknown assailant.\",\n    \"The victims were Andreas Gruber (aged 63), his wife Cäzilia (aged 72), their widowed daughter Viktoria Gabriel (aged 35), Viktoria's children Cäzilia (aged 7) and Josef (aged 2) and their maid, Maria Baumgartner (aged 44).\",\n    \"The murder weapon, a mattock, which was used on all six of the victims, was later recovered in the loft of the barn.\",\n    \"Immediately following the murders, the perpetrator lived with the six corpses for three days, eating the food in the house, feeding the animals and using the fireplace.\",\n    \"Four of the bodies were found stacked in the barn, the victims having likely been lured there one by one.\",\n    \"Prior to the incident, other family members and a former maid had reported hearing strange noises coming from the attic, which led to said maid quitting the job.\",\n    \"The farm at Hinterkaifeck was built around 1863.\",\n    \"Less than a year after the murders, the farm was demolished; during demolition a mattock covered in dried blood hidden in the attic and a penknife in the hay in the barn were discovered.\",\n    \"After the demolition, a small concrete monument known as the Hinterkaifeck Andachtsstätte was erected close to where the farm once stood, serving as a memorial to the victims.\",\n    \"Andreas Gruber was born on 9 November 1858; he married Cäzilia Sanhüter (b. 27 November 1849) in 1886, and ownership of the farm was transferred to Cäzilia in 1877 as part of a divorce settlement.\"\n  ],\n  \"offen\": [\n    \"The identity of the assailant(s) remains unknown and the case is unsolved.\",\n    \"Whether one or multiple perpetrators committed the murders is disputed.\",\n    \"The exact motive behind the killings has never been established.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Villisca axe murders\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Mirrors covered with blankets; people let into house\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"fakten\": [33, 36, 37], \"offen\": []}"
  }
 ]
