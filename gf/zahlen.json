@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-22 15:46",
+ "stand": "2026-12-22 17:08",
  "videos": [
   {
    "id": "6b23a5a3dacb8f4ff1aeaa22",
@@ -855,13 +855,13 @@
     "tracker": "ampeln"
    },
    "eigen": true,
-   "views": 760,
-   "likes": 10,
+   "views": 761,
+   "likes": 9,
    "kommentare": 0,
    "shares": 0,
    "saves": 8,
    "follows": 2,
-   "like_quote": 0.0132,
+   "like_quote": 0.0118,
    "halt_1s": 0.77,
    "halt_3s": 0.45,
    "halt_ende": 0.04844999999999999,

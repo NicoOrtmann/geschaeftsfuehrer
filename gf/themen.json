@@ -1,24 +1,17 @@
 {
  "geschichte": {
   "offen": [
-   "Omahisa mass murder: 21 bludgeoned skulls. Entire village wiped out overnight.",
-   "Hinckley Woods murders: Four mutilated bodies. Torture chambers. Locked compound.",
-   "Cleveland Torso Murderer: Decapitated torsos. Chemical baths applied to skin.",
-   "Beast of Gevaudan: 113 torn victims. Wolves fled. Unknown creature remained.",
-   "Villisca axe murders: Six bloodied children. Lamp drained dry. Locked doors.",
-   "Isdal Woman: Counterfeit labels burned. Fake passports scattered. Burnt flesh.",
-   "Black Dahlia: Face sliced ear to ear. Ligature marks around wrists.",
-   "Jack the Ripper: Missing uterus. Clean surgical incisions. Dark alleyways.",
    "Villisca axe murders: Eight bashed skulls. Bloody axe left on the floor.",
    "Dunwich Beast: Head severed. Thrown into cave. No body found. Who pulled it up?",
    "Red Barn Murder: One shot to the head. Buried under floor. No gun found. Where did it go?",
    "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison detected. What did they eat?",
-   "Tamam Shud case: Unidentified corpse. Secret code in pocket. No ID found. Who is he?",
    "Beast of Gevaudan: 100 ripped throats. Iron bullets flattened. Unidentified beast.",
    "Cleveland Torso Murderer: 12 severed heads. Zero matching bodies found.",
-   "Isdal Woman: 900 burned pills. Fingerprints sanded off. Unidentified corpse.",
-   "Jack the Ripper: Five slashed throats. Abdominal organs removed. Zero witnesses.",
-   "Yogurt shop murders: Four bound girls. Shot through the heads. Burned building."
+   "Yogurt shop murders: Four bound girls. Shot through the heads. Burned building.",
+   "Hinckley Woods murders: Four mutilated bodies. Torture chambers. Locked compound.",
+   "Cleveland Torso Murderer: Decapitated torsos. Chemical baths applied to skin.",
+   "Beast of Gevaudan: 113 torn victims. Wolves fled. Unknown creature remained.",
+   "Villisca axe murders: Six bloodied children. Lamp drained dry. Locked doors."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -468,7 +461,14 @@
    "Hinterkaifeck murders: Footprints in snow. Leading into forest. None coming back out. Who left?",
    "Villisca axe murders: Mirrors covered with cloth. Doors bolted tight.",
    "Woodend murders: Three throats slit. Blood everywhere. Van",
-   "Black Dahlia: Severed torso. Drained of blood. Surgical precision cuts."
+   "Black Dahlia: Severed torso. Drained of blood. Surgical precision cuts.",
+   "Isdal Woman: Counterfeit labels burned. Fake passports scattered. Burnt flesh.",
+   "Jack the Ripper: Missing uterus. Clean surgical incisions. Dark alleyways.",
+   "Isdal Woman: 900 burned pills. Fingerprints sanded off. Unidentified corpse.",
+   "Tamam Shud case: Unidentified corpse. Secret code in pocket. No ID found. Who is he?",
+   "Omahisa mass murder: 21 bludgeoned skulls. Entire village wiped out overnight.",
+   "Black Dahlia: Face sliced ear to ear. Ligature marks around wrists.",
+   "Jack the Ripper: Five slashed throats. Abdominal organs removed. Zero witnesses."
   ]
  },
  "ai-tricks": {
