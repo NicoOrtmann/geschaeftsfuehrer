@@ -459,12 +459,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "So zwingst du ChatGPT zum harten Training für dein Vorstellungsgespräch.",
-   "Hör auf, unstrukturierte Daten händisch in Excel-Tabellen zu kopieren.",
-   "KI lügt dich bei Geschenkideen an: So findest du echte Highlights.",
-   "So zwingst du ChatGPT zum Sparplan für dein erstes Auto.",
-   "KI lügt dich bei englischen Redewendungen an: So prüfst du sie.",
-   "So zwingst du ChatGPT zur Einkaufsliste nach Supermarkt-Gängen.",
    "Hör auf, von großen Projekten gestresst zu sein: Bau Meilensteine.",
    "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
    "Erstelle in einer Zeile einen überzeugenden Elevator‑Pitch für deine Startup‑Idee",
@@ -473,7 +467,11 @@
    "So zwingst du ChatGPT zum 15-Minuten-Workout ohne Geräte.",
    "Hör auf, Produktbewertungen für Amazon mühsam selbst zu schreiben.",
    "So zwingst du ChatGPT zur einfachen Erklärung für Schwarze Löcher.",
-   "So zwingst du ChatGPT zum Skript für deine Gehaltsverhandlung."
+   "So zwingst du ChatGPT zum Skript für deine Gehaltsverhandlung.",
+   "So zwingst du ChatGPT zum harten Training für dein Vorstellungsgespräch.",
+   "Hör auf, unstrukturierte Daten händisch in Excel-Tabellen zu kopieren.",
+   "So zwingst du ChatGPT zum Sparplan für dein erstes Auto.",
+   "So zwingst du ChatGPT zur Einkaufsliste nach Supermarkt-Gängen."
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -597,7 +595,9 @@
    "Schnell‑Rezept: Prompt für ein 3‑Zutaten‑Abendessen in 30 Sekunden",
    "So zwingst du ChatGPT, 50 Seiten PDF sofort zusammenzufassen.",
    "KI lügt dich bei Mathe-Aufgaben an: So prüfst du das Ergebnis.",
-   "Hör auf, Meeting-Protokolle aus deinen Notizen selbst zu tippen."
+   "Hör auf, Meeting-Protokolle aus deinen Notizen selbst zu tippen.",
+   "KI lügt dich bei Geschenkideen an: So findest du echte Highlights.",
+   "KI lügt dich bei englischen Redewendungen an: So prüfst du sie."
   ]
  }
 }

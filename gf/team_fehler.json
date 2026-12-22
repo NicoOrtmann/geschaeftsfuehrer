@@ -1,147 +1,37 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "Qwen3.8-27B",
-  "antwort": "{\"titel\": \"Philadelphia Poison Ring\"}"
+  "rolle": "Themen-Kritiker",
+  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "antwort": "{\"wahl\": 1, \"begruendung\": \"Topic 1 hat höhere Scroll‑Stopping‑Power (8/10) dank eines warnenden Hooks und einer klaren Prüf‑Strategie, und höhere Fakt‑Sicherheit (7/10), weil die falschen Redewendungen durch etablierte Wörterbücher und Studien verifiziert werden können.\"}"
  },
  {
-  "rolle": "Beleg-Pruefer",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+  "antwort": "{\n  \"titel\": \"KI lügt bei englischen Redewendungen – check!\",\n  \"prompt_schlecht\": \"Übersetze diese Redewendungen: break the ice, hit the sack, once in a blue moon.\",\n  \"trick\": \"Füge hinzu: zeige, ob die wörtliche Übersetzung Sinn macht und gib je ein Beispielsatz.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Ergebnis prüfen\"\n  ],\n  \"hook\": [\n    \"KI lügt\",\n    \"bei idiomen\",\n    \"Check!\"\n  ]\n}"
  },
  {
-  "rolle": "Themenhook-Korrektor",
+  "rolle": "Experiment-Richter",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Beide Antworten liefern die Übersetzungen aller drei Redewendungen. Antwort B geht jedoch deutlich darüber hinaus: sie prüft, ob die wörtliche Übersetzung im Deutschen Sinn ergibt, erklärt den kulturellen/historischen Hintergrund (z. B. 'Sack' als Strohsack) und liefert je einen vollständigen Beispielsatz auf Englisch und Deutsch. Für einen normalen Nutzer ist der Mehrwert (Verständnis der Bildhaftigkeit, direkte Anwendbarkeit) klar sichtbar und relevant.\"}"
+ },
+ {
+  "rolle": "Autor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Ferdinando Alfonsi died of arsenic at Philadelphia hospital\"}"
+  "antwort": "{\n  \"zeilen\": [\n    \"Drei Redewendungen, du falsch übersetzt – #3 rockt\",\n    \"Normale Eingabe liefert nur trockene Übersetzungen ohne Erklärung.\",\n    \"Der Trick fügt wörtliche Analyse und je einen Beispielsatz hinzu.\",\n    \"Übersetze diese Redewendungen, zeige die wörtliche Übersetzung und gib je einen Beispielsatz.\",\n    \"Jetzt siehst du: 'break the ice' passt wörtlich, 'hit the sack' nicht, 'once in a blue moon' selten.\",\n    \"Kopiere den Prompt, füge ihn ein und erhalte sofort klare Erklärungen.\",\n    \"Kommentiere „TRICK“, wenn du das ausprobierst.\"\n  ],\n  \"beats\": [\n    { \"art\": \"hook\", \"hl\": [\"#3\", \"rockt\"] },\n    { \"art\": \"chat_schlecht\", \"hl\": [\"trockene\", \"Erklärung\"] },\n    { \"art\": \"chat_gut\", \"hl\": [\"wörtliche\", \"Beispielsatz\"] },\n    { \"art\": \"prompt\", \"hl\": [\"Übersetze\", \"Beispielsatz\"] },\n    { \"art\": \"vergleich\", \"hl\": [\"passt wörtlich\", \"nicht\", \"selten\"] },\n    { \"art\": \"schritte\", \"hl\": [\"Kopiere\", \"Prompt\", \"klare Erklärungen\"] },\n    { \"art\": \"wort\", \"hl\": [\"TRICK\"] }\n  ],\n  \"hook_text\": [\n    \"3 Redewend.\",\n    \"falsch?\",\n    \"#3 rockt\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kommentiere\",\n    \"a\": \"TRICK\",\n    \"b\": \"\"\n  },\n  \"caption\": \"Drei falsche Übersetzungen und wie du sie mit einem Prompt sofort korrigierst – probier’s aus!\"\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"nummern\": [2, 3, 4]\n}"
+  "rolle": "Kritiker",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\n  \"note\": 4,\n  \"fixes\": [\n    \"Hook radikal ändern: Starte sofort mit einer Warnung wie 'Hör auf, ChatGPT so für Übersetzungen zu nutzen!' und korrigiere den Grammatikfehler im Text.\",\n    \"Prompt sofort einblenden: Zeige den genauen, kopierfertigen Prompt (maximal 3 Zeilen) direkt in Sekunde 2, statt ihn nur vage zu erwähnen.\",\n    \"Ergebnis visualisieren: Überspringe die lange Erklärung und zeige direkt das fertige, farblich markierte Vorher/Nachher-Ergebnis der Übersetzung auf dem Screen.\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"fakten\": [15, 31, 32, 33, 34], \"offen\": []}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Winchester Mystery House\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Columbine High School massacre\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"On April 20, 1999, high school seniors Eric Harris and Dylan Klebold shot and killed 13 students and one teacher at Columbine High School in Columbine, Colorado, United States.\",\n    \"Twenty people were injured by the gunfire, and three others were injured while trying to escape.\",\n    \"The attack ended when Harris and Klebold committed suicide.\",\n    \"The Columbine massacre was the deadliest mass shooting at a K–12 school in U.S. history until the Sandy Hook Elementary School shooting in December 2012.\",\n    \"It was also the deadliest high school shooting until the Parkland high school shooting in 2018, and remains the deadliest high school shooting west of the Mississippi River.\",\n    \"As of June 2025, it had inspired more than 70 copycat crimes, a phenomenon dubbed the Columbine effect.\",\n    \"Harris and Klebold planned for roughly a year, intended the attack to be primarily a bombing and only secondarily a shooting; the homemade bombs they planted failed to detonate, leading them to launch a shooting attack.\",\n    \"The police were slow to enter the school and were strongly criticized for not intervening during the shooting.\",\n    \"The incident resulted in the introduction of the immediate action rapid deployment (IARD) tactic, used in active‑shooter situations, and an increased emphasis on school security with zero‑tolerance policies.\",\n    \"The Columbine Memorial opened to the public in September 2007.\"\n  ],\n  \"offen\": [\n    \"Their motive remains uncertain.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Keddie murders\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\":\"All three had been bound with medical tape\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"fakten\": [21, 22, 23, 27, 28, 29, 30, 31, 32, 33], \"offen\": []}"
- },
- {
-  "rolle": "Rechercheur",
+  "rolle": "Ehrlichkeits-Pruefer",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"titel\": \"Great Smog of London\"\n}"
+  "antwort": "{\"probleme\": [{\"zeile\": 0, \"warum\": \"'#3' bezieht sich auf 'once in a blue moon'. Der Trick fügt zwar Beispielsätze hinzu, aber 'rockt' ist eine subjektive und nicht durch den Text belegebare Wertung. Zudem ändert der Trick die Länge des Answers, aber nicht zwingend die Qualität der dritten Phrase spezifisch, um 'rocken' zu rechtfertigen.\"}, {\"zeile\": 4, \"warum\": \"Die Antwort im Trick-Text für 'once in a blue moon' ist abgeschnitten ('Problems... Nein, die wörtliche ...'). Es ist im vorliegenden Textausschnitt nicht bestätigt, dass ein Beispiel für 'once in a blue moon' enthalten ist oder dass die wörtliche Übersetzung ('einmal im blauen Mond') explizit als 'selten' analysiert wird. Die Behauptung, der Viewer sehe dies im Video, verweist auf Inhalte, die im bereitgestellten 'TRICK ANSWER' textuell nicht vollständig sichtbar/verifizierbar sind (cutoff).\"}]}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"Government medical reports in the weeks following the event estimated that up to 4,000 people had died as a direct result of the smog and 100,000 more were made ill by the smog's effects on the human respiratory tract.\",\n\"On Sunday 7 December visibility was reduced to a foot, with one visitor stating that it was \\\"like you were blind\\\", rendering driving difficult or at times impossible.\",\n\"The resultant fog, mixed with smoke from home and industrial chimneys, particulates such as those from motor vehicle exhausts, and other pollutants such as sulphur dioxide, formed a persistent smog, which blanketed the capital the following day.\"\n]\n}"
- },
- {
-  "rolle": "Rechercheur",
+  "rolle": "Autor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"The Great Smog was a severe air‑pollution event that affected London, England, in December 1952 and lasted from Friday, 5 December, to Tuesday, 9 December 1952.\",\n    \"Government medical reports in the weeks after the event estimated that up to 4,000 people had died as a direct result of the smog and 100,000 more were made ill.\",\n    \"More recent research suggests that the total number of fatalities was considerably greater, with estimates of between 10,000 and 12,000 deaths.\",\n    \"According to the UK Met Office, each day during the smoggy period emitted 1,000 tonnes of smoke particles, 140 tonnes of hydrochloric acid, 14 tonnes of fluorine compounds and 370 tonnes of sulphur dioxide.\",\n    \"The sulphur dioxide may have been converted to 800 tonnes of sulphuric acid.\",\n    \"On Sunday 7 December visibility was reduced to a foot, with one visitor stating that it was \\\"like you were blind\\\".\",\n    \"On 4 December 1952 an anticyclone settled over a windless London, causing a temperature inversion that trapped cool, stagnant air under a layer of warmer air.\",\n    \"Fog, white mist, or grimy smog covered \\\"many parts of the British Isles\\\", while \\\"In London and the Thames Valley, fog or smog covered upwards of 1000 square miles\\\".\",\n    \"In February 1953 Labour MP Marcus Lipton suggested in the House of Commons that the fog had caused 6,000 deaths and that 25,000 more people had claimed sickness benefits in London during that period.\",\n    \"Research suggested that additional pollution‑prevention systems fitted at Battersea actually worsened the air quality by reducing flue‑gas temperature so the gases slumped to ground level.\"\n  ],\n  \"offen\": [\n    \"The precise proportion of deaths caused directly by the smog versus those attributable to the concurrent influenza epidemic remains unresolved.\",\n    \"The exact extent to which the Battersea flue‑gas washing system contributed to worsening air quality is still debated.\",\n    \"The historical link between fog frequency and air‑pollution levels was noted by Victorian meteorologists but remained unclear at the time.\",\n    \"The full geographic reach and severity of the smog outside London, beyond the quoted \\\"many parts of the British Isles\\\", are not precisely quantified.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Smuttynose Island murders\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Jonestown\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"zeile\": \"Jonestown deaths: \\\"revolutionary suicide\\\" named on audio tape\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Hinterkaifeck murders\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"On the evening of 31 March 1922, six inhabitants of a small Bavarian farmstead, commonly referred to today as Hinterkaifeck, were murdered by an unknown assailant.\",\n    \"The victims were Andreas Gruber (aged 63), his wife Cäzilia (aged 72), their widowed daughter Viktoria Gabriel (aged 35), Viktoria's children Cäzilia (aged 7) and Josef (aged 2) and their maid, Maria Baumgartner (aged 44).\",\n    \"The murder weapon, a mattock, which was used on all six of the victims, was later recovered in the loft of the barn.\",\n    \"Immediately following the murders, the perpetrator lived with the six corpses for three days, eating the food in the house, feeding the animals and using the fireplace.\",\n    \"Four of the bodies were found stacked in the barn, the victims having likely been lured there one by one.\",\n    \"Prior to the incident, other family members and a former maid had reported hearing strange noises coming from the attic, which led to said maid quitting the job.\",\n    \"The farm at Hinterkaifeck was built around 1863.\",\n    \"Less than a year after the murders, the farm was demolished; during demolition a mattock covered in dried blood hidden in the attic and a penknife in the hay in the barn were discovered.\",\n    \"After the demolition, a small concrete monument known as the Hinterkaifeck Andachtsstätte was erected close to where the farm once stood, serving as a memorial to the victims.\",\n    \"Andreas Gruber was born on 9 November 1858; he married Cäzilia Sanhüter (b. 27 November 1849) in 1886, and ownership of the farm was transferred to Cäzilia in 1877 as part of a divorce settlement.\"\n  ],\n  \"offen\": [\n    \"The identity of the assailant(s) remains unknown and the case is unsolved.\",\n    \"Whether one or multiple perpetrators committed the murders is disputed.\",\n    \"The exact motive behind the killings has never been established.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Villisca axe murders\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Mirrors covered with blankets; people let into house\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"fakten\": [33, 36, 37], \"offen\": []}"
+  "antwort": "{\n  \"zeilen\": [\n    \"Drei Redewendungen überraschen dich – #3 ist praktisch\",\n    \"Der einfache Prompt liefert nur die Übersetzungen, ohne Erklärung.\",\n    \"Übersetze die Redewendungen und prüfe, ob die wörtliche Übersetzung Sinn macht – mit Beispielsatz.\",\n    \"Jetzt bekommst du Bedeutung, prüfst die wörtliche Übersetzung und siehst je einen Beispielsatz.\",\n    \"Kopiere den Prompt, füge die Zusatzfrage ein und lass die KI antworten.\",\n    \"Welches Beispiel findest du am nützlichsten?\",\n    \"Kommentiere PRAKTISCH wenn du's testest\"\n  ],\n  \"beats\": [\n    {\"art\": \"hook\", \"hl\": [\"praktisch\"]},\n    {\"art\": \"chat_schlecht\", \"sticker\": \"NORMALER PROMPT\"},\n    {\"art\": \"prompt\", \"sticker\": \"TR"
  }
 ]
