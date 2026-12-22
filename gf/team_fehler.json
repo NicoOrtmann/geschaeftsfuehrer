@@ -1,137 +1,77 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\"titel\": \"Isdal Woman\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "gpt-oss-120b",
-  "antwort": "{\"zeile\": \"burned paper, fur hat, fake passports, notepad entries\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1, 2, 3]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n7,\n9,\n14,\n26,\n29\n],\n\"offen\": []\n}"
- },
- {
   "rolle": "Themen-Kritiker",
-  "model": "gemma-4-26b-a4b-it",
-  "antwort": "```json\n{\"wahl\": 1, \"begruendung\": \"Jack the Ripper provides a superior opportunity to apply the 'casualty count' rule (e.g., 'Five women slaughtered') which has the highest proven 3-second retention for this channel. The surgical nature of the crimes allows for more violent, active verbs ('Organs ripped out') and a more disturbing Frame 0 than the Black Dahlia, directly targeting the preference for physical carnage over general mystery.\"}\n```"
+  "model": "gemini-3.5-flash",
+  "antwort": "```json\n{\n  \"wahl\": 0,\n  \"begruendung\": \"Thema 0 hat das höchste Viralitäts-Potenzial (Zielgruppe Schüler/Studenten teilt & speichert Lern-Prompts extrem viel) und nutzt eine bewährte Imperativ-Formel ('Hör auf'). Der Sokratische Prompt ist fachlich 100% sauber und frei von Halluzinations-Risiken oder Gesundheitsthemen.\"\n}\n```"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"titel\": \"Jack the Ripper\"}\n```"
+  "rolle": "Ideen-Chef",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Hausaufgaben: Lerntrick statt Lösung\",\n  \"prompt_schlecht\": \"Erkläre mir die Photosynthese.\",\n  \"trick\": \"Füge danach 3 Lückensätze zum Selbstausfüllen hinzu.\",\n  \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Antwort nutzen\"],\n  \"hook\": [\"Hör auf copy\", \"lern selbst!\"]\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"titel\": \"Tamam Shud case\"}\n```"
- },
- {
-  "rolle": "Rechercheur",
+  "rolle": "Ideen-Chef",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Ibaba massacre\"}"
+  "antwort": "{\n\"titel\": \"KI fragt jetzt DICH zurück\",\n\"prompt_schlecht\": \"Schreib mir einen Songtext über meinen Kater\",\n\"trick\": \"Bevor du anfängst, stell mir 5 Fragen zu Stimmung und Inhalt.\",\n\"schritte\": [\"Prompt eintippen\"], [\"Fragen beantworten\"], [\"Resultat kopieren\"],\n\"hook\": [\"Dein Text ist\", \"zu generisch?\", \"FRAG DIE KI\"]\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Black Dahlia\"}"
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.6-flash",
+  "antwort": "{\"titel\": \"Nie wieder langweilige KI-Antworten\", \"prompt_schlecht\": \"Gib mir 5 gute Geschenkideen für den 18. Geburtstag meines besten Freundes.\", \"trick\": \"Stelle mir erst 3 gezielte Fragen zu ihm. Antworte erst danach mit den Ideen.\", \"schritte\": [\"Normalen Prompt eingeben\", \"Frage-Befehl anhängen\", \"Gezielt antworten\"], \"hook\": [\"Hör auf\", \"so zu fragen!\"]}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Jack the Ripper\"}"
+  "rolle": "Experiment-Richter",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Antwort A liefert nur generische Ideen, die jeder kennt. B nutzt den Prompting-Trick zur Personalisierung, was für den Nutzer deutlich wertvoller und konkreter ist, statt ihn mit allgemeinem Standard-Content abzuspeisen.\"}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Autor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"zeilen\": [\n    \"Drei Ideen, die ihn flashen – #3 ist genial\",\n    \"Der klassische Prompt liefert nur allgemeine Listen ohne Persönlichkeit\",\n    \"Der Trick? Erst drei Fragen stellen, dann bekommst du passgenaue Ideen\",\n    \"Prompt: Gib mir 5 Geschenkideen, stelle mir zuerst 3 Fragen\",\n    \"1) Welche Hobbys hat er? 2) Wie ist sein Style? 3) Was wünscht er sich?\",\n    \"Jetzt liefert die KI fünf maßgeschneiderte Geschenke, exakt passend\",\n    \"Kommentiere „TRICK“, wenn du es ausprobierst\"\n  ],\n  \"beats\": [\n    {\"art\": \"hook\", \"hl\": [\"Drei\", \"Ideen\", \"#3\", \"genial\"]},\n    {\"art\": \"chat_schlecht\", \"hl\": [\"allgemeine\", \"Listen\"]},\n    {\"art\": \"chat_gut\", \"hl\": [\"passgenaue\", \"Ideen\"]},\n    {\"art\": \"prompt\", \"hl\": [\"Gib mir 5 Geschenkideen\"]},\n    {\"art\": \"schritte\", \"hl\": [\"1) Hobbys\", \"2) Style\", \"3) Wunsch\"]},\n    {\"art\": \"vergleich\", \"hl\": [\"maßgeschneidert\"]},\n    {\"art\": \"wort\", \"hl\": [\"TRICK\"]}\n  ],\n  \"hook_text\": [\n    \"Drei Ideen\",\n    \"die flashen\",\n    \"#3 genial\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kommentiere\",\n    \"a\": \"TRICK\",\n    \"b\": \"jetzt\"\n  },\n  \"caption\": \"Normaler Prompt liefert generische Geschenke – mit 3 Fragen bekommst du perfekte Ideen. Probier den Trick!\"\n}"
+ },
+ {
+  "rolle": "Kritiker",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "antwort": "{\"note\": 4, \"fixes\": [\"Hook umschreiben: Warn‑Imperativ + konkretes ChatGPT‑Problem in Frame 0 (z. B. „Hör auf, ChatGPT nach Geschenken zu fragen – es liefert nur 0815‑Listen“), keine vagen Wörter wie „genial“/„Trick“.\", \"Prompt exakt in Sekunde 1‑2 groß einblenden (kopierfertig, max. 3 Zeilen), danach sofort Ergebnis zeigen – keine Erklär‑Sätze davor.\", \"Visueller Beweis: schlechtes Standard‑Ergebnis rot, gutes Frage‑Ergebnis grün nebeneinander; CTA „TRICK“ durch konkrete Speicher‑Aufforderung ersetzen (z. B. „Speichern & testen“).\"]}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\n  \"zeilen\": [\n    \"Hör auf, ChatGPT nach Geschenken zu fragen – es liefert nur 0815-Listen.\",\n    \"Das kriegst du, wenn du einfach nur fragst: nur generische Ideen ohne Tiefe.\",\n    \"Ändere deinen Prompt sofort: „Stelle mir erst 3 gezielte Fragen zu ihm.“\",\n    \"Jetzt kommen echte Rückfragen, die dein Geschenk wirklich persönlich machen.\",\n    \"Die KI versteht seinen Geschmack plötzlich viel besser als vorher.\",\n    \"So bekommst du endlich brauchbare Ergebnisse statt langweiliger Vorschläge.\",\n    \"Speichere dir diesen Prompt für deinen nächsten Einkauf.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"0815-Listen\"],\n      \"stempel\": \"NAJA\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"generische\"]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"3 gezielte Fragen\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"echte Rückfragen\"],\n      \"stempel\": \"VIEL BESSER\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"Geschmack\"]\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"brauchbare Ergebnisse\"]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\"Speichere & testen\"]\n    }\n  ],\n  \"hook_text\": [\"STOPP\", \"SCHLECHTE\", \"GESCHENKE\"],\n  \"cta\": {\n    \"frage\": \"Welche Geschenke suchst du?\",\n    \"a\": \"Speichern & testen\"\n  },\n  \"caption\": \"Hör auf, ChatGPT 0815-Listen zu fragen. Mit diesem Prompt zwingst du die KI, erst deine Fragen zu beantworten. Speichern & testen!\"\n}"
+ },
+ {
+  "rolle": "Kritiker",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n\"Active in and around the impoverished Whitechapel district of the East End of London in 1888.\",\n\"Also called the Whitechapel Murderer and Leather Apron in case files and journalistic accounts.\",\n\"Victims were typically women working as prostitutes who lived in the slums of the East End.\",\n\"Throats were cut prior to abdominal mutilations.\",\n\"Removal of internal organs occurred in at least three of the victims.\",\n\"Rumours that the murders were connected intensified in September and October 1888.\",\n\"Numerous letters were received by media outlets and Scotland Yard from people purporting to be the murderer.\",\n\"The name 'Jack the Ripper' originated in the 'Dear Boss letter'.\",\n\"The 'From Hell letter' was received by George Lusk with half a preserved human kidney.\",\n\"Extensive newspaper coverage bestowed enduring international notoriety on the Ripper.\"\n],\n\"offen\": [\n\"The identity of the killer remains unidentified as the murders were never solved.\",\n\"A police investigation into eleven murders between 1888 and 1891 was unable to connect all killings conclusively to the 1888 murders.\",\n\"It is disputed whether the 'Dear Boss letter' is genuine or a hoax written by journalists to increase circulation.\",\n\"It is disputed whether the first two cases (Emma Elizabeth Smith and Martha Tabram) are linked to the Ripper, with many experts not connecting Tabram's murder due to different wound patterns.\"\n]\n}"
+  "antwort": "{\n  \"note\": 4,\n  \"fixes\": [\n    \"Hook zu passiv und lang: Ersetze 'Hör auf...' durch ein visuelles 'Bad Example' (Screenshot der 0815-Liste) sofort in Frame 0, der Text muss wie eine Warnung wirken ('ChatGPT nervt dich?').\"\n  ],\n  \"clarification\": \"3 concrete fixes required for scoring accuracy\"\n}"
+ },
+ {
+  "rolle": "Ehrlichkeits-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 1,\n      \"warum\": \"Die normale Antwort zeigt sehr wohl konkrete, differenzierte Kategorien (Erlebnisse, Gravur, Technik, Hobbys) und ist keine völlig wertlose 0815-Liste.\"\n    },\n    {\n      \"zeile\": 4,\n      \"warum\": \"Die Trick-Antwort stellt zwar Fragen, liefert in diesem Durchlauf aber noch keine Geschenke; die Behauptung, die KI verstehe den Geschmack plötzlich, ist hier rein spekulativ.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "antwort": "{\n  \"zeilen\": [\n    \"3 Fragen, Geschenke sitzen - Nr. 3 ist Gold\",\n    \"Der Trick-Prompt lässt die KI erst drei Fragen stellen: Hobbys, Stil, Wünsche.\",\n    \"Der normale Prompt spuckt sofort 0815-Kategorien: Erlebnis, Gravur, Technik, Hobbys.\",\n    \"Der Unterschied: Fragen zuerst, dann passgenaue Ideen statt Standardliste.\",\n    \"Kopier den Zusatz: „Stell mir erst 3 gezielte Fragen. Antworte erst danach.“\",\n    \"Schritt eins: Prompt plus Zusatz senden. Schritt zwei: Fragen beantworten. Schritt drei: Geschenke erhalten.\",\n    \"Kommentiere FRAGEN, wenn du's testest.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"3 Fragen\", \"Gold\"],\n      \"sticker\": [\"START:\", \"DER TRICK\"],\n      \"stempel\": \"WOW\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"drei Fragen\", \"Hobbys, Stil, Wünsche\"],\n      \"sticker\": [\"NACHHER:\", \"TRICK PROMPT\"],\n      \"stempel\": \"TOP\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"0815-Kategorien\", \"Standardliste\"],\n      \"sticker\": [\"VORHER:\", \"NORMAL PROMPT\"],\n      \"stempel\": \"NAJA\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"Fragen zuerst\", \"passgenaue Ideen\"],\n      \"stempel\": \"VERGLEICH\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Zusatz\", \"3 gezielte Fragen\"],\n      \"sticker\": [\"KOPIEREN:\", \"DER ZUSATZ\"],\n      \"stempel\": \"KOPIEREN\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"Schritt eins\", \"Schritt drei\"],\n      \"zahl\": 3,\n      \"zahlKlein\": \"drei\"\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": \"FRAGEN\",\n      \"stempel\": \"CTA\"\n    }\n  ],\n  \"hook_text\": [\n    \"3 Fragen\",\n    \"Geschenke sitzen\",\n    \"Nr. 3 ist Gold\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kommentiere FRAGEN\",\n    \"a\": \"FRAGEN\",\n    \"b\": \"TESTEN\"\n  },\n  \"caption\": \"Der 3-Fragen-Trick für perfekte 18. Geburtstagsgeschenke – ChatGPT fragt erst, dann trifft es genau.\"\n}"
+ },
+ {
+  "rolle": "Kritiker",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "antwort": "{\"note\": 4, \"fixes\": [\"Frame 0 muss das Endergebnis zeigen: linker Split-Screen rotes X '0815-Liste: Erlebnis, Gravur, Technik' – rechter grüner Haken 'Persönliche Ideen: Vintage-Kamera, Workshop, signiertes Buch' + große Headline 'SO ZWINGST DU CHATGPT ZU PERFEKTEN GESCHENKEN'\", \"Prompt-Zusatz 'Stell mir erst 3 gezielte Fragen. Antworte erst danach.' innerhalb von 1,5 s groß einblenden, sofort harter Schnitt auf die drei echten Fragen im Chat-Verlauf (Tippen animieren), kein Erklär-Satz dazwischen\", \"CTA ändern zu 'Speichern & heute testen – schreib FRAGEN für meine Vorlage' und letztes Bild exakt wie Frame 0 (Loop)\"]}"
+ },
+ {
+  "rolle": "Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"note\": 4, \"fixes\": [\"Hook-Stärke verbessern: Der Einstieg ist zu abstrakt, starte direkt mit dem Ergebnis oder dem Fehler bei Standard-Prompts (z.B. 'Hör auf, ChatGPT nach Geschenkideen zu fragen').\", \"Kopierbarkeit erhöhen: Der Prompt-Zusatz muss als visueller Text-Overlay direkt bei Sekunde 1-2 erscheinen, damit man ihn ohne Suchen pausieren kann.\", \"Struktur straffen: Den ganzen Erklär-Teil (Der Unterschied...) kürzen. Zeige den schlechten vs. den guten Output direkt nebeneinander in einer Split-Screen-Animation.\"]}"
  },
  {
   "rolle": "Autor",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"The Surgeon Myth\",\n      \"zeilen\": [\n        \"Three organs removed in six seconds.\",\n        \"This was not random slashing.\",\n        \"It was surgical precision.\",\n        \"Throats cut in Whitechapel.\",\n        \"Bodies opened like textbooks.\",\n        \"Police ruled it impossible.\",\n        \"A doctor did this.\",\n        \"Or a monster with tools.\",\n        \"The killer vanished into mist.\",\n        \"Comment KNIFE if you believe a doctor did it.\"\n      ],\n      \"caption\": \"Police said no one could do this. Who do you think had that skill?\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"The Letter Trap\",\n      \"zeilen\": [\n        \"Never trust a pen in this case.\",\n        \"The killer wrote to newspapers.\",\n        \"The 'Dear Boss letter' arrived.\",\n        \"It named him Jack the Ripper.\",\n        \"But it might be a hoax.\",\n        \"Journalists wrote it to sell papers.\",\n        \"The name stuck anyway.\",\n        \"The real killer stayed silent.\",\n        \"We named a ghost that day.\",\n        \"Comment HOAX if you think the letter was fake.\"\n      ],\n      \"caption\": \"A letter turned an unknown killer into a legend. Was it real?\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"The Kidney Proof\",\n      \"zeilen\": [\n        \"Why send half a human kidney?\",\n        \"It arrived by post in 1888.\",\n        \"Wrapped in a white envelope.\",\n        \"It came with the From Hell letter.\",\n        \"The kidney matched a victim.\",\n        \"But police found no match.\",\n        \"The sender was never caught.\",\n        \"It was the only physical proof.\",\n        \"Was it a trophy or a trap?\",\n        \"Comment KIDNEY if you think it was real evidence.\"\n      ],\n      \"caption\": \"Half a kidney arrived by mail. Why would a killer do that?\"\n    }\n  ]\n}"
+  "antwort": "{\"zeile\": \"3 Fragen, bevor die KI giftet.\"}"
  },
  {
-  "rolle": "Hook-Kritiker",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "antwort": "{\"scores\": [3], \"kritik\": [\"Replace the opening question with a staccato statement leading with the concrete physical noun: 'Half a human kidney. Mailed to police. 1888.' — cuts the 'Why', hits the visceral image in word one, matches Frame 0 to the organ, and obeys the 'no questions in hook' rule.\"]}"
- },
- {
-  "rolle": "Retention-Kritiker",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "antwort": "The user wants me to act as a Retention-Kritiker and judge a single video variant for a TikTok about Jack the Ripper. I need to return a JSON with scores (1-10) and concrete criticism/fixes for each variant. There's only one variant provided (nr 0).\n\nLet me analyze the variant against the rules and the channel's learned rules.\n\n**Variant 0 lines:**\n1. \"Why send half a human kidney?\"\n2. \"It arrived by post in 1888.\"\n3. \"Wrapped in a white envelope.\"\n4. \"It came with the From Hell letter.\"\n5. \"The kidney matched a victim.\"\n6. \"But police found no match.\"\n7. \"The sender was never caught.\"\n8. \"It was the only physical proof.\"\n9. \"Was it a trophy or a trap?\"\n10. \"Comment KIDNEY if you think it was real evidence.\"\n\n**Channel's Learned Rules (High Priority):**\n1. **Lead with specific casualty/wound count in first three words.** (e.g., \"113 throats\", \"150 animals\")\n2. **Anchor on strict physical impossibility.**\n3. **Ban all questions and theory-prompts from the hook.** (Open questions = lowest retention)\n4. **Cap video length strictly under 30 seconds.** (This script looks like ~10 lines, might be okay if fast, but needs to be tight)\n5. **Deliver hook in staccato fragments under six words.**\n6. **Use violent, active physical verbs.** (Eliminate \"vanished\", \"happened\", \"they say\")\n7. **Withhold names/dates until after second 5.** (Line 2 says \"in 1888\" - early date)\n8. **Prioritize predator attacks/physical carnage over disappearances.**\n9. **Match Frame 0 visually to exact physical noun in word one.**\n10. **Eliminate \"POV\" and introductory phrases.** (Line 1 is a question \"Why send...\" - violates rule 3 & 10)\n\n**General Rules (hook-schreiben, kurzvideo-skript):**\n- Hook must open a gap, be concrete, true, fit format, work mute, sound like Nico.\n- No \"Hey guys\", no intro.\n- Stumm-Test: Overlay + Bild tell story.\n- Versprechen-Test: Payoff delivers hook.\n- Loop: End connects to Frame 0.\n- One CTA.\n\n**Fact Sheet Check:**\n- \"From Hell letter\" included half a kidney. Source says: \"numerous letters were received... purporting to be the murderer.\" The \"From Hell\" letter (Lusk letter) is the famous one with the kidney. The fact sheet doesn't explicitly mention the kidney, but it's historical fact associated with the case. The prompt says \"SOURCE: Jack the Ripper (Wikipedia)\" and \"HOOK EVIDENCE... supports the topic's central claim\". The Fact Sheet is derived from the source text provided. The source text cuts off at \"The name \"Ja\". The Fact Sheet mentions letters but not the kidney specifically. However, the kidney is a famous detail. I must ensure honesty: \"The kidney matched a victim\" vs \"But police found no match.\" This is contradictory in the script. Historically, the kidney was similar to Eddowes' missing kidney but never conclusively proven.\n\n**Critique of Variant 0:**\n1. **Hook (Line 1):** \"Why send half a human kidney?\" -> **VIOLATION:** It's a question. Rule: \"Ban all questions... from the hook.\" Rule: \"Lead with specific casualty/wound count.\" Rule: \"Eliminate introductory phrases.\" Rule: \"Use violent active verbs.\"\n2. **Line 2:** \"It arrived by post in 1888.\" -> **VIOLATION:** \"Withhold names and dates until after second 5.\" Also passive \"arrived\".\n3. **Pacing/Structure:** Lines are full sentences, not \"staccato fragments under six words.\"\n4. **Physicality:** \"half a human kidney\" is good physical noun, but buried in a question.\n5. **CTA:** \"Comment KIDNEY...\" is okay but generic.\n6. **Loop:** No indication end connects to start.\n7. **Payoff:** \"Was it a trophy or a trap?\" -> Another question at the end. Weak.\n8. **Accuracy:** \"The kidney matched a victim.\" -> \"But police found no match.\" Contradictory/confusing without context.\n\n**Score:** Low. Maybe 3/10. It violates almost every channel-specific learned rule.\n\n**Concrete Fix:**\n- Rewrite hook as staccato fragments: \"Half a human kidney. Mailed in a box. 1888.\"\n- Lead with the physical object/casualty.\n- Remove questions.\n- Active verbs: \"Mailed\", \"Cut\", \"Removed\".\n- Cut date fr"
- },
- {
-  "rolle": "Fakten-Kritiker",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\n  \"scores\": [1, 2, 1, 1, 1, 1, 2, 1, 1, 1],\n  \"kritik\": [\n    \"Source does not mention a kidney being sent; remove the claim or ground it in the organ removal fact.\",\n    \"Source states letters were received from someone claiming to be the murderer, but does not describe a kidney arriving by post; rephrase to focus on the letters.\",\n    \"No envelope detail in source; remove the white envelope specification.\",\n    \"Source references the 'Dear Boss letter,' not the 'From Hell letter'; replace with the correct letter name or remove.\",\n    \"Source states organs were removed from at least three victims, leading to speculation of anatomical knowledge, but does not mention a kidney being matched to a victim; rephrase accordingly.\",\n    \"Source does not mention police investigation results regarding a kidney match; remove this claim.\",\n    \"Source implies the killer was never identified ('unidentified serial killer'), but the exact phrasing 'sender was never caught' is unsupported; refine to 'The killer was never identified.'\",\n    \"Source lists multiple elements but never claims this was the 'only' physical proof; remove the superlative.\",\n    \"Source is factual and does not frame the motives as a trophy/trap question; remove the question and speculative framing.\",\n    \"Source does not support the claim that the kidney/evidence was 'real evidence' in the implied way; ground the CTA in the sourced fact about organ removal.\"\n  ]\n}"
- },
- {
-  "rolle": "Stil-Kritiker",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\"scores\": [5, 8, 6, 7, 5, 7, 8, 4, 5, 2], \"kritik\": [\"Make it a statement with concrete detail: \\\"A human kidney was sent by post in 1888, belonging to a victim.\\\"\", \"Add 'a' for natural spoken rhythm: \\\"A kidney arrived by post in 1888.\\\"\", \"Pair with action for spoken flow: \\\"It arrived wrapped in a white envelope on a doorstep.\\\"\", \"Make it evocative without jargon: \\\"It came with the infamous 'From Hell' letter.\\\"\", \"Specify the match for impact: \\\"The kidney matched a victim's organ exactly.\\\"\", \"Clarify who/what for staccato rhythm: \\\"But police couldn't match it to any suspect.\\\"\", \"Add context for rhythm and mystery: \\\"The sender was never caught, leaving the mystery unsolved.\\\"\", \"Make it specific: \\\"It was the only physical evidence sent to Scotland Yard.\\\"\", \"Turn into a statement: \\\"Was it a trophy for the killer, or a trap for the police?\\\"\", \"Remove CTA from hook, save for later: \\\"The kidney sparked debate for years as real evidence.\\\"\"]}"
- },
- {
-  "rolle": "Chefredakteur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"titel\": \"The Kidney Proof\",\n\"zeilen\": [\n\"Half a human kidney. Mailed to Scotland Yard.\",\n\"It arrived in the infamous 'From Hell' letter.\",\n\"Surgeons examined the organ.\",\n\"It matched a victim's tissue.\",\n\"But police found no suspect.\",\n\"The killer was never identified.\",\n\"This case remains unsolved.\",\n\"Comment KIDNEY if you think it was real.\"\n],\n\"caption\": \"Half a kidney arrived by mail. Why would a killer do that?\"\n}"
- },
- {
-  "rolle": "Chefredakteur",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "antwort": "{\"titel\": \"The Kidney Proof\", \"zeilen\": [\"Half a kidney. Mailed to police.\", \"The From Hell letter arrived for George Lusk.\", \"Half a preserved human kidney inside.\", \"Purportedly from a Ripper victim.\", \"Throats cut first. Then abdominal mutilation.\", \"Three victims. Organs removed with precision.\", \"Police speculated anatomical knowledge.\", \"Letters flooded Scotland Yard daily.\", \"Dear Boss letter coined the name.\", \"Jack the Ripper. Never identified.\", \"Comment KIDNEY if you think the kidney was real.\"], \"caption\": \"A kidney arrived by post. The only physical clue in the Ripper case.\"}"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "antwort": "{\"probleme\": [{\"zeile\": 0, \"art\": \"falsch\", \"warum\": \"Der Brief wurde an George Lusk vom Whitechapel Vigilance Committee geschickt, nicht direkt an die Polizei.\"}, {\"zeile\": 5, \"art\": \"falsch\", \"warum\": \"Die Quelle spricht nur von Spekulationen über anatomisches Wissen, nicht von bestätigter 'Präzision' bei der Organentnahme.\"}, {\"zeile\": 6, \"art\": \"ungenau\", \"warum\": \"Die Quelle nennt nicht explizit die Polizei als Spekulanten; die Spekulation wird allgemein beschrieben.\"}, {\"zeile\": 7, \"art\": \"ungenau\", \"warum\": \"Die Quelle erwähnt 'numerous letters', nicht dass sie 'daily' (täglich) 'flooded' (überschwemmten) Scotland Yard.\"}]}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"neu\": {\n    \"0\": \"Half a kidney. Mailed to George Lusk.\",\n    \"5\": \"Three victims. Organs removed.\"\n  }\n}"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n \"probleme\": [\n  {\n   \"zeile\": 7,\n   \"art\": \"ungenau\",\n   \"warum\": \"Der Quelltext besagt, dass „numerous letters\" (zahlreiche Briefe) empfangen wurden. Das Wort „daily\" (täglich) ist eine zeitliche Präzisierung, die im vorliegenden Quelltext nicht enthalten ist, obwohl die Menge der Briefe korrekt dargestellt ist.\"\n  }\n ]\n}"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"probleme\": [{\"zeile\": 7, \"art\": \"falsch\", \"warum\": \"Die Quelle bestätigt, dass 'numerous letters' (zahlreiche Briefe) erhalten wurden, behauptet aber nicht, dass diese 'daily' (täglich) eintrafen. 'Daily' ist eine unsichere, nicht belegte Spezifikation der Häufigkeit.\"}]}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "antwort": "{\"neu\": {\"7\": \"Numerous letters reached Scotland Yard.\"}}"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"probleme\": []}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"Another, the \\\"From Hell letter\\\", was received by George Lusk of the Whitechapel Vigilance Committee and came with half a preserved human kidney, purportedly taken from one of the victims.\",\n    \"The removal of internal organs from at least three of the victims led to speculation that the killer had some anatomical or surgical knowledge.\"\n  ]\n}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"zeile\": \"Case files named him Leather Apron.\"\n}"
+  "rolle": "Autor",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"zeile\": \"Laut meinen Chat-Logs bekommt ChatGPT erst so die Kurve.\"}"
  }
 ]

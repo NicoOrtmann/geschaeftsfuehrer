@@ -473,9 +473,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "Hör auf, deine Hausaufgaben einfach lösen zu lassen. So lernst du.",
-   "Hör auf, Tippfehler in langen Texten selbst zu suchen.",
-   "So zwingst du ChatGPT zum 15-Minuten-Workout ohne Geräte.",
    "Hör auf, Produktbewertungen für Amazon mühsam selbst zu schreiben.",
    "So zwingst du ChatGPT zur einfachen Erklärung für Schwarze Löcher.",
    "So zwingst du ChatGPT zum Skript für deine Gehaltsverhandlung.",
@@ -484,7 +481,9 @@
    "So zwingst du ChatGPT zum Sparplan für dein erstes Auto.",
    "So zwingst du ChatGPT zur Einkaufsliste nach Supermarkt-Gängen.",
    "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
-   "Erstelle in einer Zeile einen überzeugenden Elevator‑Pitch für deine Startup‑Idee"
+   "Erstelle in einer Zeile einen überzeugenden Elevator‑Pitch für deine Startup‑Idee",
+   "Hör auf, Tippfehler in langen Texten selbst zu suchen.",
+   "So zwingst du ChatGPT zum 15-Minuten-Workout ohne Geräte."
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -611,7 +610,8 @@
    "Hör auf, Meeting-Protokolle aus deinen Notizen selbst zu tippen.",
    "KI lügt dich bei Geschenkideen an: So findest du echte Highlights.",
    "KI lügt dich bei englischen Redewendungen an: So prüfst du sie.",
-   "Hör auf, von großen Projekten gestresst zu sein: Bau Meilensteine."
+   "Hör auf, von großen Projekten gestresst zu sein: Bau Meilensteine.",
+   "Hör auf, deine Hausaufgaben einfach lösen zu lassen. So lernst du."
   ]
  }
 }
