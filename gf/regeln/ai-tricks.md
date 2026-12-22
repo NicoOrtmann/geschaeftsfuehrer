@@ -1,10 +1,8 @@
-- **0 s – Voice** : Die Stimme spricht sofort den Hook, ohne Intro, Logo oder Stille.  
-- **Frame 0 – Text** : Hook als große, lesbare deutsche Überschrift, max. 8 Wörter, verständlich ohne Ton.  
-- **Hook‑Start** : Beginnt mit einer Warn‑/Imperativ‑Formel („Hör auf“, „So zwingst du“, „KI lügt dich“).  
-- **Hook‑Inhalt** : Nennen Sie ein konkretes ChatGPT‑Problem oder -Ergebnis (z. B. Halluzinationen, Einkaufsliste, Lernplan, Berlin‑Trip).  
-- **Kein Vage** : Keine vagen Nutzen‑Phrasen („spart“, „besser“, „sofort“) und kein „Dieser Trick/Prompt/Zusatz“.  
-- **Deutsch‑Only** : Hook, Overlay‑Text und Voice dürfen nur Deutsch enthalten; englische Hooks werden verworfen.  
-- **Länge** : Gesamtdauer 25 – 30 Sekunden.  
-- **Prompt‑Platzierung** : Prompt wird unmittelbar nach dem Hook eingeblendet (innerhalb der ersten 2 Sekunden), höchstens 3 Zeilen, kopier‑fertig.  
-- **Sofort‑Ergebnis** : Das fertige KI‑Ergebnis erscheint sofort nach dem Prompt – kein Lade‑ oder Erklärungs‑Zwischenschritt.  
-- **Visuelle Rhythmik** : Bildwechsel alle 2‑3 Sekunde, jeder Beat enthält Bild + Overlay‑Text, das allein die Geschichte erzählt.
+*   **Konkrete Nennung statt Kategorie:** Der Hook muss das exakte Anwendungsgebiet benennen (z. B. „Berlin-Trip“, „Einkaufsliste“), da generische Themen („Lernplan“) und Abstraktionen („Halluzinationen“) zu deutlich geringeren 3-Sekunden-Raten führen.
+*   **Imperativ „Hör auf“:** Formulierungen wie „Hör auf, ChatGPT so...“ performen objektiv besser (bis zu 77% 1s-Halt) als Fragen oder passive Aussagen; dieser Mechanismus ist das bestvalidierte Muster der Daten.
+*   **Max. 8 Wörter im Overlay:** Der visuelle Hook muss extrem kurz sein (z. B. „KI lügt dich an“), während der Voice-Over-Text den Kontext liefern darf; lange Sätze im Text führen zu Abbruch.
+*   **Keine Aufzählungen im Hook:** Hooks, die mit „Dieser Trick“ oder „Mit diesem Zusatz“ beginnen, performen schwächer; das Zählen von Elementen (z. B. „3-Fragen-Trick“) wirkt dagegen vertrauensbildend und konkret.
+*   **Dauer unter 30 Sekunden:** Videos mit 24–28 Sekunden Länge haben eine höhere relative Watch-Time als Videos über 40 Sekunden; die Gesamtdauer muss strikt im 25–30s-Fenster gehalten werden.
+*   **Deutsch-only Obbligo:** Englische Hooks („Add start and end minutes...“) fuhren die niedrigsten View-Zahlen und Haltraten; der deutsche Markt reagiert ausschließlich auf natürliche deutsche Imperative.
+*   **Warnung vor Konsequenz:** Der Hook muss eine negative Konsequenz der aktuellen Methode andeuten („lügt dich an“, „Textwüsten“), um eine dringliche Lücke zu öffnen, die nur durch Fortschauen geschlossen wird.
+*   **Prompt sofort sichtbar:** Der spezifische Lösungsweg muss im Frame 0 oder direkt danach als Text sichtbar werden, da der Zuschauer das „Wie“ sehen muss, um zu bleiben.

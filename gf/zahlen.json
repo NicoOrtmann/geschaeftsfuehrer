@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-22 18:48",
+ "stand": "2026-12-22 20:48",
  "videos": [
   {
    "id": "6b23a5a3dacb8f4ff1aeaa22",
@@ -399,10 +399,10 @@
    "halt_1s": 0.53,
    "halt_3s": 0.29,
    "halt_ende": 0.02,
-   "abschluss": 0.022,
+   "abschluss": 0.0219,
    "post_id": "6b1af499d342d478e199f3ce",
    "mechanismus": null,
-   "sehdauer_s": 4.5,
+   "sehdauer_s": 4.4,
    "dauer_s": 31.2,
    "anteil_de": 0.804,
    "url": "https://www.tiktok.com/@tryai.nico/video/7717749909943831847?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
