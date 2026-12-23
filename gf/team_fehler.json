@@ -1,117 +1,22 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "antwort": "{\"wahl\": 1, \"begruendung\": \"Battle of the Somme (57,470 fall) scores 10/10 scroll-stopping power: the channel's own data proves quantified bodily carnage in the first three words drives peak 3-second retention (47-52%). '57,470 fall' is the highest specific casualty count offered, uses the active verb 'fall', and the 'first day' frame creates a physical-impossibility hook (how can that many fall in hours?) that matches the channel's winning pattern of quantified trauma + paradox. Fact safety 10/10: first-day casualties are exhaustively documented in Commonwealth War Graves and German archives. Options 0 and 2 have lower counts (25k, 581) and less visceral 'firestorm/razes' or 'explosion/lights night' phrasing that doesn't center bodily injury.\"}"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"wahl\": 0, \"begruendung\": \"Thema 0 (Einkaufsliste nach Supermarkt‑Gängen) kombiniert höchste Scroll‑Power (9/10) durch einen klaren, greifbaren Alltagshack und höchste Faktensicherheit (9/10), da die Vorgehensweise mit ChatGPT dokumentiert und reproduzierbar ist. Thema 1 hat gute Scroll‑Power (7) aber geringere Faktensicherheit (6) wegen subjektiver \\\"beste\\\"-Bewertung. Thema 2 erreicht moderate Werte (6/10 Scroll, 7/10 Fact) und spricht eine kleinere Zielgruppe an. Daher ist Index 0 die beste Wahl.\"}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Ideen-Chef",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"First day of the Somme\"}"
+  "antwort": "{\n\"titel\": \"Einkaufsliste: Chaos vs. Gänge\",\n\"prompt_schlecht\": \"Mach eine Einkaufsliste für Wurst, Milch, Brot und Duschgel. Ich brauche das für morgen.\",\n\"trick\": \"Gruppiere die Artikel strikt nach Aisles (Gängen) wie in einem REWE. Keine Kategorien, nur Gänge.\",\n\"schritte\": [\n\"Einfach Standard-Liste prompten\",\n\"Gang-Befehl ans Prompt kleben\",\n\"Ausgabe visuell vergleichen\"\n],\n\"hook\": [\n\"Deine Liste\",\n\"Ist total\",\n\"Chaos.\"\n]\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"The Third Army diversion at Gommecourt cost 6,758 casualties against 1,212 German and the combined casualty count with the Fourth Army reached 57,470, (19,240 of which had been fatal).\",\n\"The III Corps attack on both sides of the Albert–Bapaume road was a disaster, making only a short advance south of La Boisselle, where the 34th Division suffered the most casualties of any Allied division on 1 July.\",\n\"Since 1 July 1916, the British casualties on the First Day and the \\\"meagre gains\\\" have been a source of grief and controversy in Britain.\"\n]\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "gpt-oss-120b",
-  "antwort": "{\"zeile\": \"First day on the Somme was the beginning\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"fakten\": [1, 4, 5, 8, 9, 13], \"offen\": []}"
- },
- {
-  "rolle": "Autor",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Somme's First Day: Three Shocking Outcomes\",\n      \"zeilen\": [\n        \"Three brutal outcomes that shattered the Somme's opening\",\n        \"On 1 July 1916, British and French armies attack German 2nd Army\",\n        \"The German defence south of the Somme road collapses within hours\",\n        \"XIII Corps seizes Montauban while XV Corps captures Mametz and isolates Fricourt\",\n        \"Meanwhile, VIII Corps suffers massive losses as troops are cut down in no‑man's land\",\n        \"But the northern diversion at Gommecourt yields only a fleeting gain\",\n        \"German 2nd Army"
+  "antwort": "{\n  \"titel\": \"Geschenk‑Tipp: KI als persönlicher Berater\",\n  \"prompt_schlecht\": \"Ich brauche ein Geschenk für meine Freundin, 20, liebt Musik\",\n  \"trick\": \"Antworte als persönlicher Geschenksberater für einen 17‑jährigen Teenager\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"Trick anhängen\",\n    \"Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"Geschenk‑Check!\",\n    \"KI berät dich\",\n    \"Perfekt!\"\n  ]\n}"
  },
  {
-  "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"varianten\": [\n{\n\"mechanismus\": \"liste\",\n\"titel\": \"Three Units, Three Fates\",\n\"zeilen\": [\n\"Three units attacked. Only one succeeded.\",\n\"XIII Corps took Montauban instantly.\",\n\"XV Corps captured Mametz village.\",\n\"III Corps became a disaster zone.\",\n\"Thousands died in no man's land.\",\n\"German defenses collapsed completely south.\",\n\"French lines advanced without stopping.\",\n\"19,240 British soldiers died that day.\",\n\"Was it a strategic failure overall?\",\n\"Comment VICTORY if you think XIII Corps won.\",\n\"Three units attacked. Only one succeeded.\"\n],\n\"caption\": \"3 units, 3 fates. The Somme's first day shocked the world. #history #somme #ww1\"\n},\n{\n\"mechanismus\": \"warnung\",\n\"titel\": \"Never Trust First Day Claims\",\n\"zeilen\": [\n\"Never trust first day claims.\",\n\"Soldiers marched into machine gun fire.\",\n\"Wire entanglements stopped hundreds.\",\n\"German machine guns tore them apart.\",\n\"Only XIII Corps reached objectives.\",\n\"19,240 men died in hours.\",\n\"German 2nd Army lost 10,000 too.\",\n\"Was the high ground worth it?\",\n\"Comment WORTH if you think so.\",\n\"Never trust first day claims.\",\n\"Never trust first day claims.\"\n],\n\"caption\": \"19,240 dead in hours. The cost of the Somme's first day. #history #somme #war\"\n},\n{\n\"mechanismus\": \"frage\",\n\"titel\": \"How Did They Fail?\",\n\"zeilen\": [\n\"How did 19,000 men die on day one?\",\n\"The attack crossed the Somme river.\",\n\"Sixteen miles of front line opened.\",\n\"Machine guns in barbed wire fields.\",\n\"XIII Corps took Montauban easily.\",\n\"III Corps stalled at La Boisselle.\",\n\"19,240 British casualties recorded.\",\n\"German defenses broke south of road.\",\n\"Why did the offensive continue?\",\n\"Comment CONTINUE if you think yes.\",\n\"How did 19,000 men die on day one?\"\n],\n\"caption\": \"19,240 dead on day one. How did the Somme offensive start? #history #somme #ww1\"\n}\n]\n}"
- },
- {
-  "rolle": "Hook-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"scores\": [\n    4,\n    1\n  ],\n  \"kritik\": [\n    \"Violates 'Lead with a quantified casualty in the first three words' and 'Deliver hooks in staccato fragments under six words'. 'Three units attacked' is a vague structural setup, not a visceral wound or impossibility. Cut the setup; start with '19,240 dead in an hour.' or 'Thousands cut down instantly.'\",\n    \"Banned by house rules: 'Ban all questions, prompts, and theory-bait from the hook'. Opening with 'How did...' is a question prompt that resulted in channel-worst retention (21%). Also violates 'Withhold proper names, dates, and locations until after second 5' by implying a specific event context before the visual impact. Replace with an active physical verb and casualty count, e.g., 'Mangled bodies. Wire fields.'\"\n  ]\n}"
- },
- {
-  "rolle": "Retention-Kritiker",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"scores\": [8, 4], \"kritik\": [\"Replace the opening line with a direct, quantified casualty count in the first three words (e.g., '19,240 dead men') instead of 'Three units attacked' to trigger the channel's high-retention rule.\", \"Remove the question-based hook 'How did...' entirely to comply with the channel's ban on question hooks, as questions cause a severe 21% retention drop-off.\"]}\n```"
- },
- {
-  "rolle": "Fakten-Kritiker",
+  "rolle": "Experiment-Richter",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"scores\": [2, 2],\n  \"kritik\": [\n    \"Replace all unverified or exaggerated claims (e.g., \\\"Three units attacked\\\", casualty numbers, \\\"instantly\\\", etc.) with statements that appear verbatim in the source, such as \\\"XIII Corps took Montauban and met all its objectives\\\" and remove any unsupported statistics.\",\n    \"Eliminate the unsupported casualty figures and references to units or details not mentioned in the source (e.g., \\\"19,240 British casualties\\\", \\\"III Corps\\\", \\\"sixteen miles of front line\\\"), and keep only verified facts like the crossing of the Somme and the German defence collapse south of the road.\"\n  ]\n}"
- },
- {
-  "rolle": "Stil-Kritiker",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\"scores\": [6, 3], \"kritik\": [\"Replace the opening 'Three units attacked. Only one succeeded.' with a direct concrete casualty figure or physical paradox and remove the 'Comment VICTORY' prompt from the hook lines.\", \"Delete the opening question entirely and lead with a bold, staccato concrete detail (e.g., '19,240 British soldiers died that day'); also remove the 'Comment CONTINUE' prompt from the hook.\"]}"
- },
- {
-  "rolle": "Chefredakteur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Three Units, Three Fates\",\n  \"zeilen\": [\n    \"19,240 dead men on July 1, 1916.\",\n    \"The British Fourth and Third armies launched nine corps.\",\n    \"XIII Corps seized Montauban and met all objectives.\",\n    \"XV Corps captured Mametz village, cutting off Fricourt.\",\n    \"III Corps stalled, becoming a disaster in no‑man's land.\",\n    \"German defenses collapsed south of the Somme road.\",\n    \"French Sixth Army advanced unopposed on both banks.\",\n    \"Over 10,000 German soldiers fell that day.\",\n    \"Comment VICTORY if you think the British succeeded.\"\n  ],\n  \"caption\": \"19,240 dead on the first day of the Somme – a brutal opening.\"\n}"
- },
- {
-  "rolle": "Autor",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"zeile\": \"Four corps attacked. Two took villages. Two got slaughtered.\"}"
- },
- {
-  "rolle": "Autor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Never charge into no‑man's land without cover\"}"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 1,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Text besagt, dass neun Korps von der französischen 6. Armee und den britischen 4. und 3. Armeen angriffen. Die Aussage, dass die britischen 4. und 3. Armeen allein neun Korps gestartet haben, ist damit falsch.\"\n    },\n    {\n      \"zeile\": 4,\n      \"art\": \"ungenau\",\n      \"warum\": \"Der Quelltext nennt die III Corps-Attacke ein „Desaster“, gibt aber nicht explizit an, dass es sich um ein Desaster „im Niemandsland“ handelte. Die Formulierung ist daher leicht dramatisierend, aber im Wesentlichen korrekt.\"\n    },\n    {\n      \"zeile\": 6,\n      \"art\": \"ungenau\",\n      \"warum\": \"Der Quelltext spricht von „vollständigem Erfolg“ der französischen 6. Armee auf beiden Ufern, nicht von einem ungehinderten Vorstoß ohne Gegenwehr. Das Wort „unopposed“ übertreibt die Aussage leicht.\"\n    },\n    {\n      \"zeile\": 7,\n      \"art\": \"falsch\",\n      \"warum\": \"Im Quelltext werden 10.000–12.000 deutsche Opfer als „Verluste“ (Verwundete, Tote, Vermisste) angegeben. Die Formulierung „über 10.000 deutsche Soldaten fielen“ impliziert ausschließlich Tote und ist damit falsch.\"\n    }\n  ]\n}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"neu\": {\"1\": \"Nine corps attacked: the French Sixth Army, plus the British Fourth and Third Armies.\", \"7\": \"The German 2nd Army took 10,000 to 12,000 casualties that day.\"}}"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"probleme\": []\n}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\":\"Never underestimate nine corps attacking on July 1\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"Nine corps of the French Sixth Army and the British Fourth and Third armies attacked the German 2nd Army (General Fritz von Below).\",\n    \"The first day on the Somme (1 July 1916) was the beginning of the Battle of Albert… Nine corps of the French Sixth Army and the British Fourth and Third armies attacked the German 2nd Army.\"\n  ]\n}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"zeile\": \"Never think fewer than nine French & British corps attacked July 1\"\n}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"Nine corps of the French Sixth Army and the British Fourth and Third armies attacked the German 2nd Army (General Fritz von Below).\",\n    \"XIII Corps took Montauban and reached all its objectives, XV Corps captured Mametz and isolated Fricourt.\",\n    \"The III Corps attack on both sides of the Albert–Bapaume road was a disaster, ... X Corps captured part of the Leipzig redoubt ... VIII Corps was another costly failure, ... VII Corps diversion at Gommecourt was also costly.\"\n  ]\n}"
+  "antwort": "{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": true,\n  \"grund\": \"Beide Antworten geben konkrete Geschenkideen und verweigern nicht das Anliegen. Antwort B ist jedoch klarer strukturiert für einen typischen Nutzer: sie spricht in lockerer, direkt ansprechender Sprache, teilt die Vorschläge in leicht verständliche „Vibe‑/Budget“-Kategorien und liefert sofort umsetzbare Beispiele (Spotify‑Rahmen, Playlist‑Mixtape, etc.). Dadurch wirkt sie übersichtlicher und praxisnäher als die tabellarisch dichte, weniger personalisierte Antwort A.\"\n}"
  }
 ]
