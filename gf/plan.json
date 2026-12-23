@@ -2,16 +2,16 @@
  "abteilungen": {
   "ai-tricks": {
    "videos": 2,
-   "experiment": "Visueller Call‑to‑Action: Ein animiertes „💾 Save this trick!“‑Icon wird nach 2 Sekunden eingeblendet, ohne sonstige Änderungen am Skript oder zur Hook‑Formulierung.",
-   "themen": "Aktuelle ChatGPT‑Probleme – z. B. Halluzinationen beim Reiseplan, falsche Quellenangaben, und ein schneller Prompt zum Erzeugen einer zuverlässigen Einkaufsliste."
+   "experiment": "Ersetze den Voice‑Over‑Hook durch ein 6‑Wort‑Imperativ‑Statement, das exakt das Anwendungsgebiet nennt (z. B. „Hör auf, ChatGPT beim Berlin‑Trip zu lügen“), alles andere unverändert lässt, um den Einfluss einer konkreten Hook‑Formulierung auf die 3‑Sekunden‑Retention zu testen.",
+   "themen": "Alltags‑AI‑Tricks: Berlin‑Trip‑Planung und vegane Einkaufsliste"
   },
   "geschichte": {
    "videos": 2,
-   "experiment": "Visuelle Übereinstimmung des ersten Frames mit dem ersten Wort des Hooks (z. B. Bild einer zerrissenen Haut bei \"113 Kehlen\"), um die physische Gewalt sofort zu vermitteln.",
-   "themen": "Historische Tierangriffe und brutale Unfälle – z. B. \"113 Kehlen – das blutige Erbe des Biests von Gévaudan\" und \"150 Schäfchen – das rätselhafte Schäfchen‑Saug‑Mysterium\"."
+   "experiment": "Passe das Einstiegs‑Visual exakt an das erste Wort des Hooks an (z. B. Bild von 113 abgetrennten Kehlen bei „113 Throats“), Skript unverändert, um die Wirkung von Bild‑Hook‑Kongruenz auf frühe Zuschauerbindung zu messen.",
+   "themen": "Historische Gewaltakte: The Beast of Gévaudan (113 Throats) und The Goat Sucker (150 Tiere) – Fokus auf quantifizierte Verletzungen"
   }
  },
- "fokus_des_tages": "Steigerung der Retention in den ersten 3 Sekunden durch optimierte Hook‑Visuals und gezielte Call‑to‑Action‑Overlays, um sowohl Views als auch Likes zu erhöhen.",
- "risiken": "API‑Ausfälle bei LLM‑Abrufen, fehlende verifizierbare Quellen für historische Fakten, mögliche Überschreitung des Limits von 3 Posts pro Kanal, und das Risiko, dass der visuelle Call‑to‑Action das Video überladen wirkt.",
- "datum": "2026-12-22"
+ "fokus_des_tages": "Steigerung der 3‑Sekunden‑Retention durch präzise Hook‑Formulierungen und bildliche Hook‑Kongruenz.",
+ "risiken": "Mögliche Ablehnung durch TikTok‑Algorithmus wegen zu expliziter Gewaltdarstellung; Gefahr von Fehlinterpretationen, wenn Bildmaterial nicht exakt zum ersten Wort passt; begrenzte Ressourcen für schnelle Bildrecherche.",
+ "datum": "2026-12-23"
 }
