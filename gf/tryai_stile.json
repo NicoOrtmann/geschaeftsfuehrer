@@ -1,13 +1,5 @@
 [
  {
-  "palette": "sunset",
-  "hook": "stapel",
-  "uebergang": "wischer",
-  "chat": "dunkel",
-  "muster": "punkte",
-  "erzaehlung": "klassisch"
- },
- {
   "palette": "lime",
   "hook": "tippen",
   "uebergang": "zoom",
@@ -158,5 +150,13 @@
   "chat": "hell",
   "muster": "gitter",
   "erzaehlung": "klassisch"
+ },
+ {
+  "palette": "ocean",
+  "hook": "stapel",
+  "uebergang": "wischer",
+  "chat": "hell",
+  "muster": "punkte",
+  "erzaehlung": "ergebnis_zuerst"
  }
 ]

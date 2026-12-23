@@ -1,62 +1,32 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "gpt-oss-20b",
-  "antwort": "{\"wahl\": 1, \"begruendung\": \"The 1974 Super Outbreak (319 fatalities) offers the highest scroll‑stopping impact with a large, vivid death toll, absolutely verifiable data, and dramatic visual potential (tornado swarms). It scores 9/10 for shock factor and 10/10 for factual safety. The other options either lack a similarly striking, fully documented tally (e.g., the Goat Sucker’s 150 animals) or present a less visceral, historically niche story (the Beast of Gévaudan). Therefore, index 1 is the optimal pick for viral potential and source integrity.\"}"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Der Black‑Hole‑Hook hat die höchste Scroll‑Stopping‑Power (8) dank starker Neugier, und die Erklärung lässt sich komplett aus etablierten astrophysikalischen Quellen ableiten, sodass die Fakten‑Sicherheit (7) gut ist. Damit übertrifft er die anderen Optionen in der kombinierten Bewertung.\"\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "Qwen3.5-397B-A17B",
-  "antwort": "\n\n{\"titel\": \"1974 Super Outbreak\"}"
+  "rolle": "Ideen-Chef",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Einfache Erklärung: Schwarze Löcher in 30 Sek\",\n  \"prompt_schlecht\": \"Erkläre das Konzept von Schwarzen Löchern einfach.\",\n  \"trick\": \"Erkläre es in max. 3 Sätzen, wie für einen 10‑Jährigen.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort kopieren\"\n  ],\n  \"hook\": [\n    \"Hör auf, KI\",\n    \"Erklär simpel\"\n  ]\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
+  "rolle": "Ideen-Chef",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
+  "antwort": "{\n  \"titel\": \"Deine KI-Antworten sind zu langweilig?\",\n  \"prompt_schlecht\": \"Erkläre mir, wie man ein Auto wäscht, Schritt für Schritt.\",\n  \"trick\": \"Sprich mich wie einen 10-jährigen Neffen an, den du zum Autofahren bringst.\",\n  \"schritte\": [\n    \"Normale Frage stellen\",\n    \"Zuschauer-Hinweis anhängen\",\n    \"Bessere Antwort sehen\"\n  ],\n  \"hook\": [\n    \"Hör auf\",\n    \"so zu fragen!\",\n    \"Das war's.\"\n  ]\n}"
  },
  {
-  "rolle": "Themenhook-Korrektor",
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"titel\": \"Frag mich zuerst!\",\n  \"prompt_schlecht\": \"Schreib einen Lebenslauf für einen Ferienjob im Supermarkt.\",\n  \"trick\": \"Stell mir zuerst drei Fragen zu meiner Erfahrung, bevor du den Text schreibst.\",\n  \"schritte\": [\n    \"Prompt kopieren\",\n    \"Zusatz anhängen\",\n    \"Fragen beantworten\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"einfach so\",\n    \"zu fragen!\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Ideen-Chef",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"zeile\": \"One of the deadliest tornado outbreaks in U.S. history\"\n}"
+  "antwort": "{\n\"titel\": \"Lass KI dich befragen, bevor sie antwortet\",\n\"prompt_schlecht\": \"Halte eine 3 Min Rede über die Wichtigkeit von Bildung in der heutigen Zeit\",\n\"trick\": \"Stelle mir zuerst 5 Fragen zu meinem Publikum und meinem Stil, bevor du die Rede schreibst\",\n\"schritte\": [\n\"Prompt normal tippen\",\n\"Zusatzzufügung anhängen\",\n\"KI Fragen lesen\",\n\"Antworten geben\",\n\"Finale Antwort erhalten\"\n],\n\"hook\": [\n\"Hör auf\",\n\"Blabla von der KI\",\n\"sollst du stoppen\"\n]\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
+  "rolle": "Ideen-Chef",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n3,\n4\n]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\"fakten\": [1, 2, 3, 4, 5, 6, 7, 10], \"offen\": []}"
- },
- {
-  "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Three Facts About Tornadoes\",\n      \"zeilen\": [\n        \"Three facts you will not believe.\",\n        \"April 3, 1974 changed history.\",\n        \"First, 149 tornadoes hit in 24 hours.\",\n        \"Second, 30 of them rated F4 or F5.\",\n        \"Third, 15 spun simultaneously at peak.\",\n        \"But the true horror is the scale.\",\n        \"Damage stretched across 2,600 miles.\",\n        \"Nine hundred square miles destroyed.\",\n        \"Most violent outbreak ever recorded.\",\n        \"Comment FIVE if you felt the fear.\"\n      ],\n      \"caption\": \"149 tornadoes in 24 hours. The most violent outbreak in history.\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"Stay Indoors Warning\",\n      \"zeilen\": [\n        \"Never trust a single tornado warning.\",\n        \"April 3, 1974 proved that wrong.\",\n        \"Warnings existed, but the scale was huge.\",\n        \"At peak, 15 tornadoes hit at once.\",\n        \"You could not see the others coming.\",\n        \"They spun from Ohio to New York.\",\n        \"30 violent F4 and F5 families formed.\",\n        \"Over 900 square miles leveled flat.\",\n        \"The damage bill hit 600 million dollars.\",\n        \"Comment SAFE if you know your shelter.\"\n      ],\n      \"caption\": \"15 tornadoes at once. Warnings failed to reach everyone in time.\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"How Do You Survive?\",\n      \"zeilen\": [\n        \"How do you survive 15 tornadoes?\",\n        \"Ask anyone from April 3, 1974.\",\n        \"They saw the sky turn black.\",\n        \"Then the sirens started screaming.\",\n        \"But one shelter was not enough.\",\n        \"15 different vortices hit the ground.\",\n        \"30 of them were catastrophic F5s.\",\n        \"They ripped through 13 U.S. states.\",\n        \"Total damage reached 900 square miles.\",\n        \"Comment SHELTER if you have a plan.\"\n      ],\n      \"caption\": \"15 tornadoes simultaneously. How would you survive the 1974 Super Outbreak?\"\n    }\n  ]\n}"
- },
- {
-  "rolle": "Hook-Kritiker",
-  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-  "antwort": "{\n  \"scores\": [3, 6, 2],\n  \"kritik\": [\n    \"Ersetze die vage Einleitung durch eine konkrete, schockierende Zahl oder Tatsache (z. B. \\\"149 Tornadoes in 24 Stunden\\\"), um sofort eine echte Neugierde zu wecken.\",\n    \"Mache die erste Zeile spezifischer, indem du einen klaren, greifbaren Fakt einfügst (z. B. \\\"15 Tornados gleichzeitig, ohne Warnung\\\"), statt einer generellen Warnung.\",\n    \"Entferne die Fragenstellung und ersetze sie durch einen direkten, harten Fakten‑Aufbau, der die unmögliche Situation sofort verdeutlicht (z. B. \\\"15 Wirbelwirbel gleichzeitig, ein Schutz war nicht genug\\\").\"\n  ]\n}"
- },
- {
-  "rolle": "Retention-Kritiker",
-  "model": "openai/gpt-oss-20b",
-  "antwort": "{\"scores\":[6,5,4],\"kritik\":[\"Condense the list into one punchy hook that delivers a concrete promise, e.g. ‘149 tornadoes in 24 hours, 30 were F4/F5, and 15 spun at once – the 1974 Super Outbreak.’\",\"Rewrite as a single, vivid hook: ‘At the 1974 Super Outbreak, 15 tornadoes hit simultaneously, 30 were F4/F5, and 900 square miles were leveled – here’s what happened.’\",\"Start with a concrete fact and avoid a question: ‘15 tornadoes hit at once in 1974, 30 were F5, and 900 square miles were destroyed – the 1974 Super Outbreak.’\"]}"
- },
- {
-  "rolle": "Fakten-Kritiker",
-  "model": "openai/gpt-oss-20b",
-  "antwort": "{\"scores\":[7,4,3],\"kritik\":[\"Replace generic lines with concrete, source‑verified facts—e.g., specify “April 3–4, 149 tornadoes in 13 U.S. states plus Ontario” and remove the vague “April 3, 1974 changed history.”\",\"Drop all unsupported statements, correct “30 of them were catastrophic F5s” to “30 violent (F4 or F5) tornadoes” and clarify that the outbreak affected 13 states, not just Ohio‑to‑New York, and remove the claim that all 30 were F5s.\",\"Eliminate the non‑factual lead‑in lines, change “30 of them were catastrophic F5s” to “30 violent (F4 or F5) tornadoes”, add the missing figure of 149 tornadoes, and drop any mention of sirens or shelters that isn’t supported by the source.\"]}"
- },
- {
-  "rolle": "Stil-Kritiker",
-  "model": "Meta-Llama-3_3-70B-Instruct",
-  "antwort": "{\"scores\": [6, 7, 8], \"kritik\": [\n\"Replace 'Three facts you will not believe' with a direct, concrete statement about the 1974 Super Outbreak, such as '149 tornadoes in 24 hours'.\",\n\"Change 'Never trust a single tornado warning' to a more specific and attention-grabbing opening, like '15 tornadoes hit at once on April 3, 1974'.\",\n\"Instead of 'How do you survive 15 tornadoes?', start with a vivid description of the event, such as 'The sky turned black, sirens screamed, and 15 tornadoes touched down on April 3, 1974'.\"\n]}"
- },
- {
-  "rolle": "Chefredakteur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"titel\": \"149 tornadoes in 24 hours. 15 spun simultaneously.\",\n  \"zeilen\": [\n    \"149 tornadoes. 30 were F4 or F5.\",\n    \"April 1974 broke history.\",\n    \"15 spun simultaneously at peak.\",\n    \"Damage stretched 2,600 miles.\",\n    \"900 square miles leveled.\",\n    \"The most violent outbreak ever.\",\n    \"Comment FEAR if you would have run.\"\n  ],\n  \"caption\": \"149 tornadoes in 24 hours. 15 spun at once. The most violent outbreak in history.\"\n}"
+  "antwort": "{\n\"titel\": \"Setz dir strikte Grenzen!\",\n\"prompt_schlecht\": \"Schreibe mir eine Hochzeitsrede für meinen besten Freund Max.\",\n\"trick\": \"Max 50 Wörter. Nutze keine Floskeln. Sprich direkt mit „Du“.\",\n\"schritte\": [\n\"Prompt kopieren\",\n\"Einschränkung anhängen\",\n\"Vergleich anschauen\"\n],\n\"hook\": [\n\"Hör auf\",\n\"lang zu\",\n\"schreiben!\"\n]\n}"
  }
 ]
