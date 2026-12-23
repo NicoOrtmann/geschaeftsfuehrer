@@ -1,18 +1,14 @@
 {
  "geschichte": {
   "offen": [
-   "Bombing of Dresden: Twenty‑five thousand die. Firestorm razes historic city.",
-   "Texas City disaster: 581 perish. Oil tanker explosion lights night.",
-   "Isdal Woman: 900 burned pills. Fingerprints sanded off. Unidentified corpse burning.",
-   "Keddie cabin murders: Three bound bodies. Kitchen knives bent. Skulls fractured.",
    "Smuttynose Island murders: Two women hacked. Heavy wood axe. One survivor hiding.",
    "Jonestown massacre: 918 poisoned bodies. Cyanide injected. Armed guards watching.",
-   "Oklahoma City bombing: 168 perish. Federal building blown to rubble.",
    "Dunwich Beast: Head severed. Thrown into cave. No body found. Who pulled it up?",
    "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison detected. What did they eat?",
    "Babi Yar: 33,771 victims buried. Nazi pit hides secrets.",
-   "Mount St. Helens eruption: 57 die. Volcano blasts northward, forest shattered.",
-   "Boston Massacre: Five colonists die. Midnight tension erupts."
+   "Isdal Woman: 900 burned pills. Fingerprints sanded off. Unidentified corpse burning.",
+   "Keddie cabin murders: Three bound bodies. Kitchen knives bent. Skulls fractured.",
+   "Mount St. Helens eruption: 57 die. Volcano blasts northward, forest shattered."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -496,7 +492,11 @@
    "Battle of Cannae: 50,000 Romans fall. Hannibal's double‑envelopment shocks.",
    "Great Molasses Flood: Twenty‑one drown in sticky wave. Boston's sweet terror.",
    "Johnstown Flood: 2,209 drown. Dam fails, water engulfs town.",
-   "Hindenburg disaster: Thirty‑six perish. Hydrogen fire engulfs airship."
+   "Hindenburg disaster: Thirty‑six perish. Hydrogen fire engulfs airship.",
+   "Bombing of Dresden: Twenty‑five thousand die. Firestorm razes historic city.",
+   "Oklahoma City bombing: 168 perish. Federal building blown to rubble.",
+   "Texas City disaster: 581 perish. Oil tanker explosion lights night.",
+   "Boston Massacre: Five colonists die. Midnight tension erupts."
   ]
  },
  "ai-tricks": {

@@ -1,77 +1,162 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n \"wahl\": 2,\n \"begruendung\": \"The Hindenburg disaster offers the perfect blend of high visual drama and strict factual safety required by the channel's rules. It allows for a 10/10 scroll-stopping hook using the 'quantified casualty' rule ('36 men died') and active physical verbs ('fuel tank exploded'), which aligns with the highest-performing patterns. Unlike the Goat Sucker (which failed due to low retention and ambiguous evidence) or the Beast of Gévaudan (which fails the 100% fact-safety rule due to historical debate over the predator), the Hindenburg cause and death toll are indisputable. This ensures the video can be told entirely from well-documented sources while maintaining the 'shocking concrete detail' opening that drives retention.\"\n}"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"The Beast of Gévaudan (113 throats) scores higher on scroll‑stopping power (quantified human casualties, predator attack, active violent verb) and has solid historical documentation, while the Goat Sucker is mainly folklore with uncertain figures, making it riskier for factual safety.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\"titel\": \"Bombing of Dresden in World War II\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"The Oklahoma City bombing (168 deaths) combines the highest scroll‑stopping power—quantified, high‑impact casualty count that matches the channel’s proven hook formula—with rock‑solid, universally documented facts. Both the death toll and the event’s details are indisputable, making it safe for factual storytelling while delivering the strongest immediate hook among the options.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"titel\": \"Oklahoma City bombing\"}"
  },
  {
   "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Hindenburg disaster\"}"
+  "antwort": "{\n\"facts\": [\n\"Ein US-amerikanischer Anti-Regierungsextremist Timothy McVeigh, unterstützt von Terry Nichols, zündete am 19. April 1995 am Alfred P. Murrah Federal Building in Oklahoma City, Oklahoma, eine improvisierte Bombe ab.\",\n\"Die Explosion tötete 167 Menschen, verletzte 684 und zerstörte mehr als ein Drittel des Gebäudes.\",\n\"Der Anfall zerstörte oder beschädigte 324 weitere Gebäude, zerstörte 86 Fahrzeuge und verursachte einen geschätzten Schaden von 652 Millionen Dollar.\",\n\"Während der Rettungsoperationen nach dem Bombenanschlag wurde ein Rettungshelfer getötet, nachdem er von herabfallendem Schutt am Kopf getroffen wurde, wodurch die Gesamtzahl der Todesopfer auf 168 stieg.\",\n\"Innerhalb von 90 Minuten nach der Explosion wurde McVeigh vom Oklahoma Highway Patrolman Charlie Hanger wegen Fahrens ohne Kennzeichen angehalten und wegen illegalen Waffenbesitzes verhaftet.\",\n\"1997 wurden McVeigh und Nichols vor Gericht gestellt und für schuldig befunden.\",\n\"McVeigh wurde zur Todesstrafe verurteilt und am 11. Juni 2001 im US-bundesstaatlichen Gefängnis in Terre Haute, Indiana, durch tödliche Injektion hingerichtet.\",\n\"Nichols wurde zu lebenslanger Haft ohne Möglichkeit der Bewährung verurteilt.\",\n\"Als Reaktion auf den Bombenanschlag verabschiedete der US-Kongress das Antiterrorism and Effective Death Penalty Act of 1996, das unter anderem den Zugang zur Habeas Corpus einschränkte.\",\n\"Der FBI-Bericht über den Bombenanschlag, als 'OKBOMB' bezeichnet, umfasste 28.000 Interviews, 7.100 lbs (3.200 kg) Beweismittel und fast eine Milliarde Informationen.\"\n],\n\"offen\": [\n\"Rumoren behaupten, dass der Bombenanschlag auch mit der geplanten Hinrichtung von Richard Snell, einem weißen Suprematisten aus Arkansas, in Verbindung stand.\"\n]\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
+  "rolle": "Rechercheur",
+  "model": "Qwen3.6-27B",
+  "antwort": "\n\n{\"titel\": \"Texas City disaster\"}"
  },
  {
-  "rolle": "Themenhook-Korrektor",
+  "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"zeile\": \"Filled with hydrogen, it caught fire.\"\n}"
+  "antwort": "{\n\"fakten\": [\n\"The Texas City disaster occurred on April 16, 1947, in the port of Texas City, Texas, United States.\",\n\"It was the deadliest industrial accident in U.S. history.\",\n\"The explosion was triggered by a fire on board the French-registered vessel Grandcamp.\",\n\"Grandcamp detonated her cargo of about 2,300 short tons (2,100 metric tons) of ammonium nitrate.\",\n\"The disaster ultimately killed at least 581 people.\",\n\"Almost all members of Texas City's volunteer fire department were killed.\",\n\"In 1946, some 4,000 ships loaded or unloaded cargo in the port.\",\n\"The nearest neighborhood was only 0.5 miles (0.80 km) away from the site of the explosion.\",\n\"Smoke was spotted in the cargo hold of Grandcamp around 8 a.m. on April 16, 1947.\",\n\"At 9:12 a.m., the ammonium nitrate reached an explosive threshold and Grandcamp detonated.\"\n],\n\"offen\": [\n\"The exact cause of the detonation is unknown.\"\n]\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"wahl\": 1,\n\"begruendung\": \"The Boston Massacre offers a highly specific, quantifiable casualty count (5) that is historically rigid and fact-safe, avoiding the sensationalist risk of the Beast of Gévaudan's disputed '113 throats' claim. The short timeframe and clear event allow for a script under 30 seconds that leads with the impact (the deaths) rather than a date, aligning with the channel's rule to withhold context until after second 5 to maximize retention.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Boston Massacre\"}\n```"
  },
  {
   "rolle": "Beleg-Pruefer",
   "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1, 2]}\n```"
+  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"Five American colonists were killed.\", \"The gunfire instantly killed three people and wounded eight others, two of whom later died of their wounds.\", \"Amid tense relations between the civilians and the soldiers, a mob formed around a British sentry and verbally abused him.\"]}\n```"
  },
  {
   "rolle": "Rechercheur",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"fakten\": [1, 3, 4], \"offen\": []}\n```"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"fakten\": [\"The Boston Massacre occurred on March 5, 1770, in Boston, in the Province of Massachusetts Bay.\", \"Nine British soldiers shot at a crowd estimated between 300 and 400 people.\", \"Five American colonists were killed in the confrontation.\", \"British troops had been stationed in the Province of Massachusetts Bay since 1768.\", \"On October 1, 1768, the first of four British Army regiments began disembarking in Boston.\", \"Private Hugh White stood on guard duty outside the Boston Custom House on King Street on the evening of March 5, 1770.\", \"A crowd of more than 50 Bostonians pressed around White, led by Crispus Attucks, a mixed-race former slave.\", \"Christopher Seider, an 11-year-old lad, was killed by a customs employee on February 22, 1770.\", \"Eight soldiers, one officer, and four civilians were arrested and charged with murder and defended by John Adams.\", \"Six of the soldiers were acquitted, and the other two were convicted of manslaughter and sentenced to branding on the thumb.\"], \"offen\": [\"Whether the exact firing of the weapons was prompted by one soldier firing without an order by Captain Thomas Preston is part of the event's report details, but other specific motivations, full crowd intentions, and complete disputed accounts beyond the source text are not provided.\"]}\n```"
  },
  {
   "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"The Impossible Speed\",\n      \"zeilen\": [\n        \"How did fire move faster than the wind?\",\n        \"May 1937, Lakehurst, New Jersey.\",\n        \"The Hindenburg tries to moor.\",\n        \"Hydrogen gas fills the ship.\",\n        \"Flash fire explodes the rear.\",\n        \"Flames speed away from the wind.\",\n        \"Physics says that is impossible.\",\n        \"35 people die in thirty seconds.\",\n        \"Was it a bomb or static?\",\n        \"Comment STATIC if you believe it.\"\n      ],\n      \"caption\": \"Physics says fire can't move against the wind. But it did.\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"The Fatal Mistake\",\n      \"zeilen\": [\n        \"Never trust a calm wind during landing.\",\n        \"May 1937, Lakehurst, New Jersey.\",\n        \"The giant airship approaches.\",\n        \"Crew drops the mooring lines.\",\n        \"A spark hits a hydrogen leak.\",\n        \"The envelope ignites instantly.\",\n        \"The ship vanishes in orange.\",\n        \"36 passengers and crew are trapped.\",\n        \"Only 26 survive the crash.\",\n        \"Comment LEAK if you saw it.\"\n      ],\n      \"caption\": \"One spark. One leak. The end of an era.\"\n    },\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Three Facts About Fire\",\n      \"zeilen\": [\n        \"3 facts about the Hindenburg fire.\",\n        \"Fact one: Hydrogen is lighter than air.\",\n        \"Fact two: It is highly flammable.\",\n        \"May 1937, Lakehurst, New Jersey.\",\n        \"The ship drops its mooring lines.\",\n        \"A spark ignites the gas cells.\",\n        \"Fact three: It burns at 3000 degrees.\",\n        \"The airship becomes a torch.\",\n        \"35 people die before it hits ground.\",\n        \"Comment TORCH if you were there.\"\n      ],\n      \"caption\": \"Three facts you didn't know about the Hindenburg disaster.\"\n    }\n  ]\n}"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Five Dead\",\n      \"zeilen\": [\n        \"Five dead bodies stained the freezing Boston cobblestones.\",\n        \"Nine British soldiers faced an angry mob of four hundred.\",\n        \"Clubs and snowballs hammered against the redcoat line.\",\n        \"A single rogue gunshot shattered the midnight silence.\",\n        \"Three colonists died instantly from the musket volley.\",\n        \"Two more succumbed to their wounds days later.\",\n        \"John Adams defended the shooters in court.\",\n        \"Six soldiers walked free while two faced branding.\",\n        \"Did a rogue shot start the revolution?\"\n      ],\n      \"caption\": \"Five dead bodies on King Street. Who fired first?\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"Never Corner\",\n      \"zeilen\": [\n        \"Never corner armed soldiers in a hostile town.\",\n        \"Four hundred angry colonists swarmed King Street.\",\n        \"Porters hurled heavy chunks of ice and clubs.\",\n        \"Private Hugh White stood alone against the mob.\",\n        \"Seven reinforcements rushed forward to hold the line.\",\n        \"Chaos erupted when the musket smoke cleared.\",\n        \"Five American bodies hit the bloody snow.\",\n        \"Future president John Adams took the murder case.\",\n        \"Were these men murderers or victims?\"\n      ],\n      \"caption\": \"Never corner armed soldiers. Five died on King Street.\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"Who Fired\",\n      \"zeilen\": [\n        \"Why did nine redcoats open fire on an unarmed crowd?\",\n        \"March fifth marked the boiling point of British occupation.\",\n        \"Three hundred rioters trapped a single sentry.\",\n        \"Captain Preston rushed reinforcement troops into the trap.\",\n        \"Projectiles rained down upon the King Street barracks.\",\n        \"A stray gunshot tore through the freezing air.\",\n        \"Five colonists died before the smoke settled.\",\n        \"Six soldiers escaped execution through clever defense.\",\n        \"Who pulled the trigger first that night?\"\n      ],\n      \"caption\": \"Why did redcoats open fire on a Boston mob?\"\n    }\n  ]\n}\n```"
  },
  {
   "rolle": "Hook-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"scores\": [2],\n  \"kritik\": [\n    \"Variant 0 fails the 'Staccato' and 'No-Warm-up' rules: It starts with a meta-list ('3 facts') and passive filler ('Hydrogen is lighter...'), not a concrete casualty or violent verb. It wastes the first 5 seconds on abstract facts where the channel data demands immediate physical carnage (e.g., '35 bodies fell from the sky'). Remove the 'Fact 1/2' structure and open with the death count or the burning debris to trigger the 3-second curiosity gap.\"\n  ]\n}"
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"scores\": [3, 2, 2], \"kritik\": [\"Variant 0 violates the channel's strict rules by opening with a descriptive sentence instead of a quantified casualty count, and uses questions/filler.\", \"Variant 1 opens with conversational advice instead of immediate physical violence and a specific trauma count.\", \"Variant 2 violates core channel rules by starting with a question and failing to lead with a direct, quantified casualty or wound count.\"]}\n```"
  },
  {
   "rolle": "Retention-Kritiker",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\n  \"scores\": [2, 3, 2, 3, 2, 4, 5, 3, 9, 1],\n  \"kritik\": [\n    \"Replace the meta '3 facts about' prefix with a vivid, concrete disaster detail that leads with a quantified casualty or visual impact.\",\n    \"Lead with the fire/result instead of the gas property; make it active and visual per retention rules.\",\n    \"Drop 'Fact two:' prefix; pair flammability with immediate consequence for staccato impact.\",\n    \"Withhold date/location until after second 5; open with the crash/fire impact to capture stummers.\",\n    \"Replace mooring line detail with a retention-driving image; this is warm-up filler, not a hook.\",\n    \"Add the catastrophic result immediately; 'A spark ignites' needs the burn/loss to create a gap.\",\n    \"Remove 'Fact three:' prefix; lead with '3000-degree flames' and its visual effect for concrete impact.\",\n    \"Make it staccato and concrete; add the casualty count or vivid description of the torch effect.\",\n    \"This variant already aligns with the channel's highest-retention rule: lead with quantified casualty. Keep as is or add the crash visual.\",\n    \"Eliminate entirely from hook; this is a prompt/theory-bait banned for hook retention. Move 'Comment TORCH' to the video's end as CTA.\"\n  ]\n}"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"scores\": [3, 2, 2], \"kritik\": [\"Variant 0 violates the channel rules by opening with a full sentence instead of a staccato fragment under six words, includes a banned question hook at the end, and fails to lead with the quantified casualty count.\", \"Variant 1 fails the strict channel rules by opening with a conceptual statement instead of leading with a quantified wound/casualty count, and includes a banned question hook.\", \"Variant 2 violates core channel rules by starting with a question, uses a weak passive framing instead of active violent verbs, and exceeds 30 seconds with filler setup.\"]}"
  },
  {
   "rolle": "Fakten-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"scores\": [3], \"kritik\": [\"Statement 'It burns at 3000 degrees' is not supported by the provided source text or fact sheet; remove this specific numeric claim. Also, 'Comment TORCH' is a weak CTA for a tragedy; replace with a respectful reflection prompt. Note: The source does not mention the exact temperature of the fire, only that it caught fire and was destroyed, so any specific degree claim is a hallucination relative to the strict source.\"]}"
+  "model": "gemini-flash-lite-latest",
+  "antwort": "{\"scores\": [10, 10, 10], \"kritik\": [\"Variant 0 strictly adheres to the source text regarding casualty figures, soldier count, crowd size, and trial outcomes without adding any unsupported claims.\", \"Variant 1 accurately incorporates specific details from the fact sheet such as Hugh White, King Street, crowd size, and John Adams without introducing external fabrications.\", \"Variant 2 correctly reflects the factual data provided in the source material regarding the March 5 date, troop numbers, casualties, and the trial verdict.\"]}"
  },
  {
   "rolle": "Stil-Kritiker",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\"scores\": [4], \"kritik\": [\"The hook reads like a generated fact list rather than a human storyteller's opening. Remove the 'Fact one/two/three' labels, lead with a vivid concrete image or shocking detail (e.g., 'One spark turned the Hindenburg into a torch, killing 35 aboard'), and rephrase the comment prompt to feel organic, not forced.\"]}"
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"scores\": [3, 4, 3], \"kritik\": [\"Variant 0 violates rules by opening with a full sentence instead of a staccato fragment, and ends with a banned question.\", \"Variant 1 uses a conversational warning in the hook and ends with a banned question instead of a strict physical constraint.\", \"Variant 2 opens with a banned question and fails the staccato fragment rule entirely.\"]}\n```"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "{\"titel\": \"Five Dead\", \"zeilen\": [\"Five dead colonists.\", \"Nine British muskets.\", \"Three hundred rioters closed in.\", \"Clubs smashed into the redcoat line.\", \"A single musket shattered the dark.\", \"Three bodies hit the freezing cobblestones.\", \"Two more died in agony days later.\", \"John Adams defended the killers in court.\", \"Comment BLOOD if they deserved to hang.\"], \"caption\": \"Five dead colonists on King Street. Who pulled the trigger first?\"}"
  },
  {
   "rolle": "Chefredakteur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"The Torch\", \"zeilen\": [\"35 throats burned in seconds.\", \"One spark hit the hydrogen.\", \"Lakehurst, May 1937.\", \"The airship becomes a torch.\", \"Flames reach 3000 degrees.\", \"Mooring lines snap free.\", \"Ninety-seven souls on board.\", \"Thirty-five never reach the ground.\", \"The ship hits the earth.\", \"Comment TORCH if you saw it.\"], \"caption\": \"The largest airship in history did not crash. It burned.\"}"
+  "antwort": "{\n  \"titel\": \"Five Bodies\",\n  \"zeilen\": [\n    \"Five bodies. Frozen Boston cobblestones.\",\n    \"Nine redcoats. Four hundred angry colonists.\",\n    \"Snowballs. Clubs. Verbal abuse.\",\n    \"One rogue musket shot.\",\n    \"Three died instantly.\",\n    \"Two more bled out later.\",\n    \"John Adams defended the shooters.\",\n    \"Six acquitted. Two branded.\",\n    \"Comment FIRE if that shot started it.\"\n  ],\n  \"caption\": \"Five dead on King Street. Who fired first? #history #bostonmassacre\"\n}"
  },
  {
   "rolle": "Chefredakteur",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\n  \"titel\": \"The Sky Fire\",\n  \"zeilen\": [\n    \"Thirty-six dead bodies crashed to the ground.\",\n    \"The largest flying machine ever built became a massive torch.\",\n    \"A silent spark ignited ninety-seven people trapped inside.\",\n    \"Superheated hydrogen burned at three thousand degrees.\",\n    \"The giant Zeppelin dissolved in less than thirty seconds.\",\n    \"In May 1937, this nightmare shook New Jersey.\",\n    \"This single disaster destroyed the future of airship travel.\",\n    \"Comment ESCAPE if you would have jumped.\"\n  ],\n  \"caption\": \"The terrifying reality behind the world's most famous airship disaster.\"\n}\n```"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"titel\": \"Five Dead\", \"zeilen\": [\"Five dead bodies stained the freezing Boston cobblestones.\", \"Nine British soldiers stood trapped by four hundred raging colonists.\", \"Heavy clubs and sharp ice slammed against the redcoat line.\", \"A single musket blast shattered the midnight air.\", \"Three men dropped dead instantly on King Street.\", \"Two more victims succumbed to their brutal wounds days later.\", \"Eight soldiers were dragged into court to face murder charges.\", \"Six walked free while two suffered branding on the thumb.\", \"Comment TRIAL if Adams was right to defend them.\"], \"caption\": \"Five dead bodies on King Street. Who pulled the trigger first?\"}"
  },
  {
   "rolle": "Autor",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\"zeile\": \"36 fatalities, 97 victims—hydrogen fire incinerated everyone.\"}"
+  "model": "gemini-flash-lite-latest",
+  "antwort": "{\"zeile\": \"Three dead instantly, two bleeding out, five total bodies.\"}"
  },
  {
   "rolle": "Autor",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"zeile\": \"Never board a giant airship filled with flammable hydrogen.\"}\n```"
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"zeile\": \"Never trust official historical accounts blindly.\"}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n \"probleme\": [\n  {\n   \"zeile\": 1,\n   \"art\": \"ungenau\",\n   \"warum\": \"The source states the crowd was 'estimated between 300 and 400', so stating 'four hundred' as a definitive fact is slightly loose, though within the estimated range. More importantly, the source says the soldiers 'shot several in a crowd', implying they were already firing or the confrontation had escalated to shooting, rather than just 'standing trapped' in a static positional sense, but the main issue is the specific number vs estimate.\"\n  },\n  {\n   \"zeile\": 2,\n   \"art\": \"ungenau\",\n   \"warum\": \"The source mentions 'clubs, stones, and snowballs'. 'Sharp ice' is a dramatic interpretation of snowballs; while snowballs can be hard, describing them as 'sharp ice' is not in the source and is slightly inaccurate/dramatic.\"\n  },\n  {\n   \"zeile\": 3,\n   \"art\": \"falsch\",\n   \"warum\": \"The source states the incident occurred on the 'evening of March 5, 1770'. It does not specify 'midnight'. While evening can extend late, 'midnight' is a specific time not supported by the source text provided.\"\n  }\n ]\n}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "{\"neu\": {\"3\": \"A single musket fired.\"}}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"probleme\": [{\"zeile\": 1, \"art\": \"ungenau\", \"warum\": \"The source estimates the crowd at 300 to 400 people; calling them all \\\"raging\\\" is a dramatic interpretation not explicitly stated in the source.\"}, {\"zeile\": 2, \"art\": \"ungenau\", \"warum\": \"The source mentions stones and snowballs; \\\"sharp ice\\\" is a dramatic escalation not found in the source.\"}, {\"zeile\": 6, \"art\": \"falsch\", \"warum\": \"The source states that eight soldiers, one officer, AND four civilians were arrested and charged. The script omits the officer and civilians, incorrectly implying only the soldiers faced charges.\"}]}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "{\"neu\": {\"6\": \"Eight soldiers, one officer, and four civilians were arrested and charged with murder.\"}}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"probleme\": []}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "{\"zeile\": \"Never forget that five American colonists were killed.\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"belegt\": true, \"zitate\": [\"Five American colonists were killed.\", \"The gunfire instantly killed three people and wounded eight others, two of whom later died of their wounds.\"]}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"zeile\": \"Never forget that five American colonists were killed.\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"Five American colonists were killed.\", \"The gunfire instantly killed three people and wounded eight others, two of whom later died of their wounds.\"]}\n```"
  }
 ]
