@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-22 20:48",
+ "stand": "2026-12-23 08:08",
  "videos": [
   {
    "id": "6b23a5a3dacb8f4ff1aeaa22",
@@ -790,13 +790,13 @@
    "hook": "150 animals were reported killed.",
    "stil": null,
    "eigen": true,
-   "views": 65,
+   "views": 66,
    "likes": 13,
    "kommentare": 0,
    "shares": 0,
    "saves": 0,
    "follows": 0,
-   "like_quote": 0.2,
+   "like_quote": 0.197,
    "halt_1s": 0.67,
    "halt_3s": 0.47,
    "halt_ende": 0.03,
@@ -834,12 +834,12 @@
    "halt_1s": 0.67,
    "halt_3s": 0.44,
    "halt_ende": 0.03669000000000001,
-   "abschluss": 0.0384,
+   "abschluss": 0.0383,
    "post_id": "6b1853331850be9a2a49bee1",
    "mechanismus": null,
    "sehdauer_s": 5.3,
    "dauer_s": 28.3,
-   "anteil_de": 0.872,
+   "anteil_de": 0.871,
    "url": "https://www.tiktok.com/@tryai.nico/video/7717009510442781985?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {

@@ -1,17 +1,25 @@
 {
  "geschichte": {
   "offen": [
-   "Villisca axe murders: Eight bashed skulls. Bloody axe left on the floor.",
+   "Bombing of Dresden: Twenty‑five thousand die. Firestorm razes historic city.",
+   "Battle of the Somme: 57,470 fall. Somme's first day shatters armies.",
+   "Texas City disaster: 581 perish. Oil tanker explosion lights night.",
+   "1985 Mexico City earthquake: 10,000 die. City shakes, skyscrapers crumble.",
+   "Johnstown Flood: 2,209 drown. Dam fails, water engulfs town.",
+   "Oklahoma City bombing: 168 perish. Federal building blown to rubble.",
+   "Mount St. Helens eruption: 57 die. Volcano blasts northward, forest shattered.",
+   "1974 Super Outbreak: 319 die. Tornado swarm ravages Kentucky.",
+   "Isdal Woman: 900 burned pills. Fingerprints sanded off. Unidentified corpse burning.",
+   "Keddie cabin murders: Three bound bodies. Kitchen knives bent. Skulls fractured.",
+   "Smuttynose Island murders: Two women hacked. Heavy wood axe. One survivor hiding.",
+   "Jonestown massacre: 918 poisoned bodies. Cyanide injected. Armed guards watching.",
    "Dunwich Beast: Head severed. Thrown into cave. No body found. Who pulled it up?",
-   "Red Barn Murder: One shot to the head. Buried under floor. No gun found. Where did it go?",
    "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison detected. What did they eat?",
-   "Beast of Gevaudan: 100 ripped throats. Iron bullets flattened. Unidentified beast.",
-   "Cleveland Torso Murderer: 12 severed heads. Zero matching bodies found.",
-   "Yogurt shop murders: Four bound girls. Shot through the heads. Burned building.",
-   "Hinckley Woods murders: Four mutilated bodies. Torture chambers. Locked compound.",
-   "Cleveland Torso Murderer: Decapitated torsos. Chemical baths applied to skin.",
-   "Beast of Gevaudan: 113 torn victims. Wolves fled. Unknown creature remained.",
-   "Villisca axe murders: Six bloodied children. Lamp drained dry. Locked doors."
+   "Babi Yar: 33,771 victims buried. Nazi pit hides secrets.",
+   "Battle of Cannae: 50,000 Romans fall. Hannibal's double‑envelopment shocks.",
+   "Boston Massacre: Five colonists die. Midnight tension erupts.",
+   "Hindenburg disaster: Thirty‑six perish. Hydrogen fire engulfs airship.",
+   "Great Molasses Flood: Twenty‑one drown in sticky wave. Boston's sweet terror."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -468,7 +476,27 @@
    "Tamam Shud case: Unidentified corpse. Secret code in pocket. No ID found. Who is he?",
    "Omahisa mass murder: 21 bludgeoned skulls. Entire village wiped out overnight.",
    "Black Dahlia: Face sliced ear to ear. Ligature marks around wrists.",
-   "Jack the Ripper: Five slashed throats. Abdominal organs removed. Zero witnesses."
+   "Jack the Ripper: Five slashed throats. Abdominal organs removed. Zero witnesses.",
+   "Villisca axe murders: Eight bashed skulls. Bloody axe left on the floor.",
+   "Villisca axe murders: Six bloodied children. Lamp drained dry. Locked doors.",
+   "Yogurt shop murders: Four bound girls. Shot through the heads. Burned building.",
+   "Red Barn Murder: One shot to the head. Buried under floor. No gun found. Where did it go?",
+   "Beast of Gevaudan: 113 torn victims. Wolves fled. Unknown creature remained.",
+   "Beast of Gevaudan: 100 ripped throats. Iron bullets flattened. Unidentified beast.",
+   "Cleveland Torso Murderer: Decapitated torsos. Chemical baths applied to skin.",
+   "Villisca axe murders: Eight bashed skulls. Mirrors covered. Doors locked tight.",
+   "Cleveland Torso Murderer: 12 severed heads. Chemical baths applied. Zero matching bodies.",
+   "Beast of Gevaudan: 113 ripped throats. Iron bullets flattened. Unidentified creature.",
+   "Hinterkaifeck murders: Six crushed skulls. Blood on the walls. No forced entry.",
+   "Yogurt shop murders: Four bound girls. Shot through skulls. Building torched.",
+   "Red Barn Murder: One bullet hole. Buried under floorboards. Zero witnesses.",
+   "Dyatlov Pass incident: Nine crushed ribs. Tent slashed open. Radiation soaked clothing.",
+   "Cleveland Torso Murderer: 12 severed heads. Zero matching bodies found.",
+   "Columbine High School massacre: 13 dead victims. Propane bombs failed. Twin shooters.",
+   "Great Smog of London: 12,000 suffocated. Air invisible. Lungs blackened.",
+   "Hinckley Woods murders: Four mutilated bodies. Torture chambers. Locked compound.",
+   "RMS Lusitania: 1,198 lives lost. Torpedo shatters peace.",
+   "1908 Messina earthquake: 80,000 perish. Sicily shudders, city vanishes."
   ]
  },
  "ai-tricks": {
