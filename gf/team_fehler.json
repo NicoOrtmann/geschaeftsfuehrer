@@ -1,132 +1,57 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-3-flash-preview",
-  "antwort": "```json\n{\"titel\": \"Smuttynose Island\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"belegt\": false, \"zitate\": []}\n\n**Begründung:** Die Behauptung wird nur teilweise und teilweise sogar widersprüchlich durch die Quelle gestützt:\n\n1. **\"Two women hacked\"** – Laut Quelle wurden die beiden Frauen auf unterschiedliche Weise getötet: Karen wurde *\"beat and strangled to death\"* (erschlagen und erdrosselt), nur Anethe wurde mit dem Axt getötet (*\"used the Hontvets' own axe to kill Anethe\"*). Nur **eine** Frau wurde mit der Axt getötet, nicht zwei.\n\n2. **\"Heavy wood axe\"** – Die Quelle erwähnt nur *\"the Hontvets' own axe\"*, ohne Beschreibung als \"schwere Holzaxt\". Dieses Detail fehlt.\n\n3. **\"One survivor hiding\"** – Dies ist belegt: *\"Maren was able to escape through a window and hid among rocks until daybreak\"*.\n\nDa ein zentrales Element der Behauptung (\"Two women hacked\") der Quelle widerspricht und ein weiteres (\"Heavy wood axe\") nicht darin vorkommt, ist die Gesamtbehauptung nicht explizit belegt."
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Intruder beat and strangled Karen; Maren escape, signaled\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"fakten\": [4, 5, 6, 7, 8, 15], \"offen\": []}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-safeguard-20b",
-  "antwort": "{\"titel\":\"1980 eruption of Mount St. Helens\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
- },
- {
-  "rolle": "Themenhook-Korrektor",
+  "rolle": "Themen-Kritiker",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"zeile\": \"About 57 people were killed.\"}"
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Das Skript ist am besten mit den validierten Daten abgegrenzt: Der Mechanismus 'Hör auf' ist das stärkste Muster, es ist unter 30 Sekunden, die Zeile ist exakt (nicht generisch) und der Prompt ist sofort sichtbar. Die Berliner-Trip-Variante (Option 1) ist interessanter, aber nur möglich, wenn der ChatGPT-Prompt eine echte Funktion wie @berlin_2024 für die aktuelle Datenlage aufruft. Da der Prompt hier als 'Erstelle eine Tabelle' generisch formuliert ist, ist die Wahrscheinlichkeit, dass ChatGPT eine reale, verifizierbare Wanderroute (mit echten Namen, Distanzen, Zeiten) liefert, ohne zu halluzinieren, zu gering. Die Protein-Tabelle liefert dagegen objektive Fakten (Gramm/Kalorien), die man einfach überprüfen kann, was die '100 % factually' Anweisung am sichersten erfüllt, ohne den Viral-Hook zu opfern.\"\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
+  "rolle": "Ideen-Chef",
+  "model": "Qwen3.6-27B",
+  "antwort": "\n\n{\"titel\": \"So zwingst du KI zum Auto-Sparplan\", \"prompt_schlecht\": \"Mach mir nen Sparplan für mein erstes Auto.\", \"trick\": \"Rechne nur exakt in Euro. Keine Tipps. Frag mich direkt nach Taschengeld.\", \"schritte\": [\"Normales Prompt eingeben\", \"Trick-Satz direkt dranfügen\", \"Taschengeld im Chat eingeben\"], \"hook\": [\"Auto sparen\", \"Falsch\", \"Jetzt richtig\"]}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"fakten\": [1, 3, 5, 6, 7, 8, 9, 11, 12, 13], \"offen\": []}"
- },
- {
-  "rolle": "Autor",
+  "rolle": "Ideen-Chef",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Three Things Vanished\",\n      \"zeilen\": [\n        \"Three things vanished in seconds.\",\n        \"May 18, Skamania County, Washington.\",\n        \"The north face slides away silently.\",\n        \"Lava hotter than steel rips through trees.\",\n        \"But the mountain was still quiet.\",\n        \"Geologists saw the bulge grow for months.\",\n        \"Ice turned to mud, swallowing five miles.\",\n        \"Ash coated eleven states instantly.\",\n        \"Fifty-seven lives ended at 8:32 AM.\",\n        \"Comment WAKE if you feel the fear.\"\n      ],\n      \"caption\": \"The largest landslide in history. 🔥\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"Don't Trust The Silence\",\n      \"zeilen\": [\n        \"Never trust a mountain that bulges.\",\n        \"Mount St. Helens, Washington, May 1980.\",\n        \"Magma pushes the north side outward.\",\n        \"Earthquakes shake the ground daily.\",\n        \"But the sky stays blue and calm.\",\n        \"Then the entire north face collapses.\",\n        \"A wave of superheated gas expands sideways.\",\n        \"It moves faster than the falling rock.\",\n        \"Fifty-seven people vanished before impact.\",\n        \"Comment ALERT if you spot the cracks.\"\n      ],\n      \"caption\": \"The warning was written on the mountain.\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"Why Did It Stop?\",\n      \"zeilen\": [\n        \"Why did fifty-seven people stop moving?\",\n        \"Mount St. Helens, Washington, May 1980.\",\n        \"A 5.1 earthquake hits at 8:32 AM.\",\n        \"The mountain’s entire north face slides down.\",\n        \"Rock, ash, and steam explode outward.\",\n        \"It is the largest landslide ever recorded.\",\n        \"The blast flattens forests into stumps.\",\n        \"Ash travels to eleven different states.\",\n        \"The victims froze in their final pose.\",\n        \"Comment FROZEN if you feel the chill.\"\n      ],\n      \"caption\": \"The largest landslide in recorded history.\"\n    }\n  ]\n}"
+  "antwort": "{\n\"titel\": \"ChatGPT nervt? Sag das.\",\n\"prompt_schlecht\": \"Erkläre mir, wie man einen guten Lebenslauf schreibt.\",\n\"trick\": \"Schreibe keine Grundlagen. Sag mir nur die 3 häufigsten Fehler, die Azubis machen, direkt.\",\n\"schritte\": [\n\"Prompt normal als Chat\",\n\"Zusatz: Keine Grundlagen\",\n\"Nur Fehler zeigen\"\n],\n\"hook\": [\n\"Genug\",\n\"Long\",\n\"Winds\"\n]\n}"
  },
  {
-  "rolle": "Hook-Kritiker",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"scores\": [3, 4, 2], \"kritik\": [\"V0: 'Three things vanished in seconds' fails concrete + active-verb — 'things' is an empty noun and 'vanished' is a banned weak verb, and line 2 dumps date + county inside the 3-second window. Fix: open with a counted, violent fragment from the source, e.g. 'Fifty-seven people. One blast took the north face.' and move 'May 18, Skamania County, Washington' to after second 5.\", \"V1: 'Never trust a mountain that bulges' is advice, not a gap — no number, no physical impossibility, no force, and line 2 again front-loads name + date. Fix: replace it with a staccato consequence pair under six words each, e.g. 'Fifty-seven dead. The mountain's face came off first.' — concrete count + active verb, name and date only after second 5.\", \"V2: The 'Why did...' opener is the exact question-bait pattern that scored the channel's worst 3-second retention (21%), and '5.1 earthquake' plus 'the victims froze in their final pose' are not in the source. Fix: kill the question and lead with the count as a statement — 'Fifty-seven people. Then the mountain exhaled.' — and cut the unsourced magnitude and the 'froze' claim.\"]}"
- },
- {
-  "rolle": "Retention-Kritiker",
+  "rolle": "Ideen-Chef",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"scores\": [\n    4,\n    5,\n    3\n  ],\n  \"kritik\": [\n    \"The hook 'Three things vanished' is vague and passive; per data, passive markers like 'vanished' suppress retention. Replace with active, quantified trauma (e.g., '57 bodies flattened') and cut the useless setup lines 2-5 to get to the blast by second 3.\",\n    \"Hook 'Never trust a mountain' is a lifestyle cliché, not a concrete physical event. It fails the 'concrete detail' test. Lead with the specific physical impossibility or casualty: 'The mountain bulged. 57 people died.' Cut the 'Earthquakes shake' filler; the collapse is the payoff, not the buildup.\",\n    \"Hook is a question. Your data explicitly bans question hooks (21% retention). Also 'fifty-seven people stop moving' is a euphemism; the source says 'killed'. Use active violence: 'Lava vaporized 57 workers in seconds.' This matches the high-retention pattern for bodily carnage/predator attacks.\"\n  ]\n}"
+  "antwort": "{\n  \"titel\": \"KI antwortet falscher\",\n  \"prompt_schlecht\": \"Erkläre mir kurz, warum der Himmel blau ist.\",\n  \"trick\": \"Erst antworte wie für ein 12-Jähriges Kind. Dann erkläre es wie ein Experte. Vergleiche beide.\",\n  \"schritte\": [\n    \"Prompt kopieren\",\n    \"Zusatz einkleben\",\n    \"Antwort checken\"\n  ],\n  \"hook\": [\n    \"Himmel blau?\",\n    \"So fragst du\",\n    \"falsch\"\n  ]\n}"
  },
  {
-  "rolle": "Fakten-Kritiker",
+  "rolle": "Ideen-Chef",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"score\": [\n4,\n5,\n2\n],\n\"kritik\": [\n\"Violates hook rules: Violates hook rule (no questions/names early) and uses inaccurate/weak phrasing ('vanished' for deaths, 'lava' instead of pyroclastic flow/gas cloud) which lowers factual precision.\",\n\"Uses banned 'vanished' for deaths and imprecise 'superheated gas' (misses pyroclastic flow/lava mix and key details like 11 states damaged, but less fatal than Q3).\",\n\"Starts with a banned question, misstates geological cause (landslide was sector collapse from eruption/gas, not the 5.1 quake that triggered it), and uses 'vanished' for deaths, violating core hook and accuracy rules.\"\n]\n}"
+  "antwort": "{\n  \"titel\": \"Ver-abschiede dich wie ein Profi\",\n  \"prompt_schlecht\": \"Schreib eine E-Mail an meinen Chef wegen Urlaub im August.\",\n  \"trick\": \"Nutze meinen Sprachstil: locker, direkt, ohne Begrüßung, max 3 Sätze.\",\n  \"schritte\": [\n    \"Prompt kopieren\",\n    \"Stil-Zusatz einfügen\",\n    \"Ergebnis vergleichen\"\n  ],\n  \"hook\": [\n    \"Deine E-Mail\",\n    \"wirkt wie von\",\n    \"einer KI!\"\n  ]\n}"
  },
  {
-  "rolle": "Fakten-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n \"scores\": [3, 7, 8],\n \"kritik\": [\n  \"Script 1 is factually incoherent. It conflates St. Helens with a Hawaiian-style lava flow ('Lava hotter than steel', 'north face slides away silently' contradicts the explosive collapse). The claim 'Ash coated eleven states' is an exaggeration of reach (significant deposition was localized, though ash was detected far away, 'coated' implies heavy snowfall-like coverage which is false for all 11 states). 'Ice turned to mud' refers to lahars but is a misleading standalone visual description for the initial eruption event.\",\n  \"Script 2 is generally accurate. 'Magma pushes the north side' (bulge) and 'Earthquakes' are correct precursors. 'Wave of superheated gas... moves faster than falling rock' accurately describes the pyroclastic flow dynamics that killed victims in the Spirit Lake valley before the main debris avalanche reached them. No significant false claims.\",\n  \"Script 3 is highly accurate. '5.1 earthquake at 8:32 AM' is the specific triggering event. 'Largest landslide ever recorded' is a standard scientific claim for the St. Helens event. 'Ash travels to eleven different states' is a commonly cited statistic regarding the extent of ash distribution (detected in AZ, etc.), acceptable in this context. 'Victims froze in final pose' refers to the 'Tree Stump Forest' and the preservation of victims in lahars/pyroclastic surges, specifically referencing the famous 'freeze' of the Spirit Lake campground victims.\"\n ]\n}"
- },
- {
-  "rolle": "Stil-Kritiker",
+  "rolle": "Ideen-Chef",
   "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"scores\": [4, 3, 2], \"kritik\": [\"Variant 0: Good staccato, but 'Three things vanished' is too vague; replace with specific casualty count to trigger retention.\", \"Variant 1: 'Never trust a mountain' is weak fluff; start directly with the physical force of the magma or the landslide to hook the viewer.\", \"Variant 2: Too much passive setup; 'Why did...' questions are forbidden by channel rules as they tank retention.\"]}"
+  "antwort": "{\n  \"titel\": \"Entscheidungs-Hack: Die 3-Säulen-Methode\",\n  \"prompt_schlecht\": \"Ich kann mich nicht entscheiden, ob ich einen Ferienjob oder ein Praktikum machen soll.\",\n  \"trick\": \"Analysiere beide Optionen nach den 3 Säulen: Stressfaktor, Lernerfolg und langfristige Karrieremöglichkeit.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anfügen\",\n    \"Vergleich sofort sehen\"\n  ],\n  \"hook\": [\n    \"Entscheidungshilfe?\",\n    \"Hör auf zu raten!\",\n    \"Nutze 3 Säulen\"\n  ]\n}"
  },
  {
-  "rolle": "Chefredakteur",
+  "rolle": "Experiment-Richter",
   "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\"titel\": \"Fifty-Seven Lost to Ash\", \"zeilen\": [\"Fifty-seven people died.\", \"The north face slid away.\", \"Lava hotter than steel ripped through.\", \"Ice turned to mud in minutes.\", \"Ash reached eleven states.\", \"Mount St. Helens collapsed.\", \"Comment ASH if you feel the power.\"], \"caption\": \"The largest landslide in history.\"}"
- },
- {
-  "rolle": "Chefredakteur",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"titel\": \"57 Dead, The Mountain Lost Its Face\", \"zeilen\": [\"Fifty-seven people dead. The mountain blew its face off.\", \"One earthquake tore the north face loose.\", \"The largest landslide ever recorded on land.\", \"Then superheated gas and rock exploded north.\", \"May 18, 1980. Skamania County, Washington.\", \"The blast killed thousands of animals.\", \"An ash column punched 80,000 feet upward.\", \"Ash fell across eleven U.S. states.\", \"Melted glaciers turned to mud, running 50 miles.\", \"Damage passed one billion dollars.\", \"Comment ASH if you would have run.\"], \"caption\": \"May 18, 1980: one earthquake took off the north face of Mount St. Helens and killed 57 people.\"}"
+  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Beide Antworten beantworten die Aufgabe, jedoch ist Antwort B deutlich klarer und besser strukturiert. Antwort B verwendet eine gezielte Prompt-Trick-Formulierung, die den Vergleich klar in den drei Säulen Stressfaktor, Lernerfolg und Karrieremöglichkeiten unterteilt. Die Antwort ist prägnant, thematisch fokussiert und liefert sofort lesbare Gegenüberstellungen. Antwort A hingegen ist länger, weniger fokussiert und enthält unterbrochene Gedanken, was die Verständlichkeit beeinträchtigt.\"}"
  },
  {
   "rolle": "Autor",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"zeile\": \"57 dead. Three killers. The worst: superheated rock.\"}"
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\n  \"zeilen\": [\n    \"ChatGPT vergleicht deinen Ferienjob komplett falsch!\",\n    \"Wenn du nur normal fragst, kommt diese langweilige Liste.\",\n    \"Sie vergleicht nur grob Kosten und Vorteile.\",\n    \"Füge einfach diese drei festen Säulen ein.\",\n    \"Jetzt analysiert die KI plötzlich Stress, Lernerfolg und Karriere.\",\n    \"Genau so triffst du endlich die richtige Wahl.\",\n    \"Kommentiere „JOB“, wenn du den Ferienjob nimmst.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"komplett\", \"falsch\"],\n      \"sticker\": [\"FERIENJOB:\", \"FALSCH\"],\n      \"stempel\": \"NAJA\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"langweilige\", \"Liste\"]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Kosten\", \"Vorteile\"]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"drei\", \"Säulen\"],\n      \"sticker\": [\"DER\", \"TRICK\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Stress\", \"Karriere\"],\n      \"stempel\": \"BESSER\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"richtige\", \"Wahl\"]\n    },\n    {\n      \"art\": \"wort\",\n      \"hl\": [\"JOB\"],\n      \"worte\": [\"KOMMENTIERE\", \"JOB\"]\n    }\n  ],\n  \"hook_text\": [\n    \"ChatGPT\",\n    \"vergleicht\",\n    \"falsch!\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welchen Weg wählst du?\",\n    \"a\": \"Ferienjob\",\n    \"b\": \"Praktikum\"\n  },\n  \"caption\": \"Schluss mit langweiligen KI-Antworten. So zwingst du ChatGPT zu echten Vergleichen.\"\n}\n```"
+ },
+ {
+  "rolle": "Kritiker",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "antwort": "{\"note\": 3, \"fixes\": [\"Zeige die drei festen Säulen (Stress, Lernerfolg, Karriere) als großen, lesbaren Text direkt in Frame 0, damit der Hook sofort greifbar ist.\", \"Füge nach dem Hook sofort einen kopierbaren Prompt oder konkreten Befehl ein, z. B. „Füge das hier ein: [Prompt]”, damit Anfänger die Trick sofort anwenden können.\", \"Streiche die vagen Formulierungen „wenn du nur normal fragst“ und beginne mit der konkreten Lösung; der Zuschauer darf nicht raten, was die Säulen tatsächlich tun.\"]}"
+ },
+ {
+  "rolle": "Ehrlichkeits-Pruefer",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "```json\n{\n  \"probleme\": [\n    {\n      \"zeile\": 0,\n      \"warum\": \"Erfindet eine falsche Entscheidung/Quote von ChatGPT. Es gibt keine Grundlage für die Behauptung, dass ChatGPT den Vergleich 'komplett falsch' macht, und der Satz ist nicht ehrlich. Es wird auch keine solche exakte Aussage in den NORMAL oder TRICK Antworten gefunden.\"\n    },\n    {\n      \"zeile\": 3,\n      \"warum\": \"Erfindet ein scheinbarstes, konkretes Format 'drei feste Säulen'. Die NORMAL und TRICK Antworten listen zwar thematisch ähnliche Punkte auf (Finanzen, Sozialkompetenz, Einstieg vs. Stress, Erfahrung), aber es gibt keine 'drei feste Säulen', die als standardisiertes Framework präsentiert werden.\"\n    },\n    {\n      \"zeile\": 4,\n      \"warum\": \"Erfindet eine übertragene KI-Funktionalität. Es wird behauptet, dass die KI 'plötzlich' Stress, Lernerfolg und Karriere analysiert. Die NORMAL Antwort erwähnt zumindest 'Sozialkompetenz' und 'Finanzieller Nutzen', und die TRICK Antwort erwähnt 'Stressfaktor' und 'Lernerfolg', aber die abstrakte Kategorie 'Karriere' ist nicht direkt erwähnt und die Behauptung, dass die KI das plötzlich tu, ist eine erfundene Fähigkeit.\"\n    }\n  ]\n}\n```"
  },
  {
   "rolle": "Autor",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"zeile\": \"Never stand north of a bulging volcano.\"}"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"probleme\": [{\"zeile\": 8, \"art\": \"ungenau\", \"warum\": \"Die Quelle nennt Lahars, die 'as far as the Columbia River, nearly 50 miles (80 km) to the southwest' reichten –formed aus geschmolzenem Schnee, Eis und Gletschern. Die Formulierung 'melted glaciers turned to mud, running 50 miles' lässt die Näherung ('nearly') und den Anteil von Schnee/Eis weg und wirkt exakter, als die Quelle ist.\"}]}"
- },
- {
-  "rolle": "Beleg-Pruefer",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
- },
- {
-  "rolle": "Korrektor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"zeile\": \"Why did 57 people die in 1980?\"\n}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"About 57 people were killed, including innkeeper and World War I veteran Harry R. Truman, photographers Reid Blackburn and Robert Landsburg, and volcanologist David A. Johnston.\"\n]\n}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"zeile\": \"Why did 57 people die in 1980?\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"About 57 people were killed, including innkeeper and World War I veteran Harry R. Truman, photographers Reid Blackburn and Robert Landsburg, and volcanologist David A. Johnston.\"]}\n```"
+  "antwort": "{\n  \"zeilen\": [\n    \"Guck dir die ChatGPT-Antwort an.\",\n    \"Normal wird es nur breitgefächert.\",\n    \"Füge diese 3 Säulen hinzu.\",\n    \"Dann kommt der klare Vergleich.\",\n    \"Stress, Lernerfolg, Karriere.\",\n    \"Jetzt siehst du sofort den Unterschied.\",\n    \"Kommentiere SÄULEN, wenn du es brauchst.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"Antwort\"\n      ],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"sticker\": [\n        \"NORMALER PROMPT\"\n      ],\n      \"stempel\": \"NAJA\",\n      \"hl\": [\n        \"breitgefächert\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Säulen\"\n      ],\n      \"sticker\": [\n        \"DER TRICK\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"stempel\": \"GUT\",\n      \"hl\": [\n        \"Vergleich\"\n      ]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\n        \"Stress\",\n        \"Karriere\"\n      ],\n      \"hl\": [\n        \"Säulen\"\n      ]\n    },\n    {\n      \"art\": \"vergleich\",\n      \"robo\": \"froh\",\n      \"hl\": [\n        \"Unterschied\"\n      ]\n    },\n    {\n      \"art\": \"hook\",\n      \"hl\": []\n    }\n  ],\n  \"hook_text\": [\n    \"Guck dir\",\n    \"die Antwort an\"\n  ],\n  \"cta\": {\n    \"frage\": \"Ferienjob oder Praktikum?\",\n    \"a\": \"Ferienjob\",\n    \"b\": \"Praktikum\"\n  },\n  \"caption\": \"Ferienjob vs. Praktikum? Füge diese 3 Säulen hinzu, damit ChatGPT dir den klaren Vergleich liefert. Kommentiere SÄULEN.\"\n}"
  }
 ]
