@@ -513,11 +513,12 @@ def sprechzeit(woerter, cfg, ordner):
 
 def bauen(nische, cfg, thema):
     import random, team
-    if not thema or len(str(thema)) < 8:
-        thema = random.choice(IDEEN)
-        print(f"  Kein Thema aus der Planung -> Ersatzidee: {thema}")
     import serie, kritiker_check
     frueher = serie.gedaechtnis(kritiker_check.konto_von(nische))
+    ersatz = [idee for idee in IDEEN if not kritiker_check.aehnlich("", idee, frueher) and idee != thema]
+    random.shuffle(ersatz)
+    if not thema or len(str(thema)) < 8 or kritiker_check.aehnlich("", thema, frueher):
+        thema = None
     dom_gesperrt = sorted({e["domaene"] for e in frueher[-serie.SPERRE_DOMAENE:] if e.get("domaene")})
     # Waechter 21.12.: gesperrte Domaene/Anhang-Konzepte verbrauchten 2 von 3 Versuchen -> nur echte Experimente zaehlen (max. 3),
     # insgesamt hoechstens 6 Konzepte
@@ -525,6 +526,10 @@ def bauen(nische, cfg, thema):
     for versuch in range(6):
         if experimente >= 3:
             raise RuntimeError("kein Trick-Experiment mit klarem Gewinner")
+        if not thema:
+            if not ersatz:
+                raise kritiker_check.HarteSperre("keine freie Ersatzidee fuer Try AI")
+            thema = ersatz.pop()
         k = konzept(thema, nische, cfg, dom_gesperrt, [e["titel"] for e in frueher[-8:] if e.get("titel")])
         print(f"  Trick: {k['titel']} | {k['trick']}")
         if FREMD.search(k["prompt_schlecht"] + " " + k["prompt_gut"]):
@@ -532,13 +537,13 @@ def bauen(nische, cfg, thema):
         k["domaene"] = serie.domaene_konzept(k)
         if k["domaene"] in dom_gesperrt:   # S2: gleiche Aufgaben-Domaene wie einer der letzten 5 -> neues Konzept
             print(f"  Aufgaben-Domaene '{k['domaene']}' gerade gesperrt {dom_gesperrt} -> neues Konzept")
-            thema = random.choice(IDEEN)
+            thema = None
             continue
         experimente += 1
         a, b = ausfuehren(k)
         if richter(k, a, b, nische, cfg):
             break
-        thema = random.choice(IDEEN)
+        thema = None
     else:
         raise RuntimeError("kein Trick-Experiment mit klarem Gewinner")
     stil = stil_waehlen()
