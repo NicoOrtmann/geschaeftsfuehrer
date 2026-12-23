@@ -1,42 +1,132 @@
 [
  {
-  "rolle": "Themen-Kritiker",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"wahl\": 2,\n  \"begruendung\": \"Der Imperativ „Hör auf“ und das konkrete Alltags-Problem (Tippfehler in Texten) treffen exakt das bewährte, stark performende Muster der Top-Videos im Kanal (wie der 3-Fragen-Trick). Es bietet sofortigen praktischen Nutzen, erzielt maximale Scroll-Stopping-Power durch direkten Callout und ist zu 100 % faktensicher.\"\n}\n```"
+  "rolle": "Rechercheur",
+  "model": "gemini-3-flash-preview",
+  "antwort": "```json\n{\"titel\": \"Smuttynose Island\"}\n```"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Nie mehr Tippfehler jagen – KI korrigiert sofort\",\n  \"prompt_schlecht\": \"Bitte korrigiere Rechtschreibung und Grammatik dieses Textes:\",\n  \"trick\": \"Und gib mir nur den korrigierten Text zurück, jede Änderung in eckige Klammern [] setzen.\",\n  \"schritte\": [\"Prompt schreiben\", \"Text einfügen\", \"KI korrigiert\"],\n  \"hook\": [\"Tippfehler?\", \"KI fixen\", \"Boom!\"]\n}"
+  "rolle": "Beleg-Pruefer",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"belegt\": false, \"zitate\": []}\n\n**Begründung:** Die Behauptung wird nur teilweise und teilweise sogar widersprüchlich durch die Quelle gestützt:\n\n1. **\"Two women hacked\"** – Laut Quelle wurden die beiden Frauen auf unterschiedliche Weise getötet: Karen wurde *\"beat and strangled to death\"* (erschlagen und erdrosselt), nur Anethe wurde mit dem Axt getötet (*\"used the Hontvets' own axe to kill Anethe\"*). Nur **eine** Frau wurde mit der Axt getötet, nicht zwei.\n\n2. **\"Heavy wood axe\"** – Die Quelle erwähnt nur *\"the Hontvets' own axe\"*, ohne Beschreibung als \"schwere Holzaxt\". Dieses Detail fehlt.\n\n3. **\"One survivor hiding\"** – Dies ist belegt: *\"Maren was able to escape through a window and hid among rocks until daybreak\"*.\n\nDa ein zentrales Element der Behauptung (\"Two women hacked\") der Quelle widerspricht und ein weiteres (\"Heavy wood axe\") nicht darin vorkommt, ist die Gesamtbehauptung nicht explizit belegt."
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Lass ChatGPT sich selbst kritisieren\",\n  \"prompt_schlecht\": \"Erklär mir einen Ausflug nach Paris mit Budget für 3 Tage.\",\n  \"trick\": \"Finde jetzt 3 Schwachstellen in deiner Antwort und verbessere sie.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Kritik-Zusatz anhängen\",\n    \"Bessere Antwort kopieren\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"ChatGPT zu\",\n    \"glauben!\"\n  ]\n}\n```"
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Intruder beat and strangled Karen; Maren escape, signaled\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Lass ChatGPT sich selbst korrigieren\",\n  \"prompt_schlecht\": \"Erklär mir die Fotosynthese für die Schule.\",\n  \"trick\": \"Lies deine Antwort jetzt noch mal und streich alle Fachbegriffe, die du nicht erklärt hast.\",\n  \"schritte\": [\n    \"Frage normal stellen\",\n    \"Korrektur-Satz anhängen\",\n    \"Perfekte Antwort lesen\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"ChatGPT zu\",\n    \"glauben!\"\n  ]\n}\n```"
+  "rolle": "Beleg-Pruefer",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Lass ChatGPT sich selbst korrigieren\",\n  \"prompt_schlecht\": \"Erklär mir die französische Revolution für die Schule.\",\n  \"trick\": \"Finde 3 Schwachstellen in deiner Antwort und verbessere sie sofort.\",\n  \"schritte\": [\n    \"Prompt normal eingeben\",\n    \"Selbstkritik-Trick anhängen\",\n    \"Bessere Antwort bekommen\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"ChatGPT\",\n    \"zu glauben!\"\n  ]\n}\n```"
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"fakten\": [4, 5, 6, 7, 8, 15], \"offen\": []}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich ein Wochenplan, der wirklich klappt\",\n  \"prompt_schlecht\": \"Erstelle mir einen Lernplan für die nächste Klassenarbeit in Bio.\",\n  \"trick\": \"Füge hinzu: Teile jeden Tag in Blöcke von genau 25 Minuten ein und nenne für jeden Block exakt eine Aufgabe.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Extra-Zeile anhängen\",\n    \"Zeitblöcke direkt nutzen\"\n  ],\n  \"hook\": [\n    \"Hör\",\n    \"auf\",\n    \"so\",\n    \"zu\",\n    \"planen!\"\n  ]\n}\n```"
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-safeguard-20b",
+  "antwort": "{\"titel\":\"1980 eruption of Mount St. Helens\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Präsentation in 10 Minuten\",\n  \"prompt_schlecht\": \"Erstelle mir eine Präsentation über Künstliche Intelligenz für die Schule.\",\n  \"trick\": \"Füge am Ende hinzu: Gib mir zu jeder Folie exakt an, wie viele Sekunden ich sprechen muss.\",\n  \"schritte\": [\n    \"Prompt in ChatGPT tippen\",\n    \"Extra-Zeile dranhängen\",\n    \"Sekunden-Plan direkt ablesen\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"schlecht zu\",\n    \"präsentieren\"\n  ]\n}\n```"
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Themenhook-Korrektor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"zeile\": \"About 57 people were killed.\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"fakten\": [1, 3, 5, 6, 7, 8, 9, 11, 12, 13], \"offen\": []}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Three Things Vanished\",\n      \"zeilen\": [\n        \"Three things vanished in seconds.\",\n        \"May 18, Skamania County, Washington.\",\n        \"The north face slides away silently.\",\n        \"Lava hotter than steel rips through trees.\",\n        \"But the mountain was still quiet.\",\n        \"Geologists saw the bulge grow for months.\",\n        \"Ice turned to mud, swallowing five miles.\",\n        \"Ash coated eleven states instantly.\",\n        \"Fifty-seven lives ended at 8:32 AM.\",\n        \"Comment WAKE if you feel the fear.\"\n      ],\n      \"caption\": \"The largest landslide in history. 🔥\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"Don't Trust The Silence\",\n      \"zeilen\": [\n        \"Never trust a mountain that bulges.\",\n        \"Mount St. Helens, Washington, May 1980.\",\n        \"Magma pushes the north side outward.\",\n        \"Earthquakes shake the ground daily.\",\n        \"But the sky stays blue and calm.\",\n        \"Then the entire north face collapses.\",\n        \"A wave of superheated gas expands sideways.\",\n        \"It moves faster than the falling rock.\",\n        \"Fifty-seven people vanished before impact.\",\n        \"Comment ALERT if you spot the cracks.\"\n      ],\n      \"caption\": \"The warning was written on the mountain.\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"Why Did It Stop?\",\n      \"zeilen\": [\n        \"Why did fifty-seven people stop moving?\",\n        \"Mount St. Helens, Washington, May 1980.\",\n        \"A 5.1 earthquake hits at 8:32 AM.\",\n        \"The mountain’s entire north face slides down.\",\n        \"Rock, ash, and steam explode outward.\",\n        \"It is the largest landslide ever recorded.\",\n        \"The blast flattens forests into stumps.\",\n        \"Ash travels to eleven different states.\",\n        \"The victims froze in their final pose.\",\n        \"Comment FROZEN if you feel the chill.\"\n      ],\n      \"caption\": \"The largest landslide in recorded history.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Hook-Kritiker",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"scores\": [3, 4, 2], \"kritik\": [\"V0: 'Three things vanished in seconds' fails concrete + active-verb — 'things' is an empty noun and 'vanished' is a banned weak verb, and line 2 dumps date + county inside the 3-second window. Fix: open with a counted, violent fragment from the source, e.g. 'Fifty-seven people. One blast took the north face.' and move 'May 18, Skamania County, Washington' to after second 5.\", \"V1: 'Never trust a mountain that bulges' is advice, not a gap — no number, no physical impossibility, no force, and line 2 again front-loads name + date. Fix: replace it with a staccato consequence pair under six words each, e.g. 'Fifty-seven dead. The mountain's face came off first.' — concrete count + active verb, name and date only after second 5.\", \"V2: The 'Why did...' opener is the exact question-bait pattern that scored the channel's worst 3-second retention (21%), and '5.1 earthquake' plus 'the victims froze in their final pose' are not in the source. Fix: kill the question and lead with the count as a statement — 'Fifty-seven people. Then the mountain exhaled.' — and cut the unsourced magnitude and the 'froze' claim.\"]}"
+ },
+ {
+  "rolle": "Retention-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"scores\": [\n    4,\n    5,\n    3\n  ],\n  \"kritik\": [\n    \"The hook 'Three things vanished' is vague and passive; per data, passive markers like 'vanished' suppress retention. Replace with active, quantified trauma (e.g., '57 bodies flattened') and cut the useless setup lines 2-5 to get to the blast by second 3.\",\n    \"Hook 'Never trust a mountain' is a lifestyle cliché, not a concrete physical event. It fails the 'concrete detail' test. Lead with the specific physical impossibility or casualty: 'The mountain bulged. 57 people died.' Cut the 'Earthquakes shake' filler; the collapse is the payoff, not the buildup.\",\n    \"Hook is a question. Your data explicitly bans question hooks (21% retention). Also 'fifty-seven people stop moving' is a euphemism; the source says 'killed'. Use active violence: 'Lava vaporized 57 workers in seconds.' This matches the high-retention pattern for bodily carnage/predator attacks.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Fakten-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"score\": [\n4,\n5,\n2\n],\n\"kritik\": [\n\"Violates hook rules: Violates hook rule (no questions/names early) and uses inaccurate/weak phrasing ('vanished' for deaths, 'lava' instead of pyroclastic flow/gas cloud) which lowers factual precision.\",\n\"Uses banned 'vanished' for deaths and imprecise 'superheated gas' (misses pyroclastic flow/lava mix and key details like 11 states damaged, but less fatal than Q3).\",\n\"Starts with a banned question, misstates geological cause (landslide was sector collapse from eruption/gas, not the 5.1 quake that triggered it), and uses 'vanished' for deaths, violating core hook and accuracy rules.\"\n]\n}"
+ },
+ {
+  "rolle": "Fakten-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n \"scores\": [3, 7, 8],\n \"kritik\": [\n  \"Script 1 is factually incoherent. It conflates St. Helens with a Hawaiian-style lava flow ('Lava hotter than steel', 'north face slides away silently' contradicts the explosive collapse). The claim 'Ash coated eleven states' is an exaggeration of reach (significant deposition was localized, though ash was detected far away, 'coated' implies heavy snowfall-like coverage which is false for all 11 states). 'Ice turned to mud' refers to lahars but is a misleading standalone visual description for the initial eruption event.\",\n  \"Script 2 is generally accurate. 'Magma pushes the north side' (bulge) and 'Earthquakes' are correct precursors. 'Wave of superheated gas... moves faster than falling rock' accurately describes the pyroclastic flow dynamics that killed victims in the Spirit Lake valley before the main debris avalanche reached them. No significant false claims.\",\n  \"Script 3 is highly accurate. '5.1 earthquake at 8:32 AM' is the specific triggering event. 'Largest landslide ever recorded' is a standard scientific claim for the St. Helens event. 'Ash travels to eleven different states' is a commonly cited statistic regarding the extent of ash distribution (detected in AZ, etc.), acceptable in this context. 'Victims froze in final pose' refers to the 'Tree Stump Forest' and the preservation of victims in lahars/pyroclastic surges, specifically referencing the famous 'freeze' of the Spirit Lake campground victims.\"\n ]\n}"
+ },
+ {
+  "rolle": "Stil-Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"scores\": [4, 3, 2], \"kritik\": [\"Variant 0: Good staccato, but 'Three things vanished' is too vague; replace with specific casualty count to trigger retention.\", \"Variant 1: 'Never trust a mountain' is weak fluff; start directly with the physical force of the magma or the landslide to hook the viewer.\", \"Variant 2: Too much passive setup; 'Why did...' questions are forbidden by channel rules as they tank retention.\"]}"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\"titel\": \"Fifty-Seven Lost to Ash\", \"zeilen\": [\"Fifty-seven people died.\", \"The north face slid away.\", \"Lava hotter than steel ripped through.\", \"Ice turned to mud in minutes.\", \"Ash reached eleven states.\", \"Mount St. Helens collapsed.\", \"Comment ASH if you feel the power.\"], \"caption\": \"The largest landslide in history.\"}"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"titel\": \"57 Dead, The Mountain Lost Its Face\", \"zeilen\": [\"Fifty-seven people dead. The mountain blew its face off.\", \"One earthquake tore the north face loose.\", \"The largest landslide ever recorded on land.\", \"Then superheated gas and rock exploded north.\", \"May 18, 1980. Skamania County, Washington.\", \"The blast killed thousands of animals.\", \"An ash column punched 80,000 feet upward.\", \"Ash fell across eleven U.S. states.\", \"Melted glaciers turned to mud, running 50 miles.\", \"Damage passed one billion dollars.\", \"Comment ASH if you would have run.\"], \"caption\": \"May 18, 1980: one earthquake took off the north face of Mount St. Helens and killed 57 people.\"}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"zeile\": \"57 dead. Three killers. The worst: superheated rock.\"}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"zeile\": \"Never stand north of a bulging volcano.\"}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"probleme\": [{\"zeile\": 8, \"art\": \"ungenau\", \"warum\": \"Die Quelle nennt Lahars, die 'as far as the Columbia River, nearly 50 miles (80 km) to the southwest' reichten –formed aus geschmolzenem Schnee, Eis und Gletschern. Die Formulierung 'melted glaciers turned to mud, running 50 miles' lässt die Näherung ('nearly') und den Anteil von Schnee/Eis weg und wirkt exakter, als die Quelle ist.\"}]}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"zeile\": \"Why did 57 people die in 1980?\"\n}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"About 57 people were killed, including innkeeper and World War I veteran Harry R. Truman, photographers Reid Blackburn and Robert Landsburg, and volcanologist David A. Johnston.\"\n]\n}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"zeile\": \"Why did 57 people die in 1980?\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich ehrliche Kritik von ChatGPT\",\n  \"prompt_schlecht\": \"Schau dir meine Bewerbung an und sag ob die gut ist.\",\n  \"trick\": \"Verhalte dich wie ein strenger Personaler. Sag mir ungefiltert, was absolut lahm ist und wie ich sofort auffalle.\",\n  \"schritte\": [\n    \"Bewerbung in Chat einfügen\",\n    \"Strengen Zusatz-Prompt anhängen\",\n    \"Direkt die harten Tipps umsetzen\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"ChatGPT\",\n    \"zu loben\"\n  ]\n}\n```"
+  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"About 57 people were killed, including innkeeper and World War I veteran Harry R. Truman, photographers Reid Blackburn and Robert Landsburg, and volcanologist David A. Johnston.\"]}\n```"
  }
 ]

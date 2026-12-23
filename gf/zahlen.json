@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23 18:09",
+ "stand": "2026-12-23 18:32",
  "videos": [
   {
    "id": "6b23a5a3dacb8f4ff1aeaa22",
@@ -865,7 +865,7 @@
    "halt_1s": 0.77,
    "halt_3s": 0.45,
    "halt_ende": 0.04844999999999999,
-   "abschluss": 0.0504,
+   "abschluss": 0.0503,
    "post_id": "6b1828039e01c91614fc3fba",
    "mechanismus": null,
    "sehdauer_s": 6.0,
@@ -916,7 +916,7 @@
     "erzaehlung": "klassisch"
    },
    "eigen": true,
-   "views": 666,
+   "views": 667,
    "likes": 19,
    "kommentare": 0,
    "shares": 0,

@@ -1,14 +1,27 @@
 {
  "geschichte": {
   "offen": [
-   "Smuttynose Island murders: Two women hacked. Heavy wood axe. One survivor hiding.",
+   "Isdal Woman: 900 burned pills. Fingerprints sanded off. Unidentified corpse burning.",
+   "Tamamura murders: Two slits. One throat. Locked window. Who cut them?",
+   "Aum Shinrikyo sarin attack: 13 dead. 6,000 blinded. Green liquid leaked. Who poured it?",
+   "Bannerman Castle mystery: 39 bodies. Burned in place. No signs of struggle. Who burned them?",
+   "Fukushima Daiichi nuclear disaster: 4,000 tons melted. Seven workers died. Containment failed. Who opened the valves?",
+   "Sandy Hook Elementary School shooting: 27 executed. Three backpacks. Locked break room. Who walked in last?",
+   "Andaman Islands mutiny: 142 dead. 121 shot. Burnt village. Who fired first?",
+   "Waco siege: 76 dead. 51 children. Fire broke out. Who lit the match?",
+   "West Memphis Three arson: Three slit throats. Sixteen-year-olds accused. No weapon found. Who held the knife?",
+   "Port Arthur shooting: 35 dead. 23 shot. One survivor. Who was last?",
+   "Ratchaprasong shooting: 29 dead. 62 wounded. Two shooters. One gun jammed. Who stepped in first?",
+   "Thyroid cancer cluster: 12 children. One school. Zero radiation. Who exposed them?",
+   "Eelam People's Revolutionary Liberation Front bombing: 18 dead. 100 injured. Suitcase bomb. Who checked the luggage?",
+   "Jilin brominated flame retardant leak: 1,200 hospitalized. 25 dead. Chemical cloud. Who broke the seal?",
+   "Bhopal gas tragedy: 3,800 dead. 550,000 poisoned. Methyl isocyanate. Who opened the tank?",
+   "Chernobyl disaster: 31 died directly. 150 workers. Melted reactor core. Who stayed behind?",
+   "Keddie cabin murders: Three bound bodies. Kitchen knives bent. Skulls fractured.",
    "Jonestown massacre: 918 poisoned bodies. Cyanide injected. Armed guards watching.",
    "Dunwich Beast: Head severed. Thrown into cave. No body found. Who pulled it up?",
    "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison detected. What did they eat?",
-   "Babi Yar: 33,771 victims buried. Nazi pit hides secrets.",
-   "Isdal Woman: 900 burned pills. Fingerprints sanded off. Unidentified corpse burning.",
-   "Keddie cabin murders: Three bound bodies. Kitchen knives bent. Skulls fractured.",
-   "Mount St. Helens eruption: 57 die. Volcano blasts northward, forest shattered."
+   "Babi Yar: 33,771 victims buried. Nazi pit hides secrets."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -496,7 +509,9 @@
    "Bombing of Dresden: Twenty‑five thousand die. Firestorm razes historic city.",
    "Oklahoma City bombing: 168 perish. Federal building blown to rubble.",
    "Texas City disaster: 581 perish. Oil tanker explosion lights night.",
-   "Boston Massacre: Five colonists die. Midnight tension erupts."
+   "Boston Massacre: Five colonists die. Midnight tension erupts.",
+   "Smuttynose Island murders: Two women hacked. Heavy wood axe. One survivor hiding.",
+   "Mount St. Helens eruption: 57 die. Volcano blasts northward, forest shattered."
   ]
  },
  "ai-tricks": {
