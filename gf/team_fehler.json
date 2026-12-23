@@ -1,162 +1,42 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"The Beast of Gévaudan (113 throats) scores higher on scroll‑stopping power (quantified human casualties, predator attack, active violent verb) and has solid historical documentation, while the Goat Sucker is mainly folklore with uncertain figures, making it riskier for factual safety.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\"titel\": \"Bombing of Dresden in World War II\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"The Oklahoma City bombing (168 deaths) combines the highest scroll‑stopping power—quantified, high‑impact casualty count that matches the channel’s proven hook formula—with rock‑solid, universally documented facts. Both the death toll and the event’s details are indisputable, making it safe for factual storytelling while delivering the strongest immediate hook among the options.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b",
-  "antwort": "{\"titel\": \"Oklahoma City bombing\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"facts\": [\n\"Ein US-amerikanischer Anti-Regierungsextremist Timothy McVeigh, unterstützt von Terry Nichols, zündete am 19. April 1995 am Alfred P. Murrah Federal Building in Oklahoma City, Oklahoma, eine improvisierte Bombe ab.\",\n\"Die Explosion tötete 167 Menschen, verletzte 684 und zerstörte mehr als ein Drittel des Gebäudes.\",\n\"Der Anfall zerstörte oder beschädigte 324 weitere Gebäude, zerstörte 86 Fahrzeuge und verursachte einen geschätzten Schaden von 652 Millionen Dollar.\",\n\"Während der Rettungsoperationen nach dem Bombenanschlag wurde ein Rettungshelfer getötet, nachdem er von herabfallendem Schutt am Kopf getroffen wurde, wodurch die Gesamtzahl der Todesopfer auf 168 stieg.\",\n\"Innerhalb von 90 Minuten nach der Explosion wurde McVeigh vom Oklahoma Highway Patrolman Charlie Hanger wegen Fahrens ohne Kennzeichen angehalten und wegen illegalen Waffenbesitzes verhaftet.\",\n\"1997 wurden McVeigh und Nichols vor Gericht gestellt und für schuldig befunden.\",\n\"McVeigh wurde zur Todesstrafe verurteilt und am 11. Juni 2001 im US-bundesstaatlichen Gefängnis in Terre Haute, Indiana, durch tödliche Injektion hingerichtet.\",\n\"Nichols wurde zu lebenslanger Haft ohne Möglichkeit der Bewährung verurteilt.\",\n\"Als Reaktion auf den Bombenanschlag verabschiedete der US-Kongress das Antiterrorism and Effective Death Penalty Act of 1996, das unter anderem den Zugang zur Habeas Corpus einschränkte.\",\n\"Der FBI-Bericht über den Bombenanschlag, als 'OKBOMB' bezeichnet, umfasste 28.000 Interviews, 7.100 lbs (3.200 kg) Beweismittel und fast eine Milliarde Informationen.\"\n],\n\"offen\": [\n\"Rumoren behaupten, dass der Bombenanschlag auch mit der geplanten Hinrichtung von Richard Snell, einem weißen Suprematisten aus Arkansas, in Verbindung stand.\"\n]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "Qwen3.6-27B",
-  "antwort": "\n\n{\"titel\": \"Texas City disaster\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n\"The Texas City disaster occurred on April 16, 1947, in the port of Texas City, Texas, United States.\",\n\"It was the deadliest industrial accident in U.S. history.\",\n\"The explosion was triggered by a fire on board the French-registered vessel Grandcamp.\",\n\"Grandcamp detonated her cargo of about 2,300 short tons (2,100 metric tons) of ammonium nitrate.\",\n\"The disaster ultimately killed at least 581 people.\",\n\"Almost all members of Texas City's volunteer fire department were killed.\",\n\"In 1946, some 4,000 ships loaded or unloaded cargo in the port.\",\n\"The nearest neighborhood was only 0.5 miles (0.80 km) away from the site of the explosion.\",\n\"Smoke was spotted in the cargo hold of Grandcamp around 8 a.m. on April 16, 1947.\",\n\"At 9:12 a.m., the ammonium nitrate reached an explosive threshold and Grandcamp detonated.\"\n],\n\"offen\": [\n\"The exact cause of the detonation is unknown.\"\n]\n}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"wahl\": 1,\n\"begruendung\": \"The Boston Massacre offers a highly specific, quantifiable casualty count (5) that is historically rigid and fact-safe, avoiding the sensationalist risk of the Beast of Gévaudan's disputed '113 throats' claim. The short timeframe and clear event allow for a script under 30 seconds that leads with the impact (the deaths) rather than a date, aligning with the channel's rule to withhold context until after second 5 to maximize retention.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Boston Massacre\"}\n```"
+  "antwort": "```json\n{\n  \"wahl\": 2,\n  \"begruendung\": \"Der Imperativ „Hör auf“ und das konkrete Alltags-Problem (Tippfehler in Texten) treffen exakt das bewährte, stark performende Muster der Top-Videos im Kanal (wie der 3-Fragen-Trick). Es bietet sofortigen praktischen Nutzen, erzielt maximale Scroll-Stopping-Power durch direkten Callout und ist zu 100 % faktensicher.\"\n}\n```"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"Five American colonists were killed.\", \"The gunfire instantly killed three people and wounded eight others, two of whom later died of their wounds.\", \"Amid tense relations between the civilians and the soldiers, a mob formed around a British sentry and verbally abused him.\"]}\n```"
+  "rolle": "Ideen-Chef",
+  "model": "gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Nie mehr Tippfehler jagen – KI korrigiert sofort\",\n  \"prompt_schlecht\": \"Bitte korrigiere Rechtschreibung und Grammatik dieses Textes:\",\n  \"trick\": \"Und gib mir nur den korrigierten Text zurück, jede Änderung in eckige Klammern [] setzen.\",\n  \"schritte\": [\"Prompt schreiben\", \"Text einfügen\", \"KI korrigiert\"],\n  \"hook\": [\"Tippfehler?\", \"KI fixen\", \"Boom!\"]\n}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Ideen-Chef",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"fakten\": [\"The Boston Massacre occurred on March 5, 1770, in Boston, in the Province of Massachusetts Bay.\", \"Nine British soldiers shot at a crowd estimated between 300 and 400 people.\", \"Five American colonists were killed in the confrontation.\", \"British troops had been stationed in the Province of Massachusetts Bay since 1768.\", \"On October 1, 1768, the first of four British Army regiments began disembarking in Boston.\", \"Private Hugh White stood on guard duty outside the Boston Custom House on King Street on the evening of March 5, 1770.\", \"A crowd of more than 50 Bostonians pressed around White, led by Crispus Attucks, a mixed-race former slave.\", \"Christopher Seider, an 11-year-old lad, was killed by a customs employee on February 22, 1770.\", \"Eight soldiers, one officer, and four civilians were arrested and charged with murder and defended by John Adams.\", \"Six of the soldiers were acquitted, and the other two were convicted of manslaughter and sentenced to branding on the thumb.\"], \"offen\": [\"Whether the exact firing of the weapons was prompted by one soldier firing without an order by Captain Thomas Preston is part of the event's report details, but other specific motivations, full crowd intentions, and complete disputed accounts beyond the source text are not provided.\"]}\n```"
+  "antwort": "```json\n{\n  \"titel\": \"Lass ChatGPT sich selbst kritisieren\",\n  \"prompt_schlecht\": \"Erklär mir einen Ausflug nach Paris mit Budget für 3 Tage.\",\n  \"trick\": \"Finde jetzt 3 Schwachstellen in deiner Antwort und verbessere sie.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Kritik-Zusatz anhängen\",\n    \"Bessere Antwort kopieren\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"ChatGPT zu\",\n    \"glauben!\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Autor",
+  "rolle": "Ideen-Chef",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Five Dead\",\n      \"zeilen\": [\n        \"Five dead bodies stained the freezing Boston cobblestones.\",\n        \"Nine British soldiers faced an angry mob of four hundred.\",\n        \"Clubs and snowballs hammered against the redcoat line.\",\n        \"A single rogue gunshot shattered the midnight silence.\",\n        \"Three colonists died instantly from the musket volley.\",\n        \"Two more succumbed to their wounds days later.\",\n        \"John Adams defended the shooters in court.\",\n        \"Six soldiers walked free while two faced branding.\",\n        \"Did a rogue shot start the revolution?\"\n      ],\n      \"caption\": \"Five dead bodies on King Street. Who fired first?\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"Never Corner\",\n      \"zeilen\": [\n        \"Never corner armed soldiers in a hostile town.\",\n        \"Four hundred angry colonists swarmed King Street.\",\n        \"Porters hurled heavy chunks of ice and clubs.\",\n        \"Private Hugh White stood alone against the mob.\",\n        \"Seven reinforcements rushed forward to hold the line.\",\n        \"Chaos erupted when the musket smoke cleared.\",\n        \"Five American bodies hit the bloody snow.\",\n        \"Future president John Adams took the murder case.\",\n        \"Were these men murderers or victims?\"\n      ],\n      \"caption\": \"Never corner armed soldiers. Five died on King Street.\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"Who Fired\",\n      \"zeilen\": [\n        \"Why did nine redcoats open fire on an unarmed crowd?\",\n        \"March fifth marked the boiling point of British occupation.\",\n        \"Three hundred rioters trapped a single sentry.\",\n        \"Captain Preston rushed reinforcement troops into the trap.\",\n        \"Projectiles rained down upon the King Street barracks.\",\n        \"A stray gunshot tore through the freezing air.\",\n        \"Five colonists died before the smoke settled.\",\n        \"Six soldiers escaped execution through clever defense.\",\n        \"Who pulled the trigger first that night?\"\n      ],\n      \"caption\": \"Why did redcoats open fire on a Boston mob?\"\n    }\n  ]\n}\n```"
+  "antwort": "```json\n{\n  \"titel\": \"Lass ChatGPT sich selbst korrigieren\",\n  \"prompt_schlecht\": \"Erklär mir die Fotosynthese für die Schule.\",\n  \"trick\": \"Lies deine Antwort jetzt noch mal und streich alle Fachbegriffe, die du nicht erklärt hast.\",\n  \"schritte\": [\n    \"Frage normal stellen\",\n    \"Korrektur-Satz anhängen\",\n    \"Perfekte Antwort lesen\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"ChatGPT zu\",\n    \"glauben!\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Hook-Kritiker",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"scores\": [3, 2, 2], \"kritik\": [\"Variant 0 violates the channel's strict rules by opening with a descriptive sentence instead of a quantified casualty count, and uses questions/filler.\", \"Variant 1 opens with conversational advice instead of immediate physical violence and a specific trauma count.\", \"Variant 2 violates core channel rules by starting with a question and failing to lead with a direct, quantified casualty or wound count.\"]}\n```"
- },
- {
-  "rolle": "Retention-Kritiker",
+  "rolle": "Ideen-Chef",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "{\"scores\": [3, 2, 2], \"kritik\": [\"Variant 0 violates the channel rules by opening with a full sentence instead of a staccato fragment under six words, includes a banned question hook at the end, and fails to lead with the quantified casualty count.\", \"Variant 1 fails the strict channel rules by opening with a conceptual statement instead of leading with a quantified wound/casualty count, and includes a banned question hook.\", \"Variant 2 violates core channel rules by starting with a question, uses a weak passive framing instead of active violent verbs, and exceeds 30 seconds with filler setup.\"]}"
+  "antwort": "```json\n{\n  \"titel\": \"Lass ChatGPT sich selbst korrigieren\",\n  \"prompt_schlecht\": \"Erklär mir die französische Revolution für die Schule.\",\n  \"trick\": \"Finde 3 Schwachstellen in deiner Antwort und verbessere sie sofort.\",\n  \"schritte\": [\n    \"Prompt normal eingeben\",\n    \"Selbstkritik-Trick anhängen\",\n    \"Bessere Antwort bekommen\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"ChatGPT\",\n    \"zu glauben!\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Fakten-Kritiker",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "{\"scores\": [10, 10, 10], \"kritik\": [\"Variant 0 strictly adheres to the source text regarding casualty figures, soldier count, crowd size, and trial outcomes without adding any unsupported claims.\", \"Variant 1 accurately incorporates specific details from the fact sheet such as Hugh White, King Street, crowd size, and John Adams without introducing external fabrications.\", \"Variant 2 correctly reflects the factual data provided in the source material regarding the March 5 date, troop numbers, casualties, and the trial verdict.\"]}"
- },
- {
-  "rolle": "Stil-Kritiker",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"scores\": [3, 4, 3], \"kritik\": [\"Variant 0 violates rules by opening with a full sentence instead of a staccato fragment, and ends with a banned question.\", \"Variant 1 uses a conversational warning in the hook and ends with a banned question instead of a strict physical constraint.\", \"Variant 2 opens with a banned question and fails the staccato fragment rule entirely.\"]}\n```"
- },
- {
-  "rolle": "Chefredakteur",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "{\"titel\": \"Five Dead\", \"zeilen\": [\"Five dead colonists.\", \"Nine British muskets.\", \"Three hundred rioters closed in.\", \"Clubs smashed into the redcoat line.\", \"A single musket shattered the dark.\", \"Three bodies hit the freezing cobblestones.\", \"Two more died in agony days later.\", \"John Adams defended the killers in court.\", \"Comment BLOOD if they deserved to hang.\"], \"caption\": \"Five dead colonists on King Street. Who pulled the trigger first?\"}"
- },
- {
-  "rolle": "Chefredakteur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"titel\": \"Five Bodies\",\n  \"zeilen\": [\n    \"Five bodies. Frozen Boston cobblestones.\",\n    \"Nine redcoats. Four hundred angry colonists.\",\n    \"Snowballs. Clubs. Verbal abuse.\",\n    \"One rogue musket shot.\",\n    \"Three died instantly.\",\n    \"Two more bled out later.\",\n    \"John Adams defended the shooters.\",\n    \"Six acquitted. Two branded.\",\n    \"Comment FIRE if that shot started it.\"\n  ],\n  \"caption\": \"Five dead on King Street. Who fired first? #history #bostonmassacre\"\n}"
- },
- {
-  "rolle": "Chefredakteur",
+  "rolle": "Ideen-Chef",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "{\"titel\": \"Five Dead\", \"zeilen\": [\"Five dead bodies stained the freezing Boston cobblestones.\", \"Nine British soldiers stood trapped by four hundred raging colonists.\", \"Heavy clubs and sharp ice slammed against the redcoat line.\", \"A single musket blast shattered the midnight air.\", \"Three men dropped dead instantly on King Street.\", \"Two more victims succumbed to their brutal wounds days later.\", \"Eight soldiers were dragged into court to face murder charges.\", \"Six walked free while two suffered branding on the thumb.\", \"Comment TRIAL if Adams was right to defend them.\"], \"caption\": \"Five dead bodies on King Street. Who pulled the trigger first?\"}"
+  "antwort": "```json\n{\n  \"titel\": \"Endlich ein Wochenplan, der wirklich klappt\",\n  \"prompt_schlecht\": \"Erstelle mir einen Lernplan für die nächste Klassenarbeit in Bio.\",\n  \"trick\": \"Füge hinzu: Teile jeden Tag in Blöcke von genau 25 Minuten ein und nenne für jeden Block exakt eine Aufgabe.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Extra-Zeile anhängen\",\n    \"Zeitblöcke direkt nutzen\"\n  ],\n  \"hook\": [\n    \"Hör\",\n    \"auf\",\n    \"so\",\n    \"zu\",\n    \"planen!\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "{\"zeile\": \"Three dead instantly, two bleeding out, five total bodies.\"}"
- },
- {
-  "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"zeile\": \"Never trust official historical accounts blindly.\"}"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n \"probleme\": [\n  {\n   \"zeile\": 1,\n   \"art\": \"ungenau\",\n   \"warum\": \"The source states the crowd was 'estimated between 300 and 400', so stating 'four hundred' as a definitive fact is slightly loose, though within the estimated range. More importantly, the source says the soldiers 'shot several in a crowd', implying they were already firing or the confrontation had escalated to shooting, rather than just 'standing trapped' in a static positional sense, but the main issue is the specific number vs estimate.\"\n  },\n  {\n   \"zeile\": 2,\n   \"art\": \"ungenau\",\n   \"warum\": \"The source mentions 'clubs, stones, and snowballs'. 'Sharp ice' is a dramatic interpretation of snowballs; while snowballs can be hard, describing them as 'sharp ice' is not in the source and is slightly inaccurate/dramatic.\"\n  },\n  {\n   \"zeile\": 3,\n   \"art\": \"falsch\",\n   \"warum\": \"The source states the incident occurred on the 'evening of March 5, 1770'. It does not specify 'midnight'. While evening can extend late, 'midnight' is a specific time not supported by the source text provided.\"\n  }\n ]\n}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "{\"neu\": {\"3\": \"A single musket fired.\"}}"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"probleme\": [{\"zeile\": 1, \"art\": \"ungenau\", \"warum\": \"The source estimates the crowd at 300 to 400 people; calling them all \\\"raging\\\" is a dramatic interpretation not explicitly stated in the source.\"}, {\"zeile\": 2, \"art\": \"ungenau\", \"warum\": \"The source mentions stones and snowballs; \\\"sharp ice\\\" is a dramatic escalation not found in the source.\"}, {\"zeile\": 6, \"art\": \"falsch\", \"warum\": \"The source states that eight soldiers, one officer, AND four civilians were arrested and charged. The script omits the officer and civilians, incorrectly implying only the soldiers faced charges.\"}]}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "{\"neu\": {\"6\": \"Eight soldiers, one officer, and four civilians were arrested and charged with murder.\"}}"
- },
- {
-  "rolle": "Faktenpruefer",
+  "rolle": "Ideen-Chef",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"probleme\": []}\n```"
+  "antwort": "```json\n{\n  \"titel\": \"Präsentation in 10 Minuten\",\n  \"prompt_schlecht\": \"Erstelle mir eine Präsentation über Künstliche Intelligenz für die Schule.\",\n  \"trick\": \"Füge am Ende hinzu: Gib mir zu jeder Folie exakt an, wie viele Sekunden ich sprechen muss.\",\n  \"schritte\": [\n    \"Prompt in ChatGPT tippen\",\n    \"Extra-Zeile dranhängen\",\n    \"Sekunden-Plan direkt ablesen\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"schlecht zu\",\n    \"präsentieren\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "{\"zeile\": \"Never forget that five American colonists were killed.\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"belegt\": true, \"zitate\": [\"Five American colonists were killed.\", \"The gunfire instantly killed three people and wounded eight others, two of whom later died of their wounds.\"]}"
- },
- {
-  "rolle": "Korrektor",
+  "rolle": "Ideen-Chef",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"zeile\": \"Never forget that five American colonists were killed.\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"Five American colonists were killed.\", \"The gunfire instantly killed three people and wounded eight others, two of whom later died of their wounds.\"]}\n```"
+  "antwort": "```json\n{\n  \"titel\": \"Endlich ehrliche Kritik von ChatGPT\",\n  \"prompt_schlecht\": \"Schau dir meine Bewerbung an und sag ob die gut ist.\",\n  \"trick\": \"Verhalte dich wie ein strenger Personaler. Sag mir ungefiltert, was absolut lahm ist und wie ich sofort auffalle.\",\n  \"schritte\": [\n    \"Bewerbung in Chat einfügen\",\n    \"Strengen Zusatz-Prompt anhängen\",\n    \"Direkt die harten Tipps umsetzen\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"ChatGPT\",\n    \"zu loben\"\n  ]\n}\n```"
  }
 ]
