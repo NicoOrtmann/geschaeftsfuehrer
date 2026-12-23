@@ -1,8 +1,8 @@
-*   **Konkrete Nennung statt Kategorie:** Der Hook muss das exakte Anwendungsgebiet benennen (z. B. „Berlin-Trip“, „Einkaufsliste“), da generische Themen („Lernplan“) und Abstraktionen („Halluzinationen“) zu deutlich geringeren 3-Sekunden-Raten führen.
-*   **Imperativ „Hör auf“:** Formulierungen wie „Hör auf, ChatGPT so...“ performen objektiv besser (bis zu 77% 1s-Halt) als Fragen oder passive Aussagen; dieser Mechanismus ist das bestvalidierte Muster der Daten.
-*   **Max. 8 Wörter im Overlay:** Der visuelle Hook muss extrem kurz sein (z. B. „KI lügt dich an“), während der Voice-Over-Text den Kontext liefern darf; lange Sätze im Text führen zu Abbruch.
-*   **Keine Aufzählungen im Hook:** Hooks, die mit „Dieser Trick“ oder „Mit diesem Zusatz“ beginnen, performen schwächer; das Zählen von Elementen (z. B. „3-Fragen-Trick“) wirkt dagegen vertrauensbildend und konkret.
-*   **Dauer unter 30 Sekunden:** Videos mit 24–28 Sekunden Länge haben eine höhere relative Watch-Time als Videos über 40 Sekunden; die Gesamtdauer muss strikt im 25–30s-Fenster gehalten werden.
-*   **Deutsch-only Obbligo:** Englische Hooks („Add start and end minutes...“) fuhren die niedrigsten View-Zahlen und Haltraten; der deutsche Markt reagiert ausschließlich auf natürliche deutsche Imperative.
-*   **Warnung vor Konsequenz:** Der Hook muss eine negative Konsequenz der aktuellen Methode andeuten („lügt dich an“, „Textwüsten“), um eine dringliche Lücke zu öffnen, die nur durch Fortschauen geschlossen wird.
-*   **Prompt sofort sichtbar:** Der spezifische Lösungsweg muss im Frame 0 oder direkt danach als Text sichtbar werden, da der Zuschauer das „Wie“ sehen muss, um zu bleiben.
+* **Imperativ mit „Hör auf“:** Hooks, die mit „Hör auf, ChatGPT so...“ starten, erreichen mit bis zu 77% die höchsten 1s- und 3s-Haltewerte in den Daten.
+* **Konkretes Anwendungsgebiet:** Das konkrete Ziel (z. B. „Berlin-Trip“, „Einkaufsliste“) im Hook schlägt abstrakte Kategorien deutlich bei der Retention.
+* **Deutsch-only:** Deutsche Hooks und Formulierungen erzielen konstant höhere Aufrufe und Haltraten als englische Varianten.
+* **Strenge Längenbegrenzung unter 30 Sekunden:** Videos mit einer Gesamtdauer zwischen 25 und 28 Sekunden haben eine messbar bessere relative Watch-Time als längere Clips über 40 Sekunden.
+* **Keine Aufzählungen im Hook:** Einstiege, die mit vagen Worten wie „Dieser Trick“ beginnen, fallen bei der 3s-Rate stark ab (unter 20%); konkrete Anweisungen sind überlegen.
+* **Negative Konsequenz als Öffner:** Der Hook muss direkt ein Problem oder eine negative Auswirkung benennen („lügt dich an“, „zu kompliziert“), um die Neugierde zu maximieren.
+* **Max. 8 Wörter im visuellen Overlay:** Der Text im ersten Frame muss extrem kurz und sofort lesbar sein, um den Zuschauer in Sekunde 1 zu halten.
+* **Prompt sofort im Bild:** Der konkrete Lösungsweg oder Befehl muss in den ersten Sekunden direkt im Text oder Bild auftauchen, ohne langes Intro.

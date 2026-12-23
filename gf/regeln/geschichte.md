@@ -1,10 +1,10 @@
-* **Lead with a quantified casualty or wound count in the first three words:** Specific counts of physical trauma (e.g., "113 throats," "Three puncture wounds," "150 animals") achieve the channel's highest 3-second retention (47%–52%).
-* **Anchor non-gore mysteries on a strict physical impossibility:** Stating an immediate physical paradox (e.g., "a room locked from the inside") generates the channel's peak watch time (9.6s).
-* **Ban all questions, prompts, and theory-bait from the hook:** Posing viewer questions (e.g., "Who do you think he was?") resulted in channel-worst retention at 3 seconds (21%) and watch time (2.2s).
-* **Cap total runtime strictly under 30 seconds:** Videos under 30 seconds drive the highest watch time (9.6s), while videos exceeding 35 seconds flatline at 4.5s–5.6s average view duration.
-* **Deliver hooks in staccato fragments under six words:** Short, broken statements (e.g., "Three puncture wounds. Eight sheep...") significantly outperform long, multi-clause setup sentences.
-* **Use violent, active physical verbs and eliminate passive markers:** Drive opening lines with active force ("ripped out," "dragged," "locked") and ban weak verbs ("vanished," "happened," "died").
-* **Withhold proper names, dates, and locations until after second 5:** Opening with names or years (e.g., "George Mallory," "In 1923," "In 1924") suppresses 3-second retention to 23%–32%.
-* **Prioritize predator attacks and bodily carnage over disappearances:** Predator attacks consistently hold 43%–52% at 3 seconds, whereas disappearance hooks stall at 23%–34%.
-* **Ban "POV" and contextual warm-up phrases entirely:** Meta-openers like "POV:" or conversational filler like "They say" cause severe drop-offs (59% at 1s, 24% at 3s).
-* **Match Frame 0 imagery to the exact noun of word one:** Pair the opening visual directly with the initial concrete subject (wounds, locked door, beast) to capture silent viewers before audio registers.
+*   Lead with a specific count of physical trauma or casualties in the first 1-3 words (e.g., "113 throats," "150 animals," "Three puncture wounds") to maximize 3-second retention and watch time.
+*   Open with concrete, physically impossible paradoxes (e.g., "room locked from the inside") for non-gore mysteries to drive peak watch time.
+*   Ban all direct questions to the audience in the opening hook; "Who do you think..." constructs cause the lowest 3-second retention (21%) and watch time (2.2s).
+*   Use strict staccato phrasing with fewer than six words in the first sentence; avoid multi-clause setups.
+*   Force active, violent physical verbs ("ripped," "dragged," "locked"); ban weak passive verbs ("vanished," "happened").
+*   Withhold all proper names, specific years, and locations until after the 5-second mark; opening with dates like "In 1924" suppresses retention to 23-32%.
+*   Match Frame 0 visual directly to the first concrete noun (e.g., blood on a door, a beast) to retain silent viewers before audio is processed.
+*   Keep total runtime tight; while <30s is ideal, prioritize the **visual hook strength** over length, as a 43s video with a "150 animals" hook outperformed shorter videos with weaker hooks.
+*   Ban meta-openers like "POV:" and conversational fillers like "They say" which cause 59% drop-off at 1s.
+*   Pair high-retention hooks (counts/paradoxes) with immediate visual proof in the first second; do not use text overlays for the hook, ensure the spoken word and the image center-object are the same entity.
