@@ -1,22 +1,18 @@
 {
  "geschichte": {
   "offen": [
-   "Dunwich Beast: Head severed. Thrown into cave. No body found. Who pulled it up?",
-   "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison detected. What did they eat?",
-   "Babi Yar: 33,771 victims buried. Nazi pit hides secrets.",
-   "Battle of Cannae: 50,000 Romans fall. Hannibal's double‑envelopment shocks.",
-   "Boston Massacre: Five colonists die. Midnight tension erupts.",
-   "Hindenburg disaster: Thirty‑six perish. Hydrogen fire engulfs airship.",
-   "Great Molasses Flood: Twenty‑one drown in sticky wave. Boston's sweet terror.",
    "Bombing of Dresden: Twenty‑five thousand die. Firestorm razes historic city.",
    "Texas City disaster: 581 perish. Oil tanker explosion lights night.",
-   "Johnstown Flood: 2,209 drown. Dam fails, water engulfs town.",
-   "Oklahoma City bombing: 168 perish. Federal building blown to rubble.",
    "Isdal Woman: 900 burned pills. Fingerprints sanded off. Unidentified corpse burning.",
    "Keddie cabin murders: Three bound bodies. Kitchen knives bent. Skulls fractured.",
    "Smuttynose Island murders: Two women hacked. Heavy wood axe. One survivor hiding.",
    "Jonestown massacre: 918 poisoned bodies. Cyanide injected. Armed guards watching.",
-   "Mount St. Helens eruption: 57 die. Volcano blasts northward, forest shattered."
+   "Oklahoma City bombing: 168 perish. Federal building blown to rubble.",
+   "Dunwich Beast: Head severed. Thrown into cave. No body found. Who pulled it up?",
+   "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison detected. What did they eat?",
+   "Babi Yar: 33,771 victims buried. Nazi pit hides secrets.",
+   "Mount St. Helens eruption: 57 die. Volcano blasts northward, forest shattered.",
+   "Boston Massacre: Five colonists die. Midnight tension erupts."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -496,7 +492,11 @@
    "1908 Messina earthquake: 80,000 perish. Sicily shudders, city vanishes.",
    "Battle of the Somme: 57,470 fall. Somme's first day shatters armies.",
    "1985 Mexico City earthquake: 10,000 die. City shakes, skyscrapers crumble.",
-   "1974 Super Outbreak: 319 die. Tornado swarm ravages Kentucky."
+   "1974 Super Outbreak: 319 die. Tornado swarm ravages Kentucky.",
+   "Battle of Cannae: 50,000 Romans fall. Hannibal's double‑envelopment shocks.",
+   "Great Molasses Flood: Twenty‑one drown in sticky wave. Boston's sweet terror.",
+   "Johnstown Flood: 2,209 drown. Dam fails, water engulfs town.",
+   "Hindenburg disaster: Thirty‑six perish. Hydrogen fire engulfs airship."
   ]
  },
  "ai-tricks": {

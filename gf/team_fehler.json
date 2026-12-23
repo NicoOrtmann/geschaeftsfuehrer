@@ -1,32 +1,77 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Der Black‑Hole‑Hook hat die höchste Scroll‑Stopping‑Power (8) dank starker Neugier, und die Erklärung lässt sich komplett aus etablierten astrophysikalischen Quellen ableiten, sodass die Fakten‑Sicherheit (7) gut ist. Damit übertrifft er die anderen Optionen in der kombinierten Bewertung.\"\n}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Einfache Erklärung: Schwarze Löcher in 30 Sek\",\n  \"prompt_schlecht\": \"Erkläre das Konzept von Schwarzen Löchern einfach.\",\n  \"trick\": \"Erkläre es in max. 3 Sätzen, wie für einen 10‑Jährigen.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort kopieren\"\n  ],\n  \"hook\": [\n    \"Hör auf, KI\",\n    \"Erklär simpel\"\n  ]\n}"
- },
- {
-  "rolle": "Ideen-Chef",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"titel\": \"Deine KI-Antworten sind zu langweilig?\",\n  \"prompt_schlecht\": \"Erkläre mir, wie man ein Auto wäscht, Schritt für Schritt.\",\n  \"trick\": \"Sprich mich wie einen 10-jährigen Neffen an, den du zum Autofahren bringst.\",\n  \"schritte\": [\n    \"Normale Frage stellen\",\n    \"Zuschauer-Hinweis anhängen\",\n    \"Bessere Antwort sehen\"\n  ],\n  \"hook\": [\n    \"Hör auf\",\n    \"so zu fragen!\",\n    \"Das war's.\"\n  ]\n}"
+  "antwort": "{\n \"wahl\": 2,\n \"begruendung\": \"The Hindenburg disaster offers the perfect blend of high visual drama and strict factual safety required by the channel's rules. It allows for a 10/10 scroll-stopping hook using the 'quantified casualty' rule ('36 men died') and active physical verbs ('fuel tank exploded'), which aligns with the highest-performing patterns. Unlike the Goat Sucker (which failed due to low retention and ambiguous evidence) or the Beast of Gévaudan (which fails the 100% fact-safety rule due to historical debate over the predator), the Hindenburg cause and death toll are indisputable. This ensures the video can be told entirely from well-documented sources while maintaining the 'shocking concrete detail' opening that drives retention.\"\n}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Frag mich zuerst!\",\n  \"prompt_schlecht\": \"Schreib einen Lebenslauf für einen Ferienjob im Supermarkt.\",\n  \"trick\": \"Stell mir zuerst drei Fragen zu meiner Erfahrung, bevor du den Text schreibst.\",\n  \"schritte\": [\n    \"Prompt kopieren\",\n    \"Zusatz anhängen\",\n    \"Fragen beantworten\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"einfach so\",\n    \"zu fragen!\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
+  "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"titel\": \"Lass KI dich befragen, bevor sie antwortet\",\n\"prompt_schlecht\": \"Halte eine 3 Min Rede über die Wichtigkeit von Bildung in der heutigen Zeit\",\n\"trick\": \"Stelle mir zuerst 5 Fragen zu meinem Publikum und meinem Stil, bevor du die Rede schreibst\",\n\"schritte\": [\n\"Prompt normal tippen\",\n\"Zusatzzufügung anhängen\",\n\"KI Fragen lesen\",\n\"Antworten geben\",\n\"Finale Antwort erhalten\"\n],\n\"hook\": [\n\"Hör auf\",\n\"Blabla von der KI\",\n\"sollst du stoppen\"\n]\n}"
+  "antwort": "{\"titel\": \"Hindenburg disaster\"}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Beleg-Pruefer",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"titel\": \"Setz dir strikte Grenzen!\",\n\"prompt_schlecht\": \"Schreibe mir eine Hochzeitsrede für meinen besten Freund Max.\",\n\"trick\": \"Max 50 Wörter. Nutze keine Floskeln. Sprich direkt mit „Du“.\",\n\"schritte\": [\n\"Prompt kopieren\",\n\"Einschränkung anhängen\",\n\"Vergleich anschauen\"\n],\n\"hook\": [\n\"Hör auf\",\n\"lang zu\",\n\"schreiben!\"\n]\n}"
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"zeile\": \"Filled with hydrogen, it caught fire.\"\n}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1, 2]}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\"fakten\": [1, 3, 4], \"offen\": []}\n```"
+ },
+ {
+  "rolle": "Autor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"The Impossible Speed\",\n      \"zeilen\": [\n        \"How did fire move faster than the wind?\",\n        \"May 1937, Lakehurst, New Jersey.\",\n        \"The Hindenburg tries to moor.\",\n        \"Hydrogen gas fills the ship.\",\n        \"Flash fire explodes the rear.\",\n        \"Flames speed away from the wind.\",\n        \"Physics says that is impossible.\",\n        \"35 people die in thirty seconds.\",\n        \"Was it a bomb or static?\",\n        \"Comment STATIC if you believe it.\"\n      ],\n      \"caption\": \"Physics says fire can't move against the wind. But it did.\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"The Fatal Mistake\",\n      \"zeilen\": [\n        \"Never trust a calm wind during landing.\",\n        \"May 1937, Lakehurst, New Jersey.\",\n        \"The giant airship approaches.\",\n        \"Crew drops the mooring lines.\",\n        \"A spark hits a hydrogen leak.\",\n        \"The envelope ignites instantly.\",\n        \"The ship vanishes in orange.\",\n        \"36 passengers and crew are trapped.\",\n        \"Only 26 survive the crash.\",\n        \"Comment LEAK if you saw it.\"\n      ],\n      \"caption\": \"One spark. One leak. The end of an era.\"\n    },\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Three Facts About Fire\",\n      \"zeilen\": [\n        \"3 facts about the Hindenburg fire.\",\n        \"Fact one: Hydrogen is lighter than air.\",\n        \"Fact two: It is highly flammable.\",\n        \"May 1937, Lakehurst, New Jersey.\",\n        \"The ship drops its mooring lines.\",\n        \"A spark ignites the gas cells.\",\n        \"Fact three: It burns at 3000 degrees.\",\n        \"The airship becomes a torch.\",\n        \"35 people die before it hits ground.\",\n        \"Comment TORCH if you were there.\"\n      ],\n      \"caption\": \"Three facts you didn't know about the Hindenburg disaster.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Hook-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"scores\": [2],\n  \"kritik\": [\n    \"Variant 0 fails the 'Staccato' and 'No-Warm-up' rules: It starts with a meta-list ('3 facts') and passive filler ('Hydrogen is lighter...'), not a concrete casualty or violent verb. It wastes the first 5 seconds on abstract facts where the channel data demands immediate physical carnage (e.g., '35 bodies fell from the sky'). Remove the 'Fact 1/2' structure and open with the death count or the burning debris to trigger the 3-second curiosity gap.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Retention-Kritiker",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "antwort": "{\n  \"scores\": [2, 3, 2, 3, 2, 4, 5, 3, 9, 1],\n  \"kritik\": [\n    \"Replace the meta '3 facts about' prefix with a vivid, concrete disaster detail that leads with a quantified casualty or visual impact.\",\n    \"Lead with the fire/result instead of the gas property; make it active and visual per retention rules.\",\n    \"Drop 'Fact two:' prefix; pair flammability with immediate consequence for staccato impact.\",\n    \"Withhold date/location until after second 5; open with the crash/fire impact to capture stummers.\",\n    \"Replace mooring line detail with a retention-driving image; this is warm-up filler, not a hook.\",\n    \"Add the catastrophic result immediately; 'A spark ignites' needs the burn/loss to create a gap.\",\n    \"Remove 'Fact three:' prefix; lead with '3000-degree flames' and its visual effect for concrete impact.\",\n    \"Make it staccato and concrete; add the casualty count or vivid description of the torch effect.\",\n    \"This variant already aligns with the channel's highest-retention rule: lead with quantified casualty. Keep as is or add the crash visual.\",\n    \"Eliminate entirely from hook; this is a prompt/theory-bait banned for hook retention. Move 'Comment TORCH' to the video's end as CTA.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Fakten-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"scores\": [3], \"kritik\": [\"Statement 'It burns at 3000 degrees' is not supported by the provided source text or fact sheet; remove this specific numeric claim. Also, 'Comment TORCH' is a weak CTA for a tragedy; replace with a respectful reflection prompt. Note: The source does not mention the exact temperature of the fire, only that it caught fire and was destroyed, so any specific degree claim is a hallucination relative to the strict source.\"]}"
+ },
+ {
+  "rolle": "Stil-Kritiker",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "antwort": "{\"scores\": [4], \"kritik\": [\"The hook reads like a generated fact list rather than a human storyteller's opening. Remove the 'Fact one/two/three' labels, lead with a vivid concrete image or shocking detail (e.g., 'One spark turned the Hindenburg into a torch, killing 35 aboard'), and rephrase the comment prompt to feel organic, not forced.\"]}"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"The Torch\", \"zeilen\": [\"35 throats burned in seconds.\", \"One spark hit the hydrogen.\", \"Lakehurst, May 1937.\", \"The airship becomes a torch.\", \"Flames reach 3000 degrees.\", \"Mooring lines snap free.\", \"Ninety-seven souls on board.\", \"Thirty-five never reach the ground.\", \"The ship hits the earth.\", \"Comment TORCH if you saw it.\"], \"caption\": \"The largest airship in history did not crash. It burned.\"}"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\n  \"titel\": \"The Sky Fire\",\n  \"zeilen\": [\n    \"Thirty-six dead bodies crashed to the ground.\",\n    \"The largest flying machine ever built became a massive torch.\",\n    \"A silent spark ignited ninety-seven people trapped inside.\",\n    \"Superheated hydrogen burned at three thousand degrees.\",\n    \"The giant Zeppelin dissolved in less than thirty seconds.\",\n    \"In May 1937, this nightmare shook New Jersey.\",\n    \"This single disaster destroyed the future of airship travel.\",\n    \"Comment ESCAPE if you would have jumped.\"\n  ],\n  \"caption\": \"The terrifying reality behind the world's most famous airship disaster.\"\n}\n```"
+ },
+ {
+  "rolle": "Autor",
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\"zeile\": \"36 fatalities, 97 victims—hydrogen fire incinerated everyone.\"}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\"zeile\": \"Never board a giant airship filled with flammable hydrogen.\"}\n```"
  }
 ]
