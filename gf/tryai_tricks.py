@@ -125,6 +125,8 @@ def _autor(k, a, b, nische, cfg, kritik="", erzaehlung="klassisch"):
                 f"TRICK PROMPT: {k['prompt_gut']}\nITS REAL ANSWER: {_kurz(b, 900)}\n\nTHE TRICK: {k['trick']}\n\n"
                 "Rules: 7 to 10 spoken lines, 65 to 90 words in total. Line 1 = hook, max 8 words, spoken in under 2.5 seconds. "
                 + _hook_regel(cfg) +
+                " Show exactly one change to the prompt. Say the short, reusable instruction from the tested trick prompt "
+                "aloud, then name one concrete difference visible in the two answers. Never promise a list of tips or mistakes. "
                 " Never open with a topic label like 'Der Unterschied zwischen...', 'Heute zeige ich', 'So nutzt du'. No greeting, no "
                 "'hold on', no 'wait for it', no vague teaser. "
                 "Describe the two answers ONLY as they really are (you can read them above). Never invent quotes or put paraphrases in quotation marks. Plain spoken language, no hype words. "

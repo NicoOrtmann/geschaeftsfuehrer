@@ -774,6 +774,9 @@ def gedaechtnis_laden(nische):
     import kritiker_check
     frueher = serie.gedaechtnis(kritiker_check.konto_von(nische))
     erlaubt, gesperrt = serie.mechanismus_plan(nische, frueher)
+    if nische == "ai-tricks" and "liste" in erlaubt:
+        erlaubt.remove("liste")
+        gesperrt.append("liste")
     HOOK_PLAN[0], HOOK_PLAN[1] = erlaubt, gesperrt
     FAMILIEN_GESPERRT.clear()
     FAMILIEN_GESPERRT.update(e["familie"] for e in frueher[-serie.SPERRE_FAMILIE:] if e.get("familie"))
