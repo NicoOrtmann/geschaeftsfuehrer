@@ -516,12 +516,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "KI lügt dich bei historischen Jahreszahlen an.",
-   "Hör auf, ChatGPT deine Entschuldigung so schreiben zu lassen.",
-   "So zwingst du ChatGPT zum Takt für dein Workout.",
-   "KI lügt dich bei chemischen Formeln an.",
-   "Hör auf, ChatGPT deine Bildunterschrift ohne Zielgruppe zu geben.",
-   "So zwingst du ChatGPT zum Fehler-Check deiner Excel-Formel.",
    "KI lügt dich bei Film-Zitaten an.",
    "Hör auf, Zusammenfassungen ohne Längen-Limit zu verlangen.",
    "So zwingst du ChatGPT zum Quiz deiner Vokabeln.",
@@ -532,7 +526,11 @@
    "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
    "Erstelle in einer Zeile einen überzeugenden Elevator‑Pitch für deine Startup‑Idee",
    "Hook: „Hör auf, ChatGPT nach Protein-Quellen zu fragen!“\n0-2s: Bild: Textwüste auf Screen. Overlay: Hör auf, ChatGPT so zu fragen! | Voice: Hör auf, ChatGPT nach Protein-Quellen zu fragen!\n2-6s: Bild: Scrollen durch endlosen Fließtext. | Voice: Du willst Fakten, kriegst aber nur eine riesige Textwüste ohne Übersicht.\n6-12s: Bild: Tippen des neuen Prompts. | Voice: Nutze den Tabellen-Befehl: „Erstelle eine 3-spaltige Tabelle für [Thema] mit Spalten für [A] und [B].“\n12-20s: Bild: Saubere Tabelle erscheint. | Voice: Beispiel: „Erstelle eine Tabelle für vegane Proteinquellen mit Gramm und Kalorien.“ – Viel besser, oder?\n20-26s: Bild: Host zeigt auf Handy mit CTA-Text. | Voice: Schreib „Tabelle“ in die Kommentare für meine Top 5 Prompt-Vorlagen!",
-   "Hör auf, ChatGPT nach deiner Wanderroute zu fragen."
+   "Hör auf, ChatGPT nach deiner Wanderroute zu fragen.",
+   "Hör auf, ChatGPT deine Entschuldigung so schreiben zu lassen.",
+   "So zwingst du ChatGPT zum Takt für dein Workout.",
+   "Hör auf, ChatGPT deine Bildunterschrift ohne Zielgruppe zu geben.",
+   "So zwingst du ChatGPT zum Fehler-Check deiner Excel-Formel."
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -669,7 +667,9 @@
    "Hör auf, Tippfehler in langen Texten selbst zu suchen.",
    "So zwingst du ChatGPT zum 15-Minuten-Workout ohne Geräte.",
    "Hör auf, unstrukturierte Daten händisch in Excel-Tabellen zu kopieren.",
-   "So zwingst du ChatGPT zum Sparplan für dein erstes Auto."
+   "So zwingst du ChatGPT zum Sparplan für dein erstes Auto.",
+   "KI lügt dich bei historischen Jahreszahlen an.",
+   "KI lügt dich bei chemischen Formeln an."
   ]
  }
 }

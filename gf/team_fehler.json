@@ -1,72 +1,17 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"titel\": \"Keddie murders\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Sheila discovered three dead bodies bound with tape\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n2\n]\n}"
- },
- {
   "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-20b",
+  "antwort": "{\"wahl\":0,\"begruendung\":\"Der Hook \\\"KI lügt dich bei historischen Jahreszahlen an\\\" greift ein aktuelles, stark diskutiertes Problem von KI‑Halluzinationen an und weckt sofortige Neugier. Durch die Verknüpfung mit konkreten, peer‑reviewten Studien (z. B. OpenAI‑Research‑Reports, arXiv‑Paper zu Halluzinationen) lässt sich die Aussage eindeutig belegen, sodass der Inhalt 100 % faktenbasiert bleibt. Die Kombination aus einer provokanten Aussage, einer klaren, überprüfbaren Problemstellung und dem Versprechen, das Phänomen zu erklären, bietet sowohl hohe Scroll‑Stopping‑Power (9/10) als auch ein hohes Maß an Fakten‑Sicherheit (8/10).\"}"
+ },
+ {
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Bannerman Castle offers a dramatic, quantified death count (39 bodies) that fits the channel's proven hook of \\\"X bodies\\\" and can be visualized with the burned ruins, delivering strong scroll‑stopping power while still being based on documented historical reports. It balances high curiosity with acceptable factual safety compared to the more sensitive Sandy Hook case.\"\n}"
+  "antwort": "{\n  \"titel\": \"KI lügt bei Jahreszahlen – so checkst du\",\n  \"prompt_schlecht\": \"Nenne die wichtigsten Erfindungen des 19. Jahrhunderts mit Jahreszahlen.\",\n  \"trick\": \"Nur exakt belegbare Jahreszahlen, unsichere mit '(ungefähr)' kennzeichnen.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort prüfen\"\n  ],\n  \"hook\": [\n    \"KI lügt Zahlen\",\n    \"Check sofort!\",\n    \"Nie wieder Fehler\"\n  ]\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Bannerman Castle\"\n}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\"wahl\": 0, \"begruendung\": \"Option 0 (Waco siege) selected: quantified casualties 76 dead, 51 children align with channel's highest-retention pattern of leading with injury counts. Scroll-stopping power 6/10 – strong numbers but trailing question 'Who lit the match?' penalizes 3-sec retention per data (questions drop to 21%); reformatting hook to open with the counts as a statement would push to 8/10. Fact safety 7/10 – 1993 siege is well-documented by FBI/official reports, but the question invites conspiracy angles; sticking to verified findings ensures 100% factual delivery.\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Waco siege\"}"
- },
- {
-  "rolle": "Rechercheur",
+  "rolle": "Experiment-Richter",
   "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"fakten\": [\"Vom 28. Februar bis zum 19. April 1993 belagerten US-Bundes- und texanische Strafverfolgungsbehörden die Ranch 'Mount Carmel Center' der Branch Davidians, 13 Meilen (21 km) nordöstlich von Waco, Texas.\", \"Die ATF verdächtigte die Gruppe um Anführer David Koresh, illegale Waffen zu horten, und erwirkte einen Durchsuchungsbefehl für das Gelände sowie Haftbefehle gegen Koresh und mehrere Mitglieder.\", \"Die ATF plante eine plötzliche Razzia am hellichten Tag, um die Bescheide zu vollstrecken.\", \"Der Überraschungseffekt ging verloren: Ein örtlicher Reporter, der von der Razzia erfahren hatte, fragte einen Postboten der US Postal Service nach dem Weg – dieser war zufällig Koreshs Schwager.\", \"Die Branch Davidians waren dadurch vollständig bewaffnet und vorbereitet; als die ATF die Razzia startete, brach ein heftiges Feuergefecht aus.\", \"Dabei starben vier ATF-Agenten und sechs Branch Davidians; die ATF betrat das Gelände, scheiterte aber an der Vollstreckung des Durchsuchungsbefehls.\", \"Daraufhin begann das FBI eine 51-tägige Belagerung, während der Verhandlungen einen Kompromiss suchen sollten.\", \"Am 19. April 1993 setzte das FBI CS-Gas (Tränengas) ein, um die Branch Davidians aus den Gebäuden zu treiben – kurz darauf stand das Mount Carmel Center in Flammen.\", \"Im Feuer starben 76 Branch Davidians, darunter 20–28 Kinder und Koresh; insgesamt forderte die Belagerung 86 Tote, darunter 28 Kinder.\", \"Ruby Ridge und Waco nannte Timothy McVeigh als Hauptgründe für den Oklahoma-City-Bombenanschlag, genau zwei Jahre später am 19. April 1995.\"], \"offen\": [\"Die Details der Belagerung und des Angriffs in Elk, Texas (außerhalb von Waco) – insbesondere der Ursprung des Feuers – werden von verschiedenen Quellen bestritten.\", \"Justizministeriumsberichte von Oktober 1993 und Juli 2000 behaupten, die Branch Davidians hätten das Feuer gelegt, räumen aber ein, dass das FBI pyrotechnische CS-Gasgranaten einsetzte.\", \"Die Berichte stützen sich auf Tonaufzeichnungen mit konkreten Gesprächen Koreshs darüber, mehr Brennstoff auf Heuhaufen zu schütten, sowie auf Luftaufnahmen mit angeblich mindestens drei gleichzeitigen Brandherden.\", \"Das FBI erklärt, keiner seiner Agenten habe am Tag des Feuers scharf geschossen; mehrere unabhängige Kritiker argumentieren, es seien scharfe Schüsse von Strafverfolgern abgegeben worden, und sehen die Kombination aus Schüssen und entflammbarem CS-Gas als wahre Brandursache.\"]}"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "{\"varianten\": [{\"mechanismus\": \"liste\", \"titel\": \"Waco Siege Raid\", \"zeilen\": [\"Four ATF agents and six Branch Davidians died in a sudden gunfight.\", \"The federal bureau obtained a search warrant for illegal weapons stockpiles.\", \"A local reporter inadvertently tipped off the target via a mail carrier.\", \"The surprise raid plan instantly failed because the occupants were fully armed.\", \"A fifty-one day FBI siege followed the failed daylight operation.\", \"Tear gas canisters were launched into the Mount Carmel Center compound.\", \"The entire wooden complex erupted into sudden raging flames.\", \"Eighty-six people lost their lives inside the burning Texas ranch.\", \"Comment FIRE if you think the federal agents caused the blaze.\"], \"caption\": \"Four ATF agents died when the Waco raid went wrong.\"}, {\"mechanismus\": \"warnung\", \"titel\": \"Waco ATF Raid\", \"zeilen\": [\"Never launch a surprise raid after your target knows you are coming.\", \"Federal agents planned a sudden daylight attack on the Texas compound.\", \"Suspected weapons stockpiles triggered search and arrest warrants for the group.\", \"A local reporter asked for directions from the leader's brother-in-law.\", \"The surprise advantage vanished before the agents reached the ranch gates.\", \"An intense gunfight erupted immediately as law enforcement breached the property.\", \"Four ATF officers and six compound residents died in the initial firefight.\", \"A fifty-one day siege ended when tear gas filled the wooden buildings.\", \"Comment RAID if the federal assault was doomed from the start.\"], \"caption\": \"How a leaked question ruined the federal raid at Waco.\"}, {\"mechanismus\": \"frage\", \"titel\": \"Waco Compound Fire\", \"zeilen\": [\"Why did a simple request for directions destroy a federal raid?\", \"The Bureau of Alcohol, Tobacco, and Firearms planned a sudden daylight attack.\", \"Suspected illegal weapons prompted a search warrant for the Texas ranch.\", \"A local reporter accidentally revealed the plan to the leader's brother-in-law.\", \"Compound members were fully armed and waiting when agents arrived.\", \"Four ATF agents died during the intense initial gunfight.\", \"A fifty-one day standoff followed under Federal Bureau of Investigation command.\", \"Tear gas attacks preceded the massive fire that killed seventy-six residents.\", \"Comment BLAME if the federal agency is responsible for the tragedy.\"], \"caption\": \"One accidental question ruined the entire federal operation at Waco.\"}]}"
- },
- {
-  "rolle": "Hook-Kritiker",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\"scores\": [4, 6, 5], \"kritik\": [\"Reframe the opening fact into a surprising cause: \\\"A postal worker’s tip betrayed the raid and doomed the agents.\\\",\", \"Anchor the counter‑rule to the exact moment: \\\"A reporter’s tip to Koresh’s brother-in-law undid the surprise attack before it started.\\\",\", \"Replace the question with a bold statement: \\\"The ATF raid collapsed because a reporter tipped off the leader’s brother-in-law.\\\"\"]}"
- },
- {
-  "rolle": "Retention-Kritiker",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\"scores\": [4, 2, 1], \"kritik\": [\"Condense the hook to a single staccato fragment under 6 words leading with the casualty count and remove the 'Comment FIRE' prompt.\", \"Replace the opening warm-up with the casualty count as the very first line and eliminate the 'Comment RAID' prompt.\", \"Remove the opening question and start with a numbered casualty fragment; delete the 'Comment BLAME' prompt.\"]}"
- },
- {
-  "rolle": "Fakten-Kritiker",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"scores\": [4, 8, 3], \"kritik\": [\"V0: Line 8 ('Eighty-six people lost their lives inside the burning Texas ranch') is not in the fact sheet — the source only names 4 ATF agents and 6 Branch Davidians in the raid; delete the death toll or replace with the sourced line 'the Mount Carmel Center burned shortly after' (and drop 'entire wooden complex', which the source does not state).\", \"V1: Line 5 invents timing ('before the agents reached the ranch gates') — the source only says the advantage of surprise was lost; replace with the sourced consequence: 'the ATF entered, but never served the search warrant.'\", \"V2: Line 8's 'seventy-six residents' is nowhere in the fact sheet and line 6 drops the six Branch Davidians who died — replace with the sourced figures ('four ATF agents and six Branch Davidians died in the initial gunfight') and end on the fire without an invented number.\"]}"
- },
- {
-  "rolle": "Stil-Kritiker",
-  "model": "z-ai/glm-5.3-flash",
-  "antwort": "{\"scores\": [6, 5, 4], \"kritik\": [\"Sounds like wire copy read aloud: passive 'were launched', the euphemism 'lost their lives', and ten identical 12-word sentences with no staccato break. Rewrite line 8 active and short ('Eighty-six burned inside that ranch'), and verify that 86 figure — your fact sheet only supports 4+6 and 76.\", \"The 'Never launch a surprise raid...' opener is listicle-robot, and it buries your one genuinely human line: a reporter asking a stranger for directions. Open with staccato casualties ('Four agents down. Six believers waiting, guns loaded.') and let the directions moment land as the turn.\", \"Nobody says 'The Bureau of Alcohol, Tobacco, and Firearms' or 'Federal Bureau of Investigation' out loud — that's brochure voice; say 'Federal agents' and 'the FBI', swap the written words 'preceded'/'prompted' for spoken verbs ('Then the fire came'), and convert the question hook into a statement — questions are your channel's worst 3-second pattern.\"]}"
+  "antwort": "Let me analyze this task carefully.\n\nThe task: Judge strictly whether BOTH answers actually did the task (no refusal, no \"please upload\", no request for missing info), and whether B is clearly and visibly better for a normal person.\n\nTASK: \"Nenne die wichtigsten Erfindungen des 19. Jahrhunderts mit Jahreszahlen.\" (Name the most important inventions of the 19th century with years.)\n\nTRICK PROMPT adds: \"Nur exakt belegbare Jahreszahlen, unsichere mit '(ungefähr)' kennzeichnen.\" (Only exactly verifiable years, mark uncertain ones with '(ungefähr)'.)\n\nANSWER A: Provides a chronological list of inventions with years:\n- 1804: Dampflokomotive (Trevithick) ✓\n- 1807: Dampfschiff (Fulton) ✓\n- 1816: Stethoskop (Laennec) ✓\n- 1826: Erste Fotografie (Niépce) ✓\n- 1837: elektrischer Telegraf (Morse) — Morse's telegraph patent was 1837, first practical demonstration 1837/1838, coded message 1844. This is roughly acceptable.\n- 1839: Vulkanisation (Goodyear) — actually Goodyear vulcanized rubber in 1839, patented 1844. Acceptable.\n- 1839: Daguerreotypie (Daguerre) ✓\n- 1846: Nähmaschine (Elias Howe) ✓\n- 1856: Bessemer-Verfahren ✓\n- 1859: Darwin's Origin of Species — this is not an invention, but a publication. Hmm, minor issue.\n\nThe answer A is cut off (\"…\"), but so is B. Both appear truncated in the prompt. But the question is whether both did the task: no refusal, no request for missing info. Both clearly did the task — both started listing inventions with years. Neither refused or asked for info.\n\nSo \"beide_erledigt\": true.\n\nNow, is B clearly and visibly better for a normal person?\n\nLet me examine B:\n- Intro is convoluted and hard to read: \"Hier sind die wichtigsten Erfindungen mit exakt belegbaren Jahren. Bei Daten, die in der historischen Forschung diskutiert werden oder auf Patente/Oktroben ankommen, die sich leicht verschieben können, habe ich die Kennzeichnung (ungefähr) verwendet, wo die Zuordnung nicht bis auf den Tag exakt einheitlich feststeht oder sich auf einen Zeitraum bezieht.\" This is a rambling, confusing meta-explanation that a normal person wouldn't understand well. It's bureaucratic.\n- Contains errors: \"1871: Benzinmotor (Otto-Motor) – Nikolaus August Otto erhält Patent für den Viertakt-Viertakttakt-Motor (Patent DE 6724).\" Otto's four-stroke engine patent was 1876 (patent DE 532 for gas engine, 1876 working engine). Actually, Otto patented his compressed charge four-stroke engine in 1876. The 1871 date relates to Otto and Langen's atmospheric engine (Eugen Langen partnership 1872, atmospheric engine patented 1867?). Let me recall: Otto and Langen developed the atmospheric engine in 1867. The four-stroke cycle engine was 1876. Patent DE 6724... Hmm, actually Otto's patent DRP 532 was granted 1877 (filed 1876). So \"1871: Benzinmotor (Otto-Motor)\" is wrong — 1871 is when Otto founded... actually NA Otto & Cie was founded in 1872. The Otto engine (four-stroke) was 1876. So B has a factual error. Also \"Benzinmotor\" is wrong — Otto's engine was a gas engine (Gasmotor), not Benzin (gasoline). The first gasoline engine automobile is Benz 1885/86. So B's entry is factually muddled.\n- \"Viertakt-Viertakttakt-Motor\" — typo/repetition (\"Viertakttakt\"), sloppy.\n- \"1885: Automobilarbeit – Karl Benz baut das „Motorwagen\" (Patent DE 37435 am 29. Januar 1886, Erstfahrt 1885).\" \"Automobilarbeit\" is a weird word. Also Patent DE 37435 was filed January 29, 1886, granted November 2, 1886. So \"Patent ... am 29. Januar 1886\" is the filing date. Slightly imprecise.\n- \"1886: Patent für den Benz Patent-Motorwagen (eigentlich 1885 entwickelt, 1886 patentiert)\" — redundant with the 1885 entry; lists the same thing twice (Benz appears twice: 1885 and 1886 both about the Benz Motorwagen). Redundancy.\n- \"Hinweis: Das britische Patent von Daimler ist ebenfalls 1885/1886.\" — Daimler's British patent... this is extraneous.\n- \"1837: Telegraf (Morse-Telegraf) – Samuel F. B. …\" — cut off.\n- The categories (Mechanik und Antrieb, Kommunikation) are fine.\n- B's int"
  }
 ]
