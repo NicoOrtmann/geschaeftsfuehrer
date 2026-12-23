@@ -1,15 +1,6 @@
 {
  "geschichte": {
   "offen": [
-   "1985 Mexico City earthquake: 10,000 die. City shakes, skyscrapers crumble.",
-   "Johnstown Flood: 2,209 drown. Dam fails, water engulfs town.",
-   "Oklahoma City bombing: 168 perish. Federal building blown to rubble.",
-   "Mount St. Helens eruption: 57 die. Volcano blasts northward, forest shattered.",
-   "1974 Super Outbreak: 319 die. Tornado swarm ravages Kentucky.",
-   "Isdal Woman: 900 burned pills. Fingerprints sanded off. Unidentified corpse burning.",
-   "Keddie cabin murders: Three bound bodies. Kitchen knives bent. Skulls fractured.",
-   "Smuttynose Island murders: Two women hacked. Heavy wood axe. One survivor hiding.",
-   "Jonestown massacre: 918 poisoned bodies. Cyanide injected. Armed guards watching.",
    "Dunwich Beast: Head severed. Thrown into cave. No body found. Who pulled it up?",
    "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison detected. What did they eat?",
    "Babi Yar: 33,771 victims buried. Nazi pit hides secrets.",
@@ -18,7 +9,14 @@
    "Hindenburg disaster: Thirty‑six perish. Hydrogen fire engulfs airship.",
    "Great Molasses Flood: Twenty‑one drown in sticky wave. Boston's sweet terror.",
    "Bombing of Dresden: Twenty‑five thousand die. Firestorm razes historic city.",
-   "Texas City disaster: 581 perish. Oil tanker explosion lights night."
+   "Texas City disaster: 581 perish. Oil tanker explosion lights night.",
+   "Johnstown Flood: 2,209 drown. Dam fails, water engulfs town.",
+   "Oklahoma City bombing: 168 perish. Federal building blown to rubble.",
+   "Isdal Woman: 900 burned pills. Fingerprints sanded off. Unidentified corpse burning.",
+   "Keddie cabin murders: Three bound bodies. Kitchen knives bent. Skulls fractured.",
+   "Smuttynose Island murders: Two women hacked. Heavy wood axe. One survivor hiding.",
+   "Jonestown massacre: 918 poisoned bodies. Cyanide injected. Armed guards watching.",
+   "Mount St. Helens eruption: 57 die. Volcano blasts northward, forest shattered."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -496,7 +494,9 @@
    "Hinckley Woods murders: Four mutilated bodies. Torture chambers. Locked compound.",
    "RMS Lusitania: 1,198 lives lost. Torpedo shatters peace.",
    "1908 Messina earthquake: 80,000 perish. Sicily shudders, city vanishes.",
-   "Battle of the Somme: 57,470 fall. Somme's first day shatters armies."
+   "Battle of the Somme: 57,470 fall. Somme's first day shatters armies.",
+   "1985 Mexico City earthquake: 10,000 die. City shakes, skyscrapers crumble.",
+   "1974 Super Outbreak: 319 die. Tornado swarm ravages Kentucky."
   ]
  },
  "ai-tricks": {
