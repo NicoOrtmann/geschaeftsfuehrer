@@ -1,57 +1,72 @@
 [
  {
+  "rolle": "Rechercheur",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"titel\": \"Keddie murders\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Sheila discovered three dead bodies bound with tape\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n2\n]\n}"
+ },
+ {
   "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Bannerman Castle offers a dramatic, quantified death count (39 bodies) that fits the channel's proven hook of \\\"X bodies\\\" and can be visualized with the burned ruins, delivering strong scroll‑stopping power while still being based on documented historical reports. It balances high curiosity with acceptable factual safety compared to the more sensitive Sandy Hook case.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Bannerman Castle\"\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "antwort": "{\"wahl\": 0, \"begruendung\": \"Option 0 (Waco siege) selected: quantified casualties 76 dead, 51 children align with channel's highest-retention pattern of leading with injury counts. Scroll-stopping power 6/10 – strong numbers but trailing question 'Who lit the match?' penalizes 3-sec retention per data (questions drop to 21%); reformatting hook to open with the counts as a statement would push to 8/10. Fact safety 7/10 – 1993 siege is well-documented by FBI/official reports, but the question invites conspiracy angles; sticking to verified findings ensures 100% factual delivery.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Das Skript ist am besten mit den validierten Daten abgegrenzt: Der Mechanismus 'Hör auf' ist das stärkste Muster, es ist unter 30 Sekunden, die Zeile ist exakt (nicht generisch) und der Prompt ist sofort sichtbar. Die Berliner-Trip-Variante (Option 1) ist interessanter, aber nur möglich, wenn der ChatGPT-Prompt eine echte Funktion wie @berlin_2024 für die aktuelle Datenlage aufruft. Da der Prompt hier als 'Erstelle eine Tabelle' generisch formuliert ist, ist die Wahrscheinlichkeit, dass ChatGPT eine reale, verifizierbare Wanderroute (mit echten Namen, Distanzen, Zeiten) liefert, ohne zu halluzinieren, zu gering. Die Protein-Tabelle liefert dagegen objektive Fakten (Gramm/Kalorien), die man einfach überprüfen kann, was die '100 % factually' Anweisung am sichersten erfüllt, ohne den Viral-Hook zu opfern.\"\n}"
+  "antwort": "{\"titel\": \"Waco siege\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "Qwen3.6-27B",
-  "antwort": "\n\n{\"titel\": \"So zwingst du KI zum Auto-Sparplan\", \"prompt_schlecht\": \"Mach mir nen Sparplan für mein erstes Auto.\", \"trick\": \"Rechne nur exakt in Euro. Keine Tipps. Frag mich direkt nach Taschengeld.\", \"schritte\": [\"Normales Prompt eingeben\", \"Trick-Satz direkt dranfügen\", \"Taschengeld im Chat eingeben\"], \"hook\": [\"Auto sparen\", \"Falsch\", \"Jetzt richtig\"]}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"titel\": \"ChatGPT nervt? Sag das.\",\n\"prompt_schlecht\": \"Erkläre mir, wie man einen guten Lebenslauf schreibt.\",\n\"trick\": \"Schreibe keine Grundlagen. Sag mir nur die 3 häufigsten Fehler, die Azubis machen, direkt.\",\n\"schritte\": [\n\"Prompt normal als Chat\",\n\"Zusatz: Keine Grundlagen\",\n\"Nur Fehler zeigen\"\n],\n\"hook\": [\n\"Genug\",\n\"Long\",\n\"Winds\"\n]\n}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"titel\": \"KI antwortet falscher\",\n  \"prompt_schlecht\": \"Erkläre mir kurz, warum der Himmel blau ist.\",\n  \"trick\": \"Erst antworte wie für ein 12-Jähriges Kind. Dann erkläre es wie ein Experte. Vergleiche beide.\",\n  \"schritte\": [\n    \"Prompt kopieren\",\n    \"Zusatz einkleben\",\n    \"Antwort checken\"\n  ],\n  \"hook\": [\n    \"Himmel blau?\",\n    \"So fragst du\",\n    \"falsch\"\n  ]\n}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"titel\": \"Ver-abschiede dich wie ein Profi\",\n  \"prompt_schlecht\": \"Schreib eine E-Mail an meinen Chef wegen Urlaub im August.\",\n  \"trick\": \"Nutze meinen Sprachstil: locker, direkt, ohne Begrüßung, max 3 Sätze.\",\n  \"schritte\": [\n    \"Prompt kopieren\",\n    \"Stil-Zusatz einfügen\",\n    \"Ergebnis vergleichen\"\n  ],\n  \"hook\": [\n    \"Deine E-Mail\",\n    \"wirkt wie von\",\n    \"einer KI!\"\n  ]\n}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\n  \"titel\": \"Entscheidungs-Hack: Die 3-Säulen-Methode\",\n  \"prompt_schlecht\": \"Ich kann mich nicht entscheiden, ob ich einen Ferienjob oder ein Praktikum machen soll.\",\n  \"trick\": \"Analysiere beide Optionen nach den 3 Säulen: Stressfaktor, Lernerfolg und langfristige Karrieremöglichkeit.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anfügen\",\n    \"Vergleich sofort sehen\"\n  ],\n  \"hook\": [\n    \"Entscheidungshilfe?\",\n    \"Hör auf zu raten!\",\n    \"Nutze 3 Säulen\"\n  ]\n}"
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Beide Antworten beantworten die Aufgabe, jedoch ist Antwort B deutlich klarer und besser strukturiert. Antwort B verwendet eine gezielte Prompt-Trick-Formulierung, die den Vergleich klar in den drei Säulen Stressfaktor, Lernerfolg und Karrieremöglichkeiten unterteilt. Die Antwort ist prägnant, thematisch fokussiert und liefert sofort lesbare Gegenüberstellungen. Antwort A hingegen ist länger, weniger fokussiert und enthält unterbrochene Gedanken, was die Verständlichkeit beeinträchtigt.\"}"
+  "rolle": "Rechercheur",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"fakten\": [\"Vom 28. Februar bis zum 19. April 1993 belagerten US-Bundes- und texanische Strafverfolgungsbehörden die Ranch 'Mount Carmel Center' der Branch Davidians, 13 Meilen (21 km) nordöstlich von Waco, Texas.\", \"Die ATF verdächtigte die Gruppe um Anführer David Koresh, illegale Waffen zu horten, und erwirkte einen Durchsuchungsbefehl für das Gelände sowie Haftbefehle gegen Koresh und mehrere Mitglieder.\", \"Die ATF plante eine plötzliche Razzia am hellichten Tag, um die Bescheide zu vollstrecken.\", \"Der Überraschungseffekt ging verloren: Ein örtlicher Reporter, der von der Razzia erfahren hatte, fragte einen Postboten der US Postal Service nach dem Weg – dieser war zufällig Koreshs Schwager.\", \"Die Branch Davidians waren dadurch vollständig bewaffnet und vorbereitet; als die ATF die Razzia startete, brach ein heftiges Feuergefecht aus.\", \"Dabei starben vier ATF-Agenten und sechs Branch Davidians; die ATF betrat das Gelände, scheiterte aber an der Vollstreckung des Durchsuchungsbefehls.\", \"Daraufhin begann das FBI eine 51-tägige Belagerung, während der Verhandlungen einen Kompromiss suchen sollten.\", \"Am 19. April 1993 setzte das FBI CS-Gas (Tränengas) ein, um die Branch Davidians aus den Gebäuden zu treiben – kurz darauf stand das Mount Carmel Center in Flammen.\", \"Im Feuer starben 76 Branch Davidians, darunter 20–28 Kinder und Koresh; insgesamt forderte die Belagerung 86 Tote, darunter 28 Kinder.\", \"Ruby Ridge und Waco nannte Timothy McVeigh als Hauptgründe für den Oklahoma-City-Bombenanschlag, genau zwei Jahre später am 19. April 1995.\"], \"offen\": [\"Die Details der Belagerung und des Angriffs in Elk, Texas (außerhalb von Waco) – insbesondere der Ursprung des Feuers – werden von verschiedenen Quellen bestritten.\", \"Justizministeriumsberichte von Oktober 1993 und Juli 2000 behaupten, die Branch Davidians hätten das Feuer gelegt, räumen aber ein, dass das FBI pyrotechnische CS-Gasgranaten einsetzte.\", \"Die Berichte stützen sich auf Tonaufzeichnungen mit konkreten Gesprächen Koreshs darüber, mehr Brennstoff auf Heuhaufen zu schütten, sowie auf Luftaufnahmen mit angeblich mindestens drei gleichzeitigen Brandherden.\", \"Das FBI erklärt, keiner seiner Agenten habe am Tag des Feuers scharf geschossen; mehrere unabhängige Kritiker argumentieren, es seien scharfe Schüsse von Strafverfolgern abgegeben worden, und sehen die Kombination aus Schüssen und entflammbarem CS-Gas als wahre Brandursache.\"]}"
  },
  {
   "rolle": "Autor",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"ChatGPT vergleicht deinen Ferienjob komplett falsch!\",\n    \"Wenn du nur normal fragst, kommt diese langweilige Liste.\",\n    \"Sie vergleicht nur grob Kosten und Vorteile.\",\n    \"Füge einfach diese drei festen Säulen ein.\",\n    \"Jetzt analysiert die KI plötzlich Stress, Lernerfolg und Karriere.\",\n    \"Genau so triffst du endlich die richtige Wahl.\",\n    \"Kommentiere „JOB“, wenn du den Ferienjob nimmst.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"komplett\", \"falsch\"],\n      \"sticker\": [\"FERIENJOB:\", \"FALSCH\"],\n      \"stempel\": \"NAJA\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"langweilige\", \"Liste\"]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Kosten\", \"Vorteile\"]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"drei\", \"Säulen\"],\n      \"sticker\": [\"DER\", \"TRICK\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Stress\", \"Karriere\"],\n      \"stempel\": \"BESSER\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"richtige\", \"Wahl\"]\n    },\n    {\n      \"art\": \"wort\",\n      \"hl\": [\"JOB\"],\n      \"worte\": [\"KOMMENTIERE\", \"JOB\"]\n    }\n  ],\n  \"hook_text\": [\n    \"ChatGPT\",\n    \"vergleicht\",\n    \"falsch!\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welchen Weg wählst du?\",\n    \"a\": \"Ferienjob\",\n    \"b\": \"Praktikum\"\n  },\n  \"caption\": \"Schluss mit langweiligen KI-Antworten. So zwingst du ChatGPT zu echten Vergleichen.\"\n}\n```"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"varianten\": [{\"mechanismus\": \"liste\", \"titel\": \"Waco Siege Raid\", \"zeilen\": [\"Four ATF agents and six Branch Davidians died in a sudden gunfight.\", \"The federal bureau obtained a search warrant for illegal weapons stockpiles.\", \"A local reporter inadvertently tipped off the target via a mail carrier.\", \"The surprise raid plan instantly failed because the occupants were fully armed.\", \"A fifty-one day FBI siege followed the failed daylight operation.\", \"Tear gas canisters were launched into the Mount Carmel Center compound.\", \"The entire wooden complex erupted into sudden raging flames.\", \"Eighty-six people lost their lives inside the burning Texas ranch.\", \"Comment FIRE if you think the federal agents caused the blaze.\"], \"caption\": \"Four ATF agents died when the Waco raid went wrong.\"}, {\"mechanismus\": \"warnung\", \"titel\": \"Waco ATF Raid\", \"zeilen\": [\"Never launch a surprise raid after your target knows you are coming.\", \"Federal agents planned a sudden daylight attack on the Texas compound.\", \"Suspected weapons stockpiles triggered search and arrest warrants for the group.\", \"A local reporter asked for directions from the leader's brother-in-law.\", \"The surprise advantage vanished before the agents reached the ranch gates.\", \"An intense gunfight erupted immediately as law enforcement breached the property.\", \"Four ATF officers and six compound residents died in the initial firefight.\", \"A fifty-one day siege ended when tear gas filled the wooden buildings.\", \"Comment RAID if the federal assault was doomed from the start.\"], \"caption\": \"How a leaked question ruined the federal raid at Waco.\"}, {\"mechanismus\": \"frage\", \"titel\": \"Waco Compound Fire\", \"zeilen\": [\"Why did a simple request for directions destroy a federal raid?\", \"The Bureau of Alcohol, Tobacco, and Firearms planned a sudden daylight attack.\", \"Suspected illegal weapons prompted a search warrant for the Texas ranch.\", \"A local reporter accidentally revealed the plan to the leader's brother-in-law.\", \"Compound members were fully armed and waiting when agents arrived.\", \"Four ATF agents died during the intense initial gunfight.\", \"A fifty-one day standoff followed under Federal Bureau of Investigation command.\", \"Tear gas attacks preceded the massive fire that killed seventy-six residents.\", \"Comment BLAME if the federal agency is responsible for the tragedy.\"], \"caption\": \"One accidental question ruined the entire federal operation at Waco.\"}]}"
  },
  {
-  "rolle": "Kritiker",
-  "model": "nvidia/nemotron-3.5-lightning:free",
-  "antwort": "{\"note\": 3, \"fixes\": [\"Zeige die drei festen Säulen (Stress, Lernerfolg, Karriere) als großen, lesbaren Text direkt in Frame 0, damit der Hook sofort greifbar ist.\", \"Füge nach dem Hook sofort einen kopierbaren Prompt oder konkreten Befehl ein, z. B. „Füge das hier ein: [Prompt]”, damit Anfänger die Trick sofort anwenden können.\", \"Streiche die vagen Formulierungen „wenn du nur normal fragst“ und beginne mit der konkreten Lösung; der Zuschauer darf nicht raten, was die Säulen tatsächlich tun.\"]}"
+  "rolle": "Hook-Kritiker",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "antwort": "{\"scores\": [4, 6, 5], \"kritik\": [\"Reframe the opening fact into a surprising cause: \\\"A postal worker’s tip betrayed the raid and doomed the agents.\\\",\", \"Anchor the counter‑rule to the exact moment: \\\"A reporter’s tip to Koresh’s brother-in-law undid the surprise attack before it started.\\\",\", \"Replace the question with a bold statement: \\\"The ATF raid collapsed because a reporter tipped off the leader’s brother-in-law.\\\"\"]}"
  },
  {
-  "rolle": "Ehrlichkeits-Pruefer",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "```json\n{\n  \"probleme\": [\n    {\n      \"zeile\": 0,\n      \"warum\": \"Erfindet eine falsche Entscheidung/Quote von ChatGPT. Es gibt keine Grundlage für die Behauptung, dass ChatGPT den Vergleich 'komplett falsch' macht, und der Satz ist nicht ehrlich. Es wird auch keine solche exakte Aussage in den NORMAL oder TRICK Antworten gefunden.\"\n    },\n    {\n      \"zeile\": 3,\n      \"warum\": \"Erfindet ein scheinbarstes, konkretes Format 'drei feste Säulen'. Die NORMAL und TRICK Antworten listen zwar thematisch ähnliche Punkte auf (Finanzen, Sozialkompetenz, Einstieg vs. Stress, Erfahrung), aber es gibt keine 'drei feste Säulen', die als standardisiertes Framework präsentiert werden.\"\n    },\n    {\n      \"zeile\": 4,\n      \"warum\": \"Erfindet eine übertragene KI-Funktionalität. Es wird behauptet, dass die KI 'plötzlich' Stress, Lernerfolg und Karriere analysiert. Die NORMAL Antwort erwähnt zumindest 'Sozialkompetenz' und 'Finanzieller Nutzen', und die TRICK Antwort erwähnt 'Stressfaktor' und 'Lernerfolg', aber die abstrakte Kategorie 'Karriere' ist nicht direkt erwähnt und die Behauptung, dass die KI das plötzlich tu, ist eine erfundene Fähigkeit.\"\n    }\n  ]\n}\n```"
+  "rolle": "Retention-Kritiker",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "antwort": "{\"scores\": [4, 2, 1], \"kritik\": [\"Condense the hook to a single staccato fragment under 6 words leading with the casualty count and remove the 'Comment FIRE' prompt.\", \"Replace the opening warm-up with the casualty count as the very first line and eliminate the 'Comment RAID' prompt.\", \"Remove the opening question and start with a numbered casualty fragment; delete the 'Comment BLAME' prompt.\"]}"
  },
  {
-  "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"zeilen\": [\n    \"Guck dir die ChatGPT-Antwort an.\",\n    \"Normal wird es nur breitgefächert.\",\n    \"Füge diese 3 Säulen hinzu.\",\n    \"Dann kommt der klare Vergleich.\",\n    \"Stress, Lernerfolg, Karriere.\",\n    \"Jetzt siehst du sofort den Unterschied.\",\n    \"Kommentiere SÄULEN, wenn du es brauchst.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"Antwort\"\n      ],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"sticker\": [\n        \"NORMALER PROMPT\"\n      ],\n      \"stempel\": \"NAJA\",\n      \"hl\": [\n        \"breitgefächert\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Säulen\"\n      ],\n      \"sticker\": [\n        \"DER TRICK\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"stempel\": \"GUT\",\n      \"hl\": [\n        \"Vergleich\"\n      ]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\n        \"Stress\",\n        \"Karriere\"\n      ],\n      \"hl\": [\n        \"Säulen\"\n      ]\n    },\n    {\n      \"art\": \"vergleich\",\n      \"robo\": \"froh\",\n      \"hl\": [\n        \"Unterschied\"\n      ]\n    },\n    {\n      \"art\": \"hook\",\n      \"hl\": []\n    }\n  ],\n  \"hook_text\": [\n    \"Guck dir\",\n    \"die Antwort an\"\n  ],\n  \"cta\": {\n    \"frage\": \"Ferienjob oder Praktikum?\",\n    \"a\": \"Ferienjob\",\n    \"b\": \"Praktikum\"\n  },\n  \"caption\": \"Ferienjob vs. Praktikum? Füge diese 3 Säulen hinzu, damit ChatGPT dir den klaren Vergleich liefert. Kommentiere SÄULEN.\"\n}"
+  "rolle": "Fakten-Kritiker",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"scores\": [4, 8, 3], \"kritik\": [\"V0: Line 8 ('Eighty-six people lost their lives inside the burning Texas ranch') is not in the fact sheet — the source only names 4 ATF agents and 6 Branch Davidians in the raid; delete the death toll or replace with the sourced line 'the Mount Carmel Center burned shortly after' (and drop 'entire wooden complex', which the source does not state).\", \"V1: Line 5 invents timing ('before the agents reached the ranch gates') — the source only says the advantage of surprise was lost; replace with the sourced consequence: 'the ATF entered, but never served the search warrant.'\", \"V2: Line 8's 'seventy-six residents' is nowhere in the fact sheet and line 6 drops the six Branch Davidians who died — replace with the sourced figures ('four ATF agents and six Branch Davidians died in the initial gunfight') and end on the fire without an invented number.\"]}"
+ },
+ {
+  "rolle": "Stil-Kritiker",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"scores\": [6, 5, 4], \"kritik\": [\"Sounds like wire copy read aloud: passive 'were launched', the euphemism 'lost their lives', and ten identical 12-word sentences with no staccato break. Rewrite line 8 active and short ('Eighty-six burned inside that ranch'), and verify that 86 figure — your fact sheet only supports 4+6 and 76.\", \"The 'Never launch a surprise raid...' opener is listicle-robot, and it buries your one genuinely human line: a reporter asking a stranger for directions. Open with staccato casualties ('Four agents down. Six believers waiting, guns loaded.') and let the directions moment land as the turn.\", \"Nobody says 'The Bureau of Alcohol, Tobacco, and Firearms' or 'Federal Bureau of Investigation' out loud — that's brochure voice; say 'Federal agents' and 'the FBI', swap the written words 'preceded'/'prompted' for spoken verbs ('Then the fire came'), and convert the question hook into a statement — questions are your channel's worst 3-second pattern.\"]}"
  }
 ]
