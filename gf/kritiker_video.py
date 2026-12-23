@@ -64,6 +64,8 @@ def _gemini(text, b64):
     if not k:
         return None
     for modell in ("gemini-flash-lite-latest", "gemini-flash-latest"):
+        if modell in auto.GENUTZTE_MODELLE:
+            continue
         try:
             body = json.dumps({"contents": [{"parts": [{"text": text}, {"inline_data": {"mime_type": "image/jpeg", "data": b64}}]}],
                                "generationConfig": {"responseMimeType": "application/json"}}).encode()

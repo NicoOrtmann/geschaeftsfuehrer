@@ -2,6 +2,10 @@
 
 Format: **Fehler → Ursache → neue Regel → wo umgesetzt**. Neueste oben. Vor Code-Änderungen die neuesten 15 Einträge lesen.
 
+## 23.12.2026 · Modellwechsel
+
+Lauf 51390091046 scheiterte trotz erreichbarem Flash Lite. Der Starttest und die Produktionskette verwendeten verschiedene Modelllisten. Eine bestätigte Alternative beim Ausfall des ersten Modells ausprobieren und ihren Alias für die Videokritik sperren. In freellm_start.py, auto.py und kritiker_video.py umgesetzt. test_produktionsausfall.py prüft auch fehlende Bestätigung und aktive Sperre.
+
 ## 14.12.2026 · TikTok-Slots nachmessen
 
 | Fehler | Ursache | Neue Regel | Umsetzung |

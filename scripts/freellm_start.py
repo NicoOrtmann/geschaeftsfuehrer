@@ -52,6 +52,11 @@ for m in ["gpt-oss-120b", "auto:smart", "auto", "gemini-3.5-flash-lite"]:
         j = json.load(urllib.request.urlopen(urllib.request.Request(BASIS + "/v1/chat/completions", body,
                       {"Content-Type": "application/json", "Authorization": "Bearer " + key}), timeout=40))
         ok.append(f"{m}->{j.get('model')}")
+        if m == "gemini-3.5-flash-lite" and j.get("model") == m:
+            antwort = j["choices"][0]["message"].get("content")
+            if isinstance(antwort, str) and antwort.strip().upper().rstrip(".!") == "OK":
+                with open(os.environ["GITHUB_ENV"], "a") as f:
+                    f.write("GF_FLASH_LITE_BEREIT=1\n")
     except Exception as e:
         ok.append(f"{m}: {str(e)[:40]}")
 print("FreeLLMAPI laeuft. Modelle:", " | ".join(ok))

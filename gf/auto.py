@@ -80,6 +80,8 @@ def _chat(url, prompt, headers, model, system=None, timeout=75):
     # S1: echtes Modell merken (FreeLLM "auto" routet auf wechselnde Modelle) -> Kritiker != Autor pruefbar
     LETZTES_MODELL[0] = str(j.get("model") or model)
     GENUTZTE_MODELLE.add(LETZTES_MODELL[0])
+    if LETZTES_MODELL[0] == "gemini-3.5-flash-lite":
+        GENUTZTE_MODELLE.add("gemini-flash-lite-latest")
     inhalt = j["choices"][0]["message"].get("content")
     if not (inhalt or "").strip():   # Waechter 19.12.: Denk-Modelle liefern content=null -> als Fehler, naechstes Modell
         raise RuntimeError(f"leere Antwort von {LETZTES_MODELL[0]}")
@@ -294,7 +296,10 @@ def _llm_lauf(prompt, versuche=7, system=None, model="auto", kuerzen=standard_ku
         reserve = min(LLM_BUDGET_S / 2, reserve + 80)
     k = env_key("FREELLMAPI_KEY")
     if k:
-        kette = list(dict.fromkeys([model, "auto:smart", "auto", RUECKFALL_MODELL]))
+        kette = [model]
+        if os.environ.get("GF_FLASH_LITE_BEREIT") == "1" and not kritik:
+            kette.append("gemini-3.5-flash-lite")
+        kette = list(dict.fromkeys([*kette, "auto:smart", "auto", RUECKFALL_MODELL]))
         frei = [m for m in kette if _GESPERRT.get(m, 0) < time.time()]
         if not frei:   # alle gerade gesperrt: kurz auf das erste freie warten, sonst Rueckfall
             m0 = min(kette, key=lambda m: _GESPERRT.get(m, 0))
