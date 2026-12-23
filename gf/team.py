@@ -831,10 +831,13 @@ def hook_belegen(d, quelle, nische, cfg, runden=2):
         if runde == runden:
             break
         print(f"  Hook-Zeile nicht belegt ({r['grund'][:120]}) -> Zeile 1 neu (Runde {runde + 1}/{runden})")
+        ziel = d.get("mechanismus") or serie.mechanismus(d["zeilen"][0])
+        if nische == "geschichte" and ziel == "warnung" and "frage" in (HOOK_PLAN[0] or []):
+            ziel = "frage"
         neu = ruf("Korrektor", "The opening line of this TikTok script claims something the source does not state. Rewrite ONLY "
                   "line 1 (max 10 words) so it states exactly what the source says (same numbers, no added details like body "
                   "parts, causes or feelings), still as a strong hook. "
-                  + serie.hook_anweisung([d.get("mechanismus") or serie.mechanismus(d["zeilen"][0])], cfg.get("sprache", "en"))
+                  + serie.hook_anweisung([ziel], cfg.get("sprache", "en"))
                   + f"\n\n{quelle_teil(quelle, 3000)}\n\nSCRIPT:\n" + "\n".join(d["zeilen"])
                   + '\nReturn ONLY JSON: {"zeile": "..."}', nische, cfg, model=STARK, key="zeile", mit_skills=False)
         z = str(neu.get("zeile") or "").strip()
