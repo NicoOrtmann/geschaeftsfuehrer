@@ -516,12 +516,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "KI lügt dich bei Film-Zitaten an.",
-   "Hör auf, Zusammenfassungen ohne Längen-Limit zu verlangen.",
-   "So zwingst du ChatGPT zum Quiz deiner Vokabeln.",
-   "KI lügt dich bei Wegbeschreibungen an.",
-   "Hör auf, E-Mails ohne den Professional-Filter zu schreiben.",
-   "So zwingst du ChatGPT zum Vergleich deiner Handy-Tarife.",
    "KI lügt dich bei Promi-Fakten an.",
    "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
    "Erstelle in einer Zeile einen überzeugenden Elevator‑Pitch für deine Startup‑Idee",
@@ -530,7 +524,11 @@
    "Hör auf, ChatGPT deine Entschuldigung so schreiben zu lassen.",
    "So zwingst du ChatGPT zum Takt für dein Workout.",
    "Hör auf, ChatGPT deine Bildunterschrift ohne Zielgruppe zu geben.",
-   "So zwingst du ChatGPT zum Fehler-Check deiner Excel-Formel."
+   "So zwingst du ChatGPT zum Fehler-Check deiner Excel-Formel.",
+   "KI lügt dich bei Film-Zitaten an.",
+   "So zwingst du ChatGPT zum Quiz deiner Vokabeln.",
+   "KI lügt dich bei Wegbeschreibungen an.",
+   "So zwingst du ChatGPT zum Vergleich deiner Handy-Tarife."
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -669,7 +667,9 @@
    "Hör auf, unstrukturierte Daten händisch in Excel-Tabellen zu kopieren.",
    "So zwingst du ChatGPT zum Sparplan für dein erstes Auto.",
    "KI lügt dich bei historischen Jahreszahlen an.",
-   "KI lügt dich bei chemischen Formeln an."
+   "KI lügt dich bei chemischen Formeln an.",
+   "Hör auf, Zusammenfassungen ohne Längen-Limit zu verlangen.",
+   "Hör auf, E-Mails ohne den Professional-Filter zu schreiben."
   ]
  }
 }
