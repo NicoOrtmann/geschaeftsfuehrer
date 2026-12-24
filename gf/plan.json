@@ -2,16 +2,16 @@
  "abteilungen": {
   "ai-tricks": {
    "videos": 2,
-   "experiment": "Ersetze den Voice‑Over‑Hook durch ein 6‑Wort‑Imperativ‑Statement, das exakt das Anwendungsgebiet nennt (z. B. „Hör auf, ChatGPT beim Berlin‑Trip zu lügen“), alles andere unverändert lässt, um den Einfluss einer konkreten Hook‑Formulierung auf die 3‑Sekunden‑Retention zu testen.",
-   "themen": "Alltags‑AI‑Tricks: Berlin‑Trip‑Planung und vegane Einkaufsliste"
+   "experiment": "Video‑Länge auf exakt 25 Sekunden kürzen (vorher 30‑+ Sekunden) – alles andere unverändert.",
+   "themen": "Aktuelle KI‑Tricks: (1) „Hör auf, ChatGPT dich beim Reise‑Plan betrügen“ – Berlin‑Trip; (2) „Hör auf, ChatGPT deine Einkaufsliste verpfuschen“ – vegane Woche."
   },
   "geschichte": {
    "videos": 2,
-   "experiment": "Passe das Einstiegs‑Visual exakt an das erste Wort des Hooks an (z. B. Bild von 113 abgetrennten Kehlen bei „113 Throats“), Skript unverändert, um die Wirkung von Bild‑Hook‑Kongruenz auf frühe Zuschauerbindung zu messen.",
-   "themen": "Historische Gewaltakte: The Beast of Gévaudan (113 Throats) und The Goat Sucker (150 Tiere) – Fokus auf quantifizierte Verletzungen"
+   "experiment": "Hook‑Typ von Zahlen‑Hook zu Paradox‑Hook ändern (z. B. „Raum von innen verschlossen“) – sonst gleiche Struktur.",
+   "themen": "Mysteriöse Fälle mit Paradoxon: (1) „Raum von innen verschlossen – das ungelöste Rätsel von …“; (2) „Unmögliches Wiederauferstehen – das Verschwinden des …“"
   }
  },
- "fokus_des_tages": "Steigerung der 3‑Sekunden‑Retention durch präzise Hook‑Formulierungen und bildliche Hook‑Kongruenz.",
- "risiken": "Mögliche Ablehnung durch TikTok‑Algorithmus wegen zu expliziter Gewaltdarstellung; Gefahr von Fehlinterpretationen, wenn Bildmaterial nicht exakt zum ersten Wort passt; begrenzte Ressourcen für schnelle Bildrecherche.",
- "datum": "2026-12-23"
+ "fokus_des_tages": "Steigerung der 3‑Sekunden‑Retention durch optimierte Hooks (Länge bzw. Hook‑Typ).",
+ "risiken": "LLM‑Ausfälle könnten Content‑Erstellung verzögern; zu starke Kürzung kann wichtige Erklärungen entfernen; Paradox‑Hook könnte bei falscher Ausführung Verwirrung stiften; Einhaltung von Fakten‑ und KI‑Kennzeichnungs‑Regeln muss strikt überwacht werden.",
+ "datum": "2026-12-24"
 }
