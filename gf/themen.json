@@ -1,16 +1,17 @@
 {
  "geschichte": {
   "offen": [
-   "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison detected. What did they eat?",
-   "Isdal Woman: 900 burned pills. Fingerprints sanded off. Unidentified corpse burning.",
+   "Boy in the Box: Found in cardboard. Skull fractured. Identity unknown for decades.",
    "Tamamura murders: Two slits. One throat. Locked window. Who cut them?",
-   "West Memphis Three arson: Three slit throats. Sixteen-year-olds accused. No weapon found. Who held the knife?",
    "Lake Bodom murders: Three teenagers bludgeoned inside tent. One survivor beaten raw.",
    "Texarkana Moonlight Murders: Five victims shot point-blank. Hooded gunman stalked backroads.",
-   "Monster of Florence: Sixteen victims shot in parked cars. Body parts mutilated.",
    "Batavia (1628 ship): One hundred twenty-five victims butchered on desolate island.",
    "Murder of the Grimes sisters: Two naked frozen bodies dumped along snowy embankment.",
-   "Mad Gasser of Mattoon: Twenty-five victims paralyzed inside homes by chemical fumes."
+   "Mad Gasser of Mattoon: Twenty-five victims paralyzed inside homes by chemical fumes.",
+   "Tamamura murders: Two women stabbed. Kitchen window locked inside. No murder weapon.",
+   "Batavia (1628 ship): 125 murdered on island. Skipper blamed. Evidence gone.",
+   "Isle of Eigg: One farmer died. Four others injured. No body ever recovered.",
+   "Vatican Secret Archives: Locked for eight thousand years. Contents still hidden."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -526,7 +527,22 @@
    "Babi Yar: 33,771 victims buried. Nazi pit hides secrets.",
    "Axeman of New Orleans: Twelve victims hacked with their own stolen household axes.",
    "Frankford Slasher: Nine women stabbed inside dark alleys. Zero weapons found.",
-   "Chicago Tylenol murders: Seven victims poisoned. Cyanide capsules placed on store shelves."
+   "Chicago Tylenol murders: Seven victims poisoned. Cyanide capsules placed on store shelves.",
+   "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison detected. What did they eat?",
+   "Monster of Florence: Sixteen victims shot in parked cars. Body parts mutilated.",
+   "West Memphis Three arson: Three slit throats. Sixteen-year-olds accused. No weapon found. Who held the knife?",
+   "Isdal Woman: 900 burned pills. Fingerprints sanded off. Unidentified corpse burning.",
+   "D.B. Cooper: 200,000 dollars. Plane doors blown off. Zero trace found.",
+   "Lead Masks Case: Two bodies found. Eyes covered in lead. No poison detected.",
+   "Flannan Isles Lighthouse: Three keepers vanished. Watchers' boxes stopped. Table set.",
+   "Mary Celeste: Ship found drifting. Crew gone. Breakfast still on table.",
+   "Isdal Woman: 900 pills found. No ID card. Face unidentifiable after fire.",
+   "Springfield Three: Three women missing. House locked from inside. One car left.",
+   "Bannerman Castle mystery: 39 bodies burned. No signs of struggle. Castle collapsed.",
+   "Somerton Man: Ten gold teeth. Body bagged in sand. No fingerprints.",
+   "Disappearance of Frederick Valentich: Pilot screaming on radio. Engine sounds stopped. Body never found.",
+   "Keddie cabin murders: Three bodies found. Knives bent into circles. Skulls smashed.",
+   "Green Children of Woolpit: Two green-skinned kids. Mouths sewn shut. Language unknown."
   ]
  },
  "ai-tricks": {

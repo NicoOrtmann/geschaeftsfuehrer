@@ -1,118 +1,8 @@
 [
  {
   "rolle": "Rechercheur",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"titel\": \"Dunwich Horror\"}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\"titel\": \"Bhopal disaster\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
   "model": "gemini-3.5-flash",
-  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"the world's worst industrial disaster\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\n  \"belegt\": true,\n  \"nummern\": [3]\n}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"fakten\": [1, 2, 3, 5, 11], \"offen\": []}\n```"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\"wahl\": 1, \"begruendung\": \"The Brabant killers case scores 9/10 for scroll-stopping power due to its visceral paradox (supermarket massacre with blood-coated floors in broad daylight) and 10/10 for fact safety thanks to extensive Dutch police files, court transcripts, and confirmed casualty counts. The Boy in the Box scores 7/10 for shock value (four blunt skull fractures) but only 6/10 for fact safety due to persistent identity speculation and conflicting autopsy reports. The Brabant case offers clearer visual hooks, more concrete paradoxes, and unambiguous documentation, making it the superior choice for viral potential and factual integrity.\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Brabant killers\"\n}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Armed robbery and murder at Halle, Belgium\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"belegt\": false, \"nummern\": []}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "Qwen3.6-27B",
-  "antwort": "\n\n{\"titel\": \"Springfield Three\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"fakten\": [\n    \"The Springfield Three refers to an unsolved missing persons case that began on June 7, 1992, in Springfield, Missouri, United States.\",\n    \"The missing persons are friends Suzanne Elizabeth 'Suzie' Streeter and Stacy Kathleen McCall, and Streeter's mother, Sherrill Elizabeth Levitt, who went missing from Levitt's home.\",\n    \"Sherrill Elizabeth Levitt was 47 years old, 5 feet 0 inches, 110 pounds, with short light blonde hair, brown eyes, and pierced ears, and worked as a cosmetologist at a local salon.\",\n    \"Suzanne Elizabeth 'Suzie' Streeter was 19 years old, 5 feet 2 inches, 102 pounds, with shoulder-length blonde hair and brown eyes, and had graduated from Kickapoo High School.\",\n    \"Stacy Kathleen McCall was 18 years old, 5 feet 3 inches, 120 pounds, with long dark blonde hair and light-colored eyes, and had graduated from Kickapoo High School.\",\n    \"All of the women's personal belongings, including cars and purses, were left behind at the home.\",\n    \"There were no signs of a struggle except a broken porch light globe, though the lightbulb was intact.\",\n    \"A message on the answering machine that police believe might have provided a clue about the disappearances was inadvertently erased.\",\n    \"In 1997, Robert Craig Cox, a convicted kidnapper and robber, claimed that he knew the women had been murdered and that their bodies would never be recovered.\",\n    \"Janelle Kirby and her boyfriend, Mike Henson, visited the house around 9:00 a.m. on June 7, 1992, after Streeter and McCall failed to show up, found the front door unlocked, and found the dog, a Yorkshire Terrier named Cinnamon, agitated.\"\n  ],\n  \"offen\": [\n    \"Neither the whereabouts nor the remains of Suzanne Elizabeth 'Suzie' Streeter, Stacy Kathleen McCall, and Sherrill Elizabeth Levitt have ever been discovered.\",\n    \"No investigators in the case believe Robert Craig Cox has any credibility regarding his 1997 claims.\",\n    \"The exact details of what happened to the three women after they arrived at the Delmar residence remain unknown and unsolved.\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"wahl\": 1, \"begruendung\": \"Option 1 (Frederick Valentich) has the highest scroll-stopping power due to the metallic scraping audio recording paradox and is highly fact-safe with official radio transcripts, while avoiding the graphic violence of Option 2 and the debunked myths of Option 0.\"}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "Qwen3.8-27B",
-  "antwort": "{\"titel\": \"Disappearance of Frederick Valentich\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"His transmission was then interrupted by unidentified noise described as \\\"metallic, scraping sounds\\\" before all contact was lost.\"]}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"Frederick Valentich (9 June 1958 – disappeared 21 October 1978) had about 150 total hours of flying time and held a class‑four instrument rating, which authorised him to fly at night, but only \\\"in visual meteorological conditions\\\".\",\n    \"He disappeared while on a 125‑nautical‑mile (232 km) flight in a Cessna 182L light aircraft, registered VH‑DSJ, over Bass Strait.\",\n    \"At 7:06 pm on 21 October 1978 Valentich radioed Melbourne Flight Service reporting an unidentified aircraft following him at 4,500 feet (1,400 m).\",\n    \"He described the unknown aircraft as having four bright landing lights, a shiny metal surface and a green light, and said it passed about 1,000 feet (300 m) overhead.\",\n    \"Valentich reported engine problems and then transmitted: \\\"It's not an aircraft.\\\" The transmission was then interrupted by unidentified noise described as \\\"metallic, scraping sounds\\\" before all contact was lost.\",\n    \"A sea and air search that included oceangoing ship traffic, an RAAF Lockheed P‑3 Orion aircraft, plus eight civilian aircraft covered over 1,000 square miles (2,600 km2) and ceased on 25 October 1978 without result.\",\n    \"Five years after his disappearance, an engine cowl flap was found washed ashore on Flinders Island; it was identified as having come from a Cessna 182 aircraft within a serial‑number range that included Valentich's aircraft.\",\n    \"Western Australia Department of Transport officials speculated that \\\"Valentich became disorientated and saw his own lights reflected in the water, or lights from a nearby island, while flying upside down\\\".\",\n    \"It has been proposed that Valentich staged his own disappearance: the Cessna 182 still had enough fuel to fly 800 km (500 mi), yet the aircraft was never plotted on radar near Cape Otway and police received reports of a light aircraft landing near Cape Otway at the same time.\",\n    \"Ufologists have claimed that a UFO either destroyed Valentich's aircraft or abducted him.\"\n  ],\n  \"offen\": [\n    \"The official investigation was unable to determine the cause of the disappearance, only that it was \\\"presumed fatal\\\".\",\n    \"Whether a UFO was involved remains disputed; the Department of Transport was skeptical of a UFO explanation.\",\n    \"The exact nature of the \\\"metallic, scraping sounds\\\" that cut off the final transmission is unknown.\",\n    \"Whether Valentich intentionally staged his disappearance is unproven and remains speculative.\",\n    \"The possibility of suicide has been debated, with ufologist Keith Basterfield claiming interviews eliminated this option, but no definitive conclusion exists.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Jonestown massacre\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Boy in the Box\"}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "Qwen3.5-397B-A17B",
-  "antwort": "\n\n{\"wahl\": 0, \"begruendung\": \"Topic 0 (Mary Celeste) scores 8/10 scroll power, 9/10 fact safety. Topic 1 (Frankford) scores 9/10 scroll power, 6/10 fact safety. Choice: 0. Reason: Mary Celeste fits the Director's Paradox direction perfectly (intact ship vs. no crew) and ensures 100% factual accuracy from maritime logs. Topic 1 risks TikTok violence suppression and has conflicting case files. While Topic 1 fits the learned trauma-hook rule better, Topic 0 offers safer long-term growth and higher factual integrity.\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Mary Celeste\"}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"fakten\": [\"The Mary Celeste was discovered adrift and deserted in the Atlantic Ocean off the Azores on December 4, 1872.\", \"The Canadian brigantine Dei Gratia found the Mary Celeste in a dishevelled but seaworthy condition under partial sail and with the lifeboat missing.\", \"The last entry in the log was dated 10 days earlier than December 4, 1872.\", \"The ship had left New York City for Genoa on November 7.\", \"The ship was built in Spencers Island, Nova Scotia, and launched under British registration as Amazon in 1861.\", \"The ship was transferred to American ownership and registration in 1868 and given the new name Mary Celeste.\", \"At the salvage hearings in Gibraltar, the court's officers considered various possibilities including mutiny, piracy, and insurance or salvage fraud.\", \"In 1885, the captain deliberately wrecked the Mary Celeste off the coast of Haiti as part of an attempted insurance fraud.\", \"In 1884, Arthur Conan Doyle wrote \\\"J. Habakuk Jephson's Statement\\\", a short story based on the mystery.\", \"The keel of the future Mary Celeste was laid in late 1860 at the shipyard of Joshua Dewis in the village of Spencers Island.\"], \"offen\": [\"None of those who had been on board were ever seen or heard from again.\", \"No convincing evidence supported the theories of foul play, mutiny, piracy, or fraud, leaving unresolved suspicions.\", \"The inconclusive nature of the hearings fostered continued speculation about what had happened to the ship's occupants, complicated by false detail and fantasy (such as alcohol fumes, submarine earthquakes, waterspouts, giant squid, and paranormal intervention).\", \"No records of Mary Celeste's trading activities during the period between October 1869 and early 1872 have been found.\"]}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-flash-latest",
-  "antwort": "```json\n{\"titel\": \"Babi Yar\"}\n```"
+  "antwort": "```json\n{\"titel\": \"Lead Masks Case\"}\n```"
  },
  {
   "rolle": "Beleg-Pruefer",
@@ -122,51 +12,146 @@
  {
   "rolle": "Themenhook-Korrektor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Largest single massacre in the history of the Holocaust\"}"
+  "antwort": "{\"zeile\": \"bodies discovered on August 20, 1966\"}"
  },
  {
   "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash",
-  "antwort": "```json\n{\n  \"belegt\": false,\n  \"nummern\": []\n}\n```"
+  "model": "gemini-3.7-flash",
+  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1]}\n```"
  },
  {
   "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Axeman of New Orleans\"}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\" facts\": [\n    \"The killer was active in New Orleans, Louisiana, between May 1918 and October 1919.\",\n    \"Victims were usually attacked with an axe, which often belonged to the victims themselves.\",\n    \"In most cases, a chisel was used to remove a back door panel, which was left on the floor.\",\n    \"The crimes were not motivated by robbery, as valuables were never removed from homes.\",\n    \"Most victims were Italian immigrants or Italian-Americans, leading to theories of ethnic motivation.\",\n    \"On March 13, 1919, a letter promised no murders on March 19 if jazz was played; no murders occurred.\",\n    \"On May 23, 1918, Joseph and Catherine Maggio were attacked; Joseph survived but died minutes later.\",\n    \"A message on the pavement read: 'Mrs. Maggio will sit up tonight just like Mrs. Toney'\",\n    \"On June 27, 1918, Louis Besumer and Harriet Lowe were attacked; Lowe was left with a paralyzed face.\",\n    \"On August 5, 1918, Anna Schneider, who was eight months pregnant, was bashed in the face.\"\n],\n\"offen\": [\n    \"The attacker was never identified, and the murders remain unsolved.\",\n    \"Reports of similar crimes as early as 1911 have been called into question by recent researchers.\",\n    \"It is disputed whether the killings were ethnically motivated or sexually motivated.\",\n    \"The theory that the Axeman killed to promote jazz music is considered less plausible.\",\n    \"Various possible identifications have been proposed, but the murderer's identity remains unknown.\"\n]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Frankford Slasher\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash",
-  "antwort": "```json\n{\n  \"belegt\": true,\n  \"zitate\": [\n    \"The Frankford Slasher is the name given by the media to a possible serial killer who operated in and around the neighborhood of Frankford in Philadelphia, Pennsylvania from 1985 to 1990.\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "{\n  \"fakten\": [\n    \"The Frankford Slasher is the name given by the media to a possible serial killer who operated in and around the neighborhood of Frankford in Philadelphia, Pennsylvania from 1985 to 1990.\",\n    \"Leonard Christopher was convicted in the murder of one of the nine supposedly linked victims, but the others remain unsolved.\",\n    \"All of the victims were sexually assaulted and stabbed to death.\",\n    \"Several of the victims were seen with a middle-aged white man shortly before their murders.\",\n    \"Helen Patent, 51, was killed on August 19, 1985.\",\n    \"Margaret Vaughan, 66, was killed on November 11, 1988.\",\n    \"Carol Dowd, 44, was killed on April 29, 1990, and Leonard Christopher was convicted of her murder.\",\n    \"Michelle Dehner, 30, was killed on September 6, 1990, while Leonard Christopher was in prison.\",\n    \"Leonard Christopher was an employee at a nearby fish market who became a suspect during the investigation into the death of Carol Dowd.\",\n    \"Leonard Christopher was tried and convicted of one count of first degree murder on December 12, 1990, and sentenced to life in prison, and has since died of cancer maintaining his innocence.\"\n  ],\n  \"offen\": [\n    \"Whether the Frankford Slasher was a single serial killer or multiple individuals is a possible and media-given designation, as the connection of the other murders remains unsolved and Catherine M. Jones's connection to the other murders is disputed.\",\n    \"Michelle Dehner's murder occurred while Leonard Christopher was serving his life sentence in prison and was ruled a 'copycat killing' by detectives, though the exact relationship to the original series remains questioned by the circumstances of her death happening in the same fashion.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Chicago Tylenol murders\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
   "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\n  \"belegt\": true,\n  \"zitate\": [\n    \"At least seven people died in the original poisonings, and there were several more deaths in subsequent copycat crimes.\",\n    \"The victims consumed Tylenol branded acetaminophen (paracetamol) powder-filled capsules that had been adulterated with potassium cyanide.\",\n    \"A multi-agency investigation found the tampered pills to have been sold or on the shelves at a variety of stores in the Chicago area, including two different Jewel Foods locations (one in Arlington Heights, one in Elk Grove Village); an Osco Drug store (in Schaumburg); a Walgreens and a Dominick's (both in Chicago); and a Frank's Finer Foods (in Winfield).\"\n  ]\n}\n```"
+  "antwort": "```json\n{\n  \"fakten\": [3, 6, 7, 8, 9],\n  \"offen\": []\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\"titel\": \"Monster of Florence\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "Meta-Llama-3_3-70B-Instruct",
+  "antwort": "{\"title\": \"West Memphis Three\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\"titel\": \"Isdal Woman\"}"
  },
  {
   "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n\"Seven people died in the original poisonings in 1982 in the Chicago metropolitan area.\",\n\"Victims consumed Tylenol capsules adulterated with potassium cyanide.\",\n\"12-year-old Mary Kellerman died on September 29, 1982, after consuming a capsule on September 28, 1982.\",\n\"Six other individuals, including the Janus family, died after consuming contaminated Tylenol on September 29, 1982.\",\n\"Investigator Nick Pishos smelled an almond-like scent from the Tylenol bottle, leading to cyanide testing.\",\n\"The Janus bottle and Mary Kellerman's bottle came from the same lot, MC2880.\",\n\"Johnson & Johnson issued a nationwide recall on October 5, 1982, of an estimated 31 million bottles.\",\n\"The retail value of the recalled bottles was over US$100 million (equivalent to $334 million in 2025).\",\n\"James W. Lewis was convicted of extortion for demanding $1 million to stop the deaths.\",\n\"A surveillance photo showed a bearded man just feet behind victim Paula Prince at a Walgreens in Chicago.\"\n],\n\"offen\": [\n\"No suspect has been charged or convicted of the poisonings as of 2026.\",\n\"James W. Lewis denied being responsible for the poisonings, claiming his letter was false.\",\n\"It is disputed whether James W. Lewis began working on the letter prior to the first news reports, based on an October 1, 1982, postmark.\",\n\"The identity of the person who actually tampered with the capsules remains unknown.\"\n]\n}"
+  "antwort": "{\n  \"fakten\": [\n    \"Body found on 29 November 1970 in Isdalen, Bergen, Norway.\",\n    \"Victim estimated c. 1930–1945, discovered on 29 November 1970.\",\n    \"Last seen alive on 23 November when she checked out of Room 407, Hotel Hordaheimen.\",\n    \"Autopsy found 50–70 Fenemal sleeping pills in stomach and 12 next to body.\",\n    \"Cause of death ruled as phenobarbital incapacitation and carbon monoxide poisoning.\",\n    \"Woman used at least 8 fake passports and aliases during travel.\",\n    \"Two suitcases found at Bergen railway station 3 days after discovery.\",\n    \"Buried on 5 February 1971 in an unmarked grave in Møllendal graveyard, Bergen.\",\n    \"Police launched a full-scale investigation filed as case name '134/70'.\",\n    \"Composite sketches circulated via Interpol to many countries.\"\n  ],\n  \"offen\": [\n    \"Why she had many identities and unexplained travel plans (espionage or criminal activity).\",\n    \"Exact movements between checking out of the hotel and the discovery of her body.\",\n    \"Whether she committed suicide or was murdered.\",\n    \"Identity of the man she was overheard talking to in German in a Bergen hotel.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "Qwen3.5-397B-A17B",
+  "antwort": "\n\n{\"wahl\": 1, \"begruendung\": \"Topic 1 ensures 100% fact safety with FBI-confirmed details ($200,000, plane door), avoiding disputed claims like Topic 0's dental count. It fits the 'non-gore paradox' rule ('Plane doors blown off' + 'Zero trace') proven to drive retention. Topic 2 lacks sufficient documentation for viral trust.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"D. B. Cooper\"}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"The Mary Celeste is a well‑recorded 19th‑century maritime mystery with abundant primary sources (logbooks, newspaper reports, official investigations), giving it a near‑perfect fact‑safety score (≈9). Its dramatic visual (an abandoned ship with a still‑set table) and the eerie disappearance of the crew deliver a very strong scroll‑stopping hook (≈9), making it the optimal choice for a viral, factual TikTok mystery.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Mary Celeste\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"fakten\": [\"The Mary Celeste was discovered adrift and deserted in the Atlantic Ocean off the Azores on December 4, 1872.\", \"The Canadian brigantine Dei Gratia found the Mary Celeste in a dishevelled but seaworthy condition under partial sail and with the lifeboat missing.\", \"The last entry in the log was dated 10 days earlier than the discovery.\", \"The ship had left New York City for Genoa on November 7.\", \"The ship was amply provisioned, the cargo of alcohol was intact, and personal belongings were undisturbed when found.\", \"The keel of the future Mary Celeste was laid in late 1860 at the shipyard of Joshua Dewis in Spencers Island, Nova Scotia.\", \"The ship was launched on May 18, 1861, as the Amazon, and registered in Parrsboro on June 10, 1861.\", \"Richard W. Haines acquired the wreck and registered her as an American vessel under the name Mary Celeste in December 1868.\", \"In 1885, the captain deliberately wrecked the Mary Celeste off the coast of Haiti as part of an attempted insurance fraud.\", \"Arthur Conan Doyle wrote \\\"J. Habakuk Jephson's Statement\\\" in 1884, leading to the \\\"Marie Celeste\\\" spelling becoming common.\"], \"offen\": [\"None of those who had been on board the Mary Celeste were ever seen or heard from again.\", \"At salvage hearings, officers considered foul play like mutiny, piracy, or insurance/insurance fraud, but no convincing evidence supported these theories.\", \"Unresolved suspicions led to a relatively low salvage award and fostered continued speculation complicated by false detail and fantasy, including alcohol fumes, submarine earthquakes, waterspouts, giant squid, and paranormal intervention.\"]}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"wahl\": 2, \"begruendung\": \"The Springfield Three case directly matches the requested ‘locked‑room paradox’ theme, offers a clear, well‑documented timeline and police records (high fact safety, 9/10), and still delivers a compelling hook about a house found locked from the inside (good scroll‑stopping power, 6/10). Combined, it provides the best balance of viral potential and factual reliability while fitting the director’s brief.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Springfield Three\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Three women missing, belongings left behind\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1]}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"fakten\": [1, 2, 5], \"offen\": []}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "Qwen3.6-27B",
+  "antwort": "\n\n{\"titel\": \"Bannerman Castle\"}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "{\"wahl\": 0, \"begruendung\": \"The Somerton Man is 100% factually documented by police records and forensic archives, avoiding any speculative folklore while delivering a powerful, high-retention paradox of an unidentified body found with zero identifying features, matching our highest-performing hook rules of using concrete physical anomalies.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Somerton Man\"}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Option 1 (Valentich) aligns perfectly with the 'locked room/paradox' mandate by presenting a physically impossible scenario (disappearance from a plane mid-air). Crucially, it allows for a highly specific, fact-based hook that utilizes a concrete count/casualty metric ('1 pilot', '4 passengers' if referring to the missing 4 crew on other cases, or simply focusing on the single missing body) and visceral physical details (engine failure, screams) without resorting to weak passives like 'vanished'. It avoids the low-retention trap of 'Who do you think' openings by focusing on the hard, documented anomaly of the missing body versus the radar trail. Option 0 is too vague ('hidden contents') and risks inaccuracy; Option 2 is too standard and lacks the 'impossible physics' angle that drives the highest retention in this niche.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Disappearance of Frederick Valentich\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"fakten\": [\"On the evening of Saturday 21 October 1978, twenty-year-old Frederick Valentich disappeared while flying a Cessna 182L light aircraft, registered VH-DSJ, over Bass Strait on a 125-nautical-mile (232 km) flight.\", \"Valentich informed Melbourne air traffic control at 7:06 pm that an unidentified aircraft was following him at 4,500 feet (1,400 m), and that he was being accompanied by an aircraft about 1,000 feet (300 m) above him.\", \"Valentich had about 150 total hours of flying time and held a class-four instrument rating, which authorised him to fly at night, but only in visual meteorological conditions.\", \"Valentich's final radio transmission before contact was lost and interrupted by unidentified \\\"metallic, scraping sounds\\\" was: \\\"It's not an aircraft.\\\"\", \"A sea and air search was undertaken encompassing over 1,000 square miles (2,600 km2), including oceangoing ship traffic, an RAAF Lockheed P-3 Orion aircraft, and eight civilian aircraft, which ceased on 25 October 1978 without result.\", \"Five years after Valentich's aircraft went missing, an engine cowl flap from a Cessna 182 aircraft between a certain range of serial numbers, which included Valentich's aircraft, was found washed ashore on Flinders Island.\", \"Valentich had twice applied to enlist in the Royal Australian Air Force (RAAF) but was rejected because of inadequate educational qualifications, though he was a member of the RAAF Air Training Corps.\", \"Valentich was studying part time to become a commercial pilot with a poor achievement record, having twice failed all five commercial licence examination subjects, and as recently as the month before his disappearance, had failed three more commercial licence subjects.\", \"According to his father, Guido, Valentich was an ardent believer in UFOs and had been worried about being attacked by them, and six days before his disappearance, Valentich discussed with his girlfriend Rhonda Rushton the possibility of a UFO taking him away.\", \"Some Western Australia Department of Transport officials speculated that Valentich became disorientated and saw his own lights reflected in the water, or lights from a nearby island, while flying upside down.\"], \"offen\": [\"The motivation for Valentich's final flight is unknown, as his stated reasons to flight officials (picking up friends) and others (picking up crayfish) were found by later investigations to be untrue, and he also failed to inform King Island Airport of his intention to land there.\", \"An official investigation into Valentich's disappearance by the Australian Department of Transport was unable to determine the exact cause, though it was \\\"presumed fatal\\\" for Valentich.\", \"It is disputed whether Valentich was taken by a UFO, staged his own disappearance, committed suicide, imitated a film scene from Close Encounters of the Third Kind, or became disoriented and crashed due to a \\\"graveyard spiral\\\" and visual illusions involving planets, stars, and his own aircraft's movements.\"]}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Keddie murders\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Green Children of Woolpit score: Scroll‑stopping power 9/10 (odd, visual, legendary), Fact safety 9/10 (well‑recorded in medieval chronicles and scholarly work). Isle of Eigg: 5/10 scroll, 7/10 fact (obscure, limited sources). Vatican Secret Archives: 6/10 scroll, 3/10 fact (many myths, inaccurate timeline). Therefore index 1 is the optimal, viral‑ready, reliably documented choice.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"The Green Children of Woolpit\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"fakten\": [\n    \"The legend concerns two children with greenish skin who reportedly appeared in Woolpit in Suffolk, England, sometime in the 12th century, possibly during the reign of King Stephen (r. 1135-1154).\",\n    \"The children, found to be brother and sister, spoke in an unknown language and would eat only raw broad beans initially.\",\n    \"The boy was sickly and died around the time of his and his sister's baptism, while the girl adjusted to her new life.\",\n    \"According to the girl's explanation after learning English, she and her brother came from a land where the sun never shone and the light was like twilight.\",\n    \"The only near-contemporary accounts are contained in William of Newburgh's Historia rerum Anglicarum and Ralph of Coggeshall's Chronicum Anglicanum, written in about 1189 and 1220, respectively.\",\n    \"Ralph of Coggeshall was the abbot of Cistercian Coggeshall Abbey at Coggeshall, about 26 miles (42 km) south of Woolpit.\",\n    \"William of Newburgh was a canon at the Augustinian Newburgh Priory, far to the north in Yorkshire.\",\n    \"Ralph drew on the account of Sir Richard de Calne of Wykes, who supposedly sheltered the children in his manor house, six miles (10 km) north of Woolpit.\",\n    \"According to William, the girl eventually married a man from King's Lynn, about 40 miles (64 km) from Woolpit, where she was still living shortly before he wrote.\",\n    \"Duncan Lunan concluded from his research into Richard de Calne's family history that the girl was given the name 'Agnes' and married a royal official named Richard Barre.\"\n  ],\n  \"offen\": [\n    \"Whether the story presents an imaginary folktale encounter with inhabitants of another world (subterranean or extraterrestrial) or a real event presented in a garbled manner remains disputed, as two main approaches dominate explanations.\",\n    \"Neither Ralph of Coggeshall nor William of Newburgh explain the 'strange and prodigious' event, and some modern historians consider natural or psychological explanations of what 'really' happened to be useless.\",\n    \"The exact details of their arrival differ between sources: William states they heard a loud noise like church bells while herding cattle and suddenly found themselves by the wolf pit, whereas Ralph says they became lost following cattle into a cave before emerging into our land.\"\n  ]\n}\n```"
  }
 ]
