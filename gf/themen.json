@@ -1,14 +1,16 @@
 {
  "geschichte": {
   "offen": [
-   "Dunwich Beast: Head severed. Thrown into cave. No body found. Who pulled it up?",
    "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison detected. What did they eat?",
-   "Babi Yar: 33,771 victims buried. Nazi pit hides secrets.",
    "Isdal Woman: 900 burned pills. Fingerprints sanded off. Unidentified corpse burning.",
    "Tamamura murders: Two slits. One throat. Locked window. Who cut them?",
    "West Memphis Three arson: Three slit throats. Sixteen-year-olds accused. No weapon found. Who held the knife?",
-   "Bhopal gas tragedy: 3,800 dead. 550,000 poisoned. Methyl isocyanate. Who opened the tank?",
-   "Jonestown massacre: 918 poisoned bodies. Cyanide injected. Armed guards watching."
+   "Lake Bodom murders: Three teenagers bludgeoned inside tent. One survivor beaten raw.",
+   "Texarkana Moonlight Murders: Five victims shot point-blank. Hooded gunman stalked backroads.",
+   "Monster of Florence: Sixteen victims shot in parked cars. Body parts mutilated.",
+   "Batavia (1628 ship): One hundred twenty-five victims butchered on desolate island.",
+   "Murder of the Grimes sisters: Two naked frozen bodies dumped along snowy embankment.",
+   "Mad Gasser of Mattoon: Twenty-five victims paralyzed inside homes by chemical fumes."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -511,7 +513,20 @@
    "Ratchaprasong shooting: 29 dead. 62 wounded. Two shooters. One gun jammed. Who stepped in first?",
    "Eelam People's Revolutionary Liberation Front bombing: 18 dead. 100 injured. Suitcase bomb. Who checked the luggage?",
    "Thyroid cancer cluster: 12 children. One school. Zero radiation. Who exposed them?",
-   "Sandy Hook Elementary School shooting: 27 executed. Three backpacks. Locked break room. Who walked in last?"
+   "Sandy Hook Elementary School shooting: 27 executed. Three backpacks. Locked break room. Who walked in last?",
+   "Dunwich Beast: Head severed. Thrown into cave. No body found. Who pulled it up?",
+   "Bhopal gas tragedy: 3,800 dead. 550,000 poisoned. Methyl isocyanate. Who opened the tank?",
+   "Flannan Isles Lighthouse: Locked iron entrance. Three keepers left behind untouched meals.",
+   "Brabant killers: Twenty-eight shoppers slaughtered. Supermarket floors coated in blood.",
+   "Springfield Three: Three women left locked house. Shattered glass on porch.",
+   "Disappearance of Frederick Valentich: Metallic scraping noise cuts radio transmission mid-flight.",
+   "Jonestown massacre: 918 poisoned bodies. Cyanide injected. Armed guards watching.",
+   "Boy in the Box (Philadelphia): Four blunt skull fractures. Body stuffed in cardboard box.",
+   "Mary Celeste: Ten passengers abandoned intact ship. Half-eaten meals remaining.",
+   "Babi Yar: 33,771 victims buried. Nazi pit hides secrets.",
+   "Axeman of New Orleans: Twelve victims hacked with their own stolen household axes.",
+   "Frankford Slasher: Nine women stabbed inside dark alleys. Zero weapons found.",
+   "Chicago Tylenol murders: Seven victims poisoned. Cyanide capsules placed on store shelves."
   ]
  },
  "ai-tricks": {
