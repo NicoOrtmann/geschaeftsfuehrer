@@ -1,17 +1,23 @@
 {
  "geschichte": {
   "offen": [
-   "Boy in the Box: Found in cardboard. Skull fractured. Identity unknown for decades.",
-   "Tamamura murders: Two slits. One throat. Locked window. Who cut them?",
-   "Lake Bodom murders: Three teenagers bludgeoned inside tent. One survivor beaten raw.",
-   "Texarkana Moonlight Murders: Five victims shot point-blank. Hooded gunman stalked backroads.",
    "Batavia (1628 ship): One hundred twenty-five victims butchered on desolate island.",
    "Murder of the Grimes sisters: Two naked frozen bodies dumped along snowy embankment.",
-   "Mad Gasser of Mattoon: Twenty-five victims paralyzed inside homes by chemical fumes.",
+   "Hinterkaifeck murders: Six skulls shattered. Barn floor filled with bloody footprints.",
+   "Villisca axe murders: Eight skulls smashed. Blood soaked through bedroom floors.",
+   "Tamam Shud case: Unidentified man poisoned. Secret code sewn into pants pocket.",
+   "Black Dahlia: Torso severed. Face carved open. Body dumped in empty lot.",
+   "Zodiac Killer: Seven victims shot. Coded letters taunting police. Identity hidden.",
+   "Cleveland Torso Murderer: Twelve victims decapitated. Body parts scattered across city.",
+   "Voynich Manuscript: 240 pages written in unknown script. Undecoded botanical illustrations.",
+   "Beale ciphers: 3,000 buried gold coins. Coded numbers unsolved for two centuries.",
+   "Georgia Guidestones: 10 granite slabs engraved. Mysterious monument blasted to rubble.",
+   "Taos hum: Low frequency noise vibrating walls. Constant sound torturing residents.",
    "Tamamura murders: Two women stabbed. Kitchen window locked inside. No murder weapon.",
    "Batavia (1628 ship): 125 murdered on island. Skipper blamed. Evidence gone.",
-   "Isle of Eigg: One farmer died. Four others injured. No body ever recovered.",
-   "Vatican Secret Archives: Locked for eight thousand years. Contents still hidden."
+   "Tamamura murders: Two slits. One throat. Locked window. Who cut them?",
+   "Texarkana Moonlight Murders: Five victims shot point-blank. Hooded gunman stalked backroads.",
+   "Cicada 3301: Complex cryptographic puzzles. Hidden internet clues recruiting elite coders."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -542,7 +548,16 @@
    "Somerton Man: Ten gold teeth. Body bagged in sand. No fingerprints.",
    "Disappearance of Frederick Valentich: Pilot screaming on radio. Engine sounds stopped. Body never found.",
    "Keddie cabin murders: Three bodies found. Knives bent into circles. Skulls smashed.",
-   "Green Children of Woolpit: Two green-skinned kids. Mouths sewn shut. Language unknown."
+   "Green Children of Woolpit: Two green-skinned kids. Mouths sewn shut. Language unknown.",
+   "Boy in the Box: Found in cardboard. Skull fractured. Identity unknown for decades.",
+   "Isle of Eigg: One farmer died. Four others injured. No body ever recovered.",
+   "Lake Bodom murders: Three teenagers bludgeoned inside tent. One survivor beaten raw.",
+   "Vatican Secret Archives: Locked for eight thousand years. Contents still hidden.",
+   "Mad Gasser of Mattoon: Twenty-five victims paralyzed inside homes by chemical fumes.",
+   "Dyatlov Pass incident: Nine chests crushed. Tent slashed from inside. Footprints leading into frost.",
+   "Oak Island mystery: 200 feet deep pit. Flood tunnels trapping water. Secret treasure locked.",
+   "Max Headroom broadcast: Television signal hacked. Unknown masked man whipped on air.",
+   "Kryptos: 1,800 copper characters. Encrypted sculpture outside CIA headquarters unsolved."
   ]
  },
  "ai-tricks": {
