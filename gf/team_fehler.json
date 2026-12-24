@@ -1,172 +1,52 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "Qwen3.8-27B",
-  "antwort": "{\"titel\": \"Boy in the Box\"}"
- },
- {
   "rolle": "Themen-Kritiker",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Isle of Eigg combines a high-retention physical paradox ('One farmer died. Four others injured. No body ever recovered.') with a specific casualty count in the opening hook, satisfying the channel's top learned rule for breaking past the 32% 3-second retention ceiling while maintaining complete documentary safety.\"\n}"
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\"wahl\": 2, \"begruendung\": \"Excel-Fehler sind ein massiver Painpoint für Studenten und Angestellte (hoher Neugier-Faktor). Der 'So zwingst du'-Mechanismus hat laut den Kanaldaten bei 'Quellen prüfen' und 'Berlin-Trip' bereits Top-Werte erzielt. Die Fakten-Sicherheit ist bei Excel-Logik extrem hoch, da LLMs deterministische Formeln perfekt analysieren können.\"}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Eigg disaster\"}\n```"
+  "rolle": "Ideen-Chef",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"ChatGPT checkt deine Excel‑Formel\",\n  \"prompt_schlecht\": \"Erkläre mir die Excel‑Formel: =WENN(A1>10;B1;C1)\",\n  \"trick\": \"Bitte prüfe die Formel auf mögliche Fehler und gib Verbesserungen an.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort prüfen\"\n  ],\n  \"hook\": [\n    \"Hör auf Fehler\",\n    \"ChatGPT checkt\",\n    \"Fehlerfrei!\"\n  ]\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Lake Bodom murders\"}\n```"
- },
- {
-  "rolle": "Rechercheur",
+  "rolle": "Ideen-Chef",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"facten\": [\n\"It is an unsolved 1960 homicide case in Finland.\",\n\"Three teenage campers were killed and another seriously injured.\",\n\"The murders occurred between 4:00 a.m. and 6:00 a.m. (EET) on 5 June 1960.\",\n\"The location was Lake Bodom in Espoo, Uusimaa.\",\n\"Victims Maila Irmeli Björklund (15) and Anja Tuulikki Mäki (15) were stabbed and bludgeoned.\",\n\"Victim Seppo Boisman (18) was killed by stabbing and blunt-force trauma to the head.\",\n\"Survivor Nils Gustafsson (18) was found outside the tent with broken facial bones.\",\n\"The killer attacked from outside the tent using a knife and an unidentified blunt instrument.\",\n\"The murder weapons have never been located.\",\n\"The suspect Nils Gustafsson was arrested in late March 2004 and found not guilty in 2005.\"\n],\n\"offen\": [\n\"The identity of the perpetrator was never identified.\",\n\"The murder weapons were never located.\",\n\"Several items taken from the victims, including some clothing, were never found.\",\n\"The police failed to cordon off the site or record scene details initially.\"\n]\n}"
+  "antwort": "{\n\"titel\": \"KI lügt dich an! Der 1-Wort-Trick\",\n\"prompt_schlecht\": \"Erkläre mir die Quantenphysik komplett.\",\n\"trick\": \"Sprich mir so zu, als wäre ich 10 und du mein cooler Cousin.\",\n\"schritte\": [\n\"Prompt in KI eingeben\",\n\"Zusatztext direkt anhängen\",\n\"Unterschied auf den Punkt\"\n],\n\"hook\": [\n\"Hör auf,\",\n\"so zu fragen!\",\n\"1 Wort.\"\n]\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Vatican Apostolic Archive\"}\n```"
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.5-flash",
+  "antwort": "```json\n{\n  \"titel\": \"ChatGPT entscheidet besser mit diesem Trick\",\n  \"prompt_schlecht\": \"Gib mir 5 gute Geschenkideen für meine Schwester zum 18. Geburtstag.\",\n  \"trick\": \"Stelle mir zuerst 3 gezielte Gegenfragen zu ihren Hobbys und meinem Budget, bevor du antwortest.\",\n  \"schritte\": [\n    \"Normale Frage tippen\",\n    \"Diesen Satz anhängen\",\n    \"Gegenfragen beantworten\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"so zu\",\n    \"fragen!\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Mad Gasser of Mattoon\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"More than two dozen separate cases of gas attacks were reported to police over the span of two weeks, in addition to many more reported sightings of the suspected assailant.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"The Mad Gasser of Mattoon was an alleged series of gas attacks in Mattoon, Illinois throughout September 1944.\",\n    \"More than two dozen separate cases of gas attacks were reported to police over the span of two weeks.\",\n    \"Victims reported smelling strange odors followed by paralysis of the legs, coughing, nausea and vomiting.\",\n    \"No one died or had serious medical consequences as a result of the gas attacks.\",\n    \"Police remained skeptical of the accounts throughout the entire incident, citing explanations such as spilled nail polish or odors from animals or local factories.\",\n    \"The first of the 1944 gasser incidents occurred at a house on Grant Avenue, Mattoon, on August 31, 1944.\",\n    \"On September 1, 1944, Aline Kearney of Marshall Avenue reported a strong, sweet odor around 11:00 pm and loss of feeling in her legs.\",\n    \"Bert Kearney described the prowler as a tall, thin man dressed in dark clothing and wearing a tight‑fitting cap.\",\n    \"On the night of September 5, a piece of white cloth, a well‑used skeleton key, and an almost empty tube of lipstick were found on a porch, and the cloth caused Beulah Cordes to become violently ill when she inhaled it.\",\n    \"The FBI became involved, and the local police warned residents to avoid “chasers” and to exercise restraint when carrying firearms.\"\n  ],\n  \"offen\": [\n    \"Whether a real Mad Gasser actually existed or the events were solely a case of mass hysteria.\",\n    \"The exact chemical composition of the alleged gas that caused the reported symptoms.\",\n    \"The identity of the assailant(s), including conflicting descriptions (male vs. female dressed as a man).\",\n    \"The true cause of the reactions to the white cloth found on September 5.\"\n  ]\n}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Dyatlov Pass bietet das klassische \\\"locked‑room\\\" Paradoxon (Zelt von innen zerrissen, Spuren führen ins Nichts) und hat bereits ein hohes Scroll‑Stopping‑Potential (≈9/10). Die Ereignisse sind gut dokumentiert durch forensische Berichte und Zeugenaussagen, sodass die Fakten‑Sicherheit bei etwa 7/10 liegt – genügend solide, um keine spekulativen Behauptungen zu riskieren. Black Dahlia ist zwar gut belegt, aber weniger passend zum gewünschten Paradoxon‑Thema und stark grafisch, wodurch das Risiko von Abbrüchen steigt. Daher ist Dyatlov Pass die bessere Wahl für virales, faktentreues TikTok‑Content.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Dyatlov Pass incident\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Expedition named for 21st Congress, leader Igor Dyatlov\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1]}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"fakten\": [3, 16, 17], \"offen\": []}\n```"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Oak Island scores 9/10 for scroll‑stopping power (famous treasure hunt, dramatic flooded tunnels) and 7/10 for fact safety (well‑documented digs, but treasure outcome unproven). Its total (16) exceeds Voynich (9+8=17 but lower visual paradox) and Beale ciphers (8+7=15). The \\\"room locked from inside\\\" paradox fits the flooded, self‑sealing Money Pit, making it the strongest, fact‑based viral candidate.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Money Pit (Oak Island)\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Accounts of its \\\"Money Pit\\\" published since 1857.\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1, 2]}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"fakten\": [5, 6, 41], \"offen\": []}\n```"
- },
- {
-  "rolle": "Themen-Kritiker",
+  "rolle": "Experiment-Richter",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n \"wahl\": 2,\n \"begruendung\": \"This topic aligns perfectly with the 'Impossible Resurrection/Disappearance' direction (Option 2) by framing the 1987 broadcast interruption as a ghostly, unsolved anomaly. The visual of a masked figure appearing on a TV screen is a powerful Frame 0 hook that creates immediate curiosity. Fact safety is high as the incident is well-documented with surviving footage. Crucially, the hook can utilize the 'active violent verb' and 'specific detail' rules from the learned data (e.g., focusing on the 'whipping' sound or the 'mask') without using banned passive verbs or dates in the first second, turning a static historical event into a dynamic, unexplained mystery.\"\n}"
+  "antwort": "{\n\"beide_erledigt\": false,\n\"b_klar_besser\": false,\n\"grund\": \"Aufgabe war, direkt 5 Geschenkideen zu liefern. Antwort A hat die Aufgabe vollständig und ohne Rückfragen gelöst. Antwort B hat auf die explizite Aufforderung der Aufgabe (direkt antworten) nicht reagiert, sondern stattdessen 3 Gegenfragen gestellt und keine Geschenkideen geliefert. Damit hat B die eigentliche Aufgabe (5 Ideen nennen) nicht erledigt, während A sie erfüllt hat. B ist also nicht besser, sondern im Gegenteil mangelhaft im Bezug auf die Instruktion.\"\n}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Ideen-Chef",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"3 Handy‑Optionen + Tipp\",\n  \"prompt_schlecht\": \"Ich will ein Smartphone unter 400€, gute Kamera. Nenne 3 Modelle und empfehle eins.\",\n  \"trick\": \"Berücksichtige, dass ich nachts fotografiere und viel Mobile‑Games spiele.\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"Trick anhängen\",\n    \"Antwort vergleichen\"\n  ],\n  \"hook\": [\n    \"Neues Handy?\",\n    \"3 Optionen, ✅\"\n  ]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"beide_erledigt\": false,\n  \"b_klar_besser\": true,\n  \"grund\": \"Weder Antwort A noch Antwort B geben eine klare Empfehlung für ein einzelnes Modell, wie die Aufgabe verlangt. Antwort A listet drei Geräte, erwähnt aber keine Empfehlung und geht nicht auf Nachtfotografie oder Gaming ein. Antwort B liefert zwar eine übersichtliche Tabelle mit speziellem Fokus auf Nachtaufnahmen und Gaming‑Performance, aber sie enthält ebenfalls keine eindeutige Empfehlung. Trotzdem ist Antwort B für einen durchschnittlichen Nutzer deutlich hilfreicher, weil sie relevante Spezifikationen strukturiert präsentiert und die zusätzlichen Anforderungen (Nachtfotografie, Mobile‑Games) berücksichtigt.\"\n}"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\n  \"titel\": \"Lass ChatGPT niemals so reden\",\n  \"prompt_schlecht\": \"Schreibe eine Entschuldigung für die Schule wegen Krankheit.\",\n  \"trick\": \"Schreibe in drei kurzen Sätzen ohne Floskeln und wie ein normaler Schüler.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Sofort kopieren\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"so zu\",\n    \"schreiben!\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3-flash-preview",
+  "antwort": "```json\n{\n  \"titel\": \"Der Knallhart-Trick für ChatGPT\",\n  \"prompt_schlecht\": \"Soll ich mir AirPods oder Over-Ear Kopfhörer kaufen? Was ist besser?\",\n  \"trick\": \"Gehe hart mit deiner Antwort ins Gericht: Was hast du verschwiegen? Schreib es nochmal 100% ehrlich und objektiv.\",\n  \"schritte\": [\n    \"Erste Antwort abwarten\",\n    \"KI zur Selbstkritik zwingen\",\n    \"Ehrliches Urteil erhalten\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"ChatGPT so\",\n    \"zu fragen!\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Experiment-Richter",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Max Headroom broadcast signal intrusion\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Man discovers disturbing pirate broadcast signal intrusion\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": true, \"nummern\": [2]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"fakten\": [3, 4, 7, 8], \"offen\": []}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Kryptos scores 9/10 for scroll‑stopping power (CIA, secret code, real sculpture) and 10/10 for fact safety (all details are publicly verified and documented). Cicada 3301 scores 8/10 for intrigue but only 7/10 for fact safety due to many unverified theories about its origins. Therefore, Kryptos is the stronger, fully factual choice.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Kryptos\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"zeile\": \"S-shaped copper screen with encrypted text on CIA grounds\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"nummern\": [1, 2]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [1, 7, 8, 9, 15],\n  \"offen\": []\n}"
+  "antwort": "{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": false,\n  \"grund\": \"Beide Antworten haben die Aufgabe vollständig erfüllt, ohne Weigerungen oder Rückfragen. Antwort B ist jedoch nicht klar und sichtbar besser, sondern wiederholt im Wesentlichen nur den Stil und Inhalt von Antwort A mit einer kurzen Selbstreflexion am Anfang.\"\n}"
  }
 ]
