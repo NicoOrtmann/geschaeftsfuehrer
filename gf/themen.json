@@ -1,20 +1,14 @@
 {
  "geschichte": {
   "offen": [
-   "Bhopal gas tragedy: 3,800 dead. 550,000 poisoned. Methyl isocyanate. Who opened the tank?",
-   "Eelam People's Revolutionary Liberation Front bombing: 18 dead. 100 injured. Suitcase bomb. Who checked the luggage?",
-   "Jilin brominated flame retardant leak: 1,200 hospitalized. 25 dead. Chemical cloud. Who broke the seal?",
-   "Jonestown massacre: 918 poisoned bodies. Cyanide injected. Armed guards watching.",
    "Dunwich Beast: Head severed. Thrown into cave. No body found. Who pulled it up?",
    "Lead Masks Case: Two poisoned corpses. Lead eyeplates. No poison detected. What did they eat?",
    "Babi Yar: 33,771 victims buried. Nazi pit hides secrets.",
    "Isdal Woman: 900 burned pills. Fingerprints sanded off. Unidentified corpse burning.",
    "Tamamura murders: Two slits. One throat. Locked window. Who cut them?",
-   "Fukushima Daiichi nuclear disaster: 4,000 tons melted. Seven workers died. Containment failed. Who opened the valves?",
-   "Sandy Hook Elementary School shooting: 27 executed. Three backpacks. Locked break room. Who walked in last?",
    "West Memphis Three arson: Three slit throats. Sixteen-year-olds accused. No weapon found. Who held the knife?",
-   "Ratchaprasong shooting: 29 dead. 62 wounded. Two shooters. One gun jammed. Who stepped in first?",
-   "Thyroid cancer cluster: 12 children. One school. Zero radiation. Who exposed them?"
+   "Bhopal gas tragedy: 3,800 dead. 550,000 poisoned. Methyl isocyanate. Who opened the tank?",
+   "Jonestown massacre: 918 poisoned bodies. Cyanide injected. Armed guards watching."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -511,7 +505,13 @@
    "Chernobyl disaster: 31 died directly. 150 workers. Melted reactor core. Who stayed behind?",
    "Keddie cabin murders: Three bound bodies. Kitchen knives bent. Skulls fractured.",
    "Bannerman Castle mystery: 39 bodies. Burned in place. No signs of struggle. Who burned them?",
-   "Waco siege: 76 dead. 51 children. Fire broke out. Who lit the match?"
+   "Waco siege: 76 dead. 51 children. Fire broke out. Who lit the match?",
+   "Jilin brominated flame retardant leak: 1,200 hospitalized. 25 dead. Chemical cloud. Who broke the seal?",
+   "Fukushima Daiichi nuclear disaster: 4,000 tons melted. Seven workers died. Containment failed. Who opened the valves?",
+   "Ratchaprasong shooting: 29 dead. 62 wounded. Two shooters. One gun jammed. Who stepped in first?",
+   "Eelam People's Revolutionary Liberation Front bombing: 18 dead. 100 injured. Suitcase bomb. Who checked the luggage?",
+   "Thyroid cancer cluster: 12 children. One school. Zero radiation. Who exposed them?",
+   "Sandy Hook Elementary School shooting: 27 executed. Three backpacks. Locked break room. Who walked in last?"
   ]
  },
  "ai-tricks": {

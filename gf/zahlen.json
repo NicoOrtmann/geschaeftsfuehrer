@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23 20:48",
+ "stand": "2026-12-24 08:08",
  "videos": [
   {
    "id": "6b23a5a3dacb8f4ff1aeaa22",
@@ -389,7 +389,7 @@
     "tracker": "zeitleiste"
    },
    "eigen": true,
-   "views": 650,
+   "views": 651,
    "likes": 10,
    "kommentare": 0,
    "shares": 0,
@@ -790,13 +790,13 @@
    "hook": "150 animals were reported killed.",
    "stil": null,
    "eigen": true,
-   "views": 66,
-   "likes": 13,
+   "views": 68,
+   "likes": 14,
    "kommentare": 0,
    "shares": 0,
    "saves": 0,
    "follows": 0,
-   "like_quote": 0.197,
+   "like_quote": 0.2059,
    "halt_1s": 0.67,
    "halt_3s": 0.47,
    "halt_ende": 0.03,
