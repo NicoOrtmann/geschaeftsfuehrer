@@ -1,23 +1,16 @@
 {
  "geschichte": {
   "offen": [
-   "Batavia (1628 ship): One hundred twenty-five victims butchered on desolate island.",
+   "Zodiac Killer: Seven victims shot. Coded letters taunting police. Identity hidden.",
+   "Cleveland Torso Murderer: Twelve victims decapitated. Body parts scattered across city.",
+   "Tamamura murders: Two women stabbed. Kitchen window locked inside. No murder weapon.",
+   "Tamamura murders: Two slits. One throat. Locked window. Who cut them?",
+   "Beale ciphers: 3,000 buried gold coins. Coded numbers unsolved for two centuries.",
+   "Texarkana Moonlight Murders: Five victims shot point-blank. Hooded gunman stalked backroads.",
    "Murder of the Grimes sisters: Two naked frozen bodies dumped along snowy embankment.",
    "Hinterkaifeck murders: Six skulls shattered. Barn floor filled with bloody footprints.",
    "Villisca axe murders: Eight skulls smashed. Blood soaked through bedroom floors.",
-   "Tamam Shud case: Unidentified man poisoned. Secret code sewn into pants pocket.",
-   "Black Dahlia: Torso severed. Face carved open. Body dumped in empty lot.",
-   "Zodiac Killer: Seven victims shot. Coded letters taunting police. Identity hidden.",
-   "Cleveland Torso Murderer: Twelve victims decapitated. Body parts scattered across city.",
-   "Voynich Manuscript: 240 pages written in unknown script. Undecoded botanical illustrations.",
-   "Beale ciphers: 3,000 buried gold coins. Coded numbers unsolved for two centuries.",
-   "Georgia Guidestones: 10 granite slabs engraved. Mysterious monument blasted to rubble.",
-   "Taos hum: Low frequency noise vibrating walls. Constant sound torturing residents.",
-   "Tamamura murders: Two women stabbed. Kitchen window locked inside. No murder weapon.",
-   "Batavia (1628 ship): 125 murdered on island. Skipper blamed. Evidence gone.",
-   "Tamamura murders: Two slits. One throat. Locked window. Who cut them?",
-   "Texarkana Moonlight Murders: Five victims shot point-blank. Hooded gunman stalked backroads.",
-   "Cicada 3301: Complex cryptographic puzzles. Hidden internet clues recruiting elite coders."
+   "Tamam Shud case: Unidentified man poisoned. Secret code sewn into pants pocket."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -557,7 +550,14 @@
    "Dyatlov Pass incident: Nine chests crushed. Tent slashed from inside. Footprints leading into frost.",
    "Oak Island mystery: 200 feet deep pit. Flood tunnels trapping water. Secret treasure locked.",
    "Max Headroom broadcast: Television signal hacked. Unknown masked man whipped on air.",
-   "Kryptos: 1,800 copper characters. Encrypted sculpture outside CIA headquarters unsolved."
+   "Kryptos: 1,800 copper characters. Encrypted sculpture outside CIA headquarters unsolved.",
+   "Black Dahlia: Torso severed. Face carved open. Body dumped in empty lot.",
+   "Georgia Guidestones: 10 granite slabs engraved. Mysterious monument blasted to rubble.",
+   "Taos hum: Low frequency noise vibrating walls. Constant sound torturing residents.",
+   "Batavia (1628 ship): One hundred twenty-five victims butchered on desolate island.",
+   "Voynich Manuscript: 240 pages written in unknown script. Undecoded botanical illustrations.",
+   "Batavia (1628 ship): 125 murdered on island. Skipper blamed. Evidence gone.",
+   "Cicada 3301: Complex cryptographic puzzles. Hidden internet clues recruiting elite coders."
   ]
  },
  "ai-tricks": {

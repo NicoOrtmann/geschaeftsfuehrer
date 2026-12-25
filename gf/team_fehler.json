@@ -1,52 +1,167 @@
 [
  {
-  "rolle": "Themen-Kritiker",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\"wahl\": 2, \"begruendung\": \"Excel-Fehler sind ein massiver Painpoint für Studenten und Angestellte (hoher Neugier-Faktor). Der 'So zwingst du'-Mechanismus hat laut den Kanaldaten bei 'Quellen prüfen' und 'Berlin-Trip' bereits Top-Werte erzielt. Die Fakten-Sicherheit ist bei Excel-Logik extrem hoch, da LLMs deterministische Formeln perfekt analysieren können.\"}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"ChatGPT checkt deine Excel‑Formel\",\n  \"prompt_schlecht\": \"Erkläre mir die Excel‑Formel: =WENN(A1>10;B1;C1)\",\n  \"trick\": \"Bitte prüfe die Formel auf mögliche Fehler und gib Verbesserungen an.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort prüfen\"\n  ],\n  \"hook\": [\n    \"Hör auf Fehler\",\n    \"ChatGPT checkt\",\n    \"Fehlerfrei!\"\n  ]\n}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"titel\": \"KI lügt dich an! Der 1-Wort-Trick\",\n\"prompt_schlecht\": \"Erkläre mir die Quantenphysik komplett.\",\n\"trick\": \"Sprich mir so zu, als wäre ich 10 und du mein cooler Cousin.\",\n\"schritte\": [\n\"Prompt in KI eingeben\",\n\"Zusatztext direkt anhängen\",\n\"Unterschied auf den Punkt\"\n],\n\"hook\": [\n\"Hör auf,\",\n\"so zu fragen!\",\n\"1 Wort.\"\n]\n}"
- },
- {
-  "rolle": "Ideen-Chef",
+  "rolle": "Rechercheur",
   "model": "gemini-3.5-flash",
-  "antwort": "```json\n{\n  \"titel\": \"ChatGPT entscheidet besser mit diesem Trick\",\n  \"prompt_schlecht\": \"Gib mir 5 gute Geschenkideen für meine Schwester zum 18. Geburtstag.\",\n  \"trick\": \"Stelle mir zuerst 3 gezielte Gegenfragen zu ihren Hobbys und meinem Budget, bevor du antwortest.\",\n  \"schritte\": [\n    \"Normale Frage tippen\",\n    \"Diesen Satz anhängen\",\n    \"Gegenfragen beantworten\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"so zu\",\n    \"fragen!\"\n  ]\n}\n```"
+  "antwort": "```json\n{\n  \"titel\": \"Elizabeth Short\"\n}\n```"
  },
  {
-  "rolle": "Experiment-Richter",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"beide_erledigt\": false,\n\"b_klar_besser\": false,\n\"grund\": \"Aufgabe war, direkt 5 Geschenkideen zu liefern. Antwort A hat die Aufgabe vollständig und ohne Rückfragen gelöst. Antwort B hat auf die explizite Aufforderung der Aufgabe (direkt antworten) nicht reagiert, sondern stattdessen 3 Gegenfragen gestellt und keine Geschenkideen geliefert. Damit hat B die eigentliche Aufgabe (5 Ideen nennen) nicht erledigt, während A sie erfüllt hat. B ist also nicht besser, sondern im Gegenteil mangelhaft im Bezug auf die Instruktion.\"\n}"
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\"wahl\": 2, \"begruendung\": \"The Georgia Guidestones offer the highest scroll-stopping power (9/10) due to their visual nature and dramatic destruction in 2022, combined with excellent fact safety (10/10) because the monument's existence, messages, and demolition are thoroughly documented.\"}\n```"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"3 Handy‑Optionen + Tipp\",\n  \"prompt_schlecht\": \"Ich will ein Smartphone unter 400€, gute Kamera. Nenne 3 Modelle und empfehle eins.\",\n  \"trick\": \"Berücksichtige, dass ich nachts fotografiere und viel Mobile‑Games spiele.\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"Trick anhängen\",\n    \"Antwort vergleichen\"\n  ],\n  \"hook\": [\n    \"Neues Handy?\",\n    \"3 Optionen, ✅\"\n  ]\n}"
+  "rolle": "Rechercheur",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"titel\": \"Georgia Guidestones\"\n}\n```"
  },
  {
-  "rolle": "Experiment-Richter",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"beide_erledigt\": false,\n  \"b_klar_besser\": true,\n  \"grund\": \"Weder Antwort A noch Antwort B geben eine klare Empfehlung für ein einzelnes Modell, wie die Aufgabe verlangt. Antwort A listet drei Geräte, erwähnt aber keine Empfehlung und geht nicht auf Nachtfotografie oder Gaming ein. Antwort B liefert zwar eine übersichtliche Tabelle mit speziellem Fokus auf Nachtaufnahmen und Gaming‑Performance, aber sie enthält ebenfalls keine eindeutige Empfehlung. Trotzdem ist Antwort B für einen durchschnittlichen Nutzer deutlich hilfreicher, weil sie relevante Spezifikationen strukturiert präsentiert und die zusätzlichen Anforderungen (Nachtfotografie, Mobile‑Games) berücksichtigt.\"\n}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"titel\": \"Lass ChatGPT niemals so reden\",\n  \"prompt_schlecht\": \"Schreibe eine Entschuldigung für die Schule wegen Krankheit.\",\n  \"trick\": \"Schreibe in drei kurzen Sätzen ohne Floskeln und wie ein normaler Schüler.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Sofort kopieren\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"so zu\",\n    \"schreiben!\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3-flash-preview",
-  "antwort": "```json\n{\n  \"titel\": \"Der Knallhart-Trick für ChatGPT\",\n  \"prompt_schlecht\": \"Soll ich mir AirPods oder Over-Ear Kopfhörer kaufen? Was ist besser?\",\n  \"trick\": \"Gehe hart mit deiner Antwort ins Gericht: Was hast du verschwiegen? Schreib es nochmal 100% ehrlich und objektiv.\",\n  \"schritte\": [\n    \"Erste Antwort abwarten\",\n    \"KI zur Selbstkritik zwingen\",\n    \"Ehrliches Urteil erhalten\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"ChatGPT so\",\n    \"zu fragen!\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Experiment-Richter",
+  "rolle": "Rechercheur",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": false,\n  \"grund\": \"Beide Antworten haben die Aufgabe vollständig erfüllt, ohne Weigerungen oder Rückfragen. Antwort B ist jedoch nicht klar und sichtbar besser, sondern wiederholt im Wesentlichen nur den Stil und Inhalt von Antwort A mit einer kurzen Selbstreflexion am Anfang.\"\n}"
+  "antwort": "```json\n{\n  \"fakten\": [\n    \"The Georgia Guidestones stood in Elbert County, Georgia, United States, from 1980 to 2022.\",\n    \"The monument was 19 feet 3 inches (5.87 m) tall and made from six granite slabs weighing a total of 237,746 pounds (107,840 kg).\",\n    \"In June 1979, a man using the pseudonym Robert C. Christian commissioned the structure from the Elberton Granite Finishing Company.\",\n    \"The total cost of the project was over $100,000 (equivalent to $400,000 in 2025).\",\n    \"On March 22, 1980, the monument was unveiled by congressman Doug Barnard before an audience of between 200 and 300 people.\",\n    \"In 2008, the stones were defaced with aerosol paint and graffiti with slogans such as 'Death to the New World Order'.\",\n    \"On the morning of July 6, 2022, an explosive device was detonated at the site, destroying the Swahili/Hindi language slab and causing significant damage to the capstone.\",\n    \"The remaining stones were dismantled by authorities for safety reasons later in the day with a backhoe, according to the Georgia Bureau of Investigation (GBI).\",\n    \"In August, the Elbert County Board of Commissioners voted to donate the remains of the monument to the Elberton Granite Association, and return the 5 acres (2 ha) of land to its previous owner.\",\n    \"In 2022, 20,000 annual visitors were reported.\"\n  ],\n  \"offen\": [\n    \"The true identity of Robert C. Christian.\",\n    \"The motive for the July 6, 2022 bombing, as no motive has been publicly shared.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"wahl\": 0, \"begruendung\": \"The Taos Hum provides a superior hook due to the 'Impossible Paradox' (physical vibration from an unidentifiable source), which historically drives the highest watch time. Unlike the 1918 Flu (a known medical event) or Cicada 3301 (niche, dry cryptography), the sensory nature of the Hum allows for an immediate, visceral connection in the first 3 seconds, fitting the 'ECHOES OF THE PAST' requirement for high-retention, mystery-driven storytelling.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "```json\n{\"titel\": \"The Hum\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"belegt\": true,\n  \"zitate\": [\n    \"In late 2011, residents of Windsor, Ontario, began reporting a low droning vibration, sometimes loud enough to be irritating (one evening in 2012 saw 22,000 reports to officials).\",\n    \"The hum was louder inside their house than out, in part, they believed, because their house vibrated in resonance to the 60 Hz hum.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"fakten\": [\n    \"A study into the Taos Hum in the early 1990s in Taos, New Mexico, indicated that at least two percent could hear it.\",\n    \"Each hearer of the Taos Hum heard it at a different frequency between 32 and 80 Hz.\",\n    \"The Taos Hum was modulated from 0.5 to 2 Hz.\",\n    \"Similar results to the Taos Hum study have been found in an earlier British study.\",\n    \"It seems possible for hearers to move away from the Taos Hum.\",\n    \"One hearer of the Taos Hum reported its range was 30 miles (48 km).\",\n    \"There are approximately equal percentages of male and female hearers of the Taos Hum.\",\n    \"Age does appear to be a factor for the Taos Hum, with middle-aged people more likely to hear it.\",\n    \"The Hum is a persistent and invasive low-frequency humming, rumbling, or droning noise audible to many, but not all, people in an area.\",\n    \"The Hum has been reported in many countries, including Australia, Canada, the United Kingdom, and the United States.\"\n  ],\n  \"offen\": [\n    \"The Hum does not appear to be a single phenomenon, and different causes have been attributed, including local mechanical sources, industrial plants, and tinnitus or other biological auditory effects.\",\n    \"The majority of reported hums have not been traced to a specific mechanical source.\",\n    \"David Baguley stated that the majority of cases remain unexplained.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"titel\": \"Batavia (1628 ship)\"}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"wahl\": 0,\n  \"begruendung\": \"The Voynich Manuscript offers the highest scroll-stopping power due to its bizarre, completely unreadable illustrations and centuries-old cryptological mystery, while being 100% historically documented in the Beinecke Library with verifiable scholarly sources.\"\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"titel\": \"Voynich manuscript\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"fakten\": [\n    \"The manuscript is an illustrated codex hand-written in an undeciphered script referred to as \\\"Voynichese\\\".\",\n    \"Carbon dating and stylistic analyses indicate it may have been composed in the early 15th century (1404–1438) by someone in or from the area around modern-day Southern Germany, Switzerland and Northern Italy.\",\n    \"The first confirmed owner was Georg Baresch, a 17th-century alchemist from Prague.\",\n    \"The manuscript is named after Wilfrid Voynich, a Polish book dealer who purchased it in 1912.\",\n    \"The manuscript consists of around 240 pages, though the exact number depends on how the unusual foldouts are counted.\",\n    \"Since 1969, it has been held in Yale University's Beinecke Rare Book and Manuscript Library, and in 2020 Yale published the entire manuscript online in its digital library.\",\n    \"Protein testing in 2014 revealed that the parchment was made from calfskin, and multispectral analysis showed it is not a palimpsest.\",\n    \"The parchment was radiocarbon dated at the University of Arizona in 2009, indicating a date between 1404 and 1438.\",\n    \"A quill pen and iron gall ink were used for the text and figure outlines, as determined by modern analysis using polarised light microscopy.\",\n    \"Professional and amateur cryptographers, including American and British codebreakers from World War I and World War II such as Prescott Currier, William Friedman, Elizebeth Friedman, and John Tiltman, were unsuccessful in deciphering it.\"\n  ],\n  \"offen\": [\n    \"Scholars currently lack the translation and context required to either properly entertain or eliminate any of the possibilities regarding its origin, authorship and purpose.\",\n    \"Hypotheses regarding its nature range from a script for a natural language or constructed language, an unreadable code, cipher, or other form of cryptography, a hoax, reference work (i.e. folkloric index or compendium), glossolalia, or work of fiction (e.g. science fantasy or mythopoeia, metafiction, and speculative fiction).\",\n    \"The manuscript has never been demonstrably deciphered, and none of the proposed hypotheses have been independently verified.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openrouter/free",
+  "antwort": "{\"titel\": \"Cicada 3301\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"The puzzles focused heavily on data security, cryptography, steganography, and Internet anonymity.\", \"The stated intent was to recruit \\\"intelligent individuals\\\" by presenting a series of puzzles to be solved.\"]}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"fakten\": [\n    \"The first Cicada 3301 puzzle started on January 4, 2012, on 4chan, and ran for nearly a month.\",\n    \"A second round of Cicada 3301 began on January 4, 2013.\",\n    \"A third round of Cicada 3301 was posted on Twitter on January 4, 2014.\",\n    \"A new clue for Cicada 3301 was posted on Twitter on January 5, 2016.\",\n    \"Cicada 3301 posted their last verified OpenPGP-signed message in April 2017.\",\n    \"The first puzzle of 2013 was solved by Marcus Wanner.\",\n    \"In 2012, the Investigative Police (PDI) in the Los Andes Province of Chile claimed that Cicada 3301 is a \\\"hacker group\\\" and engaged in illegal activities.\",\n    \"In July 2015, a group calling themselves \\\"3301\\\" hacked into Planned Parenthood's database, though they had no association with Cicada 3301.\",\n    \"The United States Navy released a cryptographic challenge based on the Cicada 3301 recruitment puzzles in 2014, calling it Project Architeuthis.\",\n    \"Cicada 3301 is the subject of the 2021 comedy-thriller film Dark Web: Cicada 3301 directed by Alan Ritchson.\"\n  ],\n  \"offen\": [\n    \"The third puzzle of Cicada 3301 remains unsolved.\",\n    \"The ultimate purpose of Cicada 3301 remains unknown.\",\n    \"The function of Cicada 3301 has generated much speculation, including theories that it is a recruitment tool for the NSA, CIA, MI6, Mossad, a \\\"Masonic conspiracy\\\", a cyber mercenary group, a secret society with the goal of improving cryptography, privacy, and anonymity, or a cult or religion.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Autor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Three clues that unlocked a hidden recruitment network\",\n      \"zeilen\": [\n        \"Three clues that unlocked a hidden recruitment network\",\n        \"It first appeared on 4chan in January 2012\",\n        \"The puzzles demanded cryptography, steganography, and online anonymity\",\n        \"Marcus Wanner solved the 2013 round and entered a private forum\",\n        \"The US Navy later based Project Architeuthis on those same challenges\",\n        \"But the final 2014 puzzle vanished without a solution\",\n        \"The last verified OpenPGP message appeared in April 2017, denying any unsigned clues\",\n        \"Comment MYSTERY if you think the true purpose stays hidden\"\n      ],\n      \"caption\": \"Three clues that unlocked a secret recruitment network – what lies beneath?\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"Never ignore a puzzle that masks a government test\",\n      \"zeilen\": [\n        \""
+ },
+ {
+  "rolle": "Autor",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"varianten\": [{\"mechanismus\": \"frage\", \"titel\": \"Cicada 3301 Mystery\", \"zeilen\": [\"Why would a mysterious internet group recruit elite coders through impossible puzzles?\", \"Between 2012 and 2014, three massive cryptographic challenges appeared online without warning.\", \"The puzzles forced solvers to decode digital images, phone messages, and hidden paper QR codes.\", \"Physical clues popped up across multiple global locations, from Warsaw to Los Angeles.\", \"Solvers faced complex tests on data security, cryptography, steganography, and Internet anonymity.\", \"Marcus Wanner successfully solved the first complex 2013 puzzle after weeks of intense work.\", \"Successful solvers entered a private forum to build projects furthering information freedom.\", \"In April 2017, the group posted their last verified OpenPGP-signed message before vanishing entirely.\", \"Comment PUZZLE if you know who created Cicada 3301.\"], \"caption\": \"Why did a secret online group recruit elite coders through impossible global puzzles?\"}, {\"mechanismus\": \"liste\", \"titel\": \"Cicada 3301 Puzzles\", \"zeilen\": [\"Three internet puzzles lured the world's most brilliant minds into a massive digital test.\", \"The cryptic challenge demanded deep knowledge of data security, cryptography, and internet anonymity.\", \"Hidden clues appeared inside digital images, telephone recordings, and paper signs worldwide.\", \"Local authorities in Chile investigated the mysterious group as an illegal hacker organization.\", \"Cicada 3301 immediately denied all allegations of illegal activity using an OpenPGP-signed statement.\", \"The U.S. Navy later released a separate cryptographic challenge based on these exact puzzles.\", \"The third and final cryptographic puzzle posted in 2014 remains completely unsolved today.\", \"In April 2017, the group published their final verified signature and disappeared forever.\", \"Comment CODE if you could crack the ultimate internet mystery.\"], \"caption\": \"Three internet puzzles lured brilliant minds into a massive test before vanishing.\"}, {\"mechanismus\": \"warnung\", \"titel\": \"Never Ignore Cicada\", \"zeilen\": [\"Never touch an unverified cryptographic puzzle hidden deep inside internet code.\", \"Between 2012 and 2014, mysterious cipher challenges appeared across multiple online platforms.\", \"The cryptic tests focused heavily on data security, steganography, and strict internet anonymity.\", \"Physical clues emerged on paper signs bearing QR codes in cities around the world.\", \"Marcus Wanner solved the grueling 2013 puzzle and gained entry into a secret forum.\", \"Law enforcement in Chile investigated the mysterious entity as a dangerous hacker group.\", \"The creators strictly denied any illegal activity through verified OpenPGP-signed messages.\", \"The final puzzle posted on Twitter in 2014 remains completely unsolved to this day.\", \"Comment CIPHER if you would attempt to solve the final clue.\"], \"caption\": \"Never touch an unverified cryptographic puzzle hidden deep inside internet code.\"}]}\n```"
+ },
+ {
+  "rolle": "Autor",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"varianten\": [{\"mechanismus\": \"liste\", \"titel\": \"Cicada 3301 Puzzle Mystery\", \"zeilen\": [\"Three internet puzzles lured the brightest minds into the dark web.\", \"In 2012, mysterious digital codes appeared on online forums.\", \"The clues demanded advanced data security and cryptography skills.\", \"Global players encountered paper signs bearing hidden QR codes.\", \"Physical coordinates led solvers to hidden poles across multiple countries.\", \"Winners answered strict questions about online privacy and freedom.\", \"Those who passed entered private forums to complete secret projects.\", \"A third round launched in 2014 remains completely unsolved today.\", \"Comment SOLVE if you can crack the final message.\"], \"caption\": \"Three internet puzzles lured the brightest minds into the dark web.\"}, {\"mechanismus\": \"warnung\", \"titel\": \"Cicada 3301 Cryptographic Recruitment\", \"zeilen\": [\"Never trust an anonymous internet puzzle promising elite status.\", \"Unknown creators launched digital codes across global message boards.\", \"Participants solved complex steganography and cryptography challenges.\", \"Clues spanned physical locations, telephone messages, and paper signs.\", \"Successful solvers entered private forums to prove their skills.\", \"Government agencies and secret societies faced intense public suspicion.\", \"The ultimate purpose of the entire organization remains entirely unknown.\", \"Comment CODE if you would accept the cryptographic challenge.\"], \"caption\": \"Never trust an anonymous internet puzzle promising elite status.\"}, {\"mechanismus\": \"frage\", \"titel\": \"Cicada 3301 Unsolved Clues\", \"zeilen\": [\"Why did anonymous puzzle masters recruit elite coders worldwide?\", \"In 2012, cryptic digital messages targeted experts in cryptography.\", \"Players decoded hidden information inside images and telephone files.\", \"Physical clues appeared on telephone poles across multiple countries.\", \"Selected winners gained entry to private online discussion forums.\", \"The third and final cryptographic round remains completely unsolved.\", \"Cicada posted its last verified signed message in April 2017.\", \"Comment CIPHER if you know who created the puzzle.\"], \"caption\": \"Why did anonymous puzzle masters recruit elite coders worldwide?\"}]}"
+ },
+ {
+  "rolle": "Hook-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"scores\": [8, 5, 4],\n  \"kritik\": [\n    \"Add a visual of one of the actual puzzles and tighten the wording to a punchier 6‑word hook, e.g., \\\"Three online puzzles lured the brightest minds to the dark web\\\".\",\n    \"Introduce a concrete detail (date or number) to replace the vague warning, e.g., \\\"Never trust the 2013 anonymous puzzle that promised elite status and vanished\\\".\",\n    \"Replace the question with a declarative hook that delivers a concrete promise, e.g., \\\"Anonymous puzzle masters recruited elite coders worldwide in 2013 – here's how\\\".\"\n  ]\n}"
+ },
+ {
+  "rolle": "Retention-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"scores\": [4, 5, 3], \"kritik\": [\"Hook violates strict word count and learned rules by using a weak, non-concrete opening; replace 'Three internet puzzles' with a specific count of casualties or a violent verb to trigger retention.\", \"Open with a specific casualty count or 'Impossible Paradox' instead of a warning; remove the year 2012 from the first 5 seconds as it suppresses retention.\", \"Direct question in the hook is banned due to low retention; lead with a concrete trauma count or paradox and remove the year 2012 from the opening.\"]}"
+ },
+ {
+  "rolle": "Fakten-Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"scores\": [6, 7, 8], \"kritik\": [\"Variant 0: Mentions 'dark web' which is not in the source; 'Winners answered questions' is not in the source text.\", \"Variant 1: Vague; 'Never trust' is an opinion not supported by the source facts; lacks the concrete 'third puzzle unsolved' hook.\", \"Variant 2: Strongest; aligns well with source facts, but 'physical clues on telephone poles' should be explicitly qualified as a documented aspect of the challenge to avoid sounding like hearsay.\"]}"
+ },
+ {
+  "rolle": "Stil-Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"scores\": [4, 3, 3], \"kritik\": [\"Variant 0: The hook is generic and lacks the 'violent/active' verb requirement; 'lured' is too soft, and it ignores the 'count of trauma/casualties' rule.\", \"Variant 1: Starts with an instructional 'Never trust', which is a meta-commentary filler; needs a concrete, punchy opening noun or action related to the puzzles.\", \"Variant 2: Too many 'Why' and 'Who' questions which violate the strict rule against audience questions in the hook; lacks the necessary staccato rhythm.\"]}"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"titel\": \"Cicada 3301 Cryptographic Recruitment\", \"zeilen\": [\"Three unsolved locks trapped thousands of anonymous digital hunters.\", \"Creators launched complex codes demanding total data security expertise.\", \"Participants cracked intricate steganography hidden inside digital image files.\", \"Solvers traced physical clues to remote telephone poles worldwide.\", \"The organization snatched the brightest minds into private forums.\", \"Intelligence agencies frantically investigated these mysterious underground recruitment operations.\", \"The third puzzle remains locked and completely unsolvable today.\", \"Comment CODE if you would attempt to solve it.\"], \"caption\": \"Three unsolved locks trapped thousands of anonymous digital hunters.\"}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 4,\n      \"art\": \"falsch\",\n      \"warum\": \"Die Quelle besagt zwar, dass Löser zu einem 'private forum' eingeladen wurden, aber dies geschah jedoch nur für jene, die die Rätsel lösten und die anschließenden Fragen zufriedenstellend beantworteten ('Those who answered satisfactorily... were invited'). Die Aussage, die Organisation habe 'die brillantesten Köpfe' (impliziert alle oder die Mehrheit der Teilnehmer) in private Foren 'gerissen'/'rekrutiert', ist eine unzulässige Verallgemeinerung und dramatische Übertreibung, die den faktischen Ablauf (Nur die Gewinner der 2013er Runde oder ähnlich erlesene) widerspricht. Zudem ist 'snatched' (gerissen/hervorgegriffen) keine neutrale Beschreibung der Einladung.\"\n    },\n    {\n      \"zeile\": 5,\n      \"art\": \"falsch\",\n      \"warum\": \"Die Quelle erwähnt, dass die chilenische Polizei (PDI) im Jahr 2012 illegale Aktivitäten vermutete. Es gibt in der Quelle jedoch **keine** Grundlage für die Aussage, dass 'Nachrichtendienste' (Intelligence agencies) diese Operationen 'frantic' (frisch/sinnlos/hastig) investigiert haben. Dies ist eine erfundene Behauptung, die nicht im Quelltext vorkommt.\"\n    },\n    {\n      \"zeile\": 6,\n      \"art\": \"falsch\",\n      \"warum\": \"Die Quelle besagt, dass das dritte Rätsel 'remains unsolved' (unbeantwortet/blieb ungelöst). Die Aussage, es sei 'completely unsolvable' (absolut unlösbar), ist eine theoretische Behauptung, die in der Quelle nicht belegt ist. Es ist möglich, dass es gelöst werden kann, aber noch nicht gelöst wurde. Dies widerspricht dem sachlichen Status quo.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"neu\": {\n    \"4\": \"Those who answered satisfactorily were invited to a private forum.\",\n    \"5\": \"Chilean police claimed Cicada 3301 engaged in illegal activities.\",\n    \"6\": \"The third puzzle remains unsolved.\"\n  }\n}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 3,\n      \"art\": \"falsch\",\n      \"warum\": \"The source text cuts off before confirming physical clues like 'telephone poles'. While it mentions 'a telephone message' and 'physical clues', it does not specify telephone poles or 'remote' locations. The specific detail of 'remote telephone poles worldwide' is not supported by the provided source text.\"\n    },\n    {\n      \"zeile\": 5,\n      \"art\": \"falsch\",\n      \"warum\": \"The source states that the police claimed Cicada 3301 is a 'hacker group' and engaged in illegal activities, but the script omits that this claim was specific to the *Investigative Police (PDI) in the Los Andes Province of Chile* in 2012. However, the script says 'Chilean police', which is accurate enough. Wait, looking closer at the provided source text: `In 2012, the Inves` is cut off. The FACT SHEET confirms the claim. The script says 'Chilean police claimed...'. This is supported by the Fact Sheet. Let's re-evaluate line 3. The source text provided ends at `In 2012, the Inves`. It does *not* contain the information about telephone poles or remote locations. The Fact Sheet does not contain it either. Therefore, line 3 invents details not in the source.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"neu\": {\n    \"3\": \"Solvers followed physical clues left by the puzzles.\",\n    \"5\": \"Chile's Los Andes investigative police called Cicada 3301 a hacker group involved in illegal activity.\"\n  }\n}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n \"probleme\": []\n}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Three puzzles posted 2012‑2014, but one remains unsolved.\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"Cicada 3301 is the name given to three sets of puzzles posted online under the name \\\"3301\\\" between 2012 and 2014.\", \"The third puzzle remains unsolved.\"]}\n```"
+ },
+ {
+  "rolle": "Bild-Regisseur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"plan\": [\n    {\n      \"suche\": [\n        \"Cicada 3301 2012 poster\",\n        \"Cicada 3301 2014 image\"\n      ],\n      \"pexels\": \"glitchy data stream\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia tones, deep shadows, film grain, epic atmosphere, vertical 9:16, dimly lit study with vintage CRT monitor displaying cryptic 2012‑2014 Cicada 3301 posting, scattered printed flyers, early 2010s computer equipment, no modern devices\"\n    },\n    {\n      \"suche\": [\n        \"Cicada 3301 recruitment message\",\n        \"Cicada 3301 cryptic code 2013\"\n      ],\n      \"pexels\": \"dark server room\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia, deep shadows, film grain, epic atmosphere, vertical 9:16, shadowy figure in a basement surrounded by early 2010s server racks, typing complex code demanding data security expertise, vintage keyboards, no modern tech\"\n    },\n    {\n      \"suche\": [\n        \"Cicada 3301 steganography image\",\n        \"Cicada 3301 hidden picture 2013\"\n      ],\n      \"pexels\": \"close-up computer screen\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia, deep shadows, film grain, epic atmosphere, vertical 9:16, person at wooden desk using magnifying glass to examine printed photograph revealing steganographic pattern from Cicada 3301, period‑appropriate lighting, no smartphones\"\n    },\n    {\n      \"suche\": [\n        \"Cicada 3301 physical clue Warsaw\",\n        \"Cicada 3301 street poster New York\"\n      ],\n      \"pexels\": \"urban alley night\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia, deep shadows, film grain, epic atmosphere, vertical 9:16, urban street in Warsaw 2013 with a weathered poster glued to a lamppost containing Cicada 3301 physical clue, foggy ambience, vintage street lamps\"\n    },\n    {\n      \"suche\": [\n        \"Cicada 3301 private forum invitation\",\n        \"Cicada 3301 secret chat screenshot\"\n      ],\n      \"pexels\": \"anonymous chat interface\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia, deep shadows, film grain, epic atmosphere, vertical 9:16, secret meeting room with wooden table, invitation letter stamped 'Cicada 3301' inviting solvers to a private forum, candlelight, early 2010s aesthetic\"\n    },\n    {\n      \"suche\": [\n        \"Policía Los Andes Cicada 3301\",\n        \"Chile cybercrime investigation 2015\"\n      ],\n      \"pexels\": \"police tape night\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia, deep shadows, film grain, epic atmosphere, vertical 9:16, Chilean Los Andes police officers in uniform holding a dossier labeled 'Cicada 3301', mountainous backdrop, 2015 investigation scene, period‑appropriate gear\"\n    },\n    {\n      \"suche\": [\n        \"Cicada 3301 third puzzle unsolved\",\n        \"Cicada 3301 2014 challenge unresolved\"\n      ],\n      \"pexels\": \"empty puzzle pieces\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia, deep shadows, film grain, epic atmosphere, vertical 9:16, cracked wooden board with pieces of a puzzle missing, a lone candle illuminating the unsolved third Cicada 3301 challenge from 2014, historic ambience\"\n    },\n    {\n      \"suche\": [\n        \"Cicada 3301 comment CODE\",\n        \"Cicada 3301 call to action forum\"\n      ],\n      \"pexels\": \"hand typing comment\",\n      \"ki\": \"Cinematic historical painting, moody chiaroscuro, sepia, deep shadows, film grain, epic atmosphere, vertical 9:16, hand poised over vintage mechanical keyboard, fingers about to type the word CODE, dramatic lighting, no modern devices\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Bild-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"wahl\": [[0], [], [], [], [], [], [], []]}"
  }
 ]
