@@ -1,23 +1,18 @@
 {
  "geschichte": {
   "offen": [
-   "Tamam Shud case: Unidentified man poisoned. Secret code sewn into pants pocket.",
-   "Batavia (shipwreck): 125 victims butchered. Desolate island soaked in blood.",
-   "Lake Bodom murders: Three teenagers bludgeoned. Tent ripped from the inside.",
-   "Axeman of New Orleans: Twelve victims hacked. Household axes left behind.",
-   "Keddie cabin murders: Three bodies found. Knives bent into metal circles.",
-   "Tamam Shud case: One poisoned corpse. Sand-filled shoes. No identity known.",
-   "Villisca axe murders: Eight skulls crushed. Doors locked from the inside.",
-   "Dyatlov Pass incident: Nine chests crushed. Tent slashed into ribbons.",
-   "Monster of Florence: Sixteen victims shot. Parked cars stained with blood.",
    "Texarkana Moonlight Murders: Five victims shot. Hooded gunman stalked the backroads.",
    "Murder of the Grimes sisters: Two frozen bodies dumped. Naked on a snowy embankment.",
    "Babi Yar: 33,771 victims buried. Nazi pit hides the secrets.",
-   "Jonestown massacre: 918 bodies poisoned. Cyanide injected in the jungle.",
    "Cleveland Torso Murderer: Twelve victims decapitated. Body parts scattered across city.",
    "Texarkana Moonlight Murders: Five victims shot point-blank. Hooded gunman stalked backroads.",
    "Hinterkaifeck murders: Six skulls shattered. Barn floor filled with bloody footprints.",
-   "Villisca axe murders: Eight skulls smashed. Blood soaked through bedroom floors."
+   "Villisca axe murders: Eight skulls smashed. Blood soaked through bedroom floors.",
+   "Batavia (shipwreck): 125 victims butchered. Desolate island soaked in blood.",
+   "Axeman of New Orleans: Twelve victims hacked. Household axes left behind.",
+   "Keddie cabin murders: Three bodies found. Knives bent into metal circles.",
+   "Villisca axe murders: Eight skulls crushed. Doors locked from the inside.",
+   "Monster of Florence: Sixteen victims shot. Parked cars stained with blood."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -569,7 +564,12 @@
    "Murder of the Grimes sisters: Two naked frozen bodies dumped along snowy embankment.",
    "Tamamura murders: Two women stabbed. Kitchen window locked inside. No murder weapon.",
    "Tamamura murders: Two slits. One throat. Locked window. Who cut them?",
-   "Zodiac Killer: Seven victims shot. Coded letters taunting police. Identity hidden."
+   "Zodiac Killer: Seven victims shot. Coded letters taunting police. Identity hidden.",
+   "Tamam Shud case: Unidentified man poisoned. Secret code sewn into pants pocket.",
+   "Dyatlov Pass incident: Nine chests crushed. Tent slashed into ribbons.",
+   "Jonestown massacre: 918 bodies poisoned. Cyanide injected in the jungle.",
+   "Tamam Shud case: One poisoned corpse. Sand-filled shoes. No identity known.",
+   "Lake Bodom murders: Three teenagers bludgeoned. Tent ripped from the inside."
   ]
  },
  "ai-tricks": {
