@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25 18:38",
+ "stand": "2026-12-25 20:48",
  "videos": [
   {
    "id": "6b23a5a3dacb8f4ff1aeaa22",
@@ -23,7 +23,7 @@
    "abschluss": 0.022,
    "post_id": "6b239ec54a39c290c7aef08f",
    "mechanismus": "pov",
-   "sehdauer_s": 5.0,
+   "sehdauer_s": 4.8,
    "dauer_s": 36.5,
    "anteil_de": null,
    "url": "https://www.tiktok.com/@echoesofthepast.ai/video/7720188840937377057?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
@@ -1024,13 +1024,13 @@
    "hook": "Ep 5: I left for McDonald's. My AI team kept building my game. Price ticker, rec",
    "stil": null,
    "eigen": false,
-   "views": 615,
+   "views": 616,
    "likes": 2,
    "kommentare": 0,
    "shares": 0,
    "saves": 0,
    "follows": 0,
-   "like_quote": 0.0033,
+   "like_quote": 0.0032,
    "halt_1s": 0.55,
    "halt_3s": 0.16,
    "halt_ende": 0.01,

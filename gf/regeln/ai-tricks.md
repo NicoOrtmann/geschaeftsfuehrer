@@ -1,10 +1,10 @@
-*   **Sag „Hör auf, ChatGPT so zu fragen“:** Dieser spezifische Imperativ erzeugt die höchste Retention (77% 1s), während generische Versionen deutlich schlechter abschneiden.
-*   **Konkretes Ziel statt abstraktem Thema:** Nenne im Hook immer ein spezifisches Ergebnis (z. B. „Berlin-Trip“), niemals vage Kategorien wie „Effizienz“.
-*   **Max 8 Wörter Overlay-Text:** Der Text im ersten Frame muss extrem kurz sein, um sofort lesbar zu bleiben und die 1s-Haltewerte nicht zu drücken.
-*   **Video unter 30 Sekunden halten:** Clips zwischen 25–28 Sekunden haben eine messbar bessere Watch-Time als längere Videos, bei denen Zuschauer früher abhaken.
-*   **Prompt sofort sichtbar:** Zeige den konkreten Befehl in den ersten 2–3 Sekunden im Bild, ohne langes Intro oder langsames Tippen.
-*   **Negative Konsequenz benennen:** Starte mit dem Problem (z. B. „lügt dich an“), nicht mit einer Lösung, um die Neugier zu wecken.
-*   **Niemals „Dieser Trick“ sagen:** Vague Begriffe wie „Trick“ oder „Geheimnis“ senken die 3s-Rate drastisch; sei stattdessen präzise.
-*   **Immer Deutsch verwenden:** Deutsche Hooks generieren konstant höhere Views und Like-Raten als englische Varianten.
-*   **Kein „POV“ oder Storytelling-Intro:** Hooks, die mit Szenenbeschreibungen wie „POV: Du planst...“ starten, performen am schlechtesten.
-*   **Englische Audio-Hooks vermeiden:** Videos mit englischer Voiceover-Startperformanz fallen in den Views und der Retention hinter deutsche Kollegen zurück.
+*   **Imperativ „Hör auf, ChatGPT so zu fragen“ nutzen:** Nutze diesen Imperativ für maximale Retention (erreicht im Datensatz Spitzenwerte von 77 % nach 1 Sekunde und 45 % nach 3 Sekunden).
+*   **Starke Handlungsverben einsetzen:** Formulierungen mit direkter Wirkung (z. B. „So zwingst du ChatGPT...“) halten die Zuschauer in den ersten 3 Sekunden stabil (44 % 3s-Rate).
+*   **Problem oder negative Konsequenz zuerst nennen:** Steige mit dem Fehler oder Risiko ein (z. B. „KI lügt dich an“ oder „zu kompliziert“), um die Neugier zu wecken (37–39 % 3s-Rate).
+*   **Niemals „Dieser Trick“ oder vage „Dieser...“-Hooks nutzen:** Phrasen wie „Dieser Trick“ oder „Dieser eine Zusatz“ drücken die 3s-Retention massiv ab (stürzen auf 15–18 % 3s-Rate).
+*   **Kein „POV“-Intro verwenden:** Hooks mit „POV:“ performen bei den Views (212 Views) und der 3s-Retention (18 %) am schlechtesten.
+*   **Videolänge strikt auf 25–28 Sekunden begrenzen:** Kurze Videos erzielen die höchste relativen Sehzeiten; Videos über 35–79 Sekunden brechen bei der 3s-Retention (bis runter auf 12 %) und den Views (ab 202 Views) ein.
+*   **Englische Storytelling-Hooks komplett vermeiden:** Englische Gaming-/Dev-Hooks („I let AI build...“, „Behind the scenes...“) fallen bei den Gesamtzahlen und Retention-Werten stark ab.
+*   **Konkreten Anwendungsfall im Hook nennen:** Benenne direkt das spezifische Ergebnis (z. B. „Berlin-Trip“, „Einkaufsliste“, „Quellen“), um Verwässerung zu vermeiden.
+*   **Maximal 8 Wörter im Overlay-Text von Frame 0:** Halte den Text im ersten Frame extrem kurz, damit er innerhalb von 1 Sekunde stumm verstanden wird.
+*   **Lösung ohne Wartezeit zeigen:** Geh direkt nach dem Hook zum Prompt oder Ergebnis über, ohne Tipp-Animationen oder lange Erklärungen.
