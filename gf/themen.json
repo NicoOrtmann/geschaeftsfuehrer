@@ -574,13 +574,11 @@
  },
  "ai-tricks": {
   "offen": [
+   "So zwingst du ChatGPT zum Takt für dein Workout.",
    "Hör auf, ChatGPT deine Bildunterschrift ohne Zielgruppe zu geben.",
    "KI lügt dich bei Film-Zitaten an.",
-   "KI lügt dich bei Wegbeschreibungen an.",
    "So zwingst du ChatGPT zum Vergleich deiner Handy-Tarife.",
-   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
-   "Hör auf, ChatGPT deine Entschuldigung so schreiben zu lassen.",
-   "So zwingst du ChatGPT zum Takt für dein Workout."
+   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -727,7 +725,9 @@
    "So zwingst du ChatGPT zum Fehler-Check deiner Excel-Formel.",
    "So zwingst du ChatGPT zum Quiz deiner Vokabeln.",
    "KI lügt dich bei Promi-Fakten an.",
-   "Hör auf, ChatGPT nach deiner Wanderroute zu fragen."
+   "Hör auf, ChatGPT nach deiner Wanderroute zu fragen.",
+   "KI lügt dich bei Wegbeschreibungen an.",
+   "Hör auf, ChatGPT deine Entschuldigung so schreiben zu lassen."
   ]
  }
 }
