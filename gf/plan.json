@@ -2,16 +2,16 @@
  "abteilungen": {
   "ai-tricks": {
    "videos": 2,
-   "experiment": "Video‑Länge auf exakt 25 Sekunden kürzen (vorher 30‑+ Sekunden) – alles andere unverändert.",
-   "themen": "Aktuelle KI‑Tricks: (1) „Hör auf, ChatGPT dich beim Reise‑Plan betrügen“ – Berlin‑Trip; (2) „Hör auf, ChatGPT deine Einkaufsliste verpfuschen“ – vegane Woche."
+   "experiment": "Video-Länge auf exakt 27 Sekunden reduzieren (statt bisher 30‑33 s) – sonst alles unverändert",
+   "themen": "Prompt‑Zitierung: Wie du ChatGPT zwingst, echte Quellen anzugeben"
   },
   "geschichte": {
    "videos": 2,
-   "experiment": "Hook‑Typ von Zahlen‑Hook zu Paradox‑Hook ändern (z. B. „Raum von innen verschlossen“) – sonst gleiche Struktur.",
-   "themen": "Mysteriöse Fälle mit Paradoxon: (1) „Raum von innen verschlossen – das ungelöste Rätsel von …“; (2) „Unmögliches Wiederauferstehen – das Verschwinden des …“"
+   "experiment": "Hook‑Typ von \"count‑trauma\" zu \"impossible paradox\" ändern – gleiche Storylänge und Bildmaterial",
+   "themen": "1918‑Flu‑Pandemie: 50 Millionen Todesopfer, warum die Zahlen sich nicht erklären lassen"
   }
  },
- "fokus_des_tages": "Steigerung der 3‑Sekunden‑Retention durch optimierte Hooks (Länge bzw. Hook‑Typ).",
- "risiken": "LLM‑Ausfälle könnten Content‑Erstellung verzögern; zu starke Kürzung kann wichtige Erklärungen entfernen; Paradox‑Hook könnte bei falscher Ausführung Verwirrung stiften; Einhaltung von Fakten‑ und KI‑Kennzeichnungs‑Regeln muss strikt überwacht werden.",
- "datum": "2026-12-24"
+ "fokus_des_tages": "Steigerung der Early‑Retention durch präzise Hook‑Optimierung und kürzere Videodauer",
+ "risiken": "Zu starke Kürzung könnte die inhaltliche Tiefe reduzieren; fehlende passende historische Bilder könnten neue Sperrungen auslösen",
+ "datum": "2026-12-25"
 }
