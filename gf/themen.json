@@ -1,16 +1,23 @@
 {
  "geschichte": {
   "offen": [
-   "Zodiac Killer: Seven victims shot. Coded letters taunting police. Identity hidden.",
+   "Tamam Shud case: Unidentified man poisoned. Secret code sewn into pants pocket.",
+   "Batavia (shipwreck): 125 victims butchered. Desolate island soaked in blood.",
+   "Lake Bodom murders: Three teenagers bludgeoned. Tent ripped from the inside.",
+   "Axeman of New Orleans: Twelve victims hacked. Household axes left behind.",
+   "Keddie cabin murders: Three bodies found. Knives bent into metal circles.",
+   "Tamam Shud case: One poisoned corpse. Sand-filled shoes. No identity known.",
+   "Villisca axe murders: Eight skulls crushed. Doors locked from the inside.",
+   "Dyatlov Pass incident: Nine chests crushed. Tent slashed into ribbons.",
+   "Monster of Florence: Sixteen victims shot. Parked cars stained with blood.",
+   "Texarkana Moonlight Murders: Five victims shot. Hooded gunman stalked the backroads.",
+   "Murder of the Grimes sisters: Two frozen bodies dumped. Naked on a snowy embankment.",
+   "Babi Yar: 33,771 victims buried. Nazi pit hides the secrets.",
+   "Jonestown massacre: 918 bodies poisoned. Cyanide injected in the jungle.",
    "Cleveland Torso Murderer: Twelve victims decapitated. Body parts scattered across city.",
-   "Tamamura murders: Two women stabbed. Kitchen window locked inside. No murder weapon.",
-   "Tamamura murders: Two slits. One throat. Locked window. Who cut them?",
-   "Beale ciphers: 3,000 buried gold coins. Coded numbers unsolved for two centuries.",
    "Texarkana Moonlight Murders: Five victims shot point-blank. Hooded gunman stalked backroads.",
-   "Murder of the Grimes sisters: Two naked frozen bodies dumped along snowy embankment.",
    "Hinterkaifeck murders: Six skulls shattered. Barn floor filled with bloody footprints.",
-   "Villisca axe murders: Eight skulls smashed. Blood soaked through bedroom floors.",
-   "Tamam Shud case: Unidentified man poisoned. Secret code sewn into pants pocket."
+   "Villisca axe murders: Eight skulls smashed. Blood soaked through bedroom floors."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -557,7 +564,12 @@
    "Batavia (1628 ship): One hundred twenty-five victims butchered on desolate island.",
    "Voynich Manuscript: 240 pages written in unknown script. Undecoded botanical illustrations.",
    "Batavia (1628 ship): 125 murdered on island. Skipper blamed. Evidence gone.",
-   "Cicada 3301: Complex cryptographic puzzles. Hidden internet clues recruiting elite coders."
+   "Cicada 3301: Complex cryptographic puzzles. Hidden internet clues recruiting elite coders.",
+   "Beale ciphers: 3,000 buried gold coins. Coded numbers unsolved for two centuries.",
+   "Murder of the Grimes sisters: Two naked frozen bodies dumped along snowy embankment.",
+   "Tamamura murders: Two women stabbed. Kitchen window locked inside. No murder weapon.",
+   "Tamamura murders: Two slits. One throat. Locked window. Who cut them?",
+   "Zodiac Killer: Seven victims shot. Coded letters taunting police. Identity hidden."
   ]
  },
  "ai-tricks": {
