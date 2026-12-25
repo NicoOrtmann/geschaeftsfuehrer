@@ -1,18 +1,19 @@
 {
  "geschichte": {
   "offen": [
-   "Texarkana Moonlight Murders: Five victims shot. Hooded gunman stalked the backroads.",
-   "Murder of the Grimes sisters: Two frozen bodies dumped. Naked on a snowy embankment.",
+   "Batavia (shipwreck): 125 victims butchered. Desolate island soaked in blood.",
+   "Keddie cabin murders: Three bodies found. Knives bent into metal circles.",
+   "Monster of Florence: Sixteen victims shot. Parked cars stained with blood.",
    "Babi Yar: 33,771 victims buried. Nazi pit hides the secrets.",
    "Cleveland Torso Murderer: Twelve victims decapitated. Body parts scattered across city.",
-   "Texarkana Moonlight Murders: Five victims shot point-blank. Hooded gunman stalked backroads.",
-   "Hinterkaifeck murders: Six skulls shattered. Barn floor filled with bloody footprints.",
-   "Villisca axe murders: Eight skulls smashed. Blood soaked through bedroom floors.",
-   "Batavia (shipwreck): 125 victims butchered. Desolate island soaked in blood.",
-   "Axeman of New Orleans: Twelve victims hacked. Household axes left behind.",
-   "Keddie cabin murders: Three bodies found. Knives bent into metal circles.",
-   "Villisca axe murders: Eight skulls crushed. Doors locked from the inside.",
-   "Monster of Florence: Sixteen victims shot. Parked cars stained with blood."
+   "Ripper Street: 11 throats slit in white rooms. Body parts scattered and drowned.",
+   "Toxic release at TCEQ: 300 gallons leaked. Nerve agents burned through skin instantly.",
+   "Cyclone Tracy: 4000 structures flattened. 580 citizens crushed under collapsing roofs.",
+   "Mount Vesuvius eruption: 2,000 victims carbonized instantly. Pomice stone crushed the streets.",
+   "Hindenburg fire: 36 victims burned alive. Hydrogen flame engulfed the passenger deck.",
+   "Sinking of Titanic: 1500 bodies lost. Cold water froze victims in seconds.",
+   "Concorde crash: 109 victims dragged across runway. Wing severed mid-airfall.",
+   "Deepwater Horizon oil spill: 400 million gallons leaked. Wildlife buried in black sludge."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -569,7 +570,22 @@
    "Dyatlov Pass incident: Nine chests crushed. Tent slashed into ribbons.",
    "Jonestown massacre: 918 bodies poisoned. Cyanide injected in the jungle.",
    "Tamam Shud case: One poisoned corpse. Sand-filled shoes. No identity known.",
-   "Lake Bodom murders: Three teenagers bludgeoned. Tent ripped from the inside."
+   "Lake Bodom murders: Three teenagers bludgeoned. Tent ripped from the inside.",
+   "Texarkana Moonlight Murders: Five victims shot. Hooded gunman stalked the backroads.",
+   "Villisca axe murders: Eight skulls smashed. Blood soaked through bedroom floors.",
+   "Texarkana Moonlight Murders: Five victims shot point-blank. Hooded gunman stalked backroads.",
+   "Murder of the Grimes sisters: Two frozen bodies dumped. Naked on a snowy embankment.",
+   "Villisca axe murders: Eight skulls crushed. Doors locked from the inside.",
+   "Axeman of New Orleans: Twelve victims hacked. Household axes left behind.",
+   "Hinterkaifeck murders: Six skulls shattered. Barn floor filled with bloody footprints.",
+   "Disappearance of H.H. Holmes: 100 bodies vaporized in iron chutes. No bones left.",
+   "Sphenodon extinction: Zero living fossils remain. 200 million years of anatomy lost.",
+   "Seveso disaster: 30 tons dioxin spread. 700 residents suffered severe burn scars.",
+   "Bhopal gas tragedy: 4000 people incinerated live. Gas cloud stopped at city edge.",
+   "Ariane 5 launch failure: $200 million rocket exploded. Debris battered the test platform.",
+   "Bikini Atoll nuclear tests: 280 workers irradiated. Thyroid cancer exploded within years.",
+   "Mount St. Helens eruption: 570 acres buried. 57 workers pinned under volcanic ash.",
+   "Chernobyl reactor explosion: 300,000 tons debris scattered. Reactor core melted into bedrock."
   ]
  },
  "ai-tricks": {
