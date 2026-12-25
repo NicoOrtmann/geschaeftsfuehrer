@@ -562,15 +562,13 @@
  },
  "ai-tricks": {
   "offen": [
-   "So zwingst du ChatGPT zum Vergleich deiner Handy-Tarife.",
-   "KI lügt dich bei Promi-Fakten an.",
-   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
-   "Hör auf, ChatGPT nach deiner Wanderroute zu fragen.",
-   "Hör auf, ChatGPT deine Entschuldigung so schreiben zu lassen.",
-   "So zwingst du ChatGPT zum Takt für dein Workout.",
    "Hör auf, ChatGPT deine Bildunterschrift ohne Zielgruppe zu geben.",
    "KI lügt dich bei Film-Zitaten an.",
-   "KI lügt dich bei Wegbeschreibungen an."
+   "KI lügt dich bei Wegbeschreibungen an.",
+   "So zwingst du ChatGPT zum Vergleich deiner Handy-Tarife.",
+   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
+   "Hör auf, ChatGPT deine Entschuldigung so schreiben zu lassen.",
+   "So zwingst du ChatGPT zum Takt für dein Workout."
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -715,7 +713,9 @@
    "Erstelle in einer Zeile einen überzeugenden Elevator‑Pitch für deine Startup‑Idee",
    "Hook: „Hör auf, ChatGPT nach Protein-Quellen zu fragen!“\n0-2s: Bild: Textwüste auf Screen. Overlay: Hör auf, ChatGPT so zu fragen! | Voice: Hör auf, ChatGPT nach Protein-Quellen zu fragen!\n2-6s: Bild: Scrollen durch endlosen Fließtext. | Voice: Du willst Fakten, kriegst aber nur eine riesige Textwüste ohne Übersicht.\n6-12s: Bild: Tippen des neuen Prompts. | Voice: Nutze den Tabellen-Befehl: „Erstelle eine 3-spaltige Tabelle für [Thema] mit Spalten für [A] und [B].“\n12-20s: Bild: Saubere Tabelle erscheint. | Voice: Beispiel: „Erstelle eine Tabelle für vegane Proteinquellen mit Gramm und Kalorien.“ – Viel besser, oder?\n20-26s: Bild: Host zeigt auf Handy mit CTA-Text. | Voice: Schreib „Tabelle“ in die Kommentare für meine Top 5 Prompt-Vorlagen!",
    "So zwingst du ChatGPT zum Fehler-Check deiner Excel-Formel.",
-   "So zwingst du ChatGPT zum Quiz deiner Vokabeln."
+   "So zwingst du ChatGPT zum Quiz deiner Vokabeln.",
+   "KI lügt dich bei Promi-Fakten an.",
+   "Hör auf, ChatGPT nach deiner Wanderroute zu fragen."
   ]
  }
 }
