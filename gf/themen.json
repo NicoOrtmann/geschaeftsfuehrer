@@ -1,13 +1,15 @@
 {
  "geschichte": {
   "offen": [
-   "Babi Yar: 33,771 victims buried. Nazi pit hides the secrets.",
-   "Sinking of the SS General Slocum: 1,021 bodies dragged. Rotting lifejackets shattered in hands.",
+   "Lead Masks Case: Two corpses rotted under heavy lead masks.",
+   "Smuttynose Island murders: Two women hacked with a heavy axe.",
+   "Brabant killers: Twenty-eight victims shot inside local grocery stores.",
+   "Chicago Tylenol murders: Seven victims poisoned by grocery store medicine.",
    "Cleveland Torso Murderer: Twelve victims decapitated. Body parts scattered across city.",
    "Ripper Street: 11 throats slit in white rooms. Body parts scattered and drowned.",
    "Villisca axe murders: Eight skulls smashed. Doors locked from the inside.",
    "Monsters of Florence: Sixteen victims shot. Parked cars stained with blood.",
-   "Concorde crash: 109 victims dragged across runway. Wing severed mid-airfall."
+   "SS Eastland: 844 victims drowned in shallow water."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -593,7 +595,20 @@
    "Dyke Marsh wildlife reserve: 400 turtles crushed. Steel blades sheared their shells.",
    "The Lost Colony of Roanoke: 115 settlers vanished. Carved letters dragged across cedar wood.",
    "New London school explosion: 295 children vaporized. Natural gas ripped through brick.",
-   "Yuba County Five: Five frozen bodies found. Tin-foil wrappers ripped open in the snow."
+   "Yuba County Five: Five frozen bodies found. Tin-foil wrappers ripped open in the snow.",
+   "Sinking of the SS General Slocum: 1,021 bodies dragged. Rotting lifejackets shattered in hands.",
+   "Dancing plague of 1518: 400 people danced until their hearts burst.",
+   "Moore's Ford lynchings: Four bodies shredded by sixty separate bullets.",
+   "Flannan Isles Lighthouse: Three keepers trapped inside a locked room.",
+   "Kentucky meat shower: Flesh chunks rained from a clear sky.",
+   "Great Sheffield Flood: 240 corpses dragged through the city streets.",
+   "Donner Party: Forty-eight survivors ate their own family.",
+   "Lake Nyos disaster: 1,746 people suffocated in their sleep instantly.",
+   "Babi Yar: 33,771 victims buried. Nazi pit hides the secrets.",
+   "Mary Celeste: Ten sailors ripped from a pristine ship.",
+   "Circleville letters: One loaded gun rigged to a road sign.",
+   "Concorde crash: 109 victims dragged across runway. Wing severed mid-airfall.",
+   "1976 Tehran UFO incident: Two fighter jets disabled by glowing lights."
   ]
  },
  "ai-tricks": {

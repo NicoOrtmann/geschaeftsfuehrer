@@ -1,22 +1,177 @@
 [
  {
+  "rolle": "Rechercheur",
+  "model": "Qwen3.8-27B",
+  "antwort": "{\"titel\": \"SS General Slocum\"}"
+ },
+ {
   "rolle": "Themen-Kritiker",
-  "model": "gemini-3-flash-preview",
-  "antwort": "```json\n{\n  \"wahl\": 1,\n  \"begruendung\": \"Wahl 1 nutzt exakt das 'Hör auf... zu fragen'-Muster, das laut unseren Analytics mit 45 % 3s-Retention am besten performt. Es ist für die Creator-Zielgruppe hochrelevant und faktisch sicher. Option 2 ('KI lügt dich an') ist zwar ein starker Hook-Typ, fällt aber unter die Hausregel für sensible Themen (Geld/Steuern) und birgt daher ein Risiko für die Brand-Safety.\"\n}\n```"
+  "model": "gemini-3.5-flash",
+  "antwort": "{\"wahl\": 2, \"begruendung\": \"Option 2 (Dancing Plague of 1518) scores 9/10 for scroll-stopping power and 9/10 for fact safety. It provides a concrete body count (400 people), high physical drama, and is exceptionally well-documented in Strasbourg municipal council records and physician reports from July 1518, ensuring 100% factual accuracy without speculative filler.\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Entscheide das beste Insta-Caption\",\n  \"prompt_schlecht\": \"Wähle die beste Caption für mein Cappuccino-Foto: 1) Morgen, 2) Kaffee, 3) Aufwachen\",\n  \"trick\": \"Bewerte jede Caption nach Originalität, Emotionalität und SEO und nenne die beste mit kurzer Begründung.\",\n  \"schritte\": [\"Prompt tippen\", \"Trick anhängen\", \"Antwort vergleichen\"],\n  \"hook\": [\"Top Caption?\", \"Jetzt wählen!\"]\n}"
+  "rolle": "Rechercheur",
+  "model": "Qwen3.8-27B",
+  "antwort": "{\"titel\": \"Dancing plague of 1518\"}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"titel\": \"Dein ChatGPT-Text ist zu lang? Trick\",\n  \"prompt_schlecht\": \"Schreib mir eine kurze Mail an meine Lehrerin wegen Verspätung.\",\n  \"trick\": \"Schreibe maximal 3 Sätze. Nutze kurze, direkte Sätze ohne Füllwörter.\",\n  \"schritte\": [\n    \"Prompt normal eintippen\",\n    \"Extra Limit hinzufügen\",\n    \"Kontrast vergleichen\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"KI-Texte so\",\n    \"zu kopieren\"\n  ]\n}"
+  "antwort": "{\n  \"fakten\": [\n    \"The dancing plague occurred in Strasbourg, Alsace (Holy Roman Empire) from July 1518 to September 1518.\",\n    \"Somewhere between 50 and 400 people took to dancing for weeks.\",\n    \"The outbreak began in July 1518 when a woman known as Frau Troffea began dancing fervently and uncontrollably on July 14th.\",\n    \"Initially, Frau Troffea kept up constant dancing for a week, stopping only to sleep, before continuing.\",\n    \"Dancers' movements were described as spasmatic with convulsions, and their bodies were left drenched in sweat.\",\n    \"Blood would pool into the dancers' swollen feet, causing them to bleed into their shoes.\",\n    \"Victims often cried for help and could collapse from extreme exhaustion, hunger, and thirst, or succumb to heart attacks.\",\n    \"The Strasbourg city council prescribed the afflicted to 'dance themselves free of it,' which backfired and led to a ban on public dancing.\",\n    \"Participants wore red shoes sprinkled with holy water with painted crosses on tops and soles, and held small crosses in their hands.\",\n    \"The Dancing Plague ultimately ceased in September when remaining dancers were led to a mountaintop chapel to pray for absolution.\"\n  ],\n  \"offen\": [\n    \"There is controversy concerning the number of deaths; the total is unknown.\",\n    \"It is disputed whether people danced to death; Strasbourg sources at the time did not mention fatalities.\",\n    \"Claims of 15 deaths per day during the outbreak's peak come from later accounts, not contemporary records.\",\n    \"There is uncertainty regarding the identity of the initial dancer (an unnamed woman or 'Frau Troffea').\"\n  ]\n}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Themen-Kritiker",
+  "model": "Qwen3.6-27B",
+  "antwort": "\n\n{\"wahl\": 0, \"begruendung\": \"Option 0 scores 9/10 for scroll-stopping power (leads with exact casualty/trauma count, directly matching your channel's highest-retention pattern of concrete physical counts) and 9/10 for fact safety (well-documented 1939 historical record). Option 1 scores 5/10 for scroll-stopping (relies on ambiguous letters/mystery) and 6/10 for fact safety (historical debates/hoax elements). While neither matches the MD's medieval animal attack direction, Option 0 strictly follows your proven data: specific trauma numbers in the first 3 words drive 47-52% 3-second retention, and the documented bullet count guarantees 100% factual delivery without speculation, maximizing both viral hook mechanics and historical accuracy.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "Qwen3.8-27B",
+  "antwort": "{\"titel\": \"Moore's Ford lynchings\"}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"The other options are disqualified due to strict safety and platform rules: Lake Nyos violates the ban on disaster content and health insensitivity, while the UFO incident is inherently speculative and risks misinformation violations. The Kentucky meat shower is the only topic that is 100% factually documented (a confirmed biological phenomenon), avoids gore, and offers a bizarre, scroll-stopping visual hook that fits the 'mysterious/unexplained' niche without crossing into illegal or unsafe territory.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"titel\": \"Kentucky meat shower\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Great Sheffield Flood\"}"
+ },
+ {
+  "rolle": "Rechercheur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"KI‑Coach für dein Schulprojekt\",\n  \"prompt_schlecht\": \"Motiviere meine 10‑jährige Schwester für ihr Schulprojekt.\",\n  \"trick\": \"Gib dir die Rolle eines motivierenden Lehrers und schreibe für ein 10‑jähriges Publikum.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"Mehr Drive\",\n    \"Klappts jetzt!\"\n  ]\n}"
+  "antwort": "{\n  \"fakten\": [\n    \"The Great Sheffield Flood was a flood that devastated parts of Sheffield, England, on 11 March 1864, when the Dale Dyke Dam broke as its reservoir was being filled for the first time.\",\n    \"At least 240 people died and more than 600 houses were damaged or destroyed by the flood.\",\n    \"The immediate cause was a crack in the embankment, the cause of which was never determined.\",\n    \"An estimated 3 million cubic metres (700 million imperial gallons) of water swept down the Loxley Valley, through Loxley Village and on to Malin Bridge and Hillsborough.\",\n    \"As for the physical damage in Sheffield and all the nearby areas hit in this short space of time, 238 people died and some 700 animals were drowned; 130 buildings were destroyed and 500 partially damaged; 15 bridges were swept away and six others badly damaged.\",\n    \"The mayor, Thomas Jessop, raised over £4,000 at an initial meeting and, in total, over £42,000 was raised for relief.\",\n    \"The dam was rebuilt in 1875.\",\n    \"Parliament passed the Sheffield Waterworks Act 1864 (27 & 28 Vict. c. cccxxiv) to form a Board of Inundation Commissioners.\",\n    \"March 2014 saw the 150th anniversary of the disaster, marked by talks, exhibitions, guided walks and a commemorative “Dam It” beer.\",\n    \"John Leather designed the dam and looked over its construction whereas resident engineer John Gunson directed and supervised the construction.\"\n  ],\n  \"offen\": [\n    \"The exact cause of the crack in the dam embankment remains unknown.\",\n    \"The death toll is disputed: the source cites both “at least 240 people died” and “238 people died”.\",\n    \"Responsibility for the collapse is contested: official inquiries called it an unpredictable accident and pardoned the Waterworks Company, yet “most of the blame fell on” John Gunson.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Scroll‑Stopping‑Power: 9/10 – Das Bild von 48 Überlebenden, die ihre eigene Familie verspeisen, ist extrem schockierend und zieht sofort die Aufmerksamkeit auf sich. Fact‑Safety: 8/10 – Der Donner‑Party‑Vorfall ist gut dokumentiert in Tagebüchern und Zeitungsberichten; die Grundzüge (Kannibalen, Überleben, Todeszahlen) sind historisch gesichert, auch wenn Einzelheiten (wer genau gegessen wurde) leicht umstritten sein können. Insgesamt bietet das Thema die höchste Kombination aus viraler Kraft und faktischer Zuverlässigkeit.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Donner Party\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Lake Nyos offers a dramatic, high‑impact hook (massive, sudden deaths) that strongly grabs scroll attention, while the event is thoroughly documented by scientific studies and government reports, making it the safest factual choice among the three options.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-flash-latest",
+  "antwort": "{\"titel\": \"Lake Nyos disaster\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"fakten\": [\n    \"On 21 August 1986, a limnic eruption at Lake Nyos in northwestern Cameroon killed 1,746 people and 3,500 livestock.\",\n    \"The eruption triggered the sudden release of about 100,000–300,000 tons of carbon dioxide (CO2).\",\n    \"The gas cloud initially rose at nearly 100 km/h (62 mph; 28 m/s) and then, being heavier than air, descended onto nearby villages, suffocating people and livestock within 25 km (16 miles) of the lake.\",\n    \"It is believed that about 1.2 cubic kilometres (4.2×1010 cu ft) of gas was released.\",\n    \"The level of the lake dropped by about a metre and trees near the lake were knocked down.\",\n    \"Scientists concluded from evidence that a 100 metres (330 ft) column of water and foam formed at the surface of the lake, spawning a wave of at least 25 metres (82 ft) that swept the shore on one side.\",\n    \"The mass was about 50 metres (160 ft) thick, and travelled downward at 20–50 kilometres per hour (12–31 mph; 6–14 m/s). For roughly 23 kilometres (14 mi), the gas cloud was concentrated enough to suffocate many people in their sleep in the villages of Nyos, Kam, Cha, and Subum.\",\n    \"Along with the Lake Monoun disaster two years earlier, it is one of only two recorded limnic eruptions in modern human history.\",\n    \"Starting from 1995, feasibility studies were successfully conducted, and the first permanent degassing pipe was installed at the lake in 2001. Two additional pipes were installed in 2011.\",\n    \"In 2019 it was determined that the degassing had reached an essentially steady state and that a single one of the installed pipes would be able to self-sustain the degassing process into the future, indefinitely maintaining the CO2 at a safe level, without any need for external power.\"\n  ],\n  \"offen\": [\n    \"What triggered the catastrophic outgassing is not known.\",\n    \"Most geologists suspect a landslide, but some believe that a small volcanic eruption may have occurred on the bed of the lake.\",\n    \"A third possibility is that cool rainwater falling on one side of the lake triggered the overturn.\",\n    \"Other scientists offer that no external action is needed to start this event.\",\n    \"It is a possibility that other volcanic gases were released along with the CO2, as some survivors reported a smell of gunpowder or rotten eggs, which indicates that sulfur dioxide and hydrogen sulfide were present at concentrations above their odour thresholds. However, CO2 was the only gas detected in samples of lake water, suggesting that this was the predominant gas released and as such the main cause of the incident.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Babi Yar\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Largest single massacre in Holocaust history Babi Yar\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"belegt\": false, \"nummern\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "Qwen3.8-27B",
+  "antwort": "{\"titel\": \"Mary Celeste\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n\"Mary Celeste was discovered adrift and deserted off the Azores on December 4, 1872.\",\n\"The ship was built in Spencers Island, Nova Scotia, and launched in 1861.\",\n\"Original name was Amazon; renamed Mary Celeste in 1868 after American registration.\",\n\"Missing lifeboat found; log last entry dated 10 days before discovery.\",\n\"All passengers and crew vanished; none ever seen or heard from again.\",\n\"Cargo of alcohol intact; personal belongings undisturbed.\",\n\"1872 voyage: left New York City Nov 7, headed to Genoa.\",\n\"U.S. Captain Benjamin Spooner Briggs was commander; born Wareham, 1835.\",\n\"Ship deliberately wrecked off Haiti in 1885 in insurance fraud attempt.\",\n\"Common misspelling 'Marie Celeste' spread after Arthur Conan Doyle's 1884 story\",\n],\n\"offen\": [\n\"Actual cause of 1872 abandonment remains unknown.\",\n\"Gibraltar salvage court found no evidence supporting mutiny or fraud theories.\",\n\"Popular explanations like alcohol fumes, giant squid, or paranormal events are unsupported hypotheses.\"\n]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n\"Discovered adrift and deserted off the Azores on December 4, 1872.\",\n\"Found in a dishevelled but seaworthy condition with the last log entry dated 10 days earlier.\",\n\"Left New York City for Genoa on November 7 and was amply provisioned when found.\",\n\"Cargo of alcohol was intact and personal belongings were undisturbed.\",\n\"Built in Spencers Island, Nova Scotia, and launched as Amazon in 1861.\",\n\"Transferred to American ownership and renamed Mary Celeste in 1868.\",\n\"Salvage hearings in Gibraltar found no evidence for mutiny, piracy, or fraud despite suspicions.\",\n\"Continued in service after 1872 until being deliberately wrecked off Haiti in 1885 in an insurance fraud attempt.\",\n\"Arthur Conan Doyle wrote a short story based on the mystery in 1884.\",\n\"The name 'Marie Celeste' became more common than the original spelling due to story popularity.\"\n],\n\"offen\": [\n\"None of the crew members were ever seen or heard from again.\",\n\"No convincing evidence supported theories of foul play, leaving the cause of abandonment unresolved.\",\n\"Various unproven hypotheses have been advanced, including alcohol fumes, submarine earthquakes, waterspouts, a giant squid, or paranormal intervention.\"\n]\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"The Circleville Letters are a well-documented, verified mystery with strong physical evidence (the gun and the letters) and clear historical records. In contrast, the 1976 Tehran incident is highly debated, relies on declassified military documents with inconsistencies, and is often categorized as speculative or debunked, which violates the '100% factually' and 'well-documented' constraints. The specific, visceral details of the Circleville letters (a loaded gun, anonymous threats) also fit the channel's high-performing pattern of concrete, tangible hooks better than the ambiguous 'glowing lights' of the Tehran event.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Circleville letters\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Air France Flight 4590\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Tyre fragments violently struck wing, rupturing fuel tank\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"nummern\": [1]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n3,\n4,\n5,\n6,\n7,\n32,\n33,\n34\n],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"1976 Tehran UFO incident\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"Two Imperial Iranian Air Force F-4 Phantom II jet interceptors reported losing instrumentation and communications as they approached the object.\",\n    \"When 25 nautical miles (29 mi; 46 km) distant, he lost all instrumentation and UHF/Intercom communications, so they returned to base, reporting that the instruments came back online upon doing so.\",\n    \"As he approached the object, which Jafari described as \\\"flashing with intense red, green, orange and blue lights so bright that I was not able to see its body\\\", his plane's communications system shut off and, when he attempted to fire an AIM‑9 Sidewinder, the weapons control panel suffered a sudden power loss.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"F4 jets scrambled to investigate lights in the sky\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1, 2]}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n1,\n2,\n3,\n4,\n5,\n9,\n12,\n18\n],\n\"offen\": []\n}"
  }
 ]
