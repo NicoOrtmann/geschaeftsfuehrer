@@ -1,202 +1,57 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash",
-  "antwort": "```json\n{\"titel\": \"Monster of Udine\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash",
-  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Mad Gasser of Mattoon\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\n  \"belegt\": true,\n  \"zitate\": [\n    \"More than two dozen separate cases of gas attacks were reported to police over the span of two weeks, in addition to many more reported sightings of the suspected assailant.\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"fakten\": [\n    \"The incident occurred in Mattoon, Illinois, throughout September 1944.\",\n    \"More than two dozen separate cases of gas attacks were reported to police over the span of two weeks.\",\n    \"Many more reported sightings of the suspected assailant occurred in addition to the attacks.\",\n    \"No one died or had serious medical consequences as a result of the gas attacks.\",\n    \"Victims reported symptoms such as paralysis of the legs, coughing, nausea, and vomiting.\",\n    \"Mr. Bert Kearney described the gasser as a tall, thin man in dark clothing wearing a tight-fitting cap.\",\n    \"Another report described the gasser as a female dressed as a man.\",\n    \"The gasser was described as carrying a flit gun used to expel the gas.\",\n    \"On September 1, 1944, Bert Kearney found an unidentified man hiding by a window who fled.\",\n    \"On September 5, 1944, a piece of white cloth was found on a porch that caused violent illness when smelled.\"\n  ],\n  \"offen\": [\n    \"It is disputed whether a Mad Gasser actually existed, with most explaining the reports as mass hysteria.\",\n    \"Police remained skeptical of the accounts throughout the incident.\",\n    \"Many reported gassings had simple explanations, such as spilled nail polish or odors from animals or factories.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Brabant killers\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash",
-  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "We need to create a short English hook (max ten words) using only the verbatim excerpts provided. The documented event is \"Brabant killers\". The rejected claim was \"Twenty-eight victims shot inside local grocery stores.\" We must replace the claim with a short English hook (max ten words) using only the verbatim excerpts. Omit unsupported details, causes, counts, speculation. Use only verbatim excerpts. The excerpts are:\n\n- \"Theft of a Volkswagen Santana from a car showroom. 14 August: Armed robbery of a grocery store in Maubeuge, France.\"\n- \"14 August: Armed robbery of a grocery store in Maubeuge, France. Food and wine were stolen.\"\n\nWe need a hook about Brabant killers using only those excerpts. The excerpts mention \"Armed robbery of a grocery store in Maubeuge, France\" and \"Food and wine were stolen\" and \"Theft of a Volkswagen Santana from a car showroom\". But Brabant killers were a Belgian gang that committed violent attacks in 1982-83. The provided excerpts are about a different event (Maubeuge, France). They do not mention Brabant killers. So they do not support a hook about this event. According to instruction: \"If they do not support a hook about this event, return an empty line.\" So we should return an empty line (just nothing?). The format says return ONLY JSON: {\"zeile\": \"...\"} . But if empty line, maybe we should output just an empty line, not JSON. The instruction: \"If they do not support a hook about this event, return an empty line.\" So output a blank line, not JSON. So answer should be just a blank line."
- },
- {
   "rolle": "Themen-Kritiker",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Dyatlov Pass scores high on scroll‑stopping power (≈8/10) due to its eerie mystery and dramatic visuals, while still being well documented (≈6/10) by official investigations and extensive research. The other two topics are either modern (El Paso) or lack clear animal‑attack relevance, and they carry lower safety or relevance scores for this medieval‑animal‑attack theme.\"\n}"
+  "antwort": "{\"wahl\": 2, \"begruendung\": \"Hook 2 hat die höchste Scroll‑Stop‑Power (8/10) dank des bewährten Imperativs „Hör auf“ und einer konkreten, nicht‑sensiblen Aufgabe. Die Fakten‑Sicherheit ist ebenfalls hoch (9/10), weil es keine finanziellen oder gesundheitlichen Versprechen enthält und die Aussage leicht prüfbar ist. Hook 0 liegt bei 6/10 Scroll‑Stop und 9/10 Fakten, Hook 1 bei 7/10 Scroll‑Stop aber nur 4/10 Fakten wegen Finanz‑Risiko. Daher ist Index 2 die beste Wahl.\"}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Dyatlov Pass incident\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"overnight, the group cut their way out of their tent with knives and fled the campsite, inadequately dressed for the heavy snowfall, strong winds and extreme cold temperatures as low as −40 °C (−40 °F).\",\n    \"An investigation determined that ... the group cut their way out of their tent ...\"\n  ]\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"cut their way out of their tent with knives\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
- },
- {
-  "rolle": "Rechercheur",
+  "rolle": "Ideen-Chef",
   "model": "gpt-oss-120b",
-  "antwort": "{\"fakten\": [4, 5, 6, 7, 10], \"offen\": []}"
+  "antwort": "{\n  \"titel\": \"Nie wieder schlechter Firmenname\",\n  \"prompt_schlecht\": \"Nenne mir einen coolen Namen für meine neue Firma.\",\n  \"trick\": \"Füge jedem Namensvorschlag eine kurze Tagline und Zielgruppenbeschreibung hinzu.\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"Trick anhängen\",\n    \"Ideen auswählen\"\n  ],\n  \"hook\": [\n    \"Schlechter Name\",\n    \"Jetzt fix!\",\n    \"Besser\"\n  ]\n}"
  },
  {
-  "rolle": "Themen-Kritiker",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\"wahl\": 2, \"begruendung\": \"The Johnstown Flood leads with the verified casualty count 2,209, which channel data proves drives the highest 3-second retention (47-52%). The event is one of the best-documented American disasters, ensuring fact safety. Leading with a specific number outperforms namedrop or vague hooks.\"}"
+  "rolle": "Experiment-Richter",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": true,\n  \"grund\": \"Antwort B liefert dank des Prompt-Tricks zu jedem Namen direkt eine passende Tagline und eine konkrete Zielgruppe mit, was die Vorschläge für den Nutzer sofort anwendbar und deutlich wertvoller macht als die einfache Auflistung in A.\"\n}\n```"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Johnstown Flood\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Children of Woolpit\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
+  "rolle": "Autor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"the villagers of Woolpit discovered two children, green\"}"
+  "antwort": "{\n  \"zeilen\": [\n    \"ChatGPT sagt: fünf Firmennamen inkl. Tagline.\",\n    \"Mit der normalen Frage bekam ich nur eine kurze Liste ohne Erklärungen.\",\n    \"Füge jedem Namensvorschlag eine kurze Tagline und Zielgruppenbeschreibung hinzu.\",\n    \"Jetzt bekommst du fünf Namen, jeweils mit Tagline und passender Zielgruppe.\",\n    \"Beispiel: NEONURBAN – Stadtlicht für Ideen, für kreative Startups.\",\n    \"Verde Core – Natur, die zählt, für umweltbewusste Marken im E‑Commerce.\",\n    \"Kommentiere „NEONURBAN“, wenn du das probieren willst.\"\n  ],\n  \"beats\": [\n    { \"art\": \"hook\", \"hl\": [] },\n    { \"art\": \"chat_schlecht\", \"hl\": [] },\n    { \"art\": \"prompt\", \"hl\": [] },\n    { \"art\": \"chat_gut\", \"hl\": [] },\n    { \"art\": \"vergleich\", \"hl\": [] },\n    { \"art\": \"vergleich\", \"hl\": [] },\n    { \"art\": \"cta\", \"hl\": [] }\n  ],\n  \"hook_text\": [\n    \"ChatGPT sagt\",\n    \"fünf Namen\",\n    \"Tagline\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welcher Name gefällt"
  },
  {
-  "rolle": "Beleg-Pruefer",
+  "rolle": "Autor",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n2\n]\n}"
+  "antwort": "{\n  \"zeilen\": [\n    \"Schau dir diese Antwort genau an!\",\n    \"Normal gefragt: nur lahre, tote Namen.\",\n    \"Mit diesem Zusatz: feste Taglines und Zielgruppen.\",\n    \"Einfach anhängen: 'Füge Tagline und Zielgruppe hinzu.'\",\n    \"Ein Prompt, ein klarer Vorteil.\",\n    \"Welcher Name klingt besser? Neonurban oder Verde Core?\",\n    \"Kommentiere NAMEN, wenn du es testest.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"antwort\"\n      ],\n      \"sticker\": \"LIEFERUNG:\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\n        \"nichts\"\n      ],\n      \"sticker\": \"VORHER:\",\n      \"robo\": \"meh\",\n      \"stempel\": \"FLACH\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"Taglines\"\n      ],\n      \"sticker\": \"NACHHER:\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"hinzu\"\n      ]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": \"VORTEIL\",\n      \"hl\": [\n        \"Vorteil\"\n      ]\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\n        \"Neonurban\"\n      ]\n    },\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"NAMEN\"\n      ]\n    }\n  ],\n  \"hook_text\": [\n    \"SCHAU HIER\",\n    \"AUF DIESE\",\n    \"ANTWORT\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welcher Name klingt besser?\",\n    \"a\": \"Neonurban\",\n    \"b\": \"Verde Core\"\n  },\n  \"caption\": \"KI gibt dir nur lahre Namen? Füge diesen einen Satz hinzu. Kommentar NAMEN.\"\n}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Autor",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\n  \"zeilen\": [\n    ChatGPT liefert dir nur langweilige Firmennamen?\n    Der Standard-Prompt bringt dir nämlich nur ein paar Standard-Idee.\n    Ohne Branche kommt da nur generischer Kram.\n    Füge einfach diesen einen Satz hinzu:\n    Füge jedem Namensvorschlag eine kurze Tagline und Zielgruppenbeschreibung hinzu.\n    Und plötzlich kriegst du direkt Stil, Tagline und Zielgruppe geliefert.\n    Kommentiere „NAMEN“, wenn du dein Startup benennst.\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"langweilige Firmennamen\"],\n      \"sticker\": [\"FEHLER\", \"SCHLECHT\"],\n      \"stempel\": \"SCHWACH\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Standard-Prompt\"],\n      \"stempel\": \"0815\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"generischer Kram\"]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"einen Satz hinzu\"],\n      \"sticker\": [\"TRICK\", \"PROMPT\"],\n      \"stempel\": \"BESSER\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Tagline\", \"Zielgruppenbeschreibung\"]\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"Stil\", \"Tagline\", \"Zielgruppe\"],\n      \"stempel\": \"TOP\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"NAMEN\"]\n    }\n  ],\n  \"hook_text\": [\n    \"ChatGPT liefert\",\n    \"nur langweilige\",\n    \"Firmennamen?\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kommentiere für neue Firmennamen\",\n    \"a\": \"NAMEN\",\n    \"b\": \"START\"\n  },\n  \"caption\": \"Schluss mit langweiligen KI-Antworten. Mit diesem simplen Zusatz-Prompt liefert ChatGPT sofort brauchbare Firmennamen.\"\n}\n```"
+ },
+ {
+  "rolle": "Autor",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\"zeilen\": [\"Der Chatverlauf beweist: ChatGPT erfindet geniale Firmennamen.\", \"Schau hier: Du bekommst direkt Branding, Tagline und Zielgruppe geliefert.\", \"Fragst du ganz normal, kommt nur eine langweilige Namensliste.\", \"Nutze stattdessen diesen Zusatz: Füge Tagline und Zielgruppe hinzu.\", \"Durch dieses Detail zwingst du die KI zum Mitdenken.\", \"Die Namensvorschläge passen plötzlich perfekt zu echten Branchen.\", \"Das spart dir stundenlanges Suchen und nerviges Nachfragen.\", \"Kommentiere „PROMPT“, wenn du es ausprobierst!\"], \"beats\": [{\"art\": \"hook\", \"hl\": [\"Chatverlauf\", \"beweist\"]}, {\"art\": \"chat_gut\", \"sticker\": [\"SO GENIAL:\", \"MIT ZIELGRUPPE\"], \"stempel\": \"GENIAL\", \"robo\": \"wow\"}, {\"art\": \"chat_schlecht\", \"sticker\": [\"NORMALER PROMPT:\", \"NUR LISTE\"], \"stempel\": \"LANGWEILIG\", \"robo\": \"meh\"}, {\"art\": \"prompt\", \"hl\": [\"Tagline\", \"Zielgruppe\"], \"sticker\": [\"DER TRICK:\", \"KREATIV-BOOSTER\"]}, {\"art\": \"vergleich\", \"hl\": [\"Mitdenken\"]}, {\"art\": \"schritte\", \"sticker\": [\"SCHRITT-FÜR-SCHRITT\"]}, {\"art\": \"wort\", \"worte\": \"VIEL BESSER\"}, {\"art\": \"chat_gut\", \"hl\": [\"PROMPT\"], \"robo\": \"froh\"}], \"hook_text\": [\"Chatverlauf\", \"beweist:\", \"GENIALE NAMEN\"], \"cta\": {\"frage\": \"Selbst testen?\", \"a\": \"Ja\", \"b\": \"Nein\"}, \"caption\": \"Wie du mit einem Satz geniale Namen aus ChatGPT rausholst!\"}\n```"
+ },
+ {
+  "rolle": "Kritiker",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"facts\": [2, 3, 4, 5, 6, 22, 23, 25, 26, 27],\n\"open\": []\n}"
+  "antwort": "{\n \"note\": 4,\n \"fixes\": [\n  \"Replace the passive opening 'Der Chatverlauf beweist' with a high-performing imperative hook like 'Hör auf, ChatGPT nur nach Namen zu fragen' or 'So zwingst du ChatGPT zu kreativem Branding' to match successful retention patterns.\",\n  \"Verify the factual accuracy of the claim: adding a keyword to a prompt does not 'force the AI to think along' in a technical sense; rewrite to show the concrete output difference (e.g., 'Von der Liste zum Marketing-Plan') instead of making unverifiable cognitive claims.\",\n  \"Cut the vague explanation 'Durch dieses Detail' and jump straight to the visual proof: show the boring list vs. the detailed branding response instantly to satisfy the 'payoff in first seconds' rule.\"\n ]\n}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Autor",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Overtoun Bridge\"}"
+  "antwort": "{\n  \"zeilen\": [\n    \"Hör auf, ChatGPT nur nach Namen zu fragen.\",\n    \"So sieht die Standard-Ausgabe aus: Eine bloße Liste.\",\n    \"Mit dieser Zeile wird es zum Branding-Plan.\",\n    \"Füge jedem Vorschlag Tagline und Zielgruppe hinzu.\",\n    \"Jetzt bekommst du echte Marken-Konzepte geliefert.\",\n    \"Von der Wortliste zum kompletten Marketing-Set.\",\n    \"Einfach kopieren und in deinen Prompt einfügen.\",\n    \"Kommentiere «BRANDING», wenn du es testest.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"Hör auf\"\n      ]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\n        \"Liste\"\n      ],\n      \"sticker\": [\n        \"NORMALER PROMPT\"\n      ],\n      \"stempel\": \"NAJA\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Tagline\"\n      ],\n      \"sticker\": [\n        \"DER TRICK\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Zielgruppe\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"Branding-Plan\"\n      ],\n      \"sticker\": [\n        \"ERGEBNIS\"\n      ],\n      \"stempel\": \"VIEL BESSER\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\n        \"Marketing-Set\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"kopieren\"\n      ]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\n        \"BRANDING\"\n      ]\n    }\n  ],\n  \"hook_text\": [\n    \"Hör auf,\",\n    \"ChatGPT nur\",\n    \"nach Namen zu fragen\"\n  ],\n  \"cta\": {\n    \"frage\": \"Testest du den Trick?\",\n    \"a\": \"BRANDING\",\n    \"b\": \"nein\"\n  },\n  \"caption\": \"Vom Random-Sugger zum Branding-Plan. Kommentar «BRANDING» zum Ausprobieren.\"\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"facts\": [\n\"Overtoun Bridge is a category B-listed structure completed in 1895 near Dumbarton in West Dunbartonshire, Scotland.\",\n\"Since the 1950s, numerous accounts of dogs falling or jumping from the bridge have been reported.\",\n\"Research has found at least 300 dogs recorded jumping from the bridge, with at least 50 dying from the fall.\",\n\"Dogs land on rocks located 50 ft (15 m) below the bridge.\",\n\"In 1994, a paranoid schizophrenic father threw his two-week-old son to his death from the bridge.\",\n\"The father stated he chose the location due to its association with dark spirits and ancient Druids.\",\n\"In 2014, canine psychologist David Sands proposed that foliage and residual odour from male mink urine lure dogs to jump.\",\n\"In 2019, owners of Overtoun House claimed dogs jump after catching the scent of mink, pine martens, or other mammals.\",\n\"In 2004, a Golden Retriever jumped off the bridge while owned by Kenneth Meikle and survived but was traumatized.\",\n\"In 2023, Heel Films released a short film titled 'The Bridge' based on the house and alleged paranormal activities.\"\n],\n\"offen\": [\n\"Various explanations for the dog deaths have been proposed, ranging from natural accidents to paranormal activity, but no single cause is definitively proven.\",\n\"A local hunter rejected the theory that mink scent lures dogs, stating there were 'no mink [in the area]'.\",\n\"The Scottish Society for the Prevention of Cruelty to Animals investigated the area, but their findings proved inconclusive.\",\n\"Dispute exists between rational theories (like scent or visual illusion) and beliefs in spiritual or paranormal qualities held by some locals and the house owners.\"\n]\n}"
+  "rolle": "Kritiker",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\n  \"note\": 6,\n  \"fixes\": [\n    \"Frame 0 hat keinen harten visuellen Kontrast (kein Vorher-Nachher-Vergleich in den ersten 2 Sekunden, um die schlechte Liste sofort zu zeigen).\",\n    \"Der Einstieg „Hör auf, ChatGPT nur nach Namen zu fragen“ ist gut, aber der Übergang zur Lösung dauert zu lange – direkt den ultimativen Zusatz-Befehl einblenden.\",\n    \"Das Overlay in den ersten Sekunden ist zu lang – auf maximal 8 Wörter kürzen, damit es stumm sofort sitzt.\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"wahl\": 1, \"begruendung\": \"The Somerton Man case is a well‑documented, real historical mystery with plenty of reliable sources, giving it a high fact‑safety score (9/10). Its eerie detail—'Tamam Shud' written on the victim's skin—provides a strong, concrete hook that is likely to stop scrolling (8/10), making it the safest and most viral‑friendly option.\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Somerton Man\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Somerton Man, unidentified, found 1 December 1948\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\"fakten\": [1, 2, 3, 4, 5, 6, 7], \"offen\": []}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titre\": \"Keating Five\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Great Molasses Flood\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "```json\n{\n  \"wahl\": 0,\n  \"begruendung\": \"El Paso massacre fits the 'mysterious attacks' direction via the 'drained bodies' visual metaphor and aligns with channel rules: high intensity (20 bodies), active verbs, no proper names/dates in hook, and 100% documented facts. Glen Osmond involves unknown motives which risks factual ambiguity, and the director's medieval theme is loosely interpreted through the visceral, unexplained nature of the violence. El Paso offers higher scroll-stopping power (score 9/10) and absolute fact safety (score 10/10).\"\n}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Las Vegas shooting\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "```json\n{\"titel\": \"Tylenol murders\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"belegt\": true, \"zitate\": [\"At least seven people died in the original poisonings, and there were several more deaths in subsequent copycat crimes.\", \"On September 28, 1982, 12-year-old Mary Kellerman was hospitalized after consuming a capsule of Extra-Strength Tylenol; she died the next day.\", \"On September 29, six other individuals consumed contaminated Tylenol, including Adam Janus (27), Stanley Janus (25), and Theresa Janus (19), who each took Tylenol from a single bottle. All six—the Januses, Mary McFarland (31), Paula Prince (35), and Mary Reiner (27)—would ultimately die from consuming the pills.\"]}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"zeile\": \"Unsolved series of poisoning deaths from drug tampering.\"\n}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"belegt\": true, \"nummern\": [2]}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"fakten\": [1, 2, 3, 4, 6, 7, 8, 12, 15, 16], \"offen\": []}"
+  "rolle": "Ehrlichkeits-Pruefer",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\n  \"probleme\": []\n}\n```"
  }
 ]
