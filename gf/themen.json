@@ -1,15 +1,16 @@
 {
  "geschichte": {
   "offen": [
-   "Monster of Udine: 14 women slashed with a surgeon's knife.",
+   "The Jersey Devil: One rancher's throat ripped by a feathered beast.",
+   "The Halifax Explosion: 1,765 victims incinerated by a steam shockwave.",
+   "The BTK Killer: Thirty-one victims strangled with a garden hose.",
+   "The Somers Town Massacre: Four heads severed from a single crime scene.",
+   "Glen Osmond: Four bodies hidden inside a refrigerated room.",
    "Erdington murders: Two women murdered 157 years apart in identical spots.",
    "Phantom Barber of Pascagoula: Six victims scalped inside locked bedrooms.",
    "Ripper Street: 11 throats slit in white rooms. Body parts scattered and drowned.",
-   "Brabant killers: Twenty-eight victims shot inside local grocery stores.",
-   "Chicago Tylenol murders: Seven victims poisoned by grocery store medicine.",
-   "Mad Gasser of Mattoon: 25 victims paralyzed by sweet gas through bedroom windows.",
-   "Overtoun Bridge: 600 dogs leaped off the exact same granite ledge.",
-   "Great Molasses Flood: 21 victims suffocated under twenty-five feet of hot liquid."
+   "Wendigo man: One victim's face carved with ritualistic knife marks.",
+   "The Isdal Woman: A corpse with a mysterious packet in her tailbone."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -623,7 +624,21 @@
    "Boston Strangler: 13 women strangled inside their own locked apartments.",
    "Monsters of Florence: Sixteen victims shot. Parked cars stained with blood.",
    "Bath School disaster: 45 bodies crushed under five hundred pounds of dynamite.",
-   "SS Eastland: 844 victims drowned in shallow water."
+   "SS Eastland: 844 victims drowned in shallow water.",
+   "Monster of Udine: 14 women slashed with a surgeon's knife.",
+   "Mad Gasser of Mattoon: 25 victims paralyzed by sweet gas through bedroom windows.",
+   "Brabant killers: Twenty-eight victims shot inside local grocery stores.",
+   "The Dyatlov Pass incident: Nine hikers tore their tent from the inside.",
+   "The Zodiac Killer: Three crypto maps led to a solitary grave.",
+   "The Johnstown Flood: 2,209 bodies dragged into a dry valley.",
+   "The Green Children of Woolpit: Two green-skinned children dragged into town.",
+   "Overtoun Bridge: 600 dogs leaped off the exact same granite ledge.",
+   "The Somerton Man: A body found with 'Tamam Shud' written on skin.",
+   "The Keating Five: Five bodies burned into unrecognizable skeletons.",
+   "The Somerton Man: A corpse with 'Tamam Shud' written on skin.",
+   "Great Molasses Flood: 21 victims suffocated under twenty-five feet of hot liquid.",
+   "El Paso massacre: Twenty bodies drained inside a Walmart checkout.",
+   "Chicago Tylenol murders: Seven victims poisoned by grocery store medicine."
   ]
  },
  "ai-tricks": {
