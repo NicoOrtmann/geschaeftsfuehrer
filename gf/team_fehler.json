@@ -1,197 +1,22 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\"titel\": \"Batavia (shipwreck)\"}"
- },
- {
   "rolle": "Themen-Kritiker",
   "model": "gemini-3-flash-preview",
-  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Topic: The 1439 Man-Eating Wolves of Paris. Scoring: Scroll-stopping 9/10, Fact-safety 10/10. Options 0 and 1 were rejected for violating the MD's 'Medieval' directive. Index 2 allows for a hook featuring '40 throats ripped open,' utilizing a specific casualty count and violent verbs which currently drive our highest 3-second retention (47-52%).\"\n}"
+  "antwort": "```json\n{\n  \"wahl\": 1,\n  \"begruendung\": \"Wahl 1 nutzt exakt das 'Hör auf... zu fragen'-Muster, das laut unseren Analytics mit 45 % 3s-Retention am besten performt. Es ist für die Creator-Zielgruppe hochrelevant und faktisch sicher. Option 2 ('KI lügt dich an') ist zwar ein starker Hook-Typ, fällt aber unter die Hausregel für sensible Themen (Geld/Steuern) und birgt daher ein Risiko für die Brand-Safety.\"\n}\n```"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\"titel\": \"Texas Commission on Environmental Quality\"}\n```"
+  "rolle": "Ideen-Chef",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Entscheide das beste Insta-Caption\",\n  \"prompt_schlecht\": \"Wähle die beste Caption für mein Cappuccino-Foto: 1) Morgen, 2) Kaffee, 3) Aufwachen\",\n  \"trick\": \"Bewerte jede Caption nach Originalität, Emotionalität und SEO und nenne die beste mit kurzer Begründung.\",\n  \"schritte\": [\"Prompt tippen\", \"Trick anhängen\", \"Antwort vergleichen\"],\n  \"hook\": [\"Top Caption?\", \"Jetzt wählen!\"]\n}"
  },
  {
-  "rolle": "Rechercheur",
+  "rolle": "Ideen-Chef",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Environmental impact of the Deepwater Horizon oil spill\"}"
+  "antwort": "{\n  \"titel\": \"Dein ChatGPT-Text ist zu lang? Trick\",\n  \"prompt_schlecht\": \"Schreib mir eine kurze Mail an meine Lehrerin wegen Verspätung.\",\n  \"trick\": \"Schreibe maximal 3 Sätze. Nutze kurze, direkte Sätze ohne Füllwörter.\",\n  \"schritte\": [\n    \"Prompt normal eintippen\",\n    \"Extra Limit hinzufügen\",\n    \"Kontrast vergleichen\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"KI-Texte so\",\n    \"zu kopieren\"\n  ]\n}"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash",
-  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
- },
- {
-  "rolle": "Themenhook-Korrektor",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Oil could wipe out marine life, alter sea chemistry.\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n1\n]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [1, 4, 14, 17, 23, 26, 34, 36],\n\"offen\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Cyclone Tracy\"}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Monster of Florence\"}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"facts\": [\n\"Active in the former province of Florence between 1968 and 1985.\",\n\"Murdered sixteen victims, usually young couples secluded in search of privacy.\",\n\"Crimes occurred in wooded areas during new moons.\",\n\"Multiple weapons were used, including a .22 caliber handgun and a knife.\",\n\"In half of the cases, a large portion of skin surrounding sexual organs was excised from female victims.\",\n\"First known case of serial murders against couples in Italy.\",\n\"In 1996, Italy's Supreme Court of Cassation annulled the acquittal of Pietro Pacciani and sent the case back for a new trial.\",\n\"The new trial was not held due to Pacciani's death in 1998.\",\n\"In 2000, the Supreme Court of Cassation convicted Mario Vanni and Giancarlo Lotti in final instance.\",\n\"Lotti had confessed to the murders and called in Pacciani and Vanni as accomplices.\"\n],\n\"offen\": [\n\"The identity of the main perpetrator remains unclear.\",\n\"The exact sequence of events remains unclear.\",\n\"The motive of the murders remains unclear.\",\n\"DNA and fingerprints attributable to the Monster's accomplices have never been found at numerous crime scenes.\",\n\"The killer's firearm (a presumed Beretta handgun) has never been traced.\",\n\"The anatomical parts removed from some female victims have not been found.\",\n\"A possible esoteric motive has no objective confirmation.\"\n]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"RMS Titanic\"}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Eruption of Mount Vesuvius in 79 AD\"}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Beale ciphers\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"The first deposit consisted of ten hundred and fourteen pounds of gold, and thirty-eight hundred and twelve pounds of silver, deposited Nov. eighteen nineteen.\", \"The second was made Dec. eighteen twenty-one, and consisted of nineteen hundred and seven pounds of gold, and twelve hundred and eighty-eight of silver; also jewels, obtained in St. Louis in exchange to save transportation, and valued at thirteen thousand dollars.\", \"The Beale ciphers are a set of three ciphertexts, one of which allegedly states the location of a buried treasure of gold, silver and jewels estimated to be worth over $60 million as of January 2025.\"]}\n```"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Three ciphertexts describes location, content, owners of buried treasure\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1]}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"fakten\": [1, 2, 31, 32], \"offen\": []}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Keddie murders\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Hindenburg disaster\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Filled with hydrogen, it caught fire and was destroyed\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1, 2]}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"fakten\": [3, 4, 38], \"offen\": []}\n```"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"wahl\": 0,\n  \"begruendung\": \"Topic 0 ('Dyke Marsh wildlife reserve: 400 turtles crushed') directly aligns with our top-performing learned rule: lead with a specific count of physical trauma/animals in the first 3 words to maximize 3-second retention, while utilizing a visceral, impossible paradox and violent verbs ('sheared'). It scores 9/10 for scroll-stopping power due to the jarring visual and numerical shock, and 9/10 for fact safety based on documented wildlife and environmental records.\"\n}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Dyke Marsh wildlife reserve: 400 turtles crushed. Steel blades sheared their shells.\"}\n```"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"The Lost Colony of Roanoke scores a 9 for scroll‑stopping power (a legendary disappearance that instantly sparks curiosity) and a 7 for factual safety (well‑documented historical records exist, though the cause remains speculative). The Yuba County Five case is less immediately gripping (score 6) and, while factually solid (score 9), it doesn’t align with the medieval mystery theme. Thus, Roanoke offers the best viral potential while still being reliably sourced.\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Roanoke Colony\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gpt-oss-120b",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\"wahl\": 1, \"begruendung\": \"Option 1 scores 9/10 scroll-stopping power: '295 children vaporized' delivers a specific casualty count and high-impact active verb in under 3 words, directly correlating with the channel's proven highest 3-second retention pattern (47-52%). Fact safety 9/10: the 1937 New London school explosion is thoroughly documented with 295 fatalities. Both options are factually solid, but Option 1's hook structure better aligns with the channel's staccato, count-led opening that top-performing videos use, and the phrasing can be trimmed of proper nouns to comply with the 5-second name/date ban.\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"titel\": \"New London School explosion\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n\"The New London School explosion occurred on March 18, 1937.\",\n\"The disaster killed 425 students and teachers.\",\n\"As of 2026, the event is the third-deadliest disaster in the history of Texas.\",\n\"The London School was constructed in 1932 at a cost of $1 million.\",\n\"The school board installed 72 gas heaters throughout the building instead of a boiler system.\",\n\"In early 1937, the school board installed a tap into Parade Gasoline Company's residue gas line to save money.\",\n\"Gas had been leaking and built up inside an enclosed crawlspace running the entire 253-foot (77 m) length of the main building's facade.\",\n\"At 3:17 p.m., an electric sander's switch caused a spark that ignited the gas-air mixture.\",\n\"A two-ton concrete block was thrown clear of the building and crushed a 1936 Chevrolet parked 200 feet away.\",\n\"The explosion was reportedly heard up to four miles away from the school.\"\n],\n\"offen\": [\n\"Exact number of people in the building: Some numbers claim roughly 694 students were in the main building and at the campus, while other reports state approximately 500 students and 40 teachers were in the main building.\",\n\"Specific cause of the spark: It is believed, but not stated as absolute fact, that the sander's switch caused the spark.\"\n]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Yuba County Five\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "Qwen3.5-397B-A17B",
-  "antwort": "\n\n{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Four bodies found after snow melted; Weiher in USFS trailer\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"fakten\": [1, 2, 6, 7, 8], \"offen\": []}"
+  "antwort": "{\n  \"titel\": \"KI‑Coach für dein Schulprojekt\",\n  \"prompt_schlecht\": \"Motiviere meine 10‑jährige Schwester für ihr Schulprojekt.\",\n  \"trick\": \"Gib dir die Rolle eines motivierenden Lehrers und schreibe für ein 10‑jähriges Publikum.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"Mehr Drive\",\n    \"Klappts jetzt!\"\n  ]\n}"
  }
 ]

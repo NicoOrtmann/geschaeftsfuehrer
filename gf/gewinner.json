@@ -21,7 +21,7 @@
   "lage": "REAL NUMBERS of your last 21 videos (median): 637 views, like rate 1.0%, viewers still watching after 1 s: 56%, after 3 s: 28%, average watch time 3.9 s of 33 s. 80% of viewers are from Germany. Biggest problems right now: most viewers swipe away in the FIRST SECOND: frame 1 must already show a bold, readable, surprising statement or image - no intro, no logo, no slow fade-in, the voice starts at 0.0 s with the hook; the first 3 seconds do not create enough curiosity: open with the payoff or a bold claim, cut every warm-up word; too few likes: give viewers a reason (a surprising result they want to save, a clear question to answer); videos are far longer than people watch: shorter scripts, faster pacing.",
   "top": [
    "Der 3-Fragen-Trick | hook: Hör auf, ChatGPT so zu fragen! | 761 views, watched to the end: 5%, kept after 3 s: 45%",
-   "Halluzinationen stoppen – Quellen prüfen | hook: So zwingst du ChatGPT zu echten Quellen! | 720 views, watched to the end: 4%, kept after 3 s: 44%",
+   "Halluzinationen stoppen – Quellen prüfen | hook: So zwingst du ChatGPT zu echten Quellen! | 722 views, watched to the end: 4%, kept after 3 s: 44%",
    "Keine Halluzinationen: Berlin‑Plan | hook: KI lügt dich beim Berlin-Trip an | 666 views, watched to the end: 4%, kept after 3 s: 37%"
   ],
   "flop": [
@@ -65,7 +65,7 @@
     "punkte": 0.258
    },
    "erzaehlung": {
-    "ergebnis_zuerst": 0.294
+    "ergebnis_zuerst": 0.293
    }
   }
  },
