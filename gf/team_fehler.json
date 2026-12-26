@@ -1,237 +1,197 @@
 [
  {
   "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Texarkana Moonlight Murders\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "Qwen3.5-397B-A17B",
-  "antwort": "\n\n{\"titel\": \"Villisca axe murders\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"The Villisca axe murders occurred during the night of June 9 to the early morning of June 10, 1912, in the town of Villisca, Iowa, in the United States.\",\n    \"Six members of the Moore family and two guests were found bludgeoned in the Moore residence. All eight victims, including six children, had severe head wounds from an axe.\",\n    \"The murder weapon, an axe belonging to Josiah, was found in the guest room where the Stillinger sisters were found.\",\n    \"Two spent cigarettes in the attic suggested that the killer or killers patiently waited in the attic until the Moore family and the Stillinger guests were asleep.\",\n    \"The killer began in the master bedroom, where Josiah received more blows from the axe than any other victim; his face had been cut to such an extent that his eyes were completely destroyed. The ceiling in his room also had a gouge mark from when the murderer lifted the axe to murder him.\",\n    \"Seemingly afterwards, a 4 lb (1.8 kg) slab of bacon was taken out of the icebox and laid next to the axe. Investigators also found untouched food and bloody water on the kitchen table during the search.\",\n    \"Investigators believed that all of the victims except for Lena Stillinger had been asleep when murdered. They thought that she was awake and tried to fight back, as she was found lying crosswise on the bed, and with a defensive wound on her arm. Later investigations showed no evidence of sexual molestation.\",\n    \"In another bizarre twist, every mirror in the house was covered with blankets, clothing, or any means of covering. Garments were removed from the dressers to cover the mirrors.\",\n    \"Sometime around 8:40 a.m., the town's central telephone office issued an \\\"all call\\\" alert, advising every household in the town of the murders. By 10:30 a.m., the National Guard had established a secure perimeter to keep people out.\",\n    \"Doctors estimated that the murders occurred between midnight and 2 a.m., and the victims’ autopsies revealed all died from severe head trauma.\"\n  ],\n  \"offen\": [\n    \"The identity of the murderer(s) remains unknown; the investigation yielded several suspects but no conviction.\",\n    \"Whether a sedative was administered in milk or cocoa is uncertain; newspapers proposed the theory but toxicology studies were not routinely performed at the time.\",\n    \"The exact method of entry into the house is unclear; spent cigarettes suggest the killer may have entered via a window or an unlocked back door.\",\n    \"Whether Lena Stillinger was sexually molested is disputed; speculation existed but later investigations showed no evidence.\",\n    \"The motive behind covering every mirror in the house is unknown.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Murder of the Grimes sisters\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Axeman of New Orleans\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"The Axeman of New Orleans was an unidentified American serial killer who was active in and around New Orleans, Louisiana between May 1918 and October 1919.\",\n    \"The victims usually were attacked with an axe, which often belonged to the victims themselves.\",\n    \"In most cases, a panel on the back door of a home was removed by a chisel, which, along with the panel, was left on the floor near the door.\",\n    \"The crimes were not motivated by robbery, and the perpetrator never removed items from his victims' homes.\",\n    \"The majority of the Axeman's victims were Italian immigrants or Italian-Americans.\",\n    \"A letter purporting to be from the Axeman was published in newspapers on March 13, 1919, saying he would kill again at fifteen minutes past midnight on the night of March 19 but would spare the occupants of any place where a jazz band was playing.\",\n    \"On March 19, 1919, all of the city's dance halls were filled to capacity, and professional and amateur bands played jazz at parties at hundreds of houses around town; there were no murders that night.\",\n    \"Joseph and Catherine Maggio were attacked on May 23, 1918, while sleeping inside their apartment on the corner of Upperline and Magnolia Streets.\",\n    \"Louis Besumer and Harriet Lowe were attacked on June 27, 1918, in private quarters at the back of Besumer's grocery, located at the corner of Dorgenois and Laharpe Streets.\",\n    \"Anna Schneider was attacked during the early morning hours of August 5, 1918.\"\n  ],\n  \"offen\": [\n    \"The identity of the Axeman remains unknown, and the murders remain unsolved.\",\n    \"Press reports mentioned similar crimes as early as 1911, but recent researchers have called these reports into question.\",\n    \"Media outlets sensationalized the possibility of Mafia involvement despite lack of evidence.\",\n    \"Some crime analysts have suggested the killings were sexually motivated, but this has not been proven.\",\n    \"The theory that the Axeman killed to promote jazz music is considered less plausible and is based on a letter of disputed authenticity.\",\n    \"It is unclear whether the Axeman was a single perpetrator or multiple individuals.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Murders at the Hinterkaifeck\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"titel\": \"H.H. Holmes\"}\n```"
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\"titel\": \"Batavia (shipwreck)\"}"
  },
  {
   "rolle": "Themen-Kritiker",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\"wahl\": 1, \"begruendung\": \"Die Sphenodontia-Extinktion (Index 1) bietet die höchste Scroll-Stop-Power durch das Paradoxon '200 Millionen Jahre Anatomie verloren' und ist faktenreich aus wissenschaftlicher Literatur (z.B. 'Lost World' von Gordon Brook, Rekonstruktionen durch die Natural History Museum). Der 1918-Flu-Effekt (Zahl 0) ist zwar faktensicher, aber weniger emotional fesselnd. Beides anderen Themen (TCEQ, Bikini Atoll) sind weniger allgemein bekannt oder zu aktuell/triebhaft für diesen Kanalstil.\"}"
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Topic: The 1439 Man-Eating Wolves of Paris. Scoring: Scroll-stopping 9/10, Fact-safety 10/10. Options 0 and 1 were rejected for violating the MD's 'Medieval' directive. Index 2 allows for a hook featuring '40 throats ripped open,' utilizing a specific casualty count and violent verbs which currently drive our highest 3-second retention (47-52%).\"\n}"
  },
  {
   "rolle": "Rechercheur",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"titel\": \"Tuatara\"}"
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\"titel\": \"Texas Commission on Environmental Quality\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Environmental impact of the Deepwater Horizon oil spill\"}"
  },
  {
   "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
+  "model": "gemini-3.5-flash",
+  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
  },
  {
   "rolle": "Themenhook-Korrektor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"The single extant species of tuatara is the only surviving\"}"
+  "antwort": "{\"zeile\": \"Oil could wipe out marine life, alter sea chemistry.\"}"
  },
  {
   "rolle": "Beleg-Pruefer",
   "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n1\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [1, 4, 14, 17, 23, 26, 34, 36],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Cyclone Tracy\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Monster of Florence\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"facts\": [\n\"Active in the former province of Florence between 1968 and 1985.\",\n\"Murdered sixteen victims, usually young couples secluded in search of privacy.\",\n\"Crimes occurred in wooded areas during new moons.\",\n\"Multiple weapons were used, including a .22 caliber handgun and a knife.\",\n\"In half of the cases, a large portion of skin surrounding sexual organs was excised from female victims.\",\n\"First known case of serial murders against couples in Italy.\",\n\"In 1996, Italy's Supreme Court of Cassation annulled the acquittal of Pietro Pacciani and sent the case back for a new trial.\",\n\"The new trial was not held due to Pacciani's death in 1998.\",\n\"In 2000, the Supreme Court of Cassation convicted Mario Vanni and Giancarlo Lotti in final instance.\",\n\"Lotti had confessed to the murders and called in Pacciani and Vanni as accomplices.\"\n],\n\"offen\": [\n\"The identity of the main perpetrator remains unclear.\",\n\"The exact sequence of events remains unclear.\",\n\"The motive of the murders remains unclear.\",\n\"DNA and fingerprints attributable to the Monster's accomplices have never been found at numerous crime scenes.\",\n\"The killer's firearm (a presumed Beretta handgun) has never been traced.\",\n\"The anatomical parts removed from some female victims have not been found.\",\n\"A possible esoteric motive has no objective confirmation.\"\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"RMS Titanic\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Eruption of Mount Vesuvius in 79 AD\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Beale ciphers\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"The first deposit consisted of ten hundred and fourteen pounds of gold, and thirty-eight hundred and twelve pounds of silver, deposited Nov. eighteen nineteen.\", \"The second was made Dec. eighteen twenty-one, and consisted of nineteen hundred and seven pounds of gold, and twelve hundred and eighty-eight of silver; also jewels, obtained in St. Louis in exchange to save transportation, and valued at thirteen thousand dollars.\", \"The Beale ciphers are a set of three ciphertexts, one of which allegedly states the location of a buried treasure of gold, silver and jewels estimated to be worth over $60 million as of January 2025.\"]}\n```"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Three ciphertexts describes location, content, owners of buried treasure\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
   "antwort": "```json\n{\"belegt\": true, \"nummern\": [1]}\n```"
  },
  {
   "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n2,\n4,\n6\n],\n\"offen\": []\n}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"wahl\": 2,\n\"begruendung\": \"The Seveso disaster offers the highest visual and narrative shock value (invisible poison causing visible, severe burn scars) which aligns with the channel's top-performing 'physical trauma' and 'impossible paradox' hooks. It avoids the banned trope of a single missing person/date, instead focusing on a concrete, verifiable number of casualties and a specific, horrifying physical consequence. The topic is highly documented, ensuring 100% factual safety, and the contrast between the invisible threat (dioxin) and the visible horror (scars) creates a strong curiosity gap that works both with and without sound.\"\n}"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"fakten\": [1, 2, 31, 32], \"offen\": []}\n```"
  },
  {
   "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Seveso disaster\"}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "gemini-3.6-flash",
-  "antwort": "{\"wahl\": 0, \"begruendung\": \"Bhopal has the highest scroll-stopping power (9/10) by leveraging a concrete casualty count and intense physical trauma in the first line, perfectly aligning with channel rules, while maintaining strong fact safety (9/10) backed by extensive historical and governmental documentation.\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Bhopal disaster\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Ariane 5 flight 501\"}"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Keddie murders\"}\n```"
  },
  {
   "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Hindenburg disaster\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
  },
  {
   "rolle": "Themenhook-Korrektor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\":\"Ariane 5 assembled, transferred, then launch\"}"
+  "antwort": "{\"zeile\": \"Filled with hydrogen, it caught fire and was destroyed\"}"
  },
  {
   "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1, 2]}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"fakten\": [3, 4, 38], \"offen\": []}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"wahl\": 0,\n  \"begruendung\": \"Topic 0 ('Dyke Marsh wildlife reserve: 400 turtles crushed') directly aligns with our top-performing learned rule: lead with a specific count of physical trauma/animals in the first 3 words to maximize 3-second retention, while utilizing a visceral, impossible paradox and violent verbs ('sheared'). It scores 9/10 for scroll-stopping power due to the jarring visual and numerical shock, and 9/10 for fact safety based on documented wildlife and environmental records.\"\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Dyke Marsh wildlife reserve: 400 turtles crushed. Steel blades sheared their shells.\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
+  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"The Lost Colony of Roanoke scores a 9 for scroll‑stopping power (a legendary disappearance that instantly sparks curiosity) and a 7 for factual safety (well‑documented historical records exist, though the cause remains speculative). The Yuba County Five case is less immediately gripping (score 6) and, while factually solid (score 9), it doesn’t align with the medieval mystery theme. Thus, Roanoke offers the best viral potential while still being reliably sourced.\"\n}"
  },
  {
   "rolle": "Rechercheur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [],\n  \"offen\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Bikini Atoll\"}"
+  "antwort": "{\"titel\": \"Roanoke Colony\"}"
  },
  {
   "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen4-35b-a3b",
+  "model": "gpt-oss-120b",
   "antwort": "{\"belegt\": false, \"zitate\": []}"
  },
  {
   "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Mount St. Helens offers a dramatic, visually striking disaster (explosion, ash cloud) that naturally grabs attention, giving it the highest scroll‑stopping potential. The core fact—57 fatalities—is well documented, making it the safest factual choice despite minor unit inaccuracies.\"\n}"
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "antwort": "{\"wahl\": 1, \"begruendung\": \"Option 1 scores 9/10 scroll-stopping power: '295 children vaporized' delivers a specific casualty count and high-impact active verb in under 3 words, directly correlating with the channel's proven highest 3-second retention pattern (47-52%). Fact safety 9/10: the 1937 New London school explosion is thoroughly documented with 295 fatalities. Both options are factually solid, but Option 1's hook structure better aligns with the channel's staccato, count-led opening that top-performing videos use, and the phrasing can be trimmed of proper nouns to comply with the 5-second name/date ban.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"titel\": \"New London School explosion\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n\"The New London School explosion occurred on March 18, 1937.\",\n\"The disaster killed 425 students and teachers.\",\n\"As of 2026, the event is the third-deadliest disaster in the history of Texas.\",\n\"The London School was constructed in 1932 at a cost of $1 million.\",\n\"The school board installed 72 gas heaters throughout the building instead of a boiler system.\",\n\"In early 1937, the school board installed a tap into Parade Gasoline Company's residue gas line to save money.\",\n\"Gas had been leaking and built up inside an enclosed crawlspace running the entire 253-foot (77 m) length of the main building's facade.\",\n\"At 3:17 p.m., an electric sander's switch caused a spark that ignited the gas-air mixture.\",\n\"A two-ton concrete block was thrown clear of the building and crushed a 1936 Chevrolet parked 200 feet away.\",\n\"The explosion was reportedly heard up to four miles away from the school.\"\n],\n\"offen\": [\n\"Exact number of people in the building: Some numbers claim roughly 694 students were in the main building and at the campus, while other reports state approximately 500 students and 40 teachers were in the main building.\",\n\"Specific cause of the spark: It is believed, but not stated as absolute fact, that the sander's switch caused the spark.\"\n]\n}"
  },
  {
   "rolle": "Rechercheur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"1980 eruption of Mount St. Helens\"}"
+  "antwort": "{\"titel\": \"Yuba County Five\"}"
  },
  {
   "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+  "model": "Qwen3.5-397B-A17B",
+  "antwort": "\n\n{\"belegt\": false, \"zitate\": []}"
  },
  {
   "rolle": "Themenhook-Korrektor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Eruption column rose 80,000 feet, deposited ash in states\"}"
+  "antwort": "{\"zeile\": \"Four bodies found after snow melted; Weiher in USFS trailer\"}"
  },
  {
   "rolle": "Beleg-Pruefer",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
+  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
  },
  {
   "rolle": "Rechercheur",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"fakten\": [1, 6, 7, 8, 9, 11, 12, 13], \"offen\": []}"
- },
- {
-  "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"3 Waves of Destruction\",\n      \"zeilen\": [\n        \"Three waves destroyed this mountain in one minute.\",\n        \"First, the north face ripped away in a landslide.\",\n        \"Second, lava exploded north toward Spirit Lake.\",\n        \"Third, glaciers melted into deadly mudslides.\",\n        \"These mudslides traveled fifty miles to the river.\",\n        \"Ash fell across eleven different U.S. states.\",\n        \"Volcanologist David Johnston died in the blast.\",\n        \"No one heard the explosion before it hit.\",\n        \"The mountain lost its entire top in seconds.\",\n        \"Comment MUD if you find mudslides scarier than lava.\"\n      ],\n      \"caption\": \"Mount St. Helens didn't just explode. It collapsed. #history #mystery #mountsthelens\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"Never Trust the Calm\",\n      \"zeilen\": [\n        \"Never trust a mountain that looks calm.\",\n        \"May 18th, 1980. Skamania County, Washington.\",\n        \"The north face suddenly slid off the edge.\",\n        \"Magma erupted beneath the falling rock debris.\",\n        \"Glaciers melted into fast-moving volcanic mud.\",\n        \"This debris flowed fifty miles to the Columbia.\",\n        \"Ash clouds covered eleven states across the U.S.\",\n        \"Fifty-seven people died before rescue teams arrived.\",\n        \"The largest landslide in recorded history happened here.\",\n        \"Comment SLIDE if you would have run away.\"\n      ],\n      \"caption\": \"The calm before the storm killed 57 people. #mountsthelens #history #unsolved\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"Why Was He Still There\",\n      \"zeilen\": [\n        \"Why was this geologist still on the mountain?\",\n        \"David Johnston died at Mount St. Helens.\",\n        \"The north face slid away at 8:32 am.\",\n        \"Lava and rock exploded north toward Spirit Lake.\",\n        \"Melted glaciers formed mudslides fifty miles long.\",\n        \"Ash rained down on eleven different states.\",\n        \"The explosion released 26 megatons of energy.\",\n        \"He was studying the eruption when it flattened him.\",\n        \"No one knows exactly what he saw last.\",\n        \"Comment SEE if you think he saw the slide.\"\n      ],\n      \"caption\": \"He died watching the mountain die. #mountsthelens #history #mystery\"\n    }\n  ]\n}"
- },
- {
-  "rolle": "Hook-Kritiker",
-  "model": "gemini-3.5-flash",
-  "antwort": "{\"scores\": [8, 3, 2], \"kritik\": [\"Replace generic verb 'destroyed' with a violent active verb under 6 words (e.g., 'Three waves ripped this mountain apart').\", \"Cut the vague advice filler 'Never trust...' and lead immediately with a concrete count of trauma or physical impact in the first 3 words.\", \"Remove the direct opening question and proper names; lead directly with a concrete casualty count or violent physical action.\"]}"
- },
- {
-  "rolle": "Retention-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"scores\": [9, 4, 4],\n\"kritik\": [\n\"Hook opens with a count ('Three waves') and active verb ('destroyed'), perfectly aligning with the 'specific count' rule and staccato pacing. Ensure the 'open loop' is closed by visually or verbally confirming the 'deadly' nature of the mudslides in beat 4, and verify the 'Comment MUD' CTA text is on screen while spoken to drive retention.\",\n\"Hook ('Never trust a mountain...') is a weak, vague statement that violates the ban on meta/abstract openers. It lacks a concrete number or trauma detail, failing to open a curiosity gap in the first 3 seconds. Delete this line entirely and replace it with a specific casualty count or the scale of the landslide failure.\",\n\"Hook uses a direct question ('Why was this...'), which is explicitly banned in learned rules due to low retention. It also delays the trauma count. Rewrite the first sentence to state the concrete fatal outcome or the scale of destruction (e.g., 'One geologist died in the blast.') to create immediate tension without asking the audience to think.\"\n]\n}"
- },
- {
-  "rolle": "Fakten-Kritiker",
-  "model": "Qwen3.6-27B",
-  "antwort": "\n\n{\n  \"scores\": [2, 5, 1],\n  \"kritik\": [\n    \"Replace unsourced claims ('David Johnston died', 'No one heard', 'lost entire top') with verified facts: 'Largest subaerial landslide in recorded history', 'Ash reached Canadian provinces', 'Over $1 billion in damage'.\",\n    \"Remove the unsourced death count ('Fifty-seven people died') and replace it with the fact sheet's verified data: 'Hundreds of square miles reduced to wasteland' or 'Thousands of animals killed'.\",\n    \"Cut all David Johnston references and the '26 megatons' claim. Replace with sourced lines: 'Eruption column rose 80,000 feet', 'Thousands of animals killed', 'Crater left on its north side'.\"\n  ]\n}"
- },
- {
-  "rolle": "Stil-Kritiker",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\n  \"scores\": [8, 4, 3],\n  \"kritik\": [\n    \"Shorten the opening sentence to under six words and lead with a concrete, high-impact count to maximize early retention.\",\n    \"Remove the 1980 date and proper names from the first five seconds, as they suppress three-second retention.\",\n    \"Eliminate the question hook and the proper name from the first five seconds to prevent immediate viewer drop-off.\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Chefredakteur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"3 Waves of Destruction\",\n  \"zeilen\": [\n    \"80,000‑foot plume ripped this mountain in seconds.\",\n    \"The north face collapsed, the largest landslide ever recorded.\",\n    \"Molten rock and steam then exploded north toward Spirit Lake.\",\n    \"A column rose 80,000 feet, spreading ash over eleven states.\",\n    \"Glaciers melted, creating mudslides that raced 50 miles to the Columbia.\",\n    \"Those lahars turned hundreds of square miles into barren wasteland.\",\n    \"The blast killed thousands of animals and left a crater.\",\n    \"Comment MUD if you find mudslides scarier than lava.\"\n  ],\n  \"caption\": \"Mount St. Helens unleashed an 80,000‑foot plume, a massive landslide, and mudslides that scarred a region.\"\n}"
- },
- {
-  "rolle": "Autor",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\"zeile\": \"Three disasters destroyed Mount St. Helens: a landslide, ash cloud, and glacial melt\"}"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3-flash-preview",
-  "antwort": "```json\n{\"zeile\": \"Thousands killed; never ignore mud buried 50 miles away.\"}\n```"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "{\"zeile\": \"Why did a mountain's entire north face slide away?\"}"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 3,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Quelltext besagt, dass die Asche in 11 US-Bundesstaaten (11 U.S. states) und verschiedenen kanadischen Provinzen abgelagert wurde. Die Aussage im Skript 'spreading ash over eleven states' lässt implizit nur auf US-Bundesstaaten schließen oder ignoriert die kanadischen Provinzen, was die geografische Ausdehnung ungenau bzw. irreführend darstellt, da die Asche weit über die Grenze der 11 US-States hinausreichte.\"\n    },\n    {\n      \"zeile\": 5,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Quelltext besagt, dass 'Hundreds of square miles were reduced to wasteland' und die Laharen (mudslides) 'reached as far as the Columbia River'. Im Skript wird behauptet, dass die Laharen ('Those lahars') die Ebenen in Wüste verwandeln. Dies ist eine sachliche Fehlschreibung: Die Laharen verlegten sich in den Fluss, während die Verwüstung der Landschaft durch die gesamte Eruption (inkl. pyroclastischer Ströme und Schlamm) verursacht wurde. Die direkte Zuschreibung der Verwüstung des Landes auf die Laharen selbst ist faktisch ungenau, da die Laharen primär Flussläufe verlegten, während die 'wasteland'-Fläche durch die Kombination aller Eruptionsphänomene entstand. Zudem ist die Kausalität 'Laharen -> Wüste' im Skript so formuliert, als wären die Laharen die einzige oder Hauptursache für die Verwüstung der *Fläche*, was die Quelle nicht stützt (die Quelle trennt die Ash/Explosion und die Laharen als parallele Prozesse).\"\n    }\n  ]\n}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"neu\": {\"3\": \"An eruption column rose 80,000 feet, depositing ash in 11 U.S. states and various Canadian provinces.\", \"5\": \"Hundreds of square miles were reduced to wasteland.\"}}\n```"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\"probleme\": []}\n```"
- },
- {
-  "rolle": "Bild-Regisseur",
-  "model": "gemma-4-26b-a4b-it",
-  "antwort": "```json\n{\n  \"plan\": [\n    {\n      \"suche\": [\n        \"Mount St. Helens north face 1980\",\n        \"Mount St. Helens pre-eruption\"\n      ],\n      \"pexels\": \"mountain peak clouds\",\n      \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, the massive north face of Mount St. Helens mountain, pre-eruption landscape, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"Mount St. Helens landslide 1980\",\n        \"Mount St. Helens eruption photo\"\n      ],\n      \"pexels\": \"rock landslide\",\n      \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, massive mountain slope collapsing and sliding downward, colossal debris, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"Mount St. Helens Spirit Lake eruption\",\n        \"Mount St. Helens pyroclastic flow\"\n      ],\n      \"pexels\": \"volcano explosion\",\n      \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, pyroclastic flow and steam exploding toward Spirit Lake, volcanic eruption, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"Mount St. Helens ash cloud\",\n        \"Mount St. Helens eruption column\"\n      ],\n      \"pexels\": \"ash falling\",\n      \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, colossal eruption column of ash rising into the stratosphere, dark volcanic clouds, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"Mount St. Helens lahar\",\n        \"Columbia River mudslide 1980\"\n      ],\n      \"pexels\": \"rushing mud\",\n      \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, massive volcanic mudflow lahar rushing through a valley toward the Columbia River, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"Mount St. Helens blast zone\",\n        \"Mount St. Helens ash landscape\"\n      ],\n      \"pexels\": \"desolate wasteland\",\n      \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, vast desolate wasteland covered in thick gray volcanic ash, dead forest, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"Mount St. Helens crater\",\n        \"Mount St. Helens eruption damage\"\n      ],\n      \"pexels\": \"crater landscape\",\n      \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, massive volcanic crater at Mount St. Helens, smoking ground and devastation, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"volcanic mud\",\n        \"lahar flow\"\n      ],\n      \"pexels\": \"thick mud\",\n      \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, thick viscous volcanic mud flowing heavily, macro view of sludge, vertical 9:16\"\n    }\n  ]\n}\n```"
- },
- {
-  "rolle": "Bild-Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"wahl\": [\n[],\n[],\n[],\n[3.0, 3.1],\n[],\n[],\n[],\n[]\n]\n}"
+  "antwort": "{\"fakten\": [1, 2, 6, 7, 8], \"offen\": []}"
  }
 ]
