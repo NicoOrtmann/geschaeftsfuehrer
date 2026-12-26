@@ -1,97 +1,22 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Texas City disaster\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"This started a chain reaction of fires and explosions aboard other ships and in nearby oil‑storage facilities, ultimately killing at least 581 people, including all but one member of Texas City's volunteer fire department.\",\n    \"The explosion ... ultimately killing at least 581 people.\"\n  ]\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"mid-morning fire on board the French-registered vessel Grandcamp\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [30, 31, 34, 41, 45],\n  \"offen\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Smuttynose Island murders\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
- },
- {
   "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"wahl\": 0, \"begruendung\": \"Boston Strangler scores 8/10 for scroll‑stopping power and 9/10 for factual safety, making it the stronger pick versus the Bath School disaster (7/10 and 9/10).\"}"
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"wahl\": 2,\n\"begruendung\": \"Option 2 kombiniert den bewährten Imperativ 'So zwingst du' mit einem konkreten, persönlichen Anwendungsfall (Workout-Takt), der die hohe 3s-Retention der Top-Videos (44%) spiegelt. Im Gegensatz zur Kündigung (Option 0, juristisch fiktiv) ist die Prompt-Struktur hier technisch klar und 100% faktisch reproduzierbar.\"\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Boston Strangler\"}"
+  "rolle": "Ideen-Chef",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\n  \"titel\": \"ChatGPT Workout-Takt\",\n  \"prompt_schlecht\": \"Schreib mir einen 4-Wochen-Trainingsplan für Muskelaufbau zu Hause.\",\n  \"trick\": \"Gib mir jeden Tag exakt an, wie viele Sekunden ich jede Wiederholung halten muss.\",\n  \"schritte\": [\n    \"Prompt kopieren\",\n    \"Trick anhängen\",\n    \"Takt befolgen\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"dein Workout\",\n    \"zu verschwenden!\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"The Boston Strangler is the murderer of 13 women in Greater Boston during the early 1960s.\",\n    \"The crimes were attributed to Albert DeSalvo (1931–1973) based on his confession, on details revealed in court during a separate case, and DNA evidence linking him to the final victim.\",\n    \"Between June 14, 1962, and January 4, 1964, 13 single women between the ages of 19 and 85 were murdered in the Boston area.\",\n    \"The final victim was 19‑year‑old Mary Sullivan, who was raped and strangled in her Boston apartment on January 4, 1964; three ligatures were wrapped around her neck, a broom handle was lodged in her vagina, and a card reading \\\"Happy New Year\\\" was left by the killer, leaning against her left foot.\",\n    \"On July 8, 1962, the Sunday Herald wrote that \\\"[a] mad strangler is loose in Boston\\\" in an article titled \\\"Mad Strangler Kills Four Women in Boston\\\".\",\n    \"In 1963, investigative reporters for the Record American, Jean Cole and Loretta McLaughlin, wrote a four‑part series about the killer, dubbing him \\\"The Boston Strangler\\\".\",\n    \"Massachusetts Attorney General Edward W. Brooke permitted parapsychologist Peter Hurkos to use his alleged extrasensory perception to analyze the cases, and Hurkos claimed that a single person was responsible.\",\n    \"DeSalvo’s confession was first given to fellow inmate George Nassar, who reported it to his attorney F. Lee Bailey.\",\n    \"DeSalvo was sentenced to life in prison in 1967; in February of that year he escaped with two fellow inmates from Bridgewater State Hospital, gave himself up the following day, was transferred to Walpole State Prison, and six years later was found stabbed to death in the prison infirmary.\",\n    \"In 1968, Dr. Ames Robey, medical director of Bridgewater State Hospital, insisted that DeSalvo was not the Boston Strangler; his opinion was shared by Middlesex District Attorney John J. Droney, Bridgewater Superintendent Charles Gaughan, and former inmate George W. Harrison, who claimed another convict coached DeSalvo about details of the murders.\"\n  ],\n  \"offen\": [\n    \"Whether Albert DeSalvo was the sole perpetrator of the Boston Strangler murders remains disputed.\",\n    \"Multiple‑killer theories persist, with some investigators suggesting more than one person committed the murders.\",\n    \"No physical evidence substantiated DeSalvo’s confession at the time of his trial.\",\n    \"The identity of the person(s) who stabbed DeSalvo to death in the prison infirmary has never been identified.\"\n  ]\n}"
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"titel\": \"Länge & Format festlegen\",\n  \"prompt_schlecht\": \"Schreib mir eine Zusammenfassung über die Französische Revolution.\",\n  \"trick\": \"Maximal 150 Wörter und nutze ausschließlich Aufzählungspunkte.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Genaue Wortgrenze anhängen\",\n    \"Format als Liste fordern\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"ChatGPT\",\n    \"so zu vollquatschen!\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Monster of Florence\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Monster of Florence murdered young couples in wooded new moons.\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"fakten\": [1, 2, 3, 5, 18, 21, 22, 23, 24, 25], \"offen\": []}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Bath School disaster\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\":\"SS Eastland\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"On July 24, 1915, the ship capsized while tied to a dock in the Chicago River.\",\n    \"In total, 844 passengers and crew were killed, the largest loss of life from a shipwreck on the Great Lakes and the Chicago area as of 2026.\",\n    \"The ship was ordered in October 1902 by the Michigan Steamship Company and built by the Jenks Ship Building Company of Port Huron, Michigan.\",\n    \"The ship was named \\\"Eastland\\\" in May 1903, immediately before her inaugural voyage, by a Mrs. David Reid of South Haven.\",\n    \"On July 27th of her 1903 inaugural season, the ship struck the laid-up tugboat George W. Gardner, which sank at its dock at the Lake Street Bridge in Chicago.\",\n    \"On August 14th, 1903, six firemen refused to stoke the boiler over missing potatoes and were arrested at gunpoint by Captain John Pereue.\",\n    \"On July 17th, 1904 the ship nearly capsized after leaving South Haven with ~3,000 passengers.\",\n    \"On July 24th, 1915, Eastland and four other Great Lakes passenger steamers—Theodore Roosevelt, Petoskey, Racine, and Rochester—were chartered to take employees from Western Electric Company's Hawthorne Works in Cicero, Illinois to a picnic in Michigan City, Indiana.\",\n    \"By 7:10 a.m. on July 24th, 1915 the ship had reached her capacity of 2,500 passengers.\",\n    \"At 7:28 a.m. on July 24th, 1915 Eastland lurched sharply to port and rolled completely onto her port side, coming to rest on the river bottom, which was only 20 feet (6.1 m) below the surface; barely half of the vessel was submerged.\"\n  ],\n  \"offen\": [\n    \"The precise cause of the capsizing (whether the added lifeboats, concrete weight, or other factors) remains debated.\",\n    \"The exact number of passengers aboard at the moment of capsizing versus the official capacity of 2,500 is unclear.\"\n  ]\n}"
+  "rolle": "Ideen-Chef",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"titel\": \"ChatGPT fragt dich zurück\",\n  \"prompt_schlecht\": \"Schreib eine Story über die Schülerin Anna.\",\n  \"trick\": \"Bevor du schreibst, stell mir 5 klare Fragen zu Details und warte auf meine Antworten.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Fragen abwarten\",\n    \"Details antworten\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"so zu fragen!\",\n    \"Frag es zurück.\"\n  ]\n}"
  }
 ]

@@ -628,12 +628,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "KI lügt dich bei den Regeln für dein Brettspiel an.",
-   "Hör auf, ChatGPT nach deinem neuen Gaming-PC zu fragen.",
-   "KI lügt dich bei der Dosierung deiner Vitamine an.",
-   "Hör auf, ChatGPT nach deiner Kündigungsfrist zu fragen.",
-   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
-   "So zwingst du ChatGPT zum Takt für dein Workout.",
    "Hör auf, ChatGPT deine Bildunterschrift ohne Zielgruppe zu geben.",
    "KI lügt dich bei deinen Steuer-Tipps an.",
    "Hör auf, ChatGPT nach deinem neuen Firmennamen zu fragen.",
@@ -641,7 +635,11 @@
    "KI lügt dich bei den Kalorien in deinem Döner an.",
    "KI lügt dich bei den Vorteilen von Krypto-Coins an.",
    "KI lügt dich bei der Interpretation deiner Träume an.",
-   "Hör auf, ChatGPT nach deinen Hochzeits-Glückwünschen zu fragen."
+   "Hör auf, ChatGPT nach deinen Hochzeits-Glückwünschen zu fragen.",
+   "KI lügt dich bei den Regeln für dein Brettspiel an.",
+   "KI lügt dich bei der Dosierung deiner Vitamine an.",
+   "Hör auf, ChatGPT nach deiner Kündigungsfrist zu fragen.",
+   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -796,7 +794,9 @@
    "Hör auf, ChatGPT nach deinen Instagram-Captions zu fragen.",
    "KI lügt dich bei der Zusammenfassung von YouTube-Videos an.",
    "Hör auf, ChatGPT nach deinem WG-Putzplan zu fragen.",
-   "Hör auf, ChatGPT nach deinem Hotel-Beschwerdebrief zu fragen."
+   "Hör auf, ChatGPT nach deinem Hotel-Beschwerdebrief zu fragen.",
+   "Hör auf, ChatGPT nach deinem neuen Gaming-PC zu fragen.",
+   "So zwingst du ChatGPT zum Takt für dein Workout."
   ]
  }
 }
