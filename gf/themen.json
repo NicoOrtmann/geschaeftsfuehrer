@@ -1,15 +1,15 @@
 {
  "geschichte": {
   "offen": [
-   "Lead Masks Case: Two corpses rotted under heavy lead masks.",
-   "Smuttynose Island murders: Two women hacked with a heavy axe.",
+   "Monster of Udine: 14 women slashed with a surgeon's knife.",
+   "Erdington murders: Two women murdered 157 years apart in identical spots.",
+   "Phantom Barber of Pascagoula: Six victims scalped inside locked bedrooms.",
+   "Ripper Street: 11 throats slit in white rooms. Body parts scattered and drowned.",
    "Brabant killers: Twenty-eight victims shot inside local grocery stores.",
    "Chicago Tylenol murders: Seven victims poisoned by grocery store medicine.",
-   "Cleveland Torso Murderer: Twelve victims decapitated. Body parts scattered across city.",
-   "Ripper Street: 11 throats slit in white rooms. Body parts scattered and drowned.",
-   "Villisca axe murders: Eight skulls smashed. Doors locked from the inside.",
-   "Monsters of Florence: Sixteen victims shot. Parked cars stained with blood.",
-   "SS Eastland: 844 victims drowned in shallow water."
+   "Mad Gasser of Mattoon: 25 victims paralyzed by sweet gas through bedroom windows.",
+   "Overtoun Bridge: 600 dogs leaped off the exact same granite ledge.",
+   "Great Molasses Flood: 21 victims suffocated under twenty-five feet of hot liquid."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -608,7 +608,22 @@
    "Mary Celeste: Ten sailors ripped from a pristine ship.",
    "Circleville letters: One loaded gun rigged to a road sign.",
    "Concorde crash: 109 victims dragged across runway. Wing severed mid-airfall.",
-   "1976 Tehran UFO incident: Two fighter jets disabled by glowing lights."
+   "1976 Tehran UFO incident: Two fighter jets disabled by glowing lights.",
+   "Lead Masks Case: Two corpses rotted under heavy lead masks.",
+   "Villisca axe murders: Eight skulls smashed. Doors locked from the inside.",
+   "Cleveland Torso Murderer: Twelve victims decapitated. Body parts scattered across city.",
+   "Beast of Gévaudan: 113 throats torn by one massive predator.",
+   "Boy in the Box (Philadelphia): One bruised child found stuffed inside a cardboard box.",
+   "Tunguska event: 80 million trees flattened by one silent sky explosion.",
+   "Spring-heeled Jack: Four women clawed by blue flames in dark alleys.",
+   "SS Ourang Medan: 33 dead sailors frozen with arms outstretched in panic.",
+   "Black Dahlia: One body severed clean at the waist.",
+   "Texas City disaster: 581 victims obliterated by exploding ammonium nitrate cargo.",
+   "Smuttynose Island murders: Two women hacked with a heavy axe.",
+   "Boston Strangler: 13 women strangled inside their own locked apartments.",
+   "Monsters of Florence: Sixteen victims shot. Parked cars stained with blood.",
+   "Bath School disaster: 45 bodies crushed under five hundred pounds of dynamite.",
+   "SS Eastland: 844 victims drowned in shallow water."
   ]
  },
  "ai-tricks": {

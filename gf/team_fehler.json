@@ -1,67 +1,97 @@
 [
  {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Texas City disaster\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"This started a chain reaction of fires and explosions aboard other ships and in nearby oil‑storage facilities, ultimately killing at least 581 people, including all but one member of Texas City's volunteer fire department.\",\n    \"The explosion ... ultimately killing at least 581 people.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"mid-morning fire on board the French-registered vessel Grandcamp\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"fakten\": [30, 31, 34, 41, 45],\n  \"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Smuttynose Island murders\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
+ },
+ {
   "rolle": "Themen-Kritiker",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"wahl\": 1, \"begruendung\": \"Passt perfekt zur MD-Vorgabe (Alltags-To-Do-Listen) und nutzt direkt unsere erfolgreichste gelernte Regel: den Imperativ 'Hör auf...' im Hook. Ein WG-Putzplan ist hochgradig relatable für die junge deutsche Zielgruppe und bietet einen konkreten, kopierbaren Prompt-Hack statt vager Ratschläge.\"}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"WG‑Putzplan: ChatGPT hacken\",\n  \"prompt_schlecht\": \"Erstelle einen wöchentlichen WG‑Putzplan für 3 Mitbewohner, rotierend.\",\n  \"trick\": \"Füge hinzu: Gib den Plan als Markdown‑Tabelle aus, jede Aufgabe mit einem passenden Emoji.\",\n  \"schritte\": [\"Prompt schreiben\", \"Trick anhängen\", \"Tabelle nutzen\"],\n  \"hook\": [\"Hör ChatGPT\", \"Plan hacken\"]\n}"
+  "antwort": "{\"wahl\": 0, \"begruendung\": \"Boston Strangler scores 8/10 for scroll‑stopping power and 9/10 for factual safety, making it the stronger pick versus the Bath School disaster (7/10 and 9/10).\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Top 3 Geschenke & Empfehlung\",\n  \"prompt_schlecht\": \"3 Geschenkideen für meine 16‑jährige Freundin, die Musik & Bücher liebt, und das Top.\",\n  \"trick\": \"Liste die 3 Ideen nummeriert, je mit kurzer Begründung, und markiere die beste mit *.\",\n  \"schritte\": [\n    \"Normale Anfrage starten\",\n    \"Trick hinzufügen\",\n    \"Ergebnis direkt prüfen\"\n  ],\n  \"hook\": [\n    \"3 Geschenke\",\n    \"Top Tipp!\"\n  ]\n}"
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": true,\n  \"grund\": \"Antwort B hält sich strikt an die Formatvorgabe (nummerierte Liste mit kurzer Begründung und Markierung der besten Idee), während Antwort A unnötig lang ausschweift und die Vorgaben ignoriert.\"\n}\n```"
- },
- {
-  "rolle": "Autor",
+  "rolle": "Rechercheur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"zeilen\": [\n    \"Kumpel: ChatGPT gibt 0815‑Geschenke\",\n    \""
+  "antwort": "{\"titel\": \"Boston Strangler\"}"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "{\"zeilen\": [\"ChatGPTs Chatprotokoll zeigt: Der Befehl war zu vage.\", \"Frägst du normal, kriegst du einen Roman zurück.\", \"Das ist viel zu lang für Geschenke.\", \"Füg einfach diese eine Zeile hinzu:\", \"Liste die 3 Ideen nummeriert, und markiere die beste.\", \"Jetzt liefert ChatGPT direkt die Liste.\", \"Kein Fließtext, sondern klare Punkte.\", \"Probiers aus.\", \"Kommentiere „LISTE“, wenn du es testest.\"], \"beats\": [{\"art\": \"hook\", \"hl\": [\"Chatprotokoll\", \"vage\"], \"stempel\": \"CHAT-\\nPROTOKOLL\", \"robo\": \"meh\"}, {\"art\": \"chat_schlecht\", \"hl\": [\"Roman\"], \"chat_schlecht\": [\"3 Geschenkideen für...\", \"Wenn deine Freundin...\"]}, {\"art\": \"chat_schlecht\", \"hl\": [\"lang\"], \"stempel\": \"ZU LANG\", \"robo\": \"meh\"}, {\"art\": \"prompt\", \"hl\": [\"Zeile\"], \"sticker\": [\"BEFEHL:\", \"ÄNDERN\"]}, {\"art\": \"prompt\", \"hl\": [\"nummeriert\", \"beste\"], \"stempel\": \"NEU\", \"robo\": \"wow\"}, {\"art\": \"chat_gut\", \"hl\": [\"Liste\"], \"chat_gut\": [\"1. Buch + Musik\", \"2. Audiobuch\"]}, {\"art\": \"chat_gut\", \"hl\": [\"Klar\"], \"stempel\": \"BESSER\", \"robo\": \"froh\"}, {\"art\": \"schritte\", \"hl\": [\"Probiers\"], \"worte\": [\"aus\"]}, {\"art\": \"wort\", \"hl\": [\"LISTE\"], \"worte\": [\"LISTE\", \"TESTEN\"]}], \"hook_text\": [\"ChatGPTs Protokoll\", \"zeigt\", \"Befehl zu vage\"], \"cta\": {\"frage\": \"Welchen Prompt nutzt du?\", \"a\": \"Standard\", \"b\": \"Trick\"}, \"caption\": \"Sag ChatGPT genau, wie die Antwort formatiert sein soll – kein langer Fließtext mehr.\"}"
- },
- {
-  "rolle": "Kritiker",
+  "rolle": "Rechercheur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"note\": 4, \"fixes\": [\"Starte sofort mit einem klaren, konkreten Versprechen im ersten Frame (z.B. \\\"ChatGPT gibt dir sofort 3 nummerierte Ideen – kein Roman!\\\")\", \"Zeige die einzufügende Zeile sofort im Bild und im Overlay-Text, damit der Zuschauer sie ohne Ton kopieren kann\", \"Verkürze das Intro auf max. 8 Wörter und nutze ein Imperativ‑Hook (z.B. \\\"Füge diese Zeile ein und erhalte sofort die Liste!\\\")\"]}"
+  "antwort": "{\n  \"fakten\": [\n    \"The Boston Strangler is the murderer of 13 women in Greater Boston during the early 1960s.\",\n    \"The crimes were attributed to Albert DeSalvo (1931–1973) based on his confession, on details revealed in court during a separate case, and DNA evidence linking him to the final victim.\",\n    \"Between June 14, 1962, and January 4, 1964, 13 single women between the ages of 19 and 85 were murdered in the Boston area.\",\n    \"The final victim was 19‑year‑old Mary Sullivan, who was raped and strangled in her Boston apartment on January 4, 1964; three ligatures were wrapped around her neck, a broom handle was lodged in her vagina, and a card reading \\\"Happy New Year\\\" was left by the killer, leaning against her left foot.\",\n    \"On July 8, 1962, the Sunday Herald wrote that \\\"[a] mad strangler is loose in Boston\\\" in an article titled \\\"Mad Strangler Kills Four Women in Boston\\\".\",\n    \"In 1963, investigative reporters for the Record American, Jean Cole and Loretta McLaughlin, wrote a four‑part series about the killer, dubbing him \\\"The Boston Strangler\\\".\",\n    \"Massachusetts Attorney General Edward W. Brooke permitted parapsychologist Peter Hurkos to use his alleged extrasensory perception to analyze the cases, and Hurkos claimed that a single person was responsible.\",\n    \"DeSalvo’s confession was first given to fellow inmate George Nassar, who reported it to his attorney F. Lee Bailey.\",\n    \"DeSalvo was sentenced to life in prison in 1967; in February of that year he escaped with two fellow inmates from Bridgewater State Hospital, gave himself up the following day, was transferred to Walpole State Prison, and six years later was found stabbed to death in the prison infirmary.\",\n    \"In 1968, Dr. Ames Robey, medical director of Bridgewater State Hospital, insisted that DeSalvo was not the Boston Strangler; his opinion was shared by Middlesex District Attorney John J. Droney, Bridgewater Superintendent Charles Gaughan, and former inmate George W. Harrison, who claimed another convict coached DeSalvo about details of the murders.\"\n  ],\n  \"offen\": [\n    \"Whether Albert DeSalvo was the sole perpetrator of the Boston Strangler murders remains disputed.\",\n    \"Multiple‑killer theories persist, with some investigators suggesting more than one person committed the murders.\",\n    \"No physical evidence substantiated DeSalvo’s confession at the time of his trial.\",\n    \"The identity of the person(s) who stabbed DeSalvo to death in the prison infirmary has never been identified.\"\n  ]\n}"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"ChatGPT gibt dir sofort 3 Ideen – kein Roman!\",\n    \"Wenn du einfach nur fragst, passiert das hier.\",\n    \"Der Text wird lang und unübersichtlich.\",\n    \"Füge jetzt diesen einen Befehl ein.\",\n    \"Jetzt kommen direkt 3 nummerierte Ideen.\",\n    \"Mit kurzer Begründung und einem klaren Favoriten.\",\n    \"Genau so kriegst du sofort, was du brauchst.\",\n    \"Kommentiere GIFT, wenn du Geschenke suchst.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"3 Ideen\", \"kein Roman\"],\n      \"sticker\": [\"STOP\", \"FEHLER\"]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"einfach nur fragen\"],\n      \"stempel\": \"LANGWEILIG\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"unübersichtlich\"]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"ein Befehl\"],\n      \"sticker\": [\"DER\", \"TRICK\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"3 Ideen\"],\n      \"stempel\": \"BESSER\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"Favoriten\"],\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\"sofort\", \"braucht\"]\n    },\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"GIFT\"]\n    }\n  ],\n  \"hook_text\": [\n    \"ChatGPT\",\n    \"gibt dir\",\n    \"sofort 3 Ideen\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welches Geschenk?\",\n    \"a\": \"Buch\",\n    \"b\": \"Musik\"\n  },\n  \"caption\": \"Schluss mit langen Texten: So zwingst du ChatGPT zu kurzen, nummerierten Antworten.\"\n}\n```"
- },
- {
-  "rolle": "Kritiker",
+  "rolle": "Rechercheur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"note\": 4,\n  \"fixes\": [\n    \"Beginne mit einem konkreten, überraschenden Ergebnis (z. B. „In 5 Sekunden bekommst du 3 perfekte Prompt‑Ideen“), das sofort das Interesse weckt.\",\n    \"Zeige den exakten Prompt/Befehl, den Zuschauer sofort kopieren können, und platziere ihn im ersten Frame als Overlay‑Text (max 8 Wörter).\",\n    \"Schneide alle unnötigen Füllwörter raus – halte den Text kurz und fokussiert, sodass der Hook, das Ergebnis und die Anleitung in den ersten 2 Sekund­en klar erkennbar sind.\"\n  ]\n}"
+  "antwort": "{\"titel\": \"Monster of Florence\"}"
  },
  {
-  "rolle": "Ehrlichkeits-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"probleme\": [{\"zeile\": 1, \"warum\": \"Verwendet den schwachen, verbotenen Hook-Typ ('Wenn du einfach nur fragst...'), der laut den Kanalregeln die 3s-Retention massiv einbruchsgefährdet.\"}, {\"zeile\": 7, \"warum\": \"Der CTA nutzt 'GIFT', obwohl das Video laut den Antworten von Geschenken für Musik- und Bücherliebhaber handelt – ein unpassendes Keyword für die Retention.\"}]}\n```"
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"ChatGPT vergisst bei Geschenken oft die Hälfte!\",\n    \"Der Standard-Prompt bringt dir nur endlosen Fließtext.\",\n    \"Der Grund? Null klare Format-Vorgaben im Text.\",\n    \"Füg stattdessen diesen einen Zusatz hinzu:\",\n    \"Liste die drei Ideen nummeriert und markiere die beste!\",\n    \"Schon liefert ChatGPT eine echte, kurze Liste.\",\n    \"Kommentiere GESCHENK, wenn du das ausprobierst.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"ChatGPT\", \"Geschenken\"],\n      \"sticker\": [\"ACHTUNG:\", \"FEHLER\"],\n      \"stempel\": \"FAIL\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Standard-Prompt\", \"Fließtext\"],\n      \"sticker\": [\"NORMALER\", \"PROMPT\"]\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"Null\", \"Format-Vorgaben\"]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Zusatz\"],\n      \"sticker\": [\"DER\", \"TRICK\"]\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"Liste\", \"markiere\"],\n      \"stempel\": \"TOP\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"echte\", \"Liste\"],\n      \"sticker\": [\"NEUES\", \"ERGEBNIS\"]\n    },\n    {\n      \"art\": \"wort\",\n      \"hl\": [\"GESCHENK\"],\n      \"worte\": [\"GESCHENK\", \"AUSPROBIEREN\"],\n      \"stempel\": \"JETZT\"\n    }\n  ],\n  \"hook_text\": [\n    \"ChatGPT\",\n    \"vergisst\",\n    \"alles!\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welchen Prompt nutzt du?\",\n    \"a\": \"Standard\",\n    \"b\": \"Mit Trick\"\n  },\n  \"caption\": \"So zwingst du ChatGPT zu echten, kurzen Geschenktipps statt langem Fließtext.\"\n}\n```"
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Monster of Florence murdered young couples in wooded new moons.\"}"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"zeile\": \"Der offizielle OpenAI-Report zeigt es schwarz auf weiß.\"}\n```"
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
  },
  {
-  "rolle": "Kreativ-Direktor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"theme\": \"slate\",\n  \"tracker\": {\n    \"art\": \"zeitleiste\",\n    \"labels\": [\"Problem\", \"Formel\", \"Ideen\", \"Ziel\"]\n  },\n  \"szenen\": [\n    {\n      \"art\": \"titel\",\n      \"tag\": \"GESCHENKE FINDEN\",\n      \"schritt\": 0,\n      \"zeile1\": \"Ideen für Freundin?\",\n      \"zeile2\": \"Musik & Bücher geliebt?\",\n      \"icon\": \"?\"\n    },\n    {\n      \"art\": \"chat\",\n      \"tag\": \"STANDARD FRAGE\",\n      \"schritt\": 1,\n      \"seite\": \"vorher\",\n      \"marke\": \"ZU LANG\",\n      \"durchstreichen\": true\n    },\n    {\n      \"art\": \"wort\",\n      \"tag\": \"DAS PROBLEM\",\n      \"schritt\": 1,\n      \"worte\": [\"Unübersichtlich\", \"und lang\"]\n    },\n    {\n      \"art\": \"slots\",\n      \"tag\": \"METHODE\",\n      \"schritt\": 2,\n      \"ueber\": \"Die Geschenk-Formel\",\n      \"punkte\": [\n        \"1. Nummerierte Liste\",\n        \"2. Kurze Begründung\",\n        \"3. Markiere den Top-Favoriten *\"\n      ]\n    },\n    {\n      \"art\": \"terminal\",\n      \"tag\": \"PROMPT SPEED-RUN\",\n      \"schritt\": 3\n    },\n    {\n      \"art\": \"chat\",\n      \"tag\": \"ERGEBNIS\",\n      \"schritt\": 4,\n      \"seite\": \"nachher\",\n      \"marke\": \"TOP ERGEBNIS\",\n      \"durchstreichen\": false\n    },\n    {\n      \"art\": \"zahl\",\n      \"tag\": \"VERIFIZIERUNG\",\n      \"schritt\": 4,\n      \"wert\": 258,\n      \"einheit\": \"Zeichen\",\n      \"unter\": \"Präzises Ergebnis statt Roman\"\n    },\n    {\n      \"art\": \"klick\",\n      \"tag\": \"CALL TO ACTION\",\n      \"schritt\": 4,\n      \"frage\": \"Suchst du auch Geschenke?\",\n      \"knopf\": \"GIFT\",\n      \"ergebnis\": \"Liste kommt sofort!\"\n    }\n  ]\n}\n```"
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"fakten\": [1, 2, 3, 5, 18, 21, 22, 23, 24, 25], \"offen\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Bath School disaster\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\":\"SS Eastland\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"fakten\": [\n    \"On July 24, 1915, the ship capsized while tied to a dock in the Chicago River.\",\n    \"In total, 844 passengers and crew were killed, the largest loss of life from a shipwreck on the Great Lakes and the Chicago area as of 2026.\",\n    \"The ship was ordered in October 1902 by the Michigan Steamship Company and built by the Jenks Ship Building Company of Port Huron, Michigan.\",\n    \"The ship was named \\\"Eastland\\\" in May 1903, immediately before her inaugural voyage, by a Mrs. David Reid of South Haven.\",\n    \"On July 27th of her 1903 inaugural season, the ship struck the laid-up tugboat George W. Gardner, which sank at its dock at the Lake Street Bridge in Chicago.\",\n    \"On August 14th, 1903, six firemen refused to stoke the boiler over missing potatoes and were arrested at gunpoint by Captain John Pereue.\",\n    \"On July 17th, 1904 the ship nearly capsized after leaving South Haven with ~3,000 passengers.\",\n    \"On July 24th, 1915, Eastland and four other Great Lakes passenger steamers—Theodore Roosevelt, Petoskey, Racine, and Rochester—were chartered to take employees from Western Electric Company's Hawthorne Works in Cicero, Illinois to a picnic in Michigan City, Indiana.\",\n    \"By 7:10 a.m. on July 24th, 1915 the ship had reached her capacity of 2,500 passengers.\",\n    \"At 7:28 a.m. on July 24th, 1915 Eastland lurched sharply to port and rolled completely onto her port side, coming to rest on the river bottom, which was only 20 feet (6.1 m) below the surface; barely half of the vessel was submerged.\"\n  ],\n  \"offen\": [\n    \"The precise cause of the capsizing (whether the added lifeboats, concrete weight, or other factors) remains debated.\",\n    \"The exact number of passengers aboard at the moment of capsizing versus the official capacity of 2,500 is unclear.\"\n  ]\n}"
  }
 ]
