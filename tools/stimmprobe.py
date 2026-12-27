@@ -12,6 +12,17 @@ samples={
  "Echoes":(config["geschichte"]["elevenlabs"],"At five twelve in the morning, San Francisco woke up to an earthquake. Then the fires started."),
  "Orange-DE":(dict(name="Alexander", voice_id="kkJxCnlRCckmfFvzDW5Q",modell="eleven_v4",stability=.38,similarity=.8,style=.4,speed=1.02),"Mein erster Tag als Lieferant. Drei Kisten. Eine Straße. Was soll da schon schiefgehen? Tja. Die Stelle ist wieder frei."),
  "Orange-EN":(dict(name="Charlie",voice_id="IKne3meq5aSn9XLyUdCD",modell="eleven_v4",stability=.36,similarity=.8,style=.4,speed=1.02),"First day on the job. Three crates. One street. What could possibly go wrong? Well... they're hiring again.")}
+varianten={
+ "Ben-A":("TryAI",dict(stability=.26),None),
+ "Ben-B":("TryAI",dict(stability=.30,style=.62,speed=1.01),
+          "Du willst einen Film für heute Abend. Und die KI gibt dir ... zwanzig?! Schreib dazu: Entscheide dich für genau EINEN."),
+ "David-A":("Echoes",dict(stability=.29),None),
+ "David-B":("Echoes",dict(stability=.32,style=.56,speed=.97),
+            "At five twelve in the morning, San Francisco woke up to an earthquake. Then ... the fires started.")}
+for label,(source,settings,script) in varianten.items():
+ original,line=samples[source]
+ samples[label]=(dict(original,**settings),script or line)
+
 def main():
  pub=serialization.load_der_public_key(base64.b64decode(os.environ["PUBLIC_DER"],validate=True))
  assert isinstance(pub,rsa.RSAPublicKey) and pub.key_size==3072
@@ -20,7 +31,10 @@ def main():
  names=list(dict.fromkeys(os.environ["AUSWAHL"].split()))
  assert names and set(names)<=set(samples)
  n=sum(len(samples[k][1]) for k in names)
- assert n<=1200
+ if set(names).intersection(varianten):
+  assert set(names)<=set(varianten) and n<=500
+ else:
+  assert n<=1200
  data={}
  def done():
   nonce=os.urandom(12)
