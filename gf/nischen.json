@@ -30,13 +30,13 @@
    "name": "Ben",
    "voice_id": "aTTiK3YzK3dXETpuDE2h",
    "modell": "eleven_v4",
-   "stability": 0.45,
+   "stability": 0.3,
    "similarity": 0.8,
-   "style": 0.35,
-   "speed": 1.05
+   "style": 0.62,
+   "speed": 1.01
   },
   "render": "tryai",
-  "nur_elevenlabs": false,
+  "nur_elevenlabs": true,
   "sprache": "de"
  },
  "raetsel": {
@@ -107,12 +107,12 @@
    "name": "David",
    "voice_id": "cCYjmrGZaI86GUJ7F2Nn",
    "modell": "eleven_v4",
-   "stability": 0.4,
+   "stability": 0.32,
    "similarity": 0.8,
-   "style": 0.45,
-   "speed": 1.05
+   "style": 0.56,
+   "speed": 0.97
   },
-  "nur_elevenlabs": false,
+  "nur_elevenlabs": true,
   "sprache": "en"
  }
 }

@@ -100,6 +100,9 @@ def produziere(nische):
 
 def _produziere(nische, daten):
     import team
+    if CI and os.environ.get("GF_POSTEN") == "1" and termine.tagesplan(HEUTE).get(daten.get("termin_id")) is True:
+        log("video", **daten, nische=nische, post="ausgelassen (Reserve ohne Freigabe)", sperrt=True)
+        return
     try:                      # Zahlen vor jedem Video frisch holen -> alle Rollen sehen den aktuellen Stand (Nico 08.12.)
         import lernen
         lernen.main()
@@ -247,7 +250,7 @@ def poste(nische, ordner):
         return "gesperrt (bestehende Mediensperre)"
     import tonabnahme
     geplant = os.environ.get("GF_GEPLANT", "")
-    regulaer = CI and laufdaten(nische, 1)["termin_id"] in termine.tagesplan(HEUTE)
+    regulaer = CI and termine.tagesplan(HEUTE).get(laufdaten(nische, 1)["termin_id"]) is False
     if regulaer and geplant.startswith(HEUTE):
         video = tonabnahme.automatisch(ordner, nische, auto.NICHEN[nische])
     else:

@@ -15,6 +15,10 @@ def profil(motor, cfg):
             "kokoro": cfg.get("kokoro_stimme", "bm_george"),
             "edge": cfg.get("voice", "en-GB-RyanNeural")}.get(motor)
     if isinstance(name, str) and name.strip():
+        if motor == "elevenlabs":
+            settings = cfg["elevenlabs"]
+            name = json.dumps([name] + [settings.get(k) for k in
+                              ("modell", "stability", "similarity", "style", "speed")])
         return hashlib.sha256(f"{motor}:{name}".encode()).hexdigest()
 
 
