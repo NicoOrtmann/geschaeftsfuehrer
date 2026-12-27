@@ -1,57 +1,182 @@
 [
  {
+  "rolle": "Rechercheur",
+  "model": "stealth/glyph-cluster",
+  "antwort": "{\"titel\": \"Glen Osmond murders\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"titel\": \"Phantom barber of Pascagoula\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Green River killer\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"the daughter of the BTK Killer finds answers\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"nummern\": [1]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [1, 2, 5, 6, 7, 8, 18, 19, 21, 22],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Jersey Devil\"}\n```"
+ },
+ {
   "rolle": "Themen-Kritiker",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"wahl\": 2, \"begruendung\": \"Der historische Vorstoß über die Tangshan-Erdbeben-Katastrophe von 1976 mit 242.000 Toten in einer Nacht bietet die perfekte Kombination aus extremer, unbestreitbarer historischer Faktenlage und dem geforderten harten Einstieg mit einer konkreten, schockierenden Opferzahl für maximale Scroll-Stopp-Wirkung.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"1977 Omsk meteor\"}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"wahl\": 3, \"begruendung\": \"Historisches Rätsel: Die verheerende Katastrophe, bei der 242.000 Menschen in einer Nacht starben (Shaanxi Earthquake 1556 or similar massive historical disaster). Scroll-stopping power: 9/10 (massive casualty count in one night hits our top learned rule for high 3-second retention). Fact safety: 10/10 (well-documented historical event in official records).\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Boy in the Box (Philadelphia)\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Ourang Medan\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"titel\": \"Dyatlov Pass incident\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"The experienced trekking group from the Ural Polytechnical Institute embarked on a difficult hike led by Igor Dyatlov, and had established a camp on the eastern slopes of Kholat Syakhl mountain.\"\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"fakten\": [\n    \"Nine Soviet ski hikers died in the northern regions of the Ural Mountain range in the Russian SFSR on 1 or 2 February 1959.\",\n    \"The group established a camp on the eastern slopes of Kholat Syakhl mountain.\",\n    \"The investigation determined the group cut their way out of their tent with knives and fled inadequately dressed for temperatures as low as −40 °C (−40 °F).\",\n    \"Soviet authorities determined that six of the victims died from hypothermia.\",\n    \"The other three victims were killed by physical trauma, including major skull damage, severe chest trauma, and a small crack in the skull.\",\n    \"Four bodies were found in May 1959 lying in running water in a creek.\",\n    \"Three of the bodies found in the creek had damaged soft tissue of the head and face, with missing eyes, tongue, or eyebrows.\",\n    \"The initial Soviet investigation concluded that a 'compelling natural force' had caused the deaths.\",\n    \"In 2020, the Russian government concluded that an avalanche had most likely forced survivors to suddenly leave their camp.\",\n    \"A study led by scientists from EPFL and ETH Zürich, published in 2021, suggested a slab avalanche could explain some of the injuries.\"\n  ],\n  \"offen\": [\n    \"The exact circumstances of the deaths remain disputed, with theories including animal attacks, UFOs, ball lightning, katabatic winds, infrasound-induced panic, conflict with local groups, spy meetings, or military involvement.\",\n    \"The incident occurred about 1,700 m (5,600 ft) away from the area later named 'Dyatlov Pass'.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"1906 San Francisco earthquake\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"facts\": [\n\"A magnitude 7.9 earthquake struck the coast of Northern California at 05:12 am on April 18, 1906\",\n\"The maximum Mercalli intensity was XI (Extreme)\",\n\"High-intensity shaking extended from Eureka to the Salinas Valley\",\n\"Extensive fires broke out in San Francisco and lasted for several days\",\n\"More than 3,000 people died and over 80% of the city was destroyed\",\n\"It is remembered as the deadliest earthquake in the history of the United States\",\n\"The death toll is the greatest loss of life from a natural disaster in California's history\",\n\"The fault runs 810 miles from the Salton Sea to Cape Mendocino\",\n\"The maximum observed surface displacement was about 20 feet\",\n\"Strong shaking of the main shock lasted about 42 seconds\"\n],\n\"offen\": [\n\"The total number of deaths is still uncertain, with reports ranging from 700 to 3,000+\",\n\"Significant uncertainty remains regarding the exact location of the epicenter\",\n\"The proposed values for magnitude range from 7.7 to 8.3\"\n]\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"wahl\": 2, \"begruendung\": \"The director's topic of the Tangshan Earthquake of 1976 (historically 242,000 official fatalities in a single night) features a massive, undeniable concrete death toll and sudden catastrophic scale. Per our learned rules, leading with an immense casualty count creates the highest scroll-stopping power, while being thoroughly documented in historical records, outperforming the lower-impact and ambiguous nature of the other options.\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Somerton Man\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n\"The body of an unidentified man was found on 1 December 1948 on the beach at Somerton Park, a suburb of Adelaide, South Australia.\",\n\"The case is known as 'tamám shud', the Persian phrase printed on a scrap of paper found months later in the man's trouser fob pocket.\",\n\"The scrap of paper had been torn from the final page of a copy of Rubáiyát of Omar Khayyám.\",\n\"Indentations from previous handwriting were found on the inside back cover of the book, including a local telephone number, another unidentified number, and text resembling a coded message.\",\n\"The man was discovered at 6:30 am on Somerton Park beach near Glenelg, about 11 km (7 mi) southwest of Adelaide.\",\n\"Police found an unused second-class rail ticket from Adelaide to Henley Beach, a bus ticket, a US-manufactured narrow aluminium comb, half a packet of Juicy Fruit gum, an Army Club cigarette packet with seven 'Kensitas' cigarettes, and a quarter-full box of Bryant & May matches.\",\n\"The pathologist estimated the man was aged about 40–45, was 180 centimetres (5 ft 11 in) tall, and was in 'top physical condition' with pronounced high calf muscles.\",\n\"All labels on the man's clothes had been removed, and he carried no hat, wallet, or identification.\",\n\"The pathologist John Dwyer concluded the death could not have been natural and suggested the poison was a barbiturate or a soluble hypnotic.\",\n\"On 26 July 2022, professor Derek Abbott and genealogist Colleen M. Fitzpatrick claimed the man was Carl 'Charles' Webb, an electrical engineer born in 1905, based on genetic genealogy.\"\n],\n\"offen\": [\n\"The text on the inside back cover of the book has not been deciphered or interpreted in a way that satisfies authorities.\",\n\"Authorities have not reached a conclusion regarding the man's identity, the cause of death, or whether the man seen alive on 30 November was the same individual.\",\n\"South Australia Police and Forensic Science South Australia have not verified the result of the 2022 genetic genealogy claim identifying the man as Carl 'Charles' Webb.\"\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"titel\": \"Apollo 13\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"fakten\": [\"Apollo 13 was the seventh crewed mission in the Apollo space program and would have been the third Moon landing, taking place from April 11–17, 1970.\", \"The craft was launched from Kennedy Space Center on April 11, 1970.\", \"The landing was aborted after an oxygen tank in the service module (SM) exploded two days into the mission.\", \"The crew returned safely to Earth on April 17, 1970, splashing down in the South Pacific Ocean.\", \"The mission was commanded by Jim Lovell, with Jack Swigert as command module (CM) pilot and Fred Haise as Lunar Module (LM) pilot.\", \"Jack Swigert was a late replacement for Ken Mattingly, who was grounded after exposure to rubella.\", \"An investigative review board found fault with preflight testing of the oxygen tank and Teflon being placed inside it.\", \"Apollo 13 was to be the second H mission, meant to demonstrate precision lunar landings and explore specific sites on the Moon.\", \"At the time of Apollo 13, Jim Lovell was the NASA astronaut with the most time in space, with 572 hours over three missions.\", \"U.S. President John F. Kennedy challenged his nation to land an astronaut on the Moon by the end of the decade on May 25, 1961.\"], \"offen\": [\"At the time no one knew how many Saturn V rocket missions achieving the lunar landing goal would require.\", \"Whether any details beyond what is explicitly documented in the source are considered unknown or disputed is not mentioned in the text.\"]}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Apollo 13 Oxygen Tank Explosion\",\n      \"zeilen\": [\n        \"Three damaged wires triggered a lethal explosion in space.\",\n        \"An oxygen tank blew apart two days into the mission.\",\n        \"The command module lost all electrical power instantly.\",\n        \"Three astronauts were forced to abandon the main ship.\",\n        \"They crawled into a tiny lunar module meant for two.\",\n        \"Temperatures dropped near freezing inside the dark cabin.\",\n        \"Carbon dioxide levels rose to a dangerous threshold.\",\n        \"Mission control improvised a makeshift filter using cardboard.\",\n        \"The crippled spacecraft looped around the moon for survival.\",\n        \"Comment FREEZE if you could survive that freezing cabin.\"\n      ],\n      \"caption\": \"Three damaged wires caused an explosion in deep space. Could you survive the freezing cabin?\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"Apollo 13 Service Module Failure\",\n      \"zeilen\": [\n        \"Never ignore faulty preflight testing on a spacecraft.\",\n        \"Combustible Teflon placed inside an oxygen tank proved fatal.\",\n        \"An electric spark ignited a violent rupture in flight.\",\n        \"Both service module oxygen tanks vented completely to space.\",\n        \"The crew faced total loss of life support and power.\",\n        \"Engineers shut down all remaining command systems immediately.\",\n        \"The lunar module served as a desperate lifeboat.\",\n        \"Water ran out while temperatures plunged below freezing.\",\n        \"Quick thinking guided the capsule safely back to Earth.\",\n        \"Comment OXYGEN if you would trust this makeshift repair.\"\n      ],\n      \"caption\": \"Never ignore faulty preflight testing. One spark triggered a disaster in deep space.\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"Apollo 13 Improvised Rescue\",\n      \"zeilen\": [\n        \"How do you survive when your oxygen tanks vanish in space?\",\n        \"A sudden blast disabled the main electrical system.\",\n        \"The crew had zero power and dropping cabin temperatures.\",\n        \"They abandoned the command module for a cramped lunar lander.\",\n        \"The lander was built to support two men, not three.\",\n        \"Carbon dioxide scrubbers failed without proper adapters.\",\n        \"Engineers on Earth built a matching filter out of scraps.\",\n        \"They read instructions over the radio to the freezing crew.\",\n        \"The capsule splashed down safely in the South Pacific Ocean.\",\n        \"Comment SURVIVE if humanity will ever reach Mars safely.\"\n      ],\n      \"caption\": \"How do you survive when your oxygen vanishes in space? The true story of Apollo 13.\"\n    }\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Hook-Kritiker",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"scores\": [6, 3, 4], \"kritik\": [\"Keep the count-first opening but make the number true: the source only documents faulty preflight testing and Teflon inside the tank, not 'three' wires, and nobody died, so 'lethal' overpromises. Open with 'Three men. One tank exploded.' (5 words, violent verb, verifiable count) and set Frame 0 on the blown-open service module so speech and center-object match in 1.5 s.\", \"The advice line opens a lesson, not a gap: 'faulty preflight testing' is abstract, has no Frame 0 image, fails the silent test and sounds like a template. Lead with the object and a violent verb: 'Teflon inside an oxygen tank. It sparked.' — concrete noun in the first 3 words, tank on Frame 0, and push the testing-fault revelation to the mid-video payoff.\", \"The hook is a direct question plus the banned weak verb 'vanish' (measured worst: 21% 3-second retention) and runs 11 words instead of staccato under 7. Replace with 'Their oxygen tank blew apart.' or the paradox angle 'Three men. A lifeboat built for two.'; move the survival question to about 65% of the video where it belongs as the comment CTA.\"]}"
+ },
+ {
+  "rolle": "Retention-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"scores\": [\n    7,\n    8,\n    4\n  ],\n  \"kritik\": [\n    \"Replace 'Three damaged wires' with a specific, concrete mechanical cause like 'A faulty switch' or 'Teflon debris' to avoid vague/generalized phrasing that triggers low retention, and remove the passive 'triggered'.\",\n    \"Great specific cause (Teflon). Tighten the pacing: merge lines 2 and 3 into a single fast beat to ensure the 'explosion' visual hits within the first 3 seconds, as 'Combustible Teflon' is a bit abstract for Frame 0.\",\n    \"Discard this variant. It violates the ban on direct questions in the hook ('How do you survive...'), causing the lowest 3-second retention. It also uses the banned word 'vanished' and relies on a weak, passive opening structure.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Fakten-Kritiker",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"scores\": [7, 7, 7], \"kritik\": [\"Variant 0: Good strict pacing and 3-second hook mechanics, but verify if 'cardboard' is explicitly in the source sheet (it mentions investigative findings on Teflon and preflight testing, ensure filter details align strictly with source text).\", \"Variant 1: Strong active verbs used ('vented', 'shut down'), but verify all mechanical details of the explosion against the provided source sheet to avoid unverified claims.\", \"Variant 2: Uses a forbidden direct question in the hook ('How do you survive...'), which violates channel rules; replace with a staccato factual statement.\"]}"
+ },
+ {
+  "rolle": "Stil-Kritiker",
+  "model": "gemini-3.6-flash",
+  "antwort": "{\"scores\": [8, 5, 4], \"kritik\": [\"Solid staccato pacing and strong concrete imagery, but trim the opening line under 7 words and replace clinical terms like 'dangerous threshold' with raw impact words.\", \"The hook opens with preachy advice ('Never ignore...') and reads like an aviation safety report; rewrite with an action-first event and visceral verbs instead of passive summaries.\", \"Violates channel rule #3 by opening with a direct question ('How do you survive...?'), which drops 3-second retention; flip it into a direct staccato statement of the physical disaster.\"]}"
+ },
+ {
+  "rolle": "Chefredakteur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"wahl\": 2, \"begruendung\": \"Hook 2 hat die höchste Scroll‑Stop‑Power (8/10) dank des bewährten Imperativs „Hör auf“ und einer konkreten, nicht‑sensiblen Aufgabe. Die Fakten‑Sicherheit ist ebenfalls hoch (9/10), weil es keine finanziellen oder gesundheitlichen Versprechen enthält und die Aussage leicht prüfbar ist. Hook 0 liegt bei 6/10 Scroll‑Stop und 9/10 Fakten, Hook 1 bei 7/10 Scroll‑Stop aber nur 4/10 Fakten wegen Finanz‑Risiko. Daher ist Index 2 die beste Wahl.\"}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Nie wieder schlechter Firmenname\",\n  \"prompt_schlecht\": \"Nenne mir einen coolen Namen für meine neue Firma.\",\n  \"trick\": \"Füge jedem Namensvorschlag eine kurze Tagline und Zielgruppenbeschreibung hinzu.\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"Trick anhängen\",\n    \"Ideen auswählen\"\n  ],\n  \"hook\": [\n    \"Schlechter Name\",\n    \"Jetzt fix!\",\n    \"Besser\"\n  ]\n}"
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": true,\n  \"grund\": \"Antwort B liefert dank des Prompt-Tricks zu jedem Namen direkt eine passende Tagline und eine konkrete Zielgruppe mit, was die Vorschläge für den Nutzer sofort anwendbar und deutlich wertvoller macht als die einfache Auflistung in A.\"\n}\n```"
+  "antwort": "{\"titel\":\"Apollo 13 Oxygen Tank Explosion\",\"zeilen\":[\"Three men. One tank exploded.\",\"The oxygen tank burst two days after launch.\",\"Power and life support vanished in an instant.\",\"The command module went dark, forcing a retreat.\",\"They fled to the lunar module built for two.\",\"Temperatures dropped near freezing as carbon dioxide rose.\",\"Mission control jury‑rigged a cardboard filter to survive.\",\"The crippled ship looped around the Moon and home.\",\"Comment FREEZE if you could endure that cold cabin.\"],\"caption\":\"Three men. One tank exploded. Could you survive the freezing cabin?\"}"
  },
  {
   "rolle": "Autor",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"zeile\": \"Three failures doomed Apollo 13 before the explosion.\"}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"zeile\": \"Never flip switch number five during an oxygen purge.\"}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"probleme\": [\n    {\n      \"zeile\": 0,\n      \"art\": \"falsch\",\n      \"warum\": \"Diese Behauptung steht nicht im Quelltext und ist frei erfunden. Laut Quelle führte ein gewöhnliches Umrühren des Sauerstofftanks („routine stir“) zur Explosion, nicht ein Schalter 5 oder ein „oxygen purge“.\"\n    },\n    {\n      \"zeile\": 6,\n      \"art\": \"ungenau\",\n      \"warum\": \"Im Quelltext ist von der Improvisation einer Lösung zur Anpassung der CO2-Filterpatronen („cartridges for the carbon dioxide scrubber system“) die Rede, ein „Kartonfilter“ wird dort nicht explizit erwähnt.\"\n    }\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Korrektor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"zeilen\": [\n    \"ChatGPT sagt: fünf Firmennamen inkl. Tagline.\",\n    \"Mit der normalen Frage bekam ich nur eine kurze Liste ohne Erklärungen.\",\n    \"Füge jedem Namensvorschlag eine kurze Tagline und Zielgruppenbeschreibung hinzu.\",\n    \"Jetzt bekommst du fünf Namen, jeweils mit Tagline und passender Zielgruppe.\",\n    \"Beispiel: NEONURBAN – Stadtlicht für Ideen, für kreative Startups.\",\n    \"Verde Core – Natur, die zählt, für umweltbewusste Marken im E‑Commerce.\",\n    \"Kommentiere „NEONURBAN“, wenn du das probieren willst.\"\n  ],\n  \"beats\": [\n    { \"art\": \"hook\", \"hl\": [] },\n    { \"art\": \"chat_schlecht\", \"hl\": [] },\n    { \"art\": \"prompt\", \"hl\": [] },\n    { \"art\": \"chat_gut\", \"hl\": [] },\n    { \"art\": \"vergleich\", \"hl\": [] },\n    { \"art\": \"vergleich\", \"hl\": [] },\n    { \"art\": \"cta\", \"hl\": [] }\n  ],\n  \"hook_text\": [\n    \"ChatGPT sagt\",\n    \"fünf Namen\",\n    \"Tagline\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welcher Name gefällt"
+  "antwort": "{\"neu\": {\"0\": \"A routine stir of the oxygen tank sparked the explosion.\"}}"
  },
  {
-  "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"zeilen\": [\n    \"Schau dir diese Antwort genau an!\",\n    \"Normal gefragt: nur lahre, tote Namen.\",\n    \"Mit diesem Zusatz: feste Taglines und Zielgruppen.\",\n    \"Einfach anhängen: 'Füge Tagline und Zielgruppe hinzu.'\",\n    \"Ein Prompt, ein klarer Vorteil.\",\n    \"Welcher Name klingt besser? Neonurban oder Verde Core?\",\n    \"Kommentiere NAMEN, wenn du es testest.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"antwort\"\n      ],\n      \"sticker\": \"LIEFERUNG:\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\n        \"nichts\"\n      ],\n      \"sticker\": \"VORHER:\",\n      \"robo\": \"meh\",\n      \"stempel\": \"FLACH\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"Taglines\"\n      ],\n      \"sticker\": \"NACHHER:\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"hinzu\"\n      ]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": \"VORTEIL\",\n      \"hl\": [\n        \"Vorteil\"\n      ]\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\n        \"Neonurban\"\n      ]\n    },\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"NAMEN\"\n      ]\n    }\n  ],\n  \"hook_text\": [\n    \"SCHAU HIER\",\n    \"AUF DIESE\",\n    \"ANTWORT\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welcher Name klingt besser?\",\n    \"a\": \"Neonurban\",\n    \"b\": \"Verde Core\"\n  },\n  \"caption\": \"KI gibt dir nur lahre Namen? Füge diesen einen Satz hinzu. Kommentar NAMEN.\"\n}"
+  "rolle": "Faktenpruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"probleme\": [{\"zeile\": 6, \"art\": \"falsch\", \"warum\": \"The source mentions adapting the CM's cartridges for the carbon dioxide scrubber system to work in the LM, but does not mention 'cardboard filter'.\"}]}\n```"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    ChatGPT liefert dir nur langweilige Firmennamen?\n    Der Standard-Prompt bringt dir nämlich nur ein paar Standard-Idee.\n    Ohne Branche kommt da nur generischer Kram.\n    Füge einfach diesen einen Satz hinzu:\n    Füge jedem Namensvorschlag eine kurze Tagline und Zielgruppenbeschreibung hinzu.\n    Und plötzlich kriegst du direkt Stil, Tagline und Zielgruppe geliefert.\n    Kommentiere „NAMEN“, wenn du dein Startup benennst.\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"langweilige Firmennamen\"],\n      \"sticker\": [\"FEHLER\", \"SCHLECHT\"],\n      \"stempel\": \"SCHWACH\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Standard-Prompt\"],\n      \"stempel\": \"0815\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"generischer Kram\"]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"einen Satz hinzu\"],\n      \"sticker\": [\"TRICK\", \"PROMPT\"],\n      \"stempel\": \"BESSER\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Tagline\", \"Zielgruppenbeschreibung\"]\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"Stil\", \"Tagline\", \"Zielgruppe\"],\n      \"stempel\": \"TOP\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"NAMEN\"]\n    }\n  ],\n  \"hook_text\": [\n    \"ChatGPT liefert\",\n    \"nur langweilige\",\n    \"Firmennamen?\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kommentiere für neue Firmennamen\",\n    \"a\": \"NAMEN\",\n    \"b\": \"START\"\n  },\n  \"caption\": \"Schluss mit langweiligen KI-Antworten. Mit diesem simplen Zusatz-Prompt liefert ChatGPT sofort brauchbare Firmennamen.\"\n}\n```"
+  "rolle": "Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"neu\": {\"6\": \"Mission Control adapted the CM’s CO₂ scrubbers for the LM.\"}}"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"zeilen\": [\"Der Chatverlauf beweist: ChatGPT erfindet geniale Firmennamen.\", \"Schau hier: Du bekommst direkt Branding, Tagline und Zielgruppe geliefert.\", \"Fragst du ganz normal, kommt nur eine langweilige Namensliste.\", \"Nutze stattdessen diesen Zusatz: Füge Tagline und Zielgruppe hinzu.\", \"Durch dieses Detail zwingst du die KI zum Mitdenken.\", \"Die Namensvorschläge passen plötzlich perfekt zu echten Branchen.\", \"Das spart dir stundenlanges Suchen und nerviges Nachfragen.\", \"Kommentiere „PROMPT“, wenn du es ausprobierst!\"], \"beats\": [{\"art\": \"hook\", \"hl\": [\"Chatverlauf\", \"beweist\"]}, {\"art\": \"chat_gut\", \"sticker\": [\"SO GENIAL:\", \"MIT ZIELGRUPPE\"], \"stempel\": \"GENIAL\", \"robo\": \"wow\"}, {\"art\": \"chat_schlecht\", \"sticker\": [\"NORMALER PROMPT:\", \"NUR LISTE\"], \"stempel\": \"LANGWEILIG\", \"robo\": \"meh\"}, {\"art\": \"prompt\", \"hl\": [\"Tagline\", \"Zielgruppe\"], \"sticker\": [\"DER TRICK:\", \"KREATIV-BOOSTER\"]}, {\"art\": \"vergleich\", \"hl\": [\"Mitdenken\"]}, {\"art\": \"schritte\", \"sticker\": [\"SCHRITT-FÜR-SCHRITT\"]}, {\"art\": \"wort\", \"worte\": \"VIEL BESSER\"}, {\"art\": \"chat_gut\", \"hl\": [\"PROMPT\"], \"robo\": \"froh\"}], \"hook_text\": [\"Chatverlauf\", \"beweist:\", \"GENIALE NAMEN\"], \"cta\": {\"frage\": \"Selbst testen?\", \"a\": \"Ja\", \"b\": \"Nein\"}, \"caption\": \"Wie du mit einem Satz geniale Namen aus ChatGPT rausholst!\"}\n```"
- },
- {
-  "rolle": "Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n \"note\": 4,\n \"fixes\": [\n  \"Replace the passive opening 'Der Chatverlauf beweist' with a high-performing imperative hook like 'Hör auf, ChatGPT nur nach Namen zu fragen' or 'So zwingst du ChatGPT zu kreativem Branding' to match successful retention patterns.\",\n  \"Verify the factual accuracy of the claim: adding a keyword to a prompt does not 'force the AI to think along' in a technical sense; rewrite to show the concrete output difference (e.g., 'Von der Liste zum Marketing-Plan') instead of making unverifiable cognitive claims.\",\n  \"Cut the vague explanation 'Durch dieses Detail' and jump straight to the visual proof: show the boring list vs. the detailed branding response instantly to satisfy the 'payoff in first seconds' rule.\"\n ]\n}"
- },
- {
-  "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"zeilen\": [\n    \"Hör auf, ChatGPT nur nach Namen zu fragen.\",\n    \"So sieht die Standard-Ausgabe aus: Eine bloße Liste.\",\n    \"Mit dieser Zeile wird es zum Branding-Plan.\",\n    \"Füge jedem Vorschlag Tagline und Zielgruppe hinzu.\",\n    \"Jetzt bekommst du echte Marken-Konzepte geliefert.\",\n    \"Von der Wortliste zum kompletten Marketing-Set.\",\n    \"Einfach kopieren und in deinen Prompt einfügen.\",\n    \"Kommentiere «BRANDING», wenn du es testest.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"Hör auf\"\n      ]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\n        \"Liste\"\n      ],\n      \"sticker\": [\n        \"NORMALER PROMPT\"\n      ],\n      \"stempel\": \"NAJA\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Tagline\"\n      ],\n      \"sticker\": [\n        \"DER TRICK\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Zielgruppe\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"Branding-Plan\"\n      ],\n      \"sticker\": [\n        \"ERGEBNIS\"\n      ],\n      \"stempel\": \"VIEL BESSER\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\n        \"Marketing-Set\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"kopieren\"\n      ]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\n        \"BRANDING\"\n      ]\n    }\n  ],\n  \"hook_text\": [\n    \"Hör auf,\",\n    \"ChatGPT nur\",\n    \"nach Namen zu fragen\"\n  ],\n  \"cta\": {\n    \"frage\": \"Testest du den Trick?\",\n    \"a\": \"BRANDING\",\n    \"b\": \"nein\"\n  },\n  \"caption\": \"Vom Random-Sugger zum Branding-Plan. Kommentar «BRANDING» zum Ausprobieren.\"\n}"
- },
- {
-  "rolle": "Kritiker",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"note\": 6,\n  \"fixes\": [\n    \"Frame 0 hat keinen harten visuellen Kontrast (kein Vorher-Nachher-Vergleich in den ersten 2 Sekunden, um die schlechte Liste sofort zu zeigen).\",\n    \"Der Einstieg „Hör auf, ChatGPT nur nach Namen zu fragen“ ist gut, aber der Übergang zur Lösung dauert zu lange – direkt den ultimativen Zusatz-Befehl einblenden.\",\n    \"Das Overlay in den ersten Sekunden ist zu lang – auf maximal 8 Wörter kürzen, damit es stumm sofort sitzt.\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Ehrlichkeits-Pruefer",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"probleme\": []\n}\n```"
+  "rolle": "Faktenpruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"probleme\": []}\n```"
  }
 ]

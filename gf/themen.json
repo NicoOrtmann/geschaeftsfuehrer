@@ -1,16 +1,16 @@
 {
  "geschichte": {
   "offen": [
-   "The Jersey Devil: One rancher's throat ripped by a feathered beast.",
-   "The Halifax Explosion: 1,765 victims incinerated by a steam shockwave.",
-   "The BTK Killer: Thirty-one victims strangled with a garden hose.",
-   "The Somers Town Massacre: Four heads severed from a single crime scene.",
-   "Glen Osmond: Four bodies hidden inside a refrigerated room.",
-   "Erdington murders: Two women murdered 157 years apart in identical spots.",
-   "Phantom Barber of Pascagoula: Six victims scalped inside locked bedrooms.",
    "Ripper Street: 11 throats slit in white rooms. Body parts scattered and drowned.",
    "Wendigo man: One victim's face carved with ritualistic knife marks.",
-   "The Isdal Woman: A corpse with a mysterious packet in her tailbone."
+   "The Isdal Woman: A corpse with a mysterious packet in her tailbone.",
+   "Lead Masks Case: Two corpses decayed under heavy lead sheets.",
+   "Overtoun Bridge: Six hundred dogs leaped off one granite ledge.",
+   "Villisca axe murders: Eight skulls smashed inside locked rooms.",
+   "The Halifax Explosion: 1,765 victims incinerated by a steam shockwave.",
+   "The Somers Town Massacre: Four heads severed from a single crime scene.",
+   "Erdington murders: Two women murdered 157 years apart in identical spots.",
+   "Spring-heeled Jack: Four women clawed by blue flames."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -638,7 +638,19 @@
    "The Somerton Man: A corpse with 'Tamam Shud' written on skin.",
    "Great Molasses Flood: 21 victims suffocated under twenty-five feet of hot liquid.",
    "El Paso massacre: Twenty bodies drained inside a Walmart checkout.",
-   "Chicago Tylenol murders: Seven victims poisoned by grocery store medicine."
+   "Chicago Tylenol murders: Seven victims poisoned by grocery store medicine.",
+   "Glen Osmond: Four bodies hidden inside a refrigerated room.",
+   "Phantom Barber of Pascagoula: Six victims scalped inside locked bedrooms.",
+   "The BTK Killer: Thirty-one victims strangled with a garden hose.",
+   "The Jersey Devil: One rancher's throat ripped by a feathered beast.",
+   "1977 Omsk meteor: Three casualties struck by a silent glowing rock.",
+   "Flannan Isles Lighthouse: Three keepers vanished from a locked tower.",
+   "Zodiac Killer: Three coded maps led to a solitary grave.",
+   "Boy in the Box: One bruised child stuffed inside cardboard.",
+   "SS Ourang Medan: Thirty-three sailors frozen with arms outstretched.",
+   "Beast of Gévaudan: One predator tore one hundred thirteen throats.",
+   "Dyatlov Pass incident: Nine hikers cut their tent from the inside.",
+   "Somerton Man: 'Tamam Shud' written on dead skin."
   ]
  },
  "ai-tricks": {
