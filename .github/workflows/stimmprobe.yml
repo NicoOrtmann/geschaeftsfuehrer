@@ -1,0 +1,35 @@
+name: Stimmenprobe
+on:
+  workflow_dispatch:
+    inputs:
+      empfaenger:
+        description: "RSA public DER in Base64"
+        required: true
+      auswahl:
+        description: "Namen der gewünschten Proben, durch Leerzeichen getrennt"
+        required: true
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -c "import cryptography"
+      - name: Nur Sprachproben
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          PUBLIC_DER: ${{ inputs.empfaenger }}
+          AUSWAHL: ${{ inputs.auswahl }}
+          GF_POSTEN: "0"
+        run: python3 tools/stimmprobe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hoerprobe
+          path: probe.bin
+          retention-days: 1
+          if-no-files-found: error
