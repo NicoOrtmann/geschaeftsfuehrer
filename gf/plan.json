@@ -2,16 +2,16 @@
  "abteilungen": {
   "ai-tricks": {
    "videos": 2,
-   "experiment": "Hook‑Typ: Problem‑first negative consequence (z.B. „KI lügt dich bei einfachen Aufgaben!“) anstelle des bisherigen Imperativ‑Hooks, alles andere unverändert",
-   "themen": "Prompt‑Optimierung für Alltags‑To‑Do‑Listen"
+   "experiment": "Reduziere die Gesamtlänge jedes Videos auf maximal 20 Sekunden (statt 28‑30 Sekunden) und beobachte die 3‑Sekunden‑Retention sowie die durchschnittliche Watch‑Time.",
+   "themen": "Prompt‑Optimierung: So erzwingst du bei ChatGPT echte Quellenangaben in nur 20 Sekunden."
   },
   "geschichte": {
    "videos": 2,
-   "experiment": "Hook‑Struktur: Beginn mit exakter Opferzahl in den ersten drei Worten (z.B. „113 Kehlen“, „150 Tiere“) und Verzicht auf jegliche Eigennamen im ersten 5 Sekunden‑Segment",
-   "themen": "Mysteriöse Tierangriffe im Mittelalter"
+   "experiment": "Ändere den Hook zu einem prägnanten, zählenden Einstieg (z. B. „242.000 Leben verloren in einer einzigen Nacht“) und vermeide alle Eigennamen sowie Datumsangaben in den ersten 5 Sekunden.",
+   "themen": "Historisches Rätsel: Die verheerende Katastrophe, bei der 242.000 Menschen in einer Nacht starben."
   }
  },
- "fokus_des_tages": "Verbesserung der 3‑Sekunden‑Retention und Erhöhung der Median‑Views durch gezielte Hook‑Optimierung",
- "risiken": "Mögliche KI‑Glitches im Bild, ungenaue Fakten aus Wikipedia, Überschreitung der 28‑Sekunden‑Länge, fehlende Kritiker‑Noten für neue Formate",
- "datum": "2026-12-26"
+ "fokus_des_tages": "Optimierung von Hook‑Formulierungen und Video‑Länge, um die kritischen ersten Sekunden zu stärken und die Median‑Views über 1.000 zu bringen.",
+ "risiken": "Mögliche LLM‑Ausfälle (API‑Limits), unzureichende Bildmaterialien ohne passende Lizenzen, versehentliche Nutzung von Eigennamen/Datumsangaben im Hook, Überschreitung der 28‑Sekunden‑Grenze bei geschichte‑Videos, zu geringe Likes, wenn das neue Format nicht sofort ankommt.",
+ "datum": "2026-12-27"
 }
