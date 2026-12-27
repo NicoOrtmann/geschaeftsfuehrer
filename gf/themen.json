@@ -1,14 +1,24 @@
 {
  "geschichte": {
   "offen": [
-   "Eppstein murders: Three girls buried beneath a carpet.",
-   "Ivan Orlov: A child survived radiation that killed adults.",
    "The Isdal Woman: A corpse with a mysterious packet in her tailbone.",
    "Overtoun Bridge: Six hundred dogs leaped off one granite ledge.",
    "Villisca axe murders: Eight skulls smashed inside locked rooms.",
-   "The Halifax Explosion: 1,765 victims incinerated by a steam shockwave.",
-   "The Somers Town Massacre: Four heads severed from a single crime scene.",
-   "Erdington murders: Two women murdered 157 years apart in identical spots."
+   "Keddie murders: Four victims crushed inside a mountain cabin.",
+   "Hinterkaifeck murders: Six victims smashed with a heavy mattock.",
+   "Lake Bodom murders: Three teenagers slashed through their own tent.",
+   "West Mesa Murders: Eleven skeletons buried in a shallow desert grave.",
+   "Texarkana Moonlight Murders: Five victims shot on a dark lovers' lane.",
+   "Setagaya family murder: Four bodies slaughtered inside a silent home.",
+   "1991 Austin yogurt shop murders: Four girls burned inside a locked shop.",
+   "Thames Torso Murders: Four torsos dumped in a dark city river.",
+   "Moore's Ford lynchings: Four bodies riddled with sixty bullet holes.",
+   "Atlas Vampire: One body drained of all its blood.",
+   "Colonial Parkway murders: Eight bodies dumped along a dark forest road.",
+   "Bear Brook murders: Four bodies stuffed inside two rusted drums.",
+   "2001 Dartmouth College murders: Two professors stabbed inside their own home.",
+   "Erdington murders: Two women murdered 157 years apart in identical spots.",
+   "Ivan Orlov: A child survived radiation that killed adults."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -660,7 +670,12 @@
    "D.B. Cooper: A pilot saw parachutes trail behind the jet.",
    "Soviet submarine K-141: Ice crushed the upper deck in seconds.",
    "Whale fall: A whale's skull crushed under a boulder.",
-   "Mariana Trench: A camera melted inside the ocean's depths."
+   "Mariana Trench: A camera melted inside the ocean's depths.",
+   "Eppstein murders: Three girls buried beneath a carpet.",
+   "The Somers Town Massacre: Four heads severed from a single crime scene.",
+   "The Halifax Explosion: 1,765 victims incinerated by a steam shockwave.",
+   "Sodder children disappearance: Five children snatched from a burning bedroom.",
+   "Babes in the Wood murders (Stanley Park): Two children crushed by a heavy hatchet."
   ]
  },
  "ai-tricks": {
