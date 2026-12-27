@@ -1,33 +1,13 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.1-flash-lite-preview",
-  "antwort": "{\"titel\": \"Ripper Street\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "Qwen3.6-27B",
-  "antwort": "\n\n{\"titel\": \"Spring-heeled Jack\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\n  \"belegt\": true,\n  \"zitate\": [\n    \"Spring-heeled Jack  was an entity in English folklore of the Victorian era.\"\n  ]\n}\n```"
+  "rolle": "Themen-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"wahl\": 1,\n\"begruendung\": \"D.B. Cooper offers superior scroll-stopping power (Score 9/10) due to the active, violent visual of the parachute and jet, adhering to the rule of active verbs and specific imagery. It allows for a high-retention script under 30 seconds focusing on the mystery of the missing pilot and the cash, avoiding the banned proper names in the first 5 seconds by focusing on the 'parachutes trail behind the jet' detail. Fact safety is acceptable (Score 8/10) as the core mystery (missing man, parachute, cash) is well-documented, whereas the Whale Fall option (Score 5/10) is a minor marine biology anecdote with low viral potential and less distinct 'mystery' appeal.\"\n}"
  },
  {
   "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n\"Spring-heeled Jack was an entity in English folklore of the Victorian era.\",\n\"The first claimed sighting was in 1837.\",\n\"Later sightings were especially prevalent in suburban London, the Midlands, and Scotland.\",\n\"He was described as having diabolical physiognomy, clawed hands, and eyes that 'resembled red balls of fire'.\",\n\"One report stated that beneath a black cloak he wore a helmet and a tight-fitting white garment like an oilskin.\",\n\"Several reports mentioned he could breathe out blue and white flames and wore sharp metallic claws at his fingertips.\",\n\"At least two people claimed he was able to speak comprehensible English.\",\n\"On 9 January 1838, Lord Mayor Sir John Cowan revealed an anonymous complaint at a public session in the Mansion House.\",\n\"The anonymous letter claimed individuals wagered to visit villages in three disguises: a ghost, a bear, and a devil.\",\n\"The letter stated that seven ladies had their senses deprived, with two unlikely to recover.\"\n],\n\"offen\": [\n\"Multiple theories exist regarding the nature and identity of Spring-heeled Jack.\",\n\"A 14 April 1838 report from The Brighton Gazette described a gardener in Rosehill, Sussex, being terrified by a creature, but the report bore little resemblance to other accounts of Jack.\"\n]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.5-flash",
-  "antwort": "```json\n{\"titel\": \"Lead Masks case\"}\n```"
+  "antwort": "{\"titel\": \"D. B. Cooper\"}"
  },
  {
   "rolle": "Beleg-Pruefer",
@@ -35,148 +15,118 @@
   "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
  },
  {
-  "rolle": "Themenhook-Korrektor",
-  "model": "gpt-oss-120b",
-  "antwort": "{\"zeile\":\"boy came upon corpses of two men\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3.5-flash",
-  "antwort": "```json\n{\n  \"belegt\": true,\n  \"nummern\": [1]\n}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"fakten\": [\n3,\n6,\n7,\n9,\n13\n],\n\"offen\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"1906 San Francisco earthquake\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"facts\": [\n\"A magnitude 7.9 earthquake struck the coast of Northern California at 05:12 am Pacific Standard Time on Wednesday, April 18, 1906.\",\n\"The maximum Mercalli intensity reached XI (Extreme).\",\n\"More than 3,000 people died in the event.\",\n\"Over 80% of San Francisco was destroyed.\",\n\"The event is remembered as the deadliest earthquake in the history of the United States.\",\n\"The strong shaking of the main shock lasted about 42 seconds.\",\n\"The rupture propagated for a total of 296 miles (476 km).\",\n\"The maximum observed surface displacement was about 20 feet (6 m).\",\n\"Between 227,000 and 300,000 people were left homeless out of a population of about 410,000.\",\n\"In 2005, footage of the event was selected for preservation in the United States National Film Registry.\"\n],\n\"offen\": [\n\"The total number of deaths is still uncertain, with various reports presenting a range of 700–3,000+.\",\n\"Hundreds of fatalities in Chinatown went ignored and unrecorded.\",\n\"The exact location of the epicenter has uncertainty, though recent analyses support an offshore location.\",\n\"The exact magnitude estimate has proposed values ranging from 7.7 to 8.3.\"\n]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Wendigo\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
   "rolle": "Themen-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Option 1 (D.B. Cooper shredding a bundle with a hatchet) scores highest on scroll‑stopping power (≈9/10) because the image of a lone hijacker violently destroying evidence is instantly dramatic and fits TikTok’s love for shocking, bite‑size mysteries. It also scores very high on fact safety (≈9/10) – the shredding is documented in the FBI’s case file and eyewitness testimony, so the story can be told 100 % accurately from well‑recorded sources. The other options are either less immediately gripping (pilot seeing parachutes,≈7/10 scroll,≈8/10 fact) or obscure and less visually striking (whale skull crushed,≈5/10 scroll,≈9/10 fact).\"\n}"
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "```json\n{\n  \"wahl\": 1,\n  \"begruendung\": \"Option 2 (Soviet submarine K-141) is the only choice that satisfies the mandatory 'Historisches Rätsel' (Historical Mystery) constraint regarding a catastrophic death toll, whereas Option 0 is a modern technical event. While the specific figure of 242,000 deaths likely refers to the AD 79 Vesuvius eruption (a common historical riddle), the K-141 disaster ('Kursk') offers equally high viral potential through a documented, high-stakes historical mystery involving 118 lives lost in under a minute. This fits the 'Impossible Paradox' and 'violent verb' retention rules (ice crushed, sealed) better than a geological event, allowing for strong visual hooks and fact-safe narration based on official investigations and survivor testimonies.\"\n}\n```"
  },
  {
   "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"D. B. Cooper\"}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"wahl\": 2, \"begruendung\": \"Scores (scroll-stop / fact-safety): 0 Mariana 'melted camera' 8 / 2 — the 'melted' footage claims trace back to compressed foam floatation material and unverified deep-sea clips, no primary source, no documented event: pure folklore, fails the 100%-factual rule and also has no deaths, so it cannot carry the 'catastrophe' brief. 1 K-141 7 / 4 as written — the premise is wrong: Kursk was destroyed by a fuel/propellant explosion and fire, not ice crushing the deck; 118 crew died; the case is documented (Russian naval inquiry, 2001 wreck discovery, the crew-family meetings), but the stated hook would have to be thrown out entirely, so the option as pitched is not shootable. 2 Titanic 7 / 9 — CHOSEN. It is the only option with a complete, citable paper trail: White Star Line casualty lists, the British and US inquiries, the numbered 'Unknown Passenger' graves in Halifax, and the documented 1978 identification of an unidentified body from recovered belongings. That satisfies '100% factual from well-documented sources' and fits the director's 'historical mystery / catastrophe in one night' brief better than a trench camera or a mis-described submarine. The untagged-body angle is also my best-performing hook type (paradox/unknown-identity, highest average watch time) and works silently on Frame 0 (a grave marker with no name). Caveats I will enforce before shooting: (a) the specific claim 'body found in a lifeboat without a tag' must be verified against the inquiry transcripts and Halifax burial records; if it does not hold, I replace it with the fully sourced version (unknown body buried under a number, identified years later from belongings) — same mystery, no invented detail; (b) the director's figure of 242,000 dead in one night does not match any of these three options — it corresponds to the 1976 Tangshan earthquake death toll, which needs its own sourcing and its own video; I will not attach that number to this story; (c) per my own view data: no proper name and no year in the first 5 seconds, opening sentence under 7 words with a concrete/active verb, no question in the hook, spoken word and Frame 0 object identical, total length under 30 seconds.\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"List of RMS Titanic passengers\"\n}"
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\"titel\": \"Russian submarine Kursk\"}\n```"
  },
  {
   "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
  },
  {
   "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Villisca axe murders\"}"
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "```json\n{\"titel\": \"Whale fall\"}\n```"
  },
  {
   "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"The Villisca axe murders occurred during the night of June 9 to the early morning of June 10, 1912, in the town of Villisca, Iowa.\",\n    \"Six members of the Moore family and two guests were found bludgeoned in the Moore residence.\",\n    \"All eight victims, including six children, had severe head wounds from an axe.\",\n    \"The house was restored in the 1990s and is known as the Villisca Axe Murder House.\",\n    \"The victims were Josiah B. (aged 43), Sarah (née Montgomery) (39), and their four children: Herman Montgomery (11), Mary Katherine (10), Arthur Boyd (7), and Paul Vernon (5), plus Ina May (8) and Lena Gertrude Stillinger (11).\",\n    \"The Moore family and the Stillinger sisters attended the Presbyterian church Children’s Day Program, which ended at 9:30 p.m., and they arrived home between 9:45 and 10 p.m.\",\n    \"At 7 a.m. on June 10, neighbor Mary Peckham discovered the door locked, and Ross Moore unlocked it to find the bodies.\",\n    \"The murder weapon, an axe belonging to Josiah, was found in the guest room where the Stillinger sisters were found.\",\n    \"Two spent cigarettes in the attic suggested that the killer or killers patiently waited in the attic until the victims were asleep.\",\n    \"Townspeople began crowding into the house within minutes of an “all call” alert, contaminating the crime scene, and the National Guard established a secure perimeter by 10:30 a.m.\"\n  ],\n  \"offen\": [\n    \"It is unknown how a murderer could maneuver in a compact, creaking farmhouse without waking anyone.\",\n    \"Speculation that the murderer put a sedative in milk or cocoa was never confirmed, as toxicology studies were not routinely performed.\",\n    \"Early speculation of sexual molestation of Lena Stillinger was later shown to have no evidence.\",\n    \"The identity of the person who owned the fragment of a keychain found downstairs remains unknown.\",\n    \"No suspect was ever definitively linked to the murders despite multiple suspects emerging over time.\"\n  ]\n}"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"fakten\": [\n    \"A whale fall occurs when the carcass of a whale has fallen onto the ocean floor, typically at a depth greater than 1,000 m (3,300 ft), putting them in the bathyal or abyssal zones.\",\n    \"Whale falls were first observed in the late 1970s with the development of deep-sea robotic exploration.\",\n    \"Researchers estimate that 690,000 carcasses/skeletons of the nine largest whale species are in one of the four stages of succession at any one time, implying an average spacing of 12 km (7.5 mi) and as little as 5 km (3.1 mi) along migration routes.\",\n    \"The amount of carbon tied up in a typical single whale carcass (about two tonnes of carbon for a typical 40-tonne carcass) is roughly equivalent to the amount of carbon exported to a hectare of abyssal ocean floor in 100–200 years.\",\n    \"The earliest indication that whale carcasses could host specialized animal communities occurred in 1854 when a new mussel species was extracted from a piece of floating whale blubber.\",\n    \"The first recorded abyssal whale fall was discovered by US Navy bathyscaphe pilots LT Ken Hanson, Master Chief George Ellis and LT Tom Vetter diving in bathyscaphe Trieste II (DSV-1) on 19 February 1977.\",\n    \"The first whale fall ecosystem, which included a chemoautotrophic assemblage living on the anaerobic breakdown of organic material in whale bones, was discovered by a team of scientists led by University of Hawaiʻi oceanographer Craig Smith in 1987.\",\n    \"A 2022 study identified 45 known natural whale falls, 38 implanted ones, and 78 fossil ones, mostly in the Pacific, but a significant number, particularly of fossil ones, in the Atlantic.\",\n    \"A 2023 Scripps survey found at least 7 whale falls in an area of 135 sq mi surveyed off the California coast, with sonar evidence that may indicate up to 60 total in that area.\",\n    \"A June 2026 article in Nature describes the discovery of a 'whale necropolis' that includes both modern whale falls and fossil whale remains in the Diamantina fracture zone.\"\n  ],\n  \"offen\": [\n    \"Various percentages of the food fall contribution to the total carbon flux to the deep ocean have been hypothesized, ranging from 0.3% to 4%, and contributions of food falls to the biological pump are hard to measure and rely on a few serendipitous studies on discovered falls as well as planted carcasses with much of the deep sea carbon flux studies relying on sediment traps.\"\n  ]\n}\n```"
  },
  {
   "rolle": "Rechercheur",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"titel\": \"Apollo 13\"}"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Mariana Trench\"}\n```"
  },
  {
   "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"Apollo 13 (April 11–17, 1970) was the seventh crewed mission in the Apollo space program and would have been the third Moon landing.\",\n    \"The craft was launched from Kennedy Space Center on April 11, 1970.\",\n    \"An oxygen tank in the service module (SM) exploded two days into the mission, disabling its electrical and life-support system.\",\n    \"The crew, supported by backup systems on the Apollo Lunar Module, instead looped around the Moon in a circumlunar trajectory and returned safely to Earth on April 17.\",\n    \"The mission was commanded by Jim Lovell, with Jack Swigert as command module (CM) pilot and Fred Haise as Lunar Module (LM) pilot.\",\n    \"Swigert was a late replacement for Ken Mattingly, who was grounded after exposure to rubella.\",\n    \"Although the LM was designed to support two men on the lunar surface for two days, Mission Control in Houston improvised new procedures so it could support three men for four days.\",\n    \"The crew experienced great hardship, caused by limited power, a chilly and wet cabin and a shortage of drinking water.\",\n    \"Tens of millions watched the splashdown in the South Pacific Ocean on television.\",\n    \"An investigative review board found fault with preflight testing of the oxygen tank and Teflon being placed inside it. The board recommended changes, including minimizing the use of potentially combustible items inside the tank; this was done for Apollo 14.\"\n  ],\n  \"offen\": []\n}"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"fakten\": [\n    \"The Mariana Trench is the deepest oceanic trench on Earth, located in the western Pacific Ocean about 200 kilometers (124 mi) east of the Mariana Islands.\",\n    \"The maximum known depth is 10,935 ± 6 meters (35,876 ± 20 ft; 5,979.3 ± 3.3 fathoms; 6.7947 ± 0.0037 mi) at the Challenger Deep.\",\n    \"At the bottom of the trench, the water column exerts a pressure of 111 MPa (16,100 psi), which is approximately 1,100 times standard atmospheric pressure or eight tons per square inch.\",\n    \"The temperature at the bottom of the trench is 1 to 4 °C (34 to 39 °F).\",\n    \"Single-celled organisms called monothalamea were found at a record depth of 10.6 km (35,000 ft; 6.6 mi) below the sea surface.\",\n    \"The trench was first discovered during routine depth sounding in 1875 during the Challenger expedition, recording a depth of 4,475 fathoms (8,184 meters; 26,850 feet).\",\n    \"In 1951, the Challenger II surveyed the trench using echo sounding and measured a depth of 5,960 fathoms (10,900 meters; 35,760 feet) at the Challenger Deep.\",\n    \"On 23 January 1960, the first crewed descent was achieved by the bathyscaphe Trieste with Don Walsh and Jacques Piccard on board.\",\n    \"On 26 March 2012, Canadian film director James Cameron reached the bottom in the submersible vessel Deepsea Challenger, diving to 10,908 m (35,787 ft; 5,965 fathoms).\",\n    \"As of 2022, 22 crewed descents and seven uncrewed descents have been achieved.\"\n  ],\n  \"offen\": [\n    \"The source text does not mention a camera melting inside the ocean's depths, so whether a camera melted or details regarding it are unknown or unmentioned in the text.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"1906 San Francisco earthquake\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"fakten\": [\n    \"A magnitude 7.9 earthquake struck the coast of Northern California at 05:12 am Pacific Standard Time on Wednesday, April 18, 1906.\",\n    \"The earthquake had a maximum Mercalli intensity of XI (Extreme).\",\n    \"More than 3,000 people died and over 80% of the city was destroyed.\",\n    \"The San Andreas Fault is a continental transform fault that runs the length of California from the Salton Sea in the south to Cape Mendocino in the north, a distance of about 810 miles (1,300 km).\",\n    \"The strong shaking of the main shock lasted about 42 seconds, preceded by a strong foreshock by about 20 to 25 seconds.\",\n    \"The rupture propagated both northward and southward for a total of 296 miles (476 km), with shaking felt from Oregon to Los Angeles, and as far inland as central Nevada.\",\n    \"The shaking intensity as described on the Modified Mercalli intensity scale reached XI (Extreme) in San Francisco and areas to the north like Santa Rosa.\",\n    \"The largest aftershock happened at 01:10 PST on April 23, west of Eureka with an estimated magnitude of about 6.7 MI.\",\n    \"In 2005, the city's Board of Supervisors voted unanimously in support of a resolution to recognize the figure of 3,000+ as the official total of deaths.\",\n    \"Between 227,000 and 300,000 people were left homeless out of a population of about 410,000.\"\n  ],\n  \"offen\": [\n    \"The epicenter location has uncertainty: while it was for years assumed to be near Olema in Marin County, 1960s and more recent analyses support an offshore location to the northwest of the Golden Gate, and 2019 research refined the hypocenter location as offshore from San Francisco or near San Juan Bautista.\",\n    \"The total number of deaths is still uncertain, as early death counts ranged from 375 to over 500 while hundreds of fatalities in Chinatown went ignored and unrecorded, though the official total is recognized as 3,000+.\"\n  ]\n}\n```"
  },
  {
   "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Apollo 13 Failure List\",\n      \"zeilen\": [\n        \"Three failures doomed the mission.\",\n        \"You are viewing a failed moon landing.\",\n        \"Oxygen tank exploded inside the craft.\",\n        \"Electrical power drained to zero.\",\n        \"Cabin temperature dropped to freezing.\",\n        \"Three men needed two days of air.\",\n        \"Mission Control improvised a new path.\",\n        \"They looped around the moon for six days.\",\n        \"Splashdown happened in the South Pacific.\",\n        \"Comment SURVIVED if you believe in luck.\"\n      ],\n      \"caption\": \"Three failures. One crew. Comment SURVIVED.\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"Never Trust Teflon\",\n      \"zeilen\": [\n        \"Never trust a single oxygen tank.\",\n        \"You see a bright space explosion.\",\n        \"Pre-flight testing failed the safety check.\",\n        \"Teflon tape ignited inside the vessel.\",\n        \"All electrical systems died instantly.\",\n        \"Crew huddled for warmth in a wet cabin.\",\n        \"They improvised a power-saving survival mode.\",\n        \"The lander became a lifeboat for four days.\",\n        \"They crashed into the South Pacific Ocean.\",\n        \"Comment LUCK if you think they were safe.\"\n      ],\n      \"caption\": \"One tank. Zero power. Comment LUCK.\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"How Did They Survive?\",\n      \"zeilen\": [\n        \"How did three men survive a moon bomb?\",\n        \"You watch a spacecraft lose all power.\",\n        \"An oxygen tank detonated in outer space.\",\n        \"Their home vehicle became a frozen metal shell.\",\n        \"They moved into the smaller lunar lander.\",\n        \"That craft only had two days of oxygen.\",\n        \"Mission Control wrote new survival procedures on the fly.\",\n        \"They flew a free-return path around the moon.\",\n        \"They splashed down in the South Pacific.\",\n        \"Comment LUCK if you think they were safe.\"\n      ],\n      \"caption\": \"How did they survive? Comment LUCK.\"\n    }\n  ]\n}"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"3,000 Lives Erased\",\n      \"zeilen\": [\n        \"Three thousand bodies fell when the ground ripped apart.\",\n        \"A magnitude 7.9 tremor struck California without warning.\",\n        \"The violent shaking lasted for forty-two brutal seconds.\",\n        \"Extreme intensity tore buildings down to bare foundations.\",\n        \"Massive fires ignited and burned the ruins for days.\",\n        \"Over eighty percent of the city vanished in ash.\",\n        \"Three hundred thousand survivors slept without a home.\",\n        \"Comment ASH if you would have survived the ruins.\"\n      ],\n      \"caption\": \"Three thousand dead as California tore apart in 1906.\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"Never Trust the Fault\",\n      \"zeilen\": [\n        \"Never trust the dead silence before a continental fault ruptures.\",\n        \"A massive earthquake unleashed extreme Mercalli shaking in California.\",\n        \"The underground tear stretched across two hundred ninety miles.\",\n        \"Maximum surface displacement shoved twenty feet of dirt.\",\n        \"Fierce infernos swallowed what the violent tremors left standing.\",\n        \"Over three thousand people died in the burning streets.\",\n        \"Hundreds of thousands fled across the bay with nothing.\",\n        \"Comment FAULT if you fear the next major tremor.\"\n      ],\n      \"caption\": \"Never trust the silent ground before a massive fault snaps.\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"How Did the City Burn?\",\n      \"zeilen\": [\n        \"How did eighty percent of a major city vanish in days?\",\n        \"A devastating earthquake struck the Northern California coast first.\",\n        \"Maximum Mercalli shaking collapsed buildings instantly.\",\n        \"Uncontrolled fires broke out across the ruined streets.\",\n        \"More than three thousand victims died in the chaos.\",\n        \"Up to three hundred thousand residents lost their homes.\",\n        \"Only ash remained where a bustling metropolis stood.\",\n        \"Comment FIRE if you would have fled across the bay.\"\n      ],\n      \"caption\": \"How did eighty percent of the city vanish in 1906?\"\n    }\n  ]\n}\n```"
  },
  {
   "rolle": "Hook-Kritiker",
-  "model": "Mistral-Small-3.2-24B-Instruct-2506",
-  "antwort": "```json\n{\n  \"scores\": [6, 7, 8],\n  \"kritik\": [\n    \"The hook opens with vague statements that don't immediately capture attention or create a curiosity gap. The concrete details about the mission failure should be highlighted right from the start. Specificity is crucial for engagement. Fix by starting with the most shocking concrete detail, e.g., 'An oxygen tank detonated in space.'\",\n    \"The hook 'Never trust a single oxygen tank.' is more engaging but lacks immediate concrete shock value. Also, it misses the crucial detail of 'in space.' Starting with the bright space explosion is good, but the immediate context should include 'in space' and the most concrete detail. The other lines follow this theme and are stronger.\",\n    \"The first line 'How did three men survive a moon bomb?' creates a direct curiosity gap. It's specific, shocking, and directly involves the audience in wanting to know more. The subsequent lines successfully build on this curiosity with concrete details and progression. Well-structured and engaging from the start.\"\n  ]\n}\n```"
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"scores\": [8, 3, 3], \"kritik\": [\"Strongest of the three: number first, violent verb, no name, no date. But it is 9 words (rule: opening sentence under 7) and 'bodies fell' implies deaths from the shaking, while the source attributes most deaths to the fires. Fix: split into two staccato beats — 'Three thousand dead. The ground ripped open. Then the fires came.' — and make Frame 0 a burning street/collapsed foundation, not a generic city shot.\", \"No gap at all: 'Never trust...' is a maxim, not a promise, and it names no concrete object a silent scroller can see. It also carries no number and no casualty count, the one pattern that measures best here. Fix: delete it and open on the count and the violence — 'Three thousand died in three days. Fire, not shaking, killed them.' — with Frame 0 on fire in a ruined room.\", \"Two banned mechanisms in one line: a direct question (21% 3-second retention) plus the weak verb 'vanish', and 'a major city' is vague instead of concrete. Fix: state, do not ask, and name the entity: 'Eighty percent burned. Three thousand died.' — Frame 0 on the burning skyline, first spoken word and first visible object identical.\"]}"
  },
  {
   "rolle": "Retention-Kritiker",
-  "model": "gemini-flash-latest",
-  "antwort": "```json\n{\n  \"scores\": [5, 4, 3],\n  \"kritik\": [\n    \"Cut the meta-filler in line 2 ('You are viewing...'), replace the banned passive verb 'happened' in line 9 with an active verb, and loop the final splashdown back to the opening failure.\",\n    \"Replace the preachy opening with a concrete paradox in the first three words, delete the meta-phrase 'You see...', and correct 'crashed' which misstates the safe splashdown.\",\n    \"Eliminate the opening direct question ('How did three men survive...?') as it kills retention, cut the line 2 filler 'You watch...', and shorten line 7 for staccato pacing.\"\n  ]\n}\n```"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"scores\": [8, 6, 4],\n  \"kritik\": [\n    \"End the video with a line that directly closes the opening image (e.g., “That’s how San Francisco turned to ash”) instead of only a CTA.\",\n    \"Replace the vague, abstract opening line with a concrete, visceral hook that includes a striking fact or number.\",\n    \"Remove the question format from the hook; rewrite it as a bold statement (e.g., “Eighty percent of the city vanished in days, reduced to ash”).\"\n  ]\n}"
  },
  {
   "rolle": "Fakten-Kritiker",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\n  \"scores\": [7, 4, 5],\n  \"kritik\": [\n    \"Replace 'looped around the moon for six days' with 'looped around the moon to return safely' because the entire mission took six days, not the loop itself.\",\n    \"Replace 'Teflon tape ignited' with 'combustible Teflon was inside the tank' and 'crashed' with 'splashed down' to maintain factual accuracy.\",\n    \"Replace the opening question 'How did three men survive a moon bomb?' with a staccato statement like 'Three men survived a metal explosion' to respect the channel rule banning direct questions in hooks.\"\n  ]\n}\n```"
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"scores\": [7, 8, 9],\n  \"kritik\": [\n    \"Correct 'without warning' to reflect the 20 to 25 second foreshock documented in the fact sheet, and clarify that the 3,000+ deaths resulted from both shaking and multi-day fires rather than instant ground rupture.\",\n    \"Fix 'two hundred ninety miles' to state the exact rupture distance of 296 miles (or 'nearly 300 miles') as specified in the fact sheet.\",\n    \"Clarify that over 80% of the city was destroyed by the combined earthquake and multi-day fires rather than vanishing instantly.\"\n  ]\n}\n```"
  },
  {
   "rolle": "Stil-Kritiker",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "```json\n{\n  \"scores\": [7, 6, 8],\n  \"kritik\": [\n    \"Variant 0: Too many 'doomed' and 'failed' phrases feel generic. Replace 'Three failures doomed the mission' with 'Oxygen tank exploded, everything went dark' - more visceral, specific. Add concrete detail about the actual explosion sound or crew reaction.\",\n    \"Variant 1: 'You see a bright space explosion' is weak visual language. Change to 'You see the command module go black' or similar. 'They crashed into the South Pacific' - they didn't crash, they splashdowned safely. Fix this factual error.\",\n    \"Variant 2: Strongest - 'How did three men survive a moon bomb?' is compelling. But 'You watch a spacecraft lose all power' is passive. Change to 'You watch their world go dark.' Keep 'free-return path' - good technical detail. 'Splashdown happened' should be 'They splashed down' for human agency.\"\n  ]\n}\n```"
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n \"scores\": [\n  9,\n  4,\n  3\n ],\n \"kritik\": [\n  \"Strong physical verbs ('ripped', 'teared', 'burned') and concrete numbers anchor the story; slightly punchier but already human and rhythmic.\",\n  \"Fails the 'banned words' rule with 'Mercalli shaking' and feels like a technical report; replace with visceral sensory details like 'dust falling from ceilings' or 'glass shattering'.\",\n  \"Violates the strict rule banning direct questions in the hook ('How did...?') and uses the banned passive/weak verb 'vanished'; it also leans into generic filler like 'devastating earthquake'.\"\n ]\n}"
  },
  {
   "rolle": "Chefredakteur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Apollo 13 Disaster Summary\",\n  \"zeilen\": [\n    \"An oxygen tank detonated in space.\",\n    \"The crew lost power and air.\",\n    \"Lights went out across the command module.\",\n    \"The lunar module became their lifeboat.\",\n    \"Mission control plotted a risky free‑return path.\",\n    \"They looped around the Moon with dwindling supplies.\",\n    \"Cold, wet cabin left them shivering for days.\",\n    \"They splashed down safely in the South Pacific.\",\n    \"Comment SURVIVED if you believe luck saved them.\"\n  ],\n  \"caption\": \"Oxygen tank exploded, crew survived against odds. Comment SURVIVED.\"\n}"
+  "antwort": "{\n  \"titel\": \"3,000 Lives Erased\",\n  \"zeilen\": [\n    \"Three thousand dead. The ground ripped open.\",\n    \"A magnitude 7.9 quake shattered the Pacific coast instantly.\",\n    \"Forty‑two seconds of brutal shaking tore streets apart.\",\n    \"Buildings crumbled, foundations tore in a heartbeat.\",\n    \"Then massive flames erupted, devouring the wreckage for days.\",\n    \"Eighty percent of San Francisco turned to ash within hours.\",\n    \"Three hundred thousand people were left homeless overnight.\",\n    \"Comment ASH if you would have survived the ruins.\"\n  ],\n  \"caption\": \"Three thousand dead as fire and quake turned San Francisco to ash in 1906.\"\n}"
  },
  {
   "rolle": "Autor",
-  "model": "gemini-3.7-flash",
-  "antwort": "```json\n{\"zeile\": \"Three hardships that struck astronauts—number three was worst.\"}\n```"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"zeile\": \"Three brutal horrors of the 1906 quake: #3 left 300,000 homeless.\"}"
  },
  {
   "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"zeile\": \"Never trust space hardware without testing.\"}"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"zeile\": \"Never ignore a sudden 42-second ground fracture.\"}"
  },
  {
   "rolle": "Faktenpruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 1,\n      \"art\": \"ungenau\",\n      \"warum\": \"Die Aussage \\\"The crew lost power and air\\\" fasst die Situation zusammen, aber laut Quelle wurde nur das elektrische System des Servicemoduls und ein Teil des Lebenserhaltungssystems deaktiviert; die Besatzung hatte nach dem Umstieg auf das Lunar Module weiterhin Strom und Atemluft.\"\n    },\n    {\n      \"zeile\": 4,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Text nennt zwar, dass die Missionskontrolle neue Verfahren improvisierte, aber er spricht nicht von einer \\\"riskanten free‑return path\\\". Diese Formulierung ist nicht im Quelltext belegt.\"\n    },\n    {\n      \"zeile\": 6,\n      \"art\": \"ungenau\",\n      \"warum\": \"Der Quelltext spricht von einem \\\"chilly and wet cabin\\\" und großer Härte, aber nicht explizit von \\\"shivering for days\\\". Das Wort \\\"shivering\\\" ist eine dramatisierende Ergänzung.\"\n    }\n  ]\n}"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"probleme\": [\n    {\n      \"zeile\": 5,\n      \"art\": \"ungenau\",\n      \"warum\": \"The source states that 'over 80% of the city was destroyed' and 'Extensive fires soon broke out in San Francisco and lasted for several days', but it does not specify that the destruction happened 'within hours'.\"\n    }\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
  },
  {
   "rolle": "Korrektor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"neu\": {\"4\": \"Mission control improvised new procedures to keep them alive.\"}}"
+  "antwort": "{\"zeile\": \"Why did a 7.9 quake destroy over 80% of San Francisco?\"}"
  },
  {
-  "rolle": "Faktenpruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 0,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Satz „Never trust space hardware without testing.“ ist eine allgemeine Aussage/Meinung und wird im Quelltext nicht erwähnt. Er ist keine durch die Quelle gestützte Tatsache.\"\n    }\n  ]\n}"
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"belegt\": true, \"zitate\": [\"Extensive fires soon broke out in San Francisco and lasted for several days. More than 3,000 people died and over 80% of the city was destroyed.\"]}"
  },
  {
   "rolle": "Korrektor",
-  "model": "gemini-flash-latest",
-  "antwort": "```json\n{\"neu\": {\"0\": \"Two days into Apollo 13, an oxygen tank exploded.\"}}\n```"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Why did over 80% burn and 3,000 die?\"}"
  },
  {
-  "rolle": "Faktenpruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"probleme\": []\n}"
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"Extensive fires soon broke out in San Francisco and lasted for several days. More than 3,000 people died and over 80% of the city was destroyed.\"]}\n```"
  }
 ]
