@@ -1,13 +1,5 @@
 [
  {
-  "palette": "lime",
-  "hook": "zoom",
-  "uebergang": "pixel",
-  "chat": "dunkel",
-  "muster": "streifen",
-  "erzaehlung": "mythos"
- },
- {
   "palette": "candy",
   "hook": "split",
   "uebergang": "flip",
@@ -157,6 +149,14 @@
   "uebergang": "zoom",
   "chat": "dunkel",
   "muster": "kreise",
+  "erzaehlung": "ergebnis_zuerst"
+ },
+ {
+  "palette": "sunset",
+  "hook": "zoom",
+  "uebergang": "pixel",
+  "chat": "dunkel",
+  "muster": "streifen",
   "erzaehlung": "ergebnis_zuerst"
  }
 ]
