@@ -81,7 +81,7 @@ jobs:
       ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
       GF_GEPLANT: ${{ github.event.inputs.geplant }}
-      GF_POSTEN: ${{ github.event.inputs.posten || vars.GF_POSTEN || '0' }}
+      GF_POSTEN: ${{ vars.GF_POSTEN == '1' && github.event.inputs.posten == '1' && '1' || '0' }}
       PYTHONUNBUFFERED: "1"
       HAS_VAULT: ${{ secrets.VAULT_TOKEN != '' }}
       NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
