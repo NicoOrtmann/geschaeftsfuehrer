@@ -886,6 +886,30 @@ def hook_belegen(d, quelle, nische, cfg, runden=2):
     raise kritiker_check.HarteSperre(f"Hook-Zeile ohne Beleg in '{QUELL_TITEL}': {d['zeilen'][0][:80]}")
 
 
+def einstieg_planen(cfg):
+    import wochenbrief
+    wochenbrief.anwenden(cfg.get("_muse"), HOOK_PLAN[0] or [])
+    # Keine widersprüchliche Zählvorgabe neben einer gesperrten Zahl.
+    if "zahl" in HOOK_PLAN[1] and re.search(
+            r"zählend|zaehlend|zahl(en)?[ -]?(hook|einstieg)|mit (einer )?zahl|number.first",
+            cfg.get("experiment") or "", re.I):
+        cfg["experiment"] = ""
+
+
+def finaler_einstieg(d, quelle, nische, cfg):
+    import kritiker_check
+    vorher = d["zeilen"][0]
+    d = hook_belegen(d, quelle, nische, cfg)
+    if nische == "geschichte" and serie.mechanismus(d["zeilen"][0]) in HOOK_PLAN[1]:
+        d = hook_erzwingen(d, nische, cfg, quelle, runden=2)
+        d = hook_belegen(d, quelle, nische, cfg, runden=0)
+    if nische == "geschichte" and d["zeilen"][0] != vorher:
+        if not faktenpruefer(d, quelle, nische, cfg)[0]:
+            raise kritiker_check.HarteSperre("Neuer Einstieg scheitert an Faktenprüfung")
+    d["mechanismus"] = serie.mechanismus(d["zeilen"][0])
+    return d
+
+
 def _bauen(nische, bisher, *, vorcheck_versuche=3):
     import kritiker_check
 
@@ -899,6 +923,7 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
     EREIGNIS_JAHR[0] = None
     cfg = dict(auto.NICHEN[nische], _nische=nische)
     frueher = gedaechtnis_laden(nische)
+    einstieg_planen(cfg)
     thema = themen_wahl(nische, cfg)
     if cfg.get("render") == "tryai":
         import tryai_tricks
@@ -971,8 +996,7 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
         if runde == 4:
             raise RuntimeError("Fakten nach 5 Runden nicht sauber -> verworfen")
         d = korrektor(d, quelle, nische, cfg, probleme)
-    d = hook_belegen(d, quelle, nische, cfg)
-    d["mechanismus"] = serie.mechanismus(d["zeilen"][0])   # Korrektor/Notschnitt/Beleg-Umbau koennen Zeile 1 geaendert haben
+    d = finaler_einstieg(d, quelle, nische, cfg)
     d["familie"] = serie.familie(thema)   # dieselbe Eingabe wie bei der Themenwahl
     gruende = serie.sperren(nische, {"hook": d["zeilen"][0], "thema": thema, "quelle": url, "mechanismus": d["mechanismus"],
                                      "familie": d["familie"]}, frueher)

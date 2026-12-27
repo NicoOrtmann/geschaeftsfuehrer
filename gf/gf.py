@@ -11,7 +11,7 @@ import datetime, json, os, pathlib, sys, traceback
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).parent
 sys.path.insert(0, str(ROOT))
-import auto, gehirn, post, termine  # noqa: E402
+import auto, gehirn, post, termine, wochenbrief  # noqa: E402
 
 VAULT = pathlib.Path(os.environ.get("VAULT_DIR", ROOT.parent / "vault"))
 GF_VAULT = VAULT / "02 Projekte" / "00 Aktiv" / "Geschaeftsfuehrer"
@@ -122,6 +122,12 @@ def _produziere(nische, daten):
     # Wächter 11.12.: ein zweiter Versuch, statt den Slot bei LLM-Aussetzern/ungueltigem Skript zu verlieren
     for versuch in range(2):
         daten["versuch"] = versuch + 1
+        info = wochenbrief.lesen(VAULT, HEUTE, nische)
+        auto.NICHEN[nische]["_muse"] = info
+        if info:
+            daten["muse"] = info
+        else:
+            daten.pop("muse", None)
         try:
             titel, q, sperrt = team.bauen(nische, bisher)
             break
@@ -143,13 +149,16 @@ def _produziere(nische, daten):
     auto.STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
     ordner = max((auto.OUT / nische).glob("*/script.json"), key=lambda f: f.stat().st_mtime).parent
     d = json.loads((ordner / "script.json").read_text(encoding="utf-8"))
+    if info.get("vorgabe") and d.get("zeilen"):
+        import serie
+        info["treffer"] = serie.mechanismus(d["zeilen"][0]) == info["vorgabe"]
     eintrag = {"nische": nische, "titel": titel, "qc": q.get("ok"), "note": d.get("video_note"),
                "noten_runden": [r.get("note") for r in d.get("noten_runden") or []],
                "umbau_sek": (d.get("noten_runden") or [{}])[-1].get("sek"),
                **({} if CI else {"skript_note": d.get("skript_note"), "el_zeichen": d.get("el_zeichen")}),   # Review 12.12.: Kontodetails nicht ins oeffentliche Repo-Log
                "ausweichstimme": d.get("ausweichstimme"),
                "note_unter_mindest": (ordner / "NOTE_UNTER_MINDEST").exists(),
-               "stimme": d.get("stimme"), "experiment": auftrag.get("experiment"), "ordner": ordner.name, "sperrt": sperrt}
+               "stimme": d.get("stimme"), "experiment_geplant": auftrag.get("experiment"), "ordner": ordner.name, "sperrt": sperrt}
     if sperrt or (ordner / "SPERREN").exists():
         grund = (ordner / "SPERREN").read_text(encoding="utf-8").strip() if (ordner / "SPERREN").exists() else ""
         eintrag["post"] = (f"gesperrt ({grund[:300]})" if grund.startswith("harte Sperre")
@@ -467,7 +476,7 @@ def ueberwachung(datum=None, pushen=True):
 
 def bericht():
     ueber, _ = ueberwachung()
-    text = f"## Tagesbericht {HEUTE}\n\n" + ueber
+    text = f"## Tagesbericht {HEUTE}\n\n" + ueber + wochenbrief.bericht(_tag(HEUTE))
     GF_VAULT.mkdir(parents=True, exist_ok=True)
     (GF_VAULT / "Berichte").mkdir(exist_ok=True)
     kopf = f"---\nname: gf-bericht-{HEUTE}\ndescription: Tagesbericht des FreeLLM-Geschaeftsfuehrers vom {HEUTE}\n---\n"
