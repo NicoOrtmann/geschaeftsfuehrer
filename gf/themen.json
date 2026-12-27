@@ -1,16 +1,18 @@
 {
  "geschichte": {
   "offen": [
-   "Ripper Street: 11 throats slit in white rooms. Body parts scattered and drowned.",
-   "Wendigo man: One victim's face carved with ritualistic knife marks.",
-   "The Isdal Woman: A corpse with a mysterious packet in her tailbone.",
-   "Lead Masks Case: Two corpses decayed under heavy lead sheets.",
-   "Overtoun Bridge: Six hundred dogs leaped off one granite ledge.",
-   "Villisca axe murders: Eight skulls smashed inside locked rooms.",
-   "The Halifax Explosion: 1,765 victims incinerated by a steam shockwave.",
    "The Somers Town Massacre: Four heads severed from a single crime scene.",
    "Erdington murders: Two women murdered 157 years apart in identical spots.",
-   "Spring-heeled Jack: Four women clawed by blue flames."
+   "Eppstein murders: Three girls buried beneath a carpet.",
+   "Whale fall: A whale's skull crushed under a boulder.",
+   "D.B. Cooper: A pilot saw parachutes trail behind the jet.",
+   "Ivan Orlov: A child survived radiation that killed adults.",
+   "Mariana Trench: A camera melted inside the ocean's depths.",
+   "Soviet submarine K-141: Ice crushed the upper deck in seconds.",
+   "The Isdal Woman: A corpse with a mysterious packet in her tailbone.",
+   "Overtoun Bridge: Six hundred dogs leaped off one granite ledge.",
+   "Villisca axe murders: Eight skulls smashed inside locked rooms.",
+   "The Halifax Explosion: 1,765 victims incinerated by a steam shockwave."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -650,7 +652,15 @@
    "SS Ourang Medan: Thirty-three sailors frozen with arms outstretched.",
    "Beast of Gévaudan: One predator tore one hundred thirteen throats.",
    "Dyatlov Pass incident: Nine hikers cut their tent from the inside.",
-   "Somerton Man: 'Tamam Shud' written on dead skin."
+   "Somerton Man: 'Tamam Shud' written on dead skin.",
+   "Ripper Street: 11 throats slit in white rooms. Body parts scattered and drowned.",
+   "Spring-heeled Jack: Four women clawed by blue flames.",
+   "Lead Masks Case: Two corpses decayed under heavy lead sheets.",
+   "Wendigo man: One victim's face carved with ritualistic knife marks.",
+   "D.b. Cooper: One man shredded a bundle with a hatchet.",
+   "Titanic: A body found in a lifeboat without a tag.",
+   "Ripper Street: Thirteen throats crushed inside white rooms.",
+   "Villisca axe murders: Eight skulls caved in by heavy blows."
   ]
  },
  "ai-tricks": {

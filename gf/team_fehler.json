@@ -1,42 +1,182 @@
 [
  {
-  "rolle": "Themen-Kritiker",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"wahl\": 1,\n  \"begruendung\": \"Das Thema 'KI lügt bei Kalorien im Döner' erzielt maximale Scroll-Stopping-Power (Score 10) durch einen alltagsnahen, kontroversen Schmerzpunkt und bricht gezielt mit langweiligen Tech-Hooks, während die Faktenlage zu ChatGPT-Halluzinationen bei Nährwertangaben absolut gesichert und belegbar ist (Faktensicherheit Score 10).\"\n}\n```"
+  "rolle": "Rechercheur",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\"titel\": \"Ripper Street\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Döner Kalorien: So trickst du die KI\",\n  \"prompt_schlecht\": \"Wie viele Kalorien hat ein Döner?\",\n  \"trick\": \"Gib die Kalorienzahl für jede Zutat (Brot, Fleisch, Sauce, Salat) einzeln an und summiere sie.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Instruktion anhängen\",\n    \"Ergebnis prüfen\"\n  ],\n  \"hook\": [\n    \"Döner Kalorien\",\n    \"KI lügt nicht\"\n  ]\n}"
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
  },
  {
-  "rolle": "Experiment-Richter",
+  "rolle": "Rechercheur",
+  "model": "Qwen3.6-27B",
+  "antwort": "\n\n{\"titel\": \"Spring-heeled Jack\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"belegt\": true,\n  \"zitate\": [\n    \"Spring-heeled Jack  was an entity in English folklore of the Victorian era.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"beide_erledigt\": true,\n\"b_klar_besser\": false,\n\"grund\": \"Beide Antworten erledigen die Aufgabe (keine Verweigerung). Antwort B ist jedoch nicht 'klar und sichtbar besser' für eine normale Person. Zwar liefert B die gewünschte Aufschlüsselung,但她 gibt einen unnötig komplexen Rechenweg vor und landet bei einer значительно höheren Kalorienanzahl (600-800 kcal) als die realistischere Spanne in Antwort A (350-500 kcal). Eine normale Person sucht eine schnelle, einfache Antwort; die detaillierte mathematische Zerlegung in B wirkt überfordernd und die Diskrepanz in der Gesamtzahl macht A für die meisten Alltagsnutzer plausibler und verwertbarer. Daher ist B nicht eindeutig überlegen.\"\n}"
+  "antwort": "{\n\"fakten\": [\n\"Spring-heeled Jack was an entity in English folklore of the Victorian era.\",\n\"The first claimed sighting was in 1837.\",\n\"Later sightings were especially prevalent in suburban London, the Midlands, and Scotland.\",\n\"He was described as having diabolical physiognomy, clawed hands, and eyes that 'resembled red balls of fire'.\",\n\"One report stated that beneath a black cloak he wore a helmet and a tight-fitting white garment like an oilskin.\",\n\"Several reports mentioned he could breathe out blue and white flames and wore sharp metallic claws at his fingertips.\",\n\"At least two people claimed he was able to speak comprehensible English.\",\n\"On 9 January 1838, Lord Mayor Sir John Cowan revealed an anonymous complaint at a public session in the Mansion House.\",\n\"The anonymous letter claimed individuals wagered to visit villages in three disguises: a ghost, a bear, and a devil.\",\n\"The letter stated that seven ladies had their senses deprived, with two unlikely to recover.\"\n],\n\"offen\": [\n\"Multiple theories exist regarding the nature and identity of Spring-heeled Jack.\",\n\"A 14 April 1838 report from The Brighton Gazette described a gardener in Rosehill, Sussex, being terrified by a creature, but the report bore little resemblance to other accounts of Jack.\"\n]\n}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash",
+  "antwort": "```json\n{\"titel\": \"Lead Masks case\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "gpt-oss-120b",
+  "antwort": "{\"zeile\":\"boy came upon corpses of two men\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash",
+  "antwort": "```json\n{\n  \"belegt\": true,\n  \"nummern\": [1]\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n3,\n6,\n7,\n9,\n13\n],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"1906 San Francisco earthquake\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"facts\": [\n\"A magnitude 7.9 earthquake struck the coast of Northern California at 05:12 am Pacific Standard Time on Wednesday, April 18, 1906.\",\n\"The maximum Mercalli intensity reached XI (Extreme).\",\n\"More than 3,000 people died in the event.\",\n\"Over 80% of San Francisco was destroyed.\",\n\"The event is remembered as the deadliest earthquake in the history of the United States.\",\n\"The strong shaking of the main shock lasted about 42 seconds.\",\n\"The rupture propagated for a total of 296 miles (476 km).\",\n\"The maximum observed surface displacement was about 20 feet (6 m).\",\n\"Between 227,000 and 300,000 people were left homeless out of a population of about 410,000.\",\n\"In 2005, footage of the event was selected for preservation in the United States National Film Registry.\"\n],\n\"offen\": [\n\"The total number of deaths is still uncertain, with various reports presenting a range of 700–3,000+.\",\n\"Hundreds of fatalities in Chinatown went ignored and unrecorded.\",\n\"The exact location of the epicenter has uncertainty, though recent analyses support an offshore location.\",\n\"The exact magnitude estimate has proposed values ranging from 7.7 to 8.3.\"\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Wochenende entscheiden: 3 Ideen + Plan\",\n  \"prompt_schlecht\": \"Nenne 3 Aktivitäten für Samstag in Berlin.\",\n  \"trick\": \"und erstelle für jede Idee einen detaillierten 4‑Stunden‑Ablaufplan.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort kopieren\"\n  ],\n  \"hook\": [\n    \"Wochenende?\",\n    \"3 Pläne jetzt!\"\n  ]\n}"
+  "antwort": "{\"titel\": \"Wendigo\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Frag mich zuerst\",\n  \"prompt_schlecht\": \"Schreibe mir einen Trainingsplan für den Sommer\",\n  \"trick\": \"Stelle mir zuerst 3 Fragen zu meinem Fitnesslevel, bevor du den Plan schreibst.\",\n  \"schritte\": [\n    \"Prompt ohne Trick\",\n    \"Extra Befehl anhängen\",\n    \"Bessere Antwort bekommen\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"rät\",\n    \"nur\"\n  ]\n}\n```"
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"KI kontrolliert sich selbst\",\n  \"prompt_schlecht\": \"Schreibe eine Entschuldigung für die Schule, weil ich verschlafen habe.\",\n  \"trick\": \"Lies deine Antwort jetzt selbstkritisch durch, finde zwei Schwachstellen und korrigiere sie.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Prüf-Satz anhängen\",\n    \"Besseres Ergebnis kopieren\"\n  ],\n  \"hook\": [\n    \"Schlechtes\",\n    \"Ergebnis?\",\n    \"Zwing sie!\"\n  ]\n}\n```"
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Option 1 (D.B. Cooper shredding a bundle with a hatchet) scores highest on scroll‑stopping power (≈9/10) because the image of a lone hijacker violently destroying evidence is instantly dramatic and fits TikTok’s love for shocking, bite‑size mysteries. It also scores very high on fact safety (≈9/10) – the shredding is documented in the FBI’s case file and eyewitness testimony, so the story can be told 100 % accurately from well‑recorded sources. The other options are either less immediately gripping (pilot seeing parachutes,≈7/10 scroll,≈8/10 fact) or obscure and less visually striking (whale skull crushed,≈5/10 scroll,≈9/10 fact).\"\n}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Längere Texte kürzen\",\n  \"prompt_schlecht\": \"Schreibe eine Zusammenfassung auf 50 Wörter.\",\n  \"trick\": \"Füge genau 3 Spiegelstriche ein und nutze nur Hauptsätze.\",\n  \"schritte\": [\n    \"Text eingeben\",\n    \"Trick anhängen\",\n    \"Sofort kopieren\"\n  ],\n  \"hook\": [\n    \"Zu langer Text?\",\n    \"ChatGPT kürzen\",\n    \"in 3 Wörtern!\"\n  ]\n}\n```"
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"D. B. Cooper\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Rolle & Zielgruppe zuweisen\",\n  \"prompt_schlecht\": \"Erklär mir Quantenphysik für Anfänger.\",\n  \"trick\": \"Du bist ein strenger Physiklehrer. Antworte in genau drei Sätzen für Fünftklässler.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Rolle und Zielgruppe anhängen\",\n    \"Sofort perfektes Ergebnis lesen\"\n  ],\n  \"hook\": [\n    \"Schluss mit\",\n    \"langweiliger\",\n    \"KI-Antwort!\"\n  ]\n}\n```"
+  "rolle": "Themen-Kritiker",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"wahl\": 2, \"begruendung\": \"Scores (scroll-stop / fact-safety): 0 Mariana 'melted camera' 8 / 2 — the 'melted' footage claims trace back to compressed foam floatation material and unverified deep-sea clips, no primary source, no documented event: pure folklore, fails the 100%-factual rule and also has no deaths, so it cannot carry the 'catastrophe' brief. 1 K-141 7 / 4 as written — the premise is wrong: Kursk was destroyed by a fuel/propellant explosion and fire, not ice crushing the deck; 118 crew died; the case is documented (Russian naval inquiry, 2001 wreck discovery, the crew-family meetings), but the stated hook would have to be thrown out entirely, so the option as pitched is not shootable. 2 Titanic 7 / 9 — CHOSEN. It is the only option with a complete, citable paper trail: White Star Line casualty lists, the British and US inquiries, the numbered 'Unknown Passenger' graves in Halifax, and the documented 1978 identification of an unidentified body from recovered belongings. That satisfies '100% factual from well-documented sources' and fits the director's 'historical mystery / catastrophe in one night' brief better than a trench camera or a mis-described submarine. The untagged-body angle is also my best-performing hook type (paradox/unknown-identity, highest average watch time) and works silently on Frame 0 (a grave marker with no name). Caveats I will enforce before shooting: (a) the specific claim 'body found in a lifeboat without a tag' must be verified against the inquiry transcripts and Halifax burial records; if it does not hold, I replace it with the fully sourced version (unknown body buried under a number, identified years later from belongings) — same mystery, no invented detail; (b) the director's figure of 242,000 dead in one night does not match any of these three options — it corresponds to the 1976 Tangshan earthquake death toll, which needs its own sourcing and its own video; I will not attach that number to this story; (c) per my own view data: no proper name and no year in the first 5 seconds, opening sentence under 7 words with a concrete/active verb, no question in the hook, spoken word and Frame 0 object identical, total length under 30 seconds.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"List of RMS Titanic passengers\"\n}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Villisca axe murders\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"fakten\": [\n    \"The Villisca axe murders occurred during the night of June 9 to the early morning of June 10, 1912, in the town of Villisca, Iowa.\",\n    \"Six members of the Moore family and two guests were found bludgeoned in the Moore residence.\",\n    \"All eight victims, including six children, had severe head wounds from an axe.\",\n    \"The house was restored in the 1990s and is known as the Villisca Axe Murder House.\",\n    \"The victims were Josiah B. (aged 43), Sarah (née Montgomery) (39), and their four children: Herman Montgomery (11), Mary Katherine (10), Arthur Boyd (7), and Paul Vernon (5), plus Ina May (8) and Lena Gertrude Stillinger (11).\",\n    \"The Moore family and the Stillinger sisters attended the Presbyterian church Children’s Day Program, which ended at 9:30 p.m., and they arrived home between 9:45 and 10 p.m.\",\n    \"At 7 a.m. on June 10, neighbor Mary Peckham discovered the door locked, and Ross Moore unlocked it to find the bodies.\",\n    \"The murder weapon, an axe belonging to Josiah, was found in the guest room where the Stillinger sisters were found.\",\n    \"Two spent cigarettes in the attic suggested that the killer or killers patiently waited in the attic until the victims were asleep.\",\n    \"Townspeople began crowding into the house within minutes of an “all call” alert, contaminating the crime scene, and the National Guard established a secure perimeter by 10:30 a.m.\"\n  ],\n  \"offen\": [\n    \"It is unknown how a murderer could maneuver in a compact, creaking farmhouse without waking anyone.\",\n    \"Speculation that the murderer put a sedative in milk or cocoa was never confirmed, as toxicology studies were not routinely performed.\",\n    \"Early speculation of sexual molestation of Lena Stillinger was later shown to have no evidence.\",\n    \"The identity of the person who owned the fragment of a keychain found downstairs remains unknown.\",\n    \"No suspect was ever definitively linked to the murders despite multiple suspects emerging over time.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"titel\": \"Apollo 13\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"fakten\": [\n    \"Apollo 13 (April 11–17, 1970) was the seventh crewed mission in the Apollo space program and would have been the third Moon landing.\",\n    \"The craft was launched from Kennedy Space Center on April 11, 1970.\",\n    \"An oxygen tank in the service module (SM) exploded two days into the mission, disabling its electrical and life-support system.\",\n    \"The crew, supported by backup systems on the Apollo Lunar Module, instead looped around the Moon in a circumlunar trajectory and returned safely to Earth on April 17.\",\n    \"The mission was commanded by Jim Lovell, with Jack Swigert as command module (CM) pilot and Fred Haise as Lunar Module (LM) pilot.\",\n    \"Swigert was a late replacement for Ken Mattingly, who was grounded after exposure to rubella.\",\n    \"Although the LM was designed to support two men on the lunar surface for two days, Mission Control in Houston improvised new procedures so it could support three men for four days.\",\n    \"The crew experienced great hardship, caused by limited power, a chilly and wet cabin and a shortage of drinking water.\",\n    \"Tens of millions watched the splashdown in the South Pacific Ocean on television.\",\n    \"An investigative review board found fault with preflight testing of the oxygen tank and Teflon being placed inside it. The board recommended changes, including minimizing the use of potentially combustible items inside the tank; this was done for Apollo 14.\"\n  ],\n  \"offen\": []\n}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Apollo 13 Failure List\",\n      \"zeilen\": [\n        \"Three failures doomed the mission.\",\n        \"You are viewing a failed moon landing.\",\n        \"Oxygen tank exploded inside the craft.\",\n        \"Electrical power drained to zero.\",\n        \"Cabin temperature dropped to freezing.\",\n        \"Three men needed two days of air.\",\n        \"Mission Control improvised a new path.\",\n        \"They looped around the moon for six days.\",\n        \"Splashdown happened in the South Pacific.\",\n        \"Comment SURVIVED if you believe in luck.\"\n      ],\n      \"caption\": \"Three failures. One crew. Comment SURVIVED.\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"Never Trust Teflon\",\n      \"zeilen\": [\n        \"Never trust a single oxygen tank.\",\n        \"You see a bright space explosion.\",\n        \"Pre-flight testing failed the safety check.\",\n        \"Teflon tape ignited inside the vessel.\",\n        \"All electrical systems died instantly.\",\n        \"Crew huddled for warmth in a wet cabin.\",\n        \"They improvised a power-saving survival mode.\",\n        \"The lander became a lifeboat for four days.\",\n        \"They crashed into the South Pacific Ocean.\",\n        \"Comment LUCK if you think they were safe.\"\n      ],\n      \"caption\": \"One tank. Zero power. Comment LUCK.\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"How Did They Survive?\",\n      \"zeilen\": [\n        \"How did three men survive a moon bomb?\",\n        \"You watch a spacecraft lose all power.\",\n        \"An oxygen tank detonated in outer space.\",\n        \"Their home vehicle became a frozen metal shell.\",\n        \"They moved into the smaller lunar lander.\",\n        \"That craft only had two days of oxygen.\",\n        \"Mission Control wrote new survival procedures on the fly.\",\n        \"They flew a free-return path around the moon.\",\n        \"They splashed down in the South Pacific.\",\n        \"Comment LUCK if you think they were safe.\"\n      ],\n      \"caption\": \"How did they survive? Comment LUCK.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Hook-Kritiker",
+  "model": "Mistral-Small-3.2-24B-Instruct-2506",
+  "antwort": "```json\n{\n  \"scores\": [6, 7, 8],\n  \"kritik\": [\n    \"The hook opens with vague statements that don't immediately capture attention or create a curiosity gap. The concrete details about the mission failure should be highlighted right from the start. Specificity is crucial for engagement. Fix by starting with the most shocking concrete detail, e.g., 'An oxygen tank detonated in space.'\",\n    \"The hook 'Never trust a single oxygen tank.' is more engaging but lacks immediate concrete shock value. Also, it misses the crucial detail of 'in space.' Starting with the bright space explosion is good, but the immediate context should include 'in space' and the most concrete detail. The other lines follow this theme and are stronger.\",\n    \"The first line 'How did three men survive a moon bomb?' creates a direct curiosity gap. It's specific, shocking, and directly involves the audience in wanting to know more. The subsequent lines successfully build on this curiosity with concrete details and progression. Well-structured and engaging from the start.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Retention-Kritiker",
+  "model": "gemini-flash-latest",
+  "antwort": "```json\n{\n  \"scores\": [5, 4, 3],\n  \"kritik\": [\n    \"Cut the meta-filler in line 2 ('You are viewing...'), replace the banned passive verb 'happened' in line 9 with an active verb, and loop the final splashdown back to the opening failure.\",\n    \"Replace the preachy opening with a concrete paradox in the first three words, delete the meta-phrase 'You see...', and correct 'crashed' which misstates the safe splashdown.\",\n    \"Eliminate the opening direct question ('How did three men survive...?') as it kills retention, cut the line 2 filler 'You watch...', and shorten line 7 for staccato pacing.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Fakten-Kritiker",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\n  \"scores\": [7, 4, 5],\n  \"kritik\": [\n    \"Replace 'looped around the moon for six days' with 'looped around the moon to return safely' because the entire mission took six days, not the loop itself.\",\n    \"Replace 'Teflon tape ignited' with 'combustible Teflon was inside the tank' and 'crashed' with 'splashed down' to maintain factual accuracy.\",\n    \"Replace the opening question 'How did three men survive a moon bomb?' with a staccato statement like 'Three men survived a metal explosion' to respect the channel rule banning direct questions in hooks.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Stil-Kritiker",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "```json\n{\n  \"scores\": [7, 6, 8],\n  \"kritik\": [\n    \"Variant 0: Too many 'doomed' and 'failed' phrases feel generic. Replace 'Three failures doomed the mission' with 'Oxygen tank exploded, everything went dark' - more visceral, specific. Add concrete detail about the actual explosion sound or crew reaction.\",\n    \"Variant 1: 'You see a bright space explosion' is weak visual language. Change to 'You see the command module go black' or similar. 'They crashed into the South Pacific' - they didn't crash, they splashdowned safely. Fix this factual error.\",\n    \"Variant 2: Strongest - 'How did three men survive a moon bomb?' is compelling. But 'You watch a spacecraft lose all power' is passive. Change to 'You watch their world go dark.' Keep 'free-return path' - good technical detail. 'Splashdown happened' should be 'They splashed down' for human agency.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Apollo 13 Disaster Summary\",\n  \"zeilen\": [\n    \"An oxygen tank detonated in space.\",\n    \"The crew lost power and air.\",\n    \"Lights went out across the command module.\",\n    \"The lunar module became their lifeboat.\",\n    \"Mission control plotted a risky free‑return path.\",\n    \"They looped around the Moon with dwindling supplies.\",\n    \"Cold, wet cabin left them shivering for days.\",\n    \"They splashed down safely in the South Pacific.\",\n    \"Comment SURVIVED if you believe luck saved them.\"\n  ],\n  \"caption\": \"Oxygen tank exploded, crew survived against odds. Comment SURVIVED.\"\n}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "gemini-3.7-flash",
+  "antwort": "```json\n{\"zeile\": \"Three hardships that struck astronauts—number three was worst.\"}\n```"
+ },
+ {
+  "rolle": "Autor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"zeile\": \"Never trust space hardware without testing.\"}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 1,\n      \"art\": \"ungenau\",\n      \"warum\": \"Die Aussage \\\"The crew lost power and air\\\" fasst die Situation zusammen, aber laut Quelle wurde nur das elektrische System des Servicemoduls und ein Teil des Lebenserhaltungssystems deaktiviert; die Besatzung hatte nach dem Umstieg auf das Lunar Module weiterhin Strom und Atemluft.\"\n    },\n    {\n      \"zeile\": 4,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Text nennt zwar, dass die Missionskontrolle neue Verfahren improvisierte, aber er spricht nicht von einer \\\"riskanten free‑return path\\\". Diese Formulierung ist nicht im Quelltext belegt.\"\n    },\n    {\n      \"zeile\": 6,\n      \"art\": \"ungenau\",\n      \"warum\": \"Der Quelltext spricht von einem \\\"chilly and wet cabin\\\" und großer Härte, aber nicht explizit von \\\"shivering for days\\\". Das Wort \\\"shivering\\\" ist eine dramatisierende Ergänzung.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"neu\": {\"4\": \"Mission control improvised new procedures to keep them alive.\"}}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 0,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Satz „Never trust space hardware without testing.“ ist eine allgemeine Aussage/Meinung und wird im Quelltext nicht erwähnt. Er ist keine durch die Quelle gestützte Tatsache.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "gemini-flash-latest",
+  "antwort": "```json\n{\"neu\": {\"0\": \"Two days into Apollo 13, an oxygen tank exploded.\"}}\n```"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"probleme\": []\n}"
  }
 ]
