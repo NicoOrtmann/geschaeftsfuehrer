@@ -406,6 +406,28 @@ def ersatz_aus_artikel(thema):
     return thema
 
 
+# Artikel mit eigenem zeitgenössischem Bildmaterial. Nur Kandidaten, keine Freigabe.
+ARCHIVRESERVE = {"1906 San Francisco earthquake": 1906, "Apollo 13": 1970,
+                 "Hindenburg disaster": 1937, "Johnstown Flood": 1889, "Halifax Explosion": 1917}
+
+
+def archivreserve(schon, versucht):
+    """Erst Bildbestand prüfen, dann aus dem Artikel ein neues Thema bilden."""
+    for name, jahr in ARCHIVRESERVE.items():
+        if (name in versucht or name.lower() in schon or any(name.lower() in b for b in BISHER)
+                or serie.familie(name) in FAMILIEN_GESPERRT):
+            continue
+        versucht.add(name)
+        bilder = einmalige_bilder(medien.artikel_bilder(name))
+        if len(bilder) < 8 or len(zeit_bilder(bilder, jahr)) < MIN_ECHTE_BILDER:
+            continue
+        thema = ersatz_aus_artikel(name)
+        if thema != name and serie.familie(thema) not in FAMILIEN_GESPERRT:
+            print(f"  Archivreserve nach Bildmangel: {name}")
+            return thema
+    return None
+
+
 FORMAT = ("English. 7 to 11 spoken lines, 65 to 85 words in total (about 28-32 seconds). Line 1 is the hook (max 10 words). "
           "Short, plain sentences, one idea per line, every line moves the story. No emojis, no hashtags. "
           "Last line is a keyword comment CTA: 'Comment <ONE KEYWORD IN CAPS> ...' as a reaction or vote, e.g. 'Comment GEL if you would have touched it'. "
@@ -482,7 +504,7 @@ def kritiker_runde(varianten, quelle, nische, cfg):
             except Exception:
                 pass
             print(f"  {name} ausgefallen: {e}")
-    autoren = {e["model"] for e in ROLLEN_LOG if e["rolle"] == "Autor"}
+    autoren = {e["model"] for e in ROLLEN_LOG if e["rolle"] in {"Autor", "Chefredakteur", "Korrektor"}}
     for name in list(urteile):   # S1: Kritiker-Modell != Autor-Modell, sonst zaehlt das Urteil nicht
         m = urteile[name].pop("_modell", None)
         if m and m in autoren:
@@ -504,6 +526,14 @@ def kritiker_runde(varianten, quelle, nische, cfg):
     print(f"  Kritiker ({len(urteile)}): Punkte {summen} -> Variante {best}, Skript-Note {skript_note}"
           if os.environ.get("GITHUB_ACTIONS") != "true" else f"  Kritiker ({len(urteile)}): Variante {best}")
     return best, urteile, skript_note
+
+
+def endnote(d, vorher, note, quelle, nische, cfg):
+    """Die Rohfassung darf weder eine Verbesserung sperren noch eine Verschlechterung freigeben."""
+    if d["zeilen"] == vorher:
+        return note
+    _, _, neu = kritiker_runde([d], quelle, nische, cfg)
+    return neu
 
 
 def chefredakteur(variante, urteile, quelle, nische, cfg, probleme=None):
@@ -877,6 +907,7 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
         schon = [x.lower() for x in json.loads(auto.STATE.read_text(encoding="utf-8")).get(f"{nische}_quellen", [])[-60:]]
     except Exception:
         schon = []
+    versucht = set()
     for versuch in range(vorcheck_versuche):
         try:
             thema, url, quelle = recherche_mit_ersatz(thema, nische, cfg)
@@ -919,9 +950,13 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
         if versuch == vorcheck_versuche - 1:
             raise kritiker_check.HarteSperre(f"Bild-Vorcheck: {vorcheck_versuche} Themen ohne genug zeitlich passende Bilder (zuletzt '{QUELL_TITEL}')")
         BISHER.append(thema.lower())
-        thema = themen_wahl(nische, cfg)
+        # Ab der zweiten Bildabsage innerhalb der bestehenden sechs Produktionsrunden.
+        reserve = (archivreserve(schon, versucht) if nische == "geschichte"
+                   and vorcheck_versuche == 6 and versuch >= 1 else None)
+        thema = reserve or themen_wahl(nische, cfg)
     varianten = autor(thema, quelle, nische, cfg)
     best, urteile, skript_note = kritiker_runde(varianten, quelle, nische, cfg)
+    rohtext = list(varianten[best]["zeilen"])
     d = chefredakteur(varianten[best], urteile, quelle, nische, cfg)
     d = hook_erzwingen(d, nische, cfg, quelle)
     for runde in range(5):
@@ -944,6 +979,7 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
     if gruende:
         raise kritiker_check.HarteSperre(f"vor dem Rendern: {'; '.join(gruende)}")
     d = cta_erzwingen(d, nische, cfg)
+    skript_note = endnote(d, rohtext, skript_note, quelle, nische, cfg)
     ordner = auto.OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{auto.slug(d['titel'])}"
     if ordner.exists():
         ordner = ordner.with_name(ordner.name + datetime.datetime.now().strftime("-%H%M"))

@@ -119,12 +119,14 @@ def ausfuehren(k):
 
 
 def _autor(k, a, b, nische, cfg, kritik="", erzaehlung="klassisch"):
-    return _ruf("Autor",
+    d = _ruf("Autor",
                 "Write the voiceover for a 25-35 second TikTok on 'Try AI'. Host: friendly, curious, honest, talks like a friend.\n" + _de(cfg) +
                 f"NORMAL PROMPT: {k['prompt_schlecht']}\nITS REAL ANSWER: {_kurz(a, 900)}\n\n"
                 f"TRICK PROMPT: {k['prompt_gut']}\nITS REAL ANSWER: {_kurz(b, 900)}\n\nTHE TRICK: {k['trick']}\n\n"
                 "Rules: 7 to 10 spoken lines, 65 to 90 words in total. Line 1 = hook, max 8 words, spoken in under 2.5 seconds. "
                 + _hook_regel(cfg) +
+                " Never invent a poll, statistic, consensus or audience preference. Start from the actual task or visible result. "
+                " Include the exact tested instruction as its own spoken prompt line BEFORE the improved answer. "
                 " Show exactly one change to the prompt. Say the short, reusable instruction from the tested trick prompt "
                 "aloud, then name one concrete difference visible in the two answers. Never promise a list of tips or mistakes. "
                 " Never open with a topic label like 'Der Unterschied zwischen...', 'Heute zeige ich', 'So nutzt du'. No greeting, no "
@@ -145,6 +147,28 @@ def _autor(k, a, b, nische, cfg, kritik="", erzaehlung="klassisch"):
                   '"hook_text": ["2-3 screen lines, max 14 characters each, the SAME message as spoken line 1, the punch word last"], '
                   '"cta": {"frage": "max 6 words", "a": "max 3 words", "b": "max 3 words"}, "caption": "max 120 chars, no hashtags"}',
                 nische, cfg, key="zeilen")
+    if _gueltig(d):
+        zusatz_sprechen(d, k, cfg)
+    return d
+
+
+def zusatz_sprechen(d, k, cfg):
+    """Der getestete Zusatz muss im gesprochenen Teil vor dem CTA vorkommen."""
+    text = k["trick"].strip()
+    norm = lambda s: " ".join(re.findall(r"\w+", s.casefold()))
+    if norm(text) in norm(" ".join(map(str, d["zeilen"][1:-1]))):
+        return
+    beats = d["beats"]
+    while len(beats) < len(d["zeilen"]):
+        beats.append({})
+    i = next((i for i, b in enumerate(beats[1:len(d["zeilen"])-1], 1)
+              if isinstance(b, dict) and b.get("art") in ("chat_gut", "prompt")), 3)
+    zusatz = ("Schreib dazu. " if cfg.get("sprache") == "de" else "Add this. ") + text
+    if isinstance(beats[i], dict) and beats[i].get("art") == "prompt":
+        d["zeilen"][i] = zusatz
+    else:
+        d["zeilen"].insert(i, zusatz)
+        beats.insert(i, {"art": "prompt"})
 
 
 def _hook_regel(cfg):
@@ -228,7 +252,10 @@ def skript(k, a, b, nische, cfg, erz="klassisch"):
         if _gueltig(neu):
             d = neu
             modell = team.ROLLEN_LOG[-1]["model"] if team.ROLLEN_LOG else None
+            autor_modell = modell
             d["_skript_note"], _ = _skript_note(d, modell, nische, cfg)
+    d["_bewertet"] = list(d["zeilen"])
+    d["_autor"] = autor_modell
     d["zeilen"] = [HYPE.sub("", str(z)).replace("  ", " ").strip() for z in d["zeilen"] if str(z).strip()]
     import team
     return team.cta_erzwingen(d, nische, cfg)   # Nico 12.12.: Keyword-CTA = harte Sperre, Umbau vor Stimme/Render
@@ -550,6 +577,10 @@ def bauen(nische, cfg, thema):
     d = skript(k, a, b, nische, cfg, erz=stil["erzaehlung"])
     cta_einmal(d)
     d = team.hook_erzwingen(d, nische, cfg)
+    bewertet = d.pop("_bewertet", None)
+    autor = d.pop("_autor", None)
+    if bewertet is not None and bewertet != d["zeilen"]:
+        d["_skript_note"], _ = _skript_note(d, autor, nische, cfg)
     demopruefung.pruefen(d["zeilen"], b)
     d["domaene"] = k["domaene"]
     # S1b/S2: Hook/Thema, Mechanismus, Domaene schon vor dem Rendern sperren (spart Laufbudget und Kritiker-Kontingent)
