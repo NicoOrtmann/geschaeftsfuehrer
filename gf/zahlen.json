@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27 18:38",
+ "stand": "2026-12-27 20:48",
  "videos": [
   {
    "id": "6b23a5a3dacb8f4ff1aeaa22",
@@ -624,7 +624,7 @@
     "tracker": "zeitleiste"
    },
    "eigen": true,
-   "views": 672,
+   "views": 674,
    "likes": 8,
    "kommentare": 1,
    "shares": 0,
@@ -1039,7 +1039,7 @@
    "mechanismus": null,
    "sehdauer_s": 2.8,
    "dauer_s": 45.7,
-   "anteil_de": 0.878,
+   "anteil_de": 0.877,
    "url": "https://www.tiktok.com/@tryai.nico/video/7713576900542729494?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
   },
   {
@@ -1051,7 +1051,7 @@
    "hook": "Ep 4: My AI roasted my game. So it had to fix it 🔧 Real code, real tests, still ",
    "stil": null,
    "eigen": false,
-   "views": 642,
+   "views": 643,
    "likes": 4,
    "kommentare": 1,
    "shares": 0,
