@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import site
 import subprocess
 import sys
 import tempfile
@@ -15,10 +16,16 @@ if basis.resolve() != basis:
 ziel = Path(tempfile.mkdtemp(dir=basis, prefix="reg-"))
 print(ziel, flush=True)
 env = {k: os.environ[k] for k in ("PATH", "SystemRoot", "WINDIR", "PATHEXT", "COMSPEC") if k in os.environ}
-env.update(PYTHONPATH=str(ziel), PYTHONUTF8="1", TEMP=str(ziel), TMP=str(ziel), HOME=str(ziel),
+# Unter Windows fehlt im bereinigten Prozess APPDATA. Installierte Pakete
+# (tzdata, Pillow) explizit finden, ohne Benutzerumgebung oder .pth zu laden.
+env.update(PYTHONPATH=os.pathsep.join((str(ziel), site.getusersitepackages())), PYTHONNOUSERSITE="1",
+           PYTHONUTF8="1", TEMP=str(ziel), TMP=str(ziel), HOME=str(ziel),
            GF_POSTEN="0", VAULT_DIR=str(ziel / "testvault"), ZERNIO_API_KEY="test", GITHUB_ACTIONS="false")
-for muster in ("gf/*.py", "gf/vorbilder/*.json", "gf/nischen.json", "gf/looks.json", "gf/musik_pool.json", "tests/*.py",
-               ".github/workflows/*.yml", "docs/*.diff", "studio/src/**/*.ts*", "gf/*.md"):
+musterliste = ["gf/*.py", "gf/vorbilder/*.json", "gf/nischen.json", "gf/looks.json", "gf/musik_pool.json", "tests/*.py",
+               ".github/workflows/*.yml", "docs/*.diff", "studio/src/**/*.ts*", "gf/*.md"]
+if {"s3_looks", "s3_render_props"}.intersection(sys.argv[1:]):
+    musterliste.extend(["studio/public/musik_el/*.mp3", "studio/public/sfx_el/*/*.mp3"])
+for muster in musterliste:
     for file in root.glob(muster):
         if file.resolve() != file:
             raise SystemExit("Unerwartete Umleitung")
@@ -47,7 +54,10 @@ sys.offline_guard = True
 def run(args):
     print(">", *args, flush=True)
     return subprocess.run([sys.executable, "-B", *args], env=env, cwd=ziel).returncode
-if run(["-c", "import sys; assert sys.offline_guard"]):
+if run(["-c", "import sys, pathlib; assert sys.offline_guard; "
+        "sys.path.insert(0, 'gf'); import team, auto, gf, stimmen, tryai_tricks; "
+        "assert all(pathlib.Path(m.__file__).parent == pathlib.Path.cwd() / 'gf' "
+        "for m in (team, auto, gf, stimmen, tryai_tricks))"]):
     raise SystemExit("Keine Netzsperre")
 for i, farbe in enumerate(["black", "white", "gray"]):
     ordner = ziel / f"gf/out/fixture/{i}"
