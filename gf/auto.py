@@ -71,24 +71,35 @@ def env_key(name):
     return k
 
 
+class LLMAntwortFehler(RuntimeError):
+    """Unbrauchbare Antwort des Endpunkts. Direkt zur nächsten zulässigen Route."""
+
+
 def _chat(url, prompt, headers, model, system=None, timeout=75):
+    LETZTES_MODELL[0] = None
     msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
     body = json.dumps({"model": model, "temperature": 0.9, "messages": msgs}).encode()
     req = urllib.request.Request(url, body, {"Content-Type": "application/json", "User-Agent": "Mozilla/5.0", **headers})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        j = json.load(r)
-    # S1: echtes Modell merken (FreeLLM "auto" routet auf wechselnde Modelle) -> Kritiker != Autor pruefbar
-    LETZTES_MODELL[0] = str(j.get("model") or model)
-    GENUTZTE_MODELLE.add(LETZTES_MODELL[0])
-    if LETZTES_MODELL[0] == "gemini-3.5-flash-lite":
-        GENUTZTE_MODELLE.add("gemini-flash-lite-latest")
-    inhalt = j["choices"][0]["message"].get("content")
-    if not (inhalt or "").strip():   # Waechter 19.12.: Denk-Modelle liefern content=null -> als Fehler, naechstes Modell
-        raise RuntimeError(f"leere Antwort von {LETZTES_MODELL[0]}")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            j = json.load(r)
+        inhalt = j["choices"][0]["message"]["content"]
+    except (ValueError, KeyError, TypeError, IndexError) as e:
+        raise LLMAntwortFehler("ungueltiges Antwortformat") from e
+    if not isinstance(inhalt, str) or not inhalt.strip():
+        raise LLMAntwortFehler("leere oder ungueltige Textantwort")
     # Waechter 19.12.: Pollinations-Gen-Endpunkt meldet leeres Guthaben mit HTTP 200 + Text ("more than your balance")
     # -> galt als Antwort, alle Rollen "kein JSON" (17./18.12. 0 Posts). Als 402 werten -> Pollinations aus, Gemini.
     if "more than your balance" in inhalt[:300].lower() or "enter.pollinations.ai/quests" in inhalt[:400]:
         raise RuntimeError("HTTP Error 402: Pollinations-Guthaben leer (Antwort mit Status 200)")
+    # Ein Routername belegt keine Identität. Feste Modelle bleiben zuordenbar.
+    name = j.get("model")
+    name = (name.strip() if isinstance(name, str) else "") or model
+    if name.lower().split(":")[0] != "auto":
+        LETZTES_MODELL[0] = name
+    GENUTZTE_MODELLE.add(name)
+    if name == "gemini-3.5-flash-lite":
+        GENUTZTE_MODELLE.add("gemini-flash-lite-latest")
     return inhalt
 
 
@@ -145,6 +156,16 @@ def _ist_timeout(e):
     return isinstance(e, TimeoutError) or "timed out" in str(e).lower() or "timeout" in type(e).__name__.lower()
 
 
+def _fehlerart(e):
+    """Keine Antworttexte, URLs oder Anfragedaten in den Produktionsbericht übernehmen."""
+    code = _http_code(e)
+    if code:
+        return f"HTTP Error {code}"
+    if _ist_timeout(e):
+        return "timed out"
+    return str(e) if isinstance(e, LLMAntwortFehler) else type(e).__name__
+
+
 def kurz_system(system, je=900):
     """Kuerzt den System-Prompt (Skills, Vorbilder, Zahlen) je Abschnitt; Regeln und Kopf bleiben vorne erhalten."""
     if not system:
@@ -168,25 +189,31 @@ def llm(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen,
     """Waechter 21.12.: 0 Posts, 5 von 9 Slots am selben Tag an "LLM nicht erreichbar" (FreeLLMAPI/Gemini 429,
     Pollinations 402, NVIDIA Timeout gleichzeitig). Gratis-Limits erholen sich meist binnen einer Minute ->
     scheitert die ganze Kette schnell an 429/Timeouts, einmal 60 s warten und die Kette im RESTbudget neu starten
-    (Gesamtdauer bleibt <= LLM_BUDGET_S; 401/402/403/400 und Budget-Ende werden nicht wiederholt)."""
+    (dieselbe Frist gilt fuer beide Durchgaenge, eine verspaetete Antwort wird verworfen)."""
     t0 = time.time()
-    try:
-        return _llm_lauf(prompt, versuche, system, model, kuerzen, nur_gemini, kritik)
-    except LLMZuGross:
-        raise
-    except RuntimeError as e:
-        s = str(e)
-        rest2 = LLM_BUDGET_S - (time.time() - t0) - 60
-        if ("LLM nicht erreichbar" not in s or "Zeitbudget" in s or not ("429" in s or "timed out" in s.lower())
-                or rest2 < MIN_ANFRAGE_S + 30):
+    ende = t0 + LLM_BUDGET_S
+    for runde in (1, 2):
+        try:
+            txt = _llm_lauf(prompt, versuche, system, model, kuerzen, nur_gemini, kritik, ende=ende)
+            # Der Socket-Timeout begrenzt keine gesamte Antwort aus mehreren Lesevorgängen.
+            if time.time() > ende:
+                raise RuntimeError(f"LLM nicht erreichbar (Zeitbudget {LLM_BUDGET_S} s, Antwort zu spaet)")
+            return txt
+        except LLMZuGross:
             raise
-        print(f"  LLM-Kette komplett dicht ({s[:100]}) -> 60 s Pause, dann zweiter Durchgang ({rest2:.0f} s Rest)")
-        time.sleep(60)
-        return _llm_lauf(prompt, versuche, system, model, kuerzen, nur_gemini, kritik, budget=rest2)
+        except RuntimeError as e:
+            s = str(e)
+            jetzt = time.time()
+            rest = ende - jetzt
+            if (runde == 2 or "LLM nicht erreichbar" not in s or "Zeitbudget" in s
+                    or not ("429" in s or "timed out" in s.lower()) or rest < 60 + MIN_ANFRAGE_S + 30):
+                raise RuntimeError(f"{s} (Runde {runde}, {jetzt - t0:.0f} s vergangen, {max(0, rest):.0f} s Rest)") from None
+            print(f"  LLM-Kette komplett dicht -> 60 s Pause, dann zweiter Durchgang ({rest - 60:.0f} s geplant)")
+            time.sleep(60)
 
 
 def _llm_lauf(prompt, versuche=7, system=None, model="auto", kuerzen=standard_kuerzen, nur_gemini=False, kritik=False,
-              budget=None):
+              budget=None, *, ende=None):
     """1. FreeLLMAPI (lokal/Cloud-Docker, Key FREELLMAPI_KEY)  2. Rueckfall Pollinations ohne Key.
     S2 13.12. (Codex-Abnahme: 492 s bei 420 s Budget, 7 identische 413-Versuche):
     - jede Anfrage bekommt hoechstens die Restzeit als Timeout, Pausen werden auf die Restzeit gekappt,
@@ -194,7 +221,8 @@ def _llm_lauf(prompt, versuche=7, system=None, model="auto", kuerzen=standard_ku
     - Timeout/429 -> dieses Modell fuer diesen Lauf eine Weile ueberspringen, sofort naechstes Modell
     - 413 -> nie derselbe Request nochmal: einmal gekuerzt (Quelltext weg, Faktenblatt + Belege bleiben), sonst Abbruch
       mit Ursache (LLMZuGross)."""
-    ende = time.time() + (budget if budget is not None else LLM_BUDGET_S)
+    if ende is None:
+        ende = time.time() + (budget if budget is not None else LLM_BUDGET_S)
     ursache = []
 
     def rest():
@@ -202,6 +230,10 @@ def _llm_lauf(prompt, versuche=7, system=None, model="auto", kuerzen=standard_ku
 
     def abbruch():
         raise RuntimeError(f"LLM nicht erreichbar (Zeitbudget {LLM_BUDGET_S} s erschoepft; zuletzt: {ursache[-1] if ursache else '-'})")
+
+    budget = rest()
+    if budget < MIN_ANFRAGE_S:
+        abbruch()
 
     def pause(sek):
         if rest() - sek < MIN_ANFRAGE_S:
@@ -229,78 +261,82 @@ def _llm_lauf(prompt, versuche=7, system=None, model="auto", kuerzen=standard_ku
         try:
             return _nur_gemini(grund)
         except RuntimeError as e:
-            nim = NVIDIA_KRITIK if kritik else NVIDIA_TEXT_MODELL
             nk = env_key("NVIDIA_API_KEY")
-            if not nk or _GESPERRT.get(nim, 0) >= time.time() or rest() < MIN_ANFRAGE_S:
+            if not nk:
                 raise
-            try:
-                txt = _chat(NVIDIA_TEXT_URL, p_s[0], {"Authorization": "Bearer " + nk}, nim, p_s[1],
-                            timeout=min(75, rest()))
-                print(f"  NVIDIA {nim} antwortet (Rueckfall nach Gemini)")
-                return txt
-            except Exception as e2:
-                print(f"  NVIDIA {nim} Fehler: {str(e2)[:120]}")
-                if _http_code(e2) in (404, 410, 429) or _ist_timeout(e2):
-                    _GESPERRT[nim] = time.time() + SPERRE_429_S
-                # Waechter 21.12.: qwen4-35b lief mehrfach in den 75-s-Timeout -> einmal das schnelle zweite NIM-Modell
-                anders = NVIDIA_TEXT_MODELL if nim == NVIDIA_KRITIK else NVIDIA_KRITIK
-                if anders != nim and _GESPERRT.get(anders, 0) < time.time() and rest() >= MIN_ANFRAGE_S:
-                    try:
-                        txt = _chat(NVIDIA_TEXT_URL, p_s[0], {"Authorization": "Bearer " + nk}, anders, p_s[1],
-                                    timeout=min(75, rest()))
-                        GENUTZTE_MODELLE.add(anders)
-                        print(f"  NVIDIA {anders} antwortet (zweites NIM-Modell)")
-                        return txt
-                    except Exception as e3:
-                        print(f"  NVIDIA {anders} Fehler: {str(e3)[:120]}")
-                        if _http_code(e3) in (404, 410, 429) or _ist_timeout(e3):
-                            _GESPERRT[anders] = time.time() + SPERRE_429_S
-                raise RuntimeError(f"{e}; NVIDIA: {str(e2)[:80]}") from e2
+            modelle = (NVIDIA_KRITIK, NVIDIA_TEXT_MODELL) if kritik else (NVIDIA_TEXT_MODELL, NVIDIA_KRITIK)
+            fehler = []
+            for nim in dict.fromkeys(modelle):
+                if _GESPERRT.get(nim, 0) > time.time():
+                    continue
+                verfuegbar = rest()
+                if verfuegbar < MIN_ANFRAGE_S:
+                    break
+                try:
+                    txt = _chat(NVIDIA_TEXT_URL, p_s[0], {"Authorization": "Bearer " + nk}, nim, p_s[1],
+                                timeout=min(75, verfuegbar))
+                    GENUTZTE_MODELLE.add(nim)
+                    print(f"  NVIDIA {nim} antwortet (Rueckfall nach Gemini)")
+                    return txt
+                except Exception as e2:
+                    fehler.append(f"{nim}: {_fehlerart(e2)}")
+                    print(f"  NVIDIA {fehler[-1]}")
+                    if _http_code(e2) in (404, 410, 429) or _ist_timeout(e2):
+                        _GESPERRT[nim] = time.time() + SPERRE_429_S
+            if not fehler:
+                raise
+            raise RuntimeError(f"{e}; NVIDIA: {', '.join(fehler)}") from e
 
     def _nur_gemini(grund):
         """13.12. abends (Lauf 49147926867): FreeLLMAPI gpt-oss-120b 429, auto/auto:smart Timeout/502, Pollinations 402 ->
         alle Gratis-Wege dicht. Letzter Rueckfall: vorhandener Gratis-Gemini-Key (OpenAI-kompatibler Endpunkt). Modell
         bewusst 'gemini-flash-latest', der Video-Kritiker nutzt zuerst 'flash-lite' -> Kritiker != Autor bleibt pruefbar."""
         gk = env_key("GEMINI_API_KEY")
-        if not gk or _GESPERRT.get(GEMINI_TEXT_MODELL, 0) >= time.time():
+        if not gk or _GESPERRT.get(GEMINI_TEXT_MODELL, 0) > time.time():
             raise RuntimeError(grund)
         for i in range(2):
-            if rest() < MIN_ANFRAGE_S:
+            verfuegbar = rest()
+            if verfuegbar < MIN_ANFRAGE_S:
                 abbruch()
             try:
                 txt = _chat(GEMINI_TEXT_URL, p_s[0], {"Authorization": "Bearer " + gk}, GEMINI_TEXT_MODELL, p_s[1],
-                            timeout=min(75, rest()))
+                            timeout=min(75, verfuegbar))
                 GENUTZTE_MODELLE.add(GEMINI_TEXT_MODELL)   # Alias merken: der Kritiker nennt sein Modell beim Alias
                 return txt
             except Exception as e:
-                print(f"  Gemini {GEMINI_TEXT_MODELL} Fehler {i+1}/2: {str(e)[:120]}")
+                print(f"  Gemini {GEMINI_TEXT_MODELL} Fehler {i+1}/2: {_fehlerart(e)}")
                 if _zu_gross(e):
                     if bei_413(f"Gemini {GEMINI_TEXT_MODELL}"):
                         continue
                     break
-                ursache.append(f"Gemini {GEMINI_TEXT_MODELL}: {str(e)[:80]}")
+                ursache.append(f"Gemini {GEMINI_TEXT_MODELL}: {_fehlerart(e)}")
                 if _http_code(e) == 429 or _ist_timeout(e):
                     _GESPERRT[GEMINI_TEXT_MODELL] = time.time() + (SPERRE_429_S if _http_code(e) == 429 else SPERRE_TIMEOUT_S)
                     break
-                if _http_code(e) in (400, 401, 403, 404):   # Key/Modell ungueltig -> nicht wiederholen
+                if isinstance(e, LLMAntwortFehler) or _http_code(e) in (400, 401, 402, 403, 404):
                     break
                 if i == 0:
                     pause(6)
         knapp = f" - Zeitbudget {LLM_BUDGET_S} s erschoepft" if rest() < MIN_ANFRAGE_S + 1 else ""
-        raise RuntimeError(f"{grund}; Gemini: {ursache[-1] if ursache else '-'}{knapp}")
+        raise RuntimeError(f"{grund}; {ursache[-1] if ursache else '-'}{knapp}")
 
     if nur_gemini:   # Waechter 19.12.: team.ruf fragt Gemini direkt, wenn alle FreeLLMAPI-Modelle kein JSON lieferten
         return gemini_rueckfall("Gemini direkt nicht verfuegbar (kein Key oder gesperrt)")
-    reserve = min(GEMINI_RESERVE_S, LLM_BUDGET_S / 4) if env_key("GEMINI_API_KEY") else 0
+    reserve = min(GEMINI_RESERVE_S, budget / 4) if env_key("GEMINI_API_KEY") else 0
     if env_key("NVIDIA_API_KEY"):
-        reserve = min(LLM_BUDGET_S / 2, reserve + 80)
+        reserve = min(budget / 2, reserve + 80)
+
+    def wechsel():
+        return gemini_rueckfall(f"LLM nicht erreichbar (Zeitbudget {LLM_BUDGET_S} s, Wechsel bei {rest():.0f} s Rest, "
+                                f"Reserve {reserve:.0f} s; zuletzt: {ursache[-1] if ursache else '-'})")
+
     k = env_key("FREELLMAPI_KEY")
     if k:
         kette = [model]
         if os.environ.get("GF_FLASH_LITE_BEREIT") == "1" and not kritik:
             kette.append("gemini-3.5-flash-lite")
         kette = list(dict.fromkeys([*kette, "auto:smart", "auto", RUECKFALL_MODELL]))
-        frei = [m for m in kette if _GESPERRT.get(m, 0) < time.time()]
+        frei = [m for m in kette if _GESPERRT.get(m, 0) <= time.time()]
         if not frei:   # alle gerade gesperrt: kurz auf das erste freie warten, sonst Rueckfall
             m0 = min(kette, key=lambda m: _GESPERRT.get(m, 0))
             warte = _GESPERRT[m0] - time.time()
@@ -313,21 +349,24 @@ def _llm_lauf(prompt, versuche=7, system=None, model="auto", kuerzen=standard_ku
         for m in frei:
             i = 0
             while i < 2:
-                if rest() < MIN_ANFRAGE_S:
+                verfuegbar = rest()
+                if verfuegbar < MIN_ANFRAGE_S:
                     abbruch()
-                if rest() - reserve < MIN_ANFRAGE_S:
-                    return gemini_rueckfall(f"LLM nicht erreichbar (Zeitbudget {LLM_BUDGET_S} s fast erschoepft, Rest fuer Gemini)")
+                if verfuegbar - reserve < MIN_ANFRAGE_S:
+                    return wechsel()
                 try:
                     return _chat(FREELLM_URL, p_s[0], {"Authorization": "Bearer " + k}, m, p_s[1],
-                                 timeout=min(75, rest() - reserve))
+                                 timeout=min(75, verfuegbar - reserve))
                 except Exception as e:
                     code = _http_code(e)
-                    print(f"  FreeLLMAPI {m} Fehler {i+1}/2: {str(e)[:120]}")
+                    print(f"  FreeLLMAPI {m} Fehler {i+1}/2: {_fehlerart(e)}")
                     if _zu_gross(e):
                         if bei_413(f"FreeLLMAPI {m}"):
                             continue          # gekuerzter (anderer) Request, gleicher Versuch
                         break                 # derselbe Request nicht nochmal -> naechstes Modell
-                    ursache.append(f"FreeLLMAPI {m}: {str(e)[:80]}")
+                    ursache.append(f"FreeLLMAPI {m}: {_fehlerart(e)}")
+                    if isinstance(e, LLMAntwortFehler) or code in (400, 401, 402, 403, 404):
+                        break
                     if code == 429:
                         _GESPERRT[m] = time.time() + SPERRE_429_S
                         break
@@ -350,20 +389,22 @@ def _llm_lauf(prompt, versuche=7, system=None, model="auto", kuerzen=standard_ku
     n400 = 0
     i = 0
     while i < versuche:
-        if reserve and rest() < reserve + MIN_ANFRAGE_S:   # fuer Pollinations bliebe keine sinnvolle Anfrage mehr
-            return gemini_rueckfall(f"LLM nicht erreichbar (Zeitbudget {LLM_BUDGET_S} s fast erschoepft, Rest fuer Gemini; "
-                                    f"zuletzt: {ursache[-1] if ursache else '-'})")
-        if rest() < MIN_ANFRAGE_S:
+        verfuegbar = rest()
+        if verfuegbar < MIN_ANFRAGE_S:
             abbruch()
+        if verfuegbar - reserve < MIN_ANFRAGE_S:
+            return wechsel()
         try:
-            return _chat(p_url, p_s[0], p_hdr, "openai", p_s[1], timeout=min(75, rest() - reserve if reserve else rest()))
+            return _chat(p_url, p_s[0], p_hdr, "openai", p_s[1], timeout=min(75, verfuegbar - reserve))
         except Exception as e:
-            print(f"  Pollinations-Fehler {i+1}/{versuche}: {str(e)[:120]}")
+            print(f"  Pollinations-Fehler {i+1}/{versuche}: {_fehlerart(e)}")
             if _zu_gross(e):
                 if bei_413("Pollinations"):
                     continue
                 raise LLMZuGross(f"LLM lehnt den Request ab: {ursache[-1]} - unveraendert nicht wiederholt")
-            ursache.append(f"Pollinations: {str(e)[:80]}")
+            ursache.append(f"Pollinations: {_fehlerart(e)}")
+            if isinstance(e, LLMAntwortFehler):
+                return gemini_rueckfall(f"LLM nicht erreichbar ({ursache[-1]})")
             if _http_code(e) in (401, 402, 403):   # Entwurf 13.12.: 402 Payment Required -> Wiederholen sinnlos, nichts bezahlen
                 _POLL_TOT[0] = True
                 return gemini_rueckfall(f"LLM nicht erreichbar: Pollinations lehnt ab ({ursache[-1]}) - nicht wiederholt")

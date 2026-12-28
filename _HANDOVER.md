@@ -10,3 +10,6 @@ Erster Standardlauf scheiterte am isolierten tzdata-Import in drei Gruppen. Nach
 
 ## 2 · Noten
 6360abb. Altstand 37 rote Unterfälle. 5 neue und 4 bestehende Tests grün. Kurz- und Langform erhalten je Rolle dasselbe Variantenfeld und Belegmaterial. Bei gleicher Summe bleibt die erste Variante vorn. Ein vorhandenes vollständiges unabhängiges Urteil zählt wie bisher. Keine neue Mindestzahl. Nächster Befehl `py -3.12 -B tools/gf_offline.py q28_trick demopruefung`.
+
+## 5 · Experimente, parallel vorgezogen
+9fb17ec. 7 von 8 ersten Testmethoden rot, nach Korrektur 9 neue und 37 Bestandsprüfungen grün. Zwei Desktop-Pfade vor der letzten Leerfeldkorrektur grün. Synthetischer Lernplan erreicht Autor. String "false", Gleichstand, gleiche Ausgabe und fehlender Nachweis sperren. Der reale fehlende Sieger bleibt ungeklärt. Weiter mit `py -3.12 -B tools/gf_offline.py q28_text`.
