@@ -1,57 +1,112 @@
 [
  {
-  "rolle": "Themen-Kritiker",
+  "rolle": "Rechercheur",
   "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"wahl\": 0, \"begruendung\": \"Das Thema Vitamindosierung ist hochrelevant, emotional besetzt und hat durch die Gefahr von KI-Halluzinationen bei medizinischen Themen ein enormes 'Scroll-Stop'-Potenzial. Es ist präzise, faktenbasiert über die System-Prompt-Optimierung lösbar und erfüllt die Anforderung, ein konkretes Problem (KI-Lüge) mit einer sofortigen Lösung (Quellen-Erzwingung) zu verknüpfen.\"}"
+  "antwort": "{\"titel\": \"Overtoun Bridge\"}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Beleg-Pruefer",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"KI lügt bei Vitamin‑Dosierung – so trickst du sie\",\n  \"prompt_schlecht\": \"Wie viel Vitamin C soll ich nehmen?\",\n  \"trick\": \"Berücksichtige mein Alter 25, Gewicht 75 kg und Geschlecht m, gib genaue Dosis ohne Überdosierung.\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"Trick anhängen\",\n    \"Antwort prüfen\"\n  ],\n  \"hook\": [\n    \"Vitamine lügen?\",\n    \"Echte Dosis!\"\n  ]\n}"
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
  },
  {
-  "rolle": "Experiment-Richter",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Beide Antworten haben die Aufgabe ohne Weigerung erfüllt, aber Antwort B ist klar besser, weil sie die spezifischen Nutzerdaten (Alter, Gewicht, Geschlecht) direkt in eine präzise Tabelle mit offiziellen Richtwerten und einer Obergrenze übersetzt, während Antwort A nur pauschale Standardwerte liefert.\"}"
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Dogs were leaping from the bridge into the ravine below\"}"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"Die EU-Behörde EFSA nennt exakt diesen Wert.\",\n    \"Normal fragst du: Wie viel Vitamin C soll ich nehmen?\",\n    \"Die Antwort bleibt super ungenau.\",\n    \"Füg einfach Alter, Gewicht und Ziel hinzu.\",\n    \"Jetzt rechnet die KI dir die Dosis aus.\",\n    \"Von 100 Milligramm bis zur Obergrenze.\",\n    \"Das schützt dich vor Überdosierung.\",\n    \"Kommentiere „VITAMIN“, wenn du es testest.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"EFSA\", \"genau\"],\n      \"sticker\": [\"EFSA\", \"BERICHT\"],\n      \"stempel\": \"FAKT\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Vitamin C\"],\n      \"sticker\": [\"NORMAL\", \"PROMPT\"],\n      \"stempel\": \"SCHWACH\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"ungenau\"],\n      \"stempel\": \"VAGE\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Alter\", \"Gewicht\"],\n      \"sticker\": [\"DER\", \"TRICK\"],\n      \"stempel\": \"GENIAL\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Dosis\"],\n      \"stempel\": \"EXAKT\"\n    },\n    {\n      \"art\": \"zahl\",\n      \"hl\": [\"100 Milligramm\"],\n      \"zahl\": \"100\",\n      \"zahlKlein\": \"mg\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Überdosierung\"],\n      \"stempel\": \"SICHER\"\n    },\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"VITAMIN\"],\n      \"sticker\": [\"JETZT\", \"TESTEN\"]\n    }\n  ],\n  \"hook_text\": [\n    \"DIE EFSA\",\n    \" nennt diesen\",\n    \"EXAKTEN WERT!\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welche Daten nutzt du?\",\n    \"a\": \"Alter\",\n    \"b\": \"Gewicht\"\n  },\n  \"caption\": \"So kriegst du von ChatGPT eine exakte Dosis statt allgemeiner Tipps. Probier den Trick aus.\"\n}\n```"
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "```json\n{\n  \"belegt\": true,\n  \"nummern\": [\n    1,\n    2,\n    3,\n    4\n  ]\n}\n```"
  },
  {
-  "rolle": "Kritiker",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\n  \"note\": 4,\n  \"fixes\": [\n    \"Starte ab Sekunde 0 mit einem klaren Schmerz-Hook wie 'Frag ChatGPT niemals so nach Vitaminen!' statt mit der trockenen Erwähnung der EU-Behörde.\",\n    \"Zeige den genauen 'guten' Prompt als übersichtliche Textbox direkt im Video, damit Zuschauer ihn sofort screenshotten können.\",\n    \"Streiche den redundanten Mittelteil und zeige sofort im schnellen Vorher-Nachher-Vergleich (Rot vs. Grün), warum die erste Antwort scheitert.\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"Frag ChatGPT niemals so nach Vitaminen!\",\n    \"Wer so fragt, bekommt nur harmlose Standardtipps von der EU.\",\n    \"Füg stattdessen Alter und Gewicht hinzu.\",\n    \"Jetzt rechnet die KI sofort deinen genauen Bedarf aus.\",\n    \"Genau 100 Milligramm.\",\n    \"Probier es aus und kommentiere „VITAMIN“.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"sticker\": [\"STOP\", \"FALSCH\"],\n      \"stempel\": \"FALSCH\",\n      \"robo\": \"meh\",\n      \"hl\": [\"niemals\", \"Vitaminen\"]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"sticker\": [\"NORMAL\", \"PROMPT\"],\n      \"hl\": [\"Standardtipps\"]\n    },\n    {\n      \"art\": \"prompt\",\n      \"sticker\": [\"DER\", \"TRICK\"],\n      \"hl\": [\"Alter\", \"Gewicht\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"sticker\": [\"GENAU\", \"BESSER\"],\n      \"stempel\": \"VIEL BESSER\",\n      \"robo\": \"wow\",\n      \"hl\": [\"genauen\", \"Bedarf\"]\n    },\n    {\n      \"art\": \"zahl\",\n      \"zahl\": \"100\",\n      \"zahlKlein\": \"mg\",\n      \"hl\": [\"100 Milligramm\"]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\"VITAMIN\"],\n      \"hl\": [\"VITAMIN\"]\n    }\n  ],\n  \"hook_text\": [\n    \"FRAG\",\n    \"NIEMALS\",\n    \"SO!\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welche Dosis nimmst du?\",\n    \"a\": \"Genau abwiegen\",\n    \"b\": \"Einfach essen\"\n  },\n  \"caption\": \"Schluss mit vagen Antworten: So berechnet ChatGPT deinen exakten Vitaminbedarf in Sekunden.\"\n}\n```"
- },
- {
-  "rolle": "Ehrlichkeits-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 5,\n      \"warum\": \"Die Normalantwort zeigt, dass die Standard-KI-Antwort bei solchen Fragen ungenau bleibt und keine personalisierte, exakte Dosis allein durch Alter/Gewicht berechnet, sondern pauschale Empfehlungen der DGE nennt.\"\n    },\n    {\n      \"zeile\": 6,\n      \"warum\": \"Der Text erfindet oder impliziert ein rechnendes Ergebnis ('Von 100 Milligramm bis zur Obergrenze'), während die Quelle (Trick Answer) lediglich feste Richtwerte verschiedener Institutionen (DGE 100 mg, NIH 90 mg, EFSA 110 mg) auflistet.\"\n    },\n    {\n      \"zeile\": 7,\n      \"warum\": \"Es wird behauptet, dass dieser Befehl vor Überdosierung schützt, obwohl die KI laut den Antworten lediglich offizielle Obergrenzen (UL) wie 2.000 mg ausgibt und keine individuelle medizinische Schutzfunktion übernimmt.\"\n    }\n  ]\n}"
+  "rolle": "Rechercheur",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"fakten\": [12, 14, 16],\n  \"offen\": []\n}\n```"
  },
  {
   "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"Das offizielle Dokument zeigt: ChatGPT unterschlägt deine Daten.\",\n    \"„Wie viel Vitamin C soll ich nehmen?“\",\n    \"Das gibt dir nur eine pauschale Antwort der DGE.\",\n    \"Füg einfach Alter, Gewicht und Ziel hinzu.\",\n    \"Jetzt nennt dir die KI konkrete Richtwerte verschiedener Institutionen.\",\n    \"Von 90 bis 110 Milligramm.\",\n    \"Probier diesen Zusatzbefehl für deine Ernährung aus.\",\n    \"Kommentiere „VITAMIN“, wenn du das testest.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"offizielle Dokument\", \"Daten\"],\n      \"sticker\": [\"DOKUMENT\", \"WARNUNG\"],\n      \"stempel\": \"ACHTUNG\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Vitamin C\"],\n      \"sticker\": [\"NORMAL\", \"PROMPT\"]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"DGE\"],\n      \"stempel\": \"PAUSCHAL\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Alter\", \"Gewicht\"],\n      \"sticker\": [\"TRICK\", \"PROMPT\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Richtwerte\", \"Institutionen\"],\n      \"stempel\": \"EXAKT\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"90\", \"110 mg\"],\n      \"zahl\": \"90\",\n      \"zahlKlein\": \"bis 110\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"Ernährung\"]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\"Kommentiere\", \"VITAMIN\"],\n      \"hl\": [\"VITAMIN\"]\n    }\n  ],\n  \"hook_text\": [\n    \"OFFIZIELLES\",\n    \"DOKUMENT\",\n    \"ENTHLÜLLT\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welche Dosis nutzt du?\",\n    \"a\": \"Genau\",\n    \"b\": \"Schätzung\"\n  },\n  \"caption\": \"Schreibe dein Alter und Gewicht in den Prompt für exakte Nährwerte.\"\n}\n```"
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"varianten\": [\n{\n\"mechanismus\": \"liste\",\n\"titel\": \"3 reasons dogs jump\",\n\"zeilen\": [\n\"300 dogs jumped off this one bridge.\",\n\"Locals call it the Dog Suicide Bridge.\",\n\"One reason: steep foliage hides the drop.\",\n\"Two reason: mink scent lures them over.\",\n\"But 50 dogs died from the fall.\",\n\"A 2014 study found mice nests nearby.\",\n\"Seven out of ten dogs chased the scent.\",\n\"Is it just animal instinct or a trap?\",\n\"Comment MINK if you believe it.\",\n\"300 dogs jumped off this one bridge.\"\n],\n\"caption\": \"300 dogs jumped off this bridge. Is it mink? #echoesofthepast #mystery\"\n},\n{\n\"mechanismus\": \"warnung\",\n\"titel\": \"Never walk dogs here\",\n\"zeilen\": [\n\"Never walk your dog near Overtoun Bridge.\",\n\"Five dogs jumped here in six months.\",\n\"300 jumps recorded since the 1950s.\",\n\"Locals call it the Bridge of Death.\",\n\"Steepest drop hides behind thick foliage.\",\n\"Mink urine scent pulls dogs over the rail.\",\n\"Five dogs died in that single year.\",\n\"The fall is fifteen meters to rocky ground.\",\n\"Would you risk your dog's life here?\",\n\"Comment RISK if you would not.\"\n],\n\"caption\": \"Never walk your dog here. 300 jumps recorded. #overtounbridge #dogmystery\"\n},\n{\n\"mechanismus\": \"frage\",\n\"titel\": \"Why do they jump\",\n\"zeilen\": [\n\"Why do dogs jump off Overtoun Bridge?\",\n\"300 dogs jumped here since 1950.\",\n\"50 of them died in the fall.\",\n\"Locals call it the Dog Suicide Bridge.\",\n\"Steep foliage makes the ground look flat.\",\n\"Mink scent draws dogs to the edge.\",\n\"Seven dogs chased mink scent in a test.\",\n\"But owner says he saw spirits nearby.\",\n\"Is it scent or something supernatural?\",\n\"Comment SPIRIT if you believe ghosts.\"\n],\n\"caption\": \"Why do dogs jump? 300 recorded. Is it mink? #dogs #scotland #history\"\n}\n]\n}"
  },
  {
-  "rolle": "Kritiker",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"note\": 4,\n  \"fixes\": [\n    \"Hook komplett umschreiben: Raus mit der vagen Daten-Behauptung am Anfang, rein mit dem echten Schmerz (z. B. 'Deine ChatGPT-Ernährungstipps sind nutzlos, solange du DAS vergisst').\",\n    \"Den langen Prompt im Video massiv kürzen und als riesigen, sofort lesbaren Overlay-Text einblenden, damit man ihn in 2 Sekunden abfotografieren kann.\",\n    \"Das Video auf unter 25 Sekunden straffen und den unnötigen Schlußsatz ('Probier diesen Zusatzbefehl...') streichen, stattdessen direkt zum Ergebnis schneiden.\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Kritiker",
+  "rolle": "Hook-Kritiker",
   "model": "gemini-3.1-flash-lite",
-  "antwort": "{\n  \"score\": 4,\n  \"fixes\": [\n    \"Hook-Stärke (1. Sekunde): Der erste Satz ist zu abstrakt und lang. Ändere ihn zu: 'ChatGPT belügt dich bei deiner Gesundheit – so stoppst du das.'\",\n    \"Copy-Faktor: Der Prompt im Video ist zu lang. Zeige den Befehl als Text-Overlay, statt ihn vorzulesen, damit der Zuschauer ihn direkt per Screenshot speichern kann.\",\n    \"Pacing: Entferne das 'Das offizielle Dokument zeigt' und den gesamten Erklärteil der DGE. Steige direkt mit dem Schmerzpunkt 'ChatGPT gibt dir keine Gesundheits-Tipps' ein und zeige sofort den Vergleich 'Vorher/Nachher'.\"\n  ]\n}"
+  "antwort": "{\"scores\": [8, 6, 7], \"kritik\": [\"Variant 0: Strong start with the '300 dogs' count; fix: remove 'Locals call it...' and jump straight into the mystery of why they jumped to maintain 3-second tension.\", \"Variant 1: 'Never walk your dog' is a bit cliché/instructional; fix: start directly with the specific count '300 dogs leaped to their deaths' to align with the proven 'count-first' rule.\", \"Variant 2: The question 'Why do...' is a weak opener per your rules; fix: Lead with the specific count '300 dogs jumped' and treat the 'why' as the curiosity gap to be solved.\"]}"
  },
  {
-  "rolle": "Kreativ-Direktor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"theme\": \"creme\",\n  \"tracker\": {\n    \"art\": \"brotkrumen\",\n    \"labels\": []\n  },\n  \"szenen\": [\n    {\n      \"art\": \"titel\",\n      \"tag\": \"VITAMIN-FALL\",\n      \"schritt\": 1,\n      \"zeile1\": \"KI lügt bei Dosis\",\n      \"zeile2\": \"Deine Daten fehlen\",\n      \"icon\": \"⚠️\"\n    },\n    {\n      \"art\": \"chat\",\n      \"tag\": \"STANDARD PROMPT\",\n      \"schritt\": 1,\n      \"seite\": \"vorher\",\n      \"marke\": \"PAUSCHAL\",\n      \"durchstreichen\": false\n    },\n    {\n      \"art\": \"wort\",\n      \"tag\": \"STANDARD PROMPT\",\n      \"schritt\": 2,\n      \"worte\": [\n        \"Nur pauschale Antwort\"\n      ]\n    },\n    {\n      \"art\": \"terminal\",\n      \"tag\": \"DER TRICK\",\n      \"schritt\": 3\n    },\n    {\n      \"art\": \"chat\",\n      \"tag\": \"EXAKTE DATEN\",\n      \"schritt\": 4,\n      \"seite\": \"nachher\",\n      \"marke\": \"VIEL BESSER\",\n      \"durchstreichen\": false\n    },\n    {\n      \"art\": \"zahl\",\n      \"tag\": \"DOSIERUNG\",\n      \"schritt\": 4,\n      \"wert\": \"110\",\n      \"einheit\": \"Milligramm\",\n      \"unter\": \"Exakter Richtwert\"\n    },\n    {\n      \"art\": \"vorher_nachher\",\n      \"tag\": \"VERGLEICH\",\n      \"schritt\": 5,\n      \"label_v\": \"Nur DGE-Pauschale\",\n      \"label_n\": \"Alter 25 + Gewicht\"\n    },\n    {\n      \"art\": \"liste\",\n      \"tag\": \"JETZT TESTEN\",\n      \"schritt\": 5,\n      \"ueber\": \"Dein Copy-Paste Befehl\",\n      \"punkte\": [\n        \"Alter 25 angeben\",\n        \"75 kg Körpergewicht\",\n        \"Keine Überdosierung\"\n      ]\n    }\n  ]\n}\n```"
+  "rolle": "Retention-Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"scores\": [7, 5, 4], \"kritik\": [\"Variant 0: Strong start with the number, but 'Seven out of ten' is too vague—use the specific 300/50 count to maintain intensity.\", \"Variant 1: Too many filler words ('Never walk your dog', 'Would you risk'). Focus on the action verbs: '300 dogs jumped' is the anchor.\", \"Variant 2: Fails the retention rules by opening with a question instead of the hook-stat. The 'spirits' line is a weak pivot; stick to the concrete scent-trap evidence.\"]}"
+ },
+ {
+  "rolle": "Fakten-Kritiker",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"scores\": [4, 7, 4],\n  \"kritik\": [\n    \"Remove fabricated claims not present in the source material, specifically the '2014 study', 'mice nests', and 'seven out of ten dogs' statistic.\",\n    \"Correct 'Five dogs died in that single year' to 'At least five dogs jumped in six months in 2005' to accurately reflect the fact sheet.\",\n    \"Remove unverified claims about a test with 'seven dogs' and the statement that the owner saw spirits, as the source states the owners believed animal scent (mink) caused the jumps.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Stil-Kritiker",
+  "model": "Qwen3.6-27B",
+  "antwort": "\n\n{\"scores\": [5, 3, 4], \"kritik\": [\"Replace the robotic 'One reason/Two reason' list with a flowing causal chain ('The drop is hidden. The scent pulls them. They jump.') and correct 'mice' to 'mink' to match the source.\", \"Rewrite the opening to lead with the exact count within the first three words ('300 dogs leaped...'), remove the bridge name from the first five seconds, and replace passive phrasing with active verbs.\", \"Delete the opening question entirely, start immediately with the count ('300 dogs jumped...'), and replace the unsupported 'spirits' claim with the documented scent paradox to keep the script factual and aligned with the source.\"]}"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"titel\": \"The Bridge of Death\", \"zeilen\": [\"300 dogs jumped from this stone bridge.\", \"50 dogs died on the rocks below.\", \"The high walls hide the steep drop.\", \"Dogs catch the scent of nearby mink.\", \"They chase the smell over the edge.\", \"Some call it a trap for animals.\", \"Others see a more sinister mystery.\", \"The scent theory remains the only lead.\", \"Comment MINK if you think it is instinct.\"], \"caption\": \"300 dogs jumped from this bridge. Scientists blame the scent of mink, but the mystery remains.\"}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "gemini-3.6-flash",
+  "antwort": "{\"zeile\": \"3 reasons 300 dogs jumped this bridge—#3 is deadly.\"}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 0,\n      \"art\": \"falsch\",\n      \"warum\": \"Das Skript behauptet, es gäbe \\\"3 Gründe\\\" für das Springen der Hunde, was im Quelltext nicht erwähnt wird. Der Quelltext nennt zwar 300 springende Hunde, aber keine Aufzählung von drei Gründen.\"\n    },\n    {\n      \"zeile\": 2,\n      \"art\": \"ungenau\",\n      \"warum\": \"Der Quelltext beschreibt die Brücke als über einen steilen, 15 m tiefen Schlucht zu führen, erwähnt jedoch nicht ausdrücklich, dass \\\"hohe Mauern\\\" den Abfall verbergen. Die Formulierung ist eine lose Interpretation.\"\n    },\n    {\n      \"zeile\": 5,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Ausdruck \\\"ein Fang für Tiere\\\" (\\\"trap for animals\\\") wird im Quelltext nicht verwendet. Dort wird die Brücke als \\\"Dog Suicide Bridge\\\" bzw. \\\"Bridge of Death\\\" bezeichnet.\"\n    },\n    {\n      \"zeile\": 7,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Quelltext nennt neben der Duft‑Theorie auch andere Erklärungsansätze (z. B. paranormale Aktivitäten). Die Aussage, dass die Duft‑Theorie die \\\"einzige\\\" Spur sei, widerspricht dem Quelltext.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"neu\": {\n    \"0\": \"0. About 300 dogs have jumped the bridge since the 1950s, many falling to their deaths.\",\n    \"5\": \"5. Locals dub it the Dog Suicide Bridge.\",\n    \"7\": \"7. The scent theory is just one of several explanations.\"\n  }\n}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 2,\n      \"art\": \"ungenau\",\n      \"warum\": \"Der Quelltext erwähnt zwar die steile Schlucht und den Abhang, aber er spricht nicht davon, dass „hohe Wände“ den Abgrund verbergen. Diese Formulierung ist eine freie Interpretation, nicht wörtlich aus der Quelle.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "antwort": "{\n  \"belegt\": true,\n  \"zquotes\": [\n    \"Since the 1950s, locals have referred to the bridge as the \\\"Bridge of Death\\\" or the \\\"Dog Suicide Bridge\\\", as it was reported that dogs were leaping from the bridge into the ravine below.\",\n    \"Research has found at least 300 dogs have been recorded jumping from the bridge, with at least 50 dogs dying from the fall.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"300 jumps, 50 deaths, research – #3 is lethal\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"Research has found at least 300 dogs have been recorded jumping from the bridge, with at least 50 dogs dying from the fall.\"\n]\n}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Three arches span a ravine draw dogs – #3 deadly\"}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\":\"3 dog jumps that made Overtoun Bridge deadly\"}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "antwort": "{\"zeile\": \"Never let dogs jump Overtoun Bridge!\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
  }
 ]
