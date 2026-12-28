@@ -1,15 +1,25 @@
 # Auto-Shorts · lokale Qualität 28.12.2026
-Weiter · Endfassung beider Kanäle an Stimmenentscheidung binden.
+Weiter · Bericht lesen, über Merge entscheiden, danach je Kanal ein Entwurf mit GF_POSTEN=0.
 Ziel · Alle acht Pakete der [Spec](docs/specs/CODEX-QUALITAET-2812.md) ausschließlich in dieser Arbeitskopie prüfen.
 
-Branch `codex/gf-qualitaet-2812` ab 403b37c plus Auftrag 98853ca. Keine Betriebsänderung oder externe Aktion. Laufende Arbeiten in getrennten Dateien, kein Merge.
+Branch `codex/gf-qualitaet-2812` ab 403b37c. Begonnen von Codex, ab 20:08 fortgeführt von Claude Code. Kein Push, kein Merge, keine externe Aktion, Betrieb unverändert. [Bericht](docs/QUALITAET-2812.md) mit Zahlen, Tabellen und Befehlen.
 
-## 1 · Diagnose
-c49c8e6 und 6891290. 55 beobachtete IDs inkl. Reserve, 87 Versuche, 18 Termine mit Ordner, 0 öffentliche Belege. 8 Diagnosetests grün. Unvollständiger 28.12. bis 17:08 UTC.
-Erster Standardlauf scheiterte am isolierten tzdata-Import in drei Gruppen. Nach Korrektur 28/30 Bestandsgruppen grün inkl. 119 S1 und 20 Bildjahr. Nach Ergänzung der für S3 fehlenden lokalen Testdateien beide Props-Tests grün, S3-Looks 20 bestanden, 1 ohne Referenzvideo übersprungen, 1 durch npx-Prozesssperre blockiert. Sperre bleibt bestehen. Nächster Befehl `py -3.12 -B tools/gf_offline.py q28_noten betrieb_2612`.
+## Stand der Pakete
+| Paket | Status | Commits |
+|---|---|---|
+| 1 Diagnose | fertig | c49c8e6, 6891290, c2e991b |
+| 2 Noten | fertig | 6360abb, 2cf982f |
+| 3 Endfassung | fertig | 5824337, 082b6a9 |
+| 4 Echoes | fertig, Wirkung auf echte Noten offen | 082b6a9, 2cf982f |
+| 5 Try AI | fertig, realer fehlender Sieger vom 28.12. 12:40 UTC nicht mehr feststellbar | 9fb17ec, adbb9d9, 9674fb7 |
+| 6 Ausfälle, Zeit, Termin | fertig | 0900976, a5b562c, 2cf982f |
+| 7 Durchgang, Bild, Untertitel | fertig, Tonversatz an echten Videos nicht prüfbar | 3371fe6, 9674fb7 |
+| 8 Abschluss | Bericht, Lessons, unabhängiges Review | siehe git log |
 
-## 2 · Noten
-6360abb. Altstand 37 rote Unterfälle. 5 neue und 4 bestehende Tests grün. Kurz- und Langform erhalten je Rolle dasselbe Variantenfeld und Belegmaterial. Bei gleicher Summe bleibt die erste Variante vorn. Ein vorhandenes vollständiges unabhängiges Urteil zählt wie bisher. Keine neue Mindestzahl. Nächster Befehl `py -3.12 -B tools/gf_offline.py q28_trick demopruefung`.
+a5b562c nie ohne 2cf982f übernehmen: Sonst gilt die reguläre Antwort `publishing` als unklarer Versand.
 
-## 5 · Experimente, parallel vorgezogen
-9fb17ec. 7 von 8 ersten Testmethoden rot, nach Korrektur 9 neue und 37 Bestandsprüfungen grün. Zwei Desktop-Pfade vor der letzten Leerfeldkorrektur grün. Synthetischer Lernplan erreicht Autor. String "false", Gleichstand, gleiche Ausgabe und fehlender Nachweis sperren. Der reale fehlende Sieger bleibt ungeklärt. Weiter mit `py -3.12 -B tools/gf_offline.py q28_text`.
+## Offen
+- Nico: Merge, Entwurf mit echtem Kontingent, bei Bedarf Vorrang zwischen Rotation und gelernten Regeln.
+- `main` hat neuere Zustands-Commits (mindestens be0189b). Vor dem Merge abgleichen, `gf/posted.json`, `gf/themen.json` und Logs von `main` behalten.
+- Die Projektkarte im Vault ist nicht geändert. Die Spec erlaubt nur diesen Ordner, der Vault-Sync würde pushen.
+- Nächster Befehl `py -3.12 -B gf/diagnose_2812.py`.
