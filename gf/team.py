@@ -90,7 +90,7 @@ def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True, *, 
         auto.LETZTES_MODELL[0] = None
         txt = auto.llm(prompt if v == 0 else prompt + "\n\nIMPORTANT: answer with ONE compact JSON object only, no prose.",
                        system=system, model=mod, **optionen)
-        ROLLEN_LOG.append({"rolle": rolle, "model": auto.LETZTES_MODELL[0] or mod, "antwort": (txt or "")[:4000]})
+        ROLLEN_LOG.append({"rolle": rolle, "model": auto.LETZTES_MODELL[0], "antwort": (txt or "")[:4000]})
         try:
             return _als_objekt(gehirn._json(txt or "", key=key), key)
         except ValueError:
@@ -103,7 +103,7 @@ def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True, *, 
         auto.LETZTES_MODELL[0] = None
         txt = auto.llm(prompt + "\n\nIMPORTANT: answer with ONE compact JSON object only, no prose.",
                        system=system, model=model, nur_gemini=True, **optionen)
-        ROLLEN_LOG.append({"rolle": rolle, "model": auto.LETZTES_MODELL[0] or "gemini", "antwort": (txt or "")[:4000]})
+        ROLLEN_LOG.append({"rolle": rolle, "model": auto.LETZTES_MODELL[0], "antwort": (txt or "")[:4000]})
         obj = _als_objekt(gehirn._json(txt or "", key=key), key)
         print(f"  {rolle}: JSON per Gemini-Rueckfall")
         return obj
@@ -479,53 +479,67 @@ KRITIKER = {
 }
 
 
+def modell_id(name):
+    """Router sind kein Nachweis. Bekannte Aliase wie bei der Videokritik zusammenführen."""
+    if not isinstance(name, str):
+        return None
+    kurz = name.strip().casefold().split("/")[-1]
+    if not kurz or kurz in {"auto", "auto:smart", "unknown", "none", "gemini"}:
+        return None
+    return "gemini-3.5-flash-lite" if kurz == "gemini-flash-lite-latest" else kurz
+
+
+def autoren():
+    return {modell_id(e.get("model")) for e in ROLLEN_LOG
+            if e.get("rolle") in {"Autor", "Chefredakteur", "Korrektor"}}
+
+
 def kritiker_runde(varianten, quelle, nische, cfg):
+    from decimal import Decimal
     urteile = {}
+    schreiber = autoren()
+    summen = [Decimal(0)] * len(varianten)
+    texte = json.dumps([{"nr": i, "zeilen": v["zeilen"]} for i, v in enumerate(varianten)], ensure_ascii=False)
     for name, auftrag in KRITIKER.items():
-        try:
-            r = ruf(name, f"You are the {name} of a TikTok editorial team. {auftrag}\n\n{quelle_teil(quelle, 3500)}\n\nVARIANTS:\n"
-                    + json.dumps([{"nr": i, "zeilen": v["zeilen"]} for i, v in enumerate(varianten)], ensure_ascii=False)
-                    + '\nReturn ONLY JSON: {"scores": [one 1-10 score per variant], "kritik": ["one concrete fix per variant"]}',
-                    nische, cfg, model="auto:smart" if name == "Fakten-Kritiker" else "auto", key="scores")
-            if not isinstance(r, dict) or not r.get("scores"):
-                raise ValueError("keine scores")
-            r["_modell"] = ROLLEN_LOG[-1]["model"]
-            urteile[name] = r
-        except Exception as e:
-            try:   # zweiter Versuch: kurze Form
-                r = ruf(name, f"Score these {len(varianten)} TikTok script variants 1-10 as the {name}. {auftrag}\n"
-                        + json.dumps([v["zeilen"] for v in varianten], ensure_ascii=False)
-                        + '\nAnswer with compact JSON only: {"scores": [..], "kritik": [..]}', nische, cfg,
-                        key="scores", mit_skills=False)
-                if r.get("scores"):
-                    r["_modell"] = ROLLEN_LOG[-1]["model"]
-                    urteile[name] = r
-                    continue
-            except Exception:
-                pass
-            print(f"  {name} ausgefallen: {e}")
-    autoren = {e["model"] for e in ROLLEN_LOG if e["rolle"] in {"Autor", "Chefredakteur", "Korrektor"}}
-    for name in list(urteile):   # S1: Kritiker-Modell != Autor-Modell, sonst zaehlt das Urteil nicht
-        m = urteile[name].pop("_modell", None)
-        if m and m in autoren:
-            print(f"  {name}: gleiches Modell wie der Autor ({m}) -> Urteil zaehlt nicht")
-            del urteile[name]
-    summen = [0.0] * len(varianten)
-    for r in urteile.values():
-        for i, s in enumerate(r.get("scores", [])[:len(varianten)]):
+        for kurz in (False, True):
+            anrede = (f"Score these {len(varianten)} TikTok script variants as the {name}." if kurz
+                      else f"You are the {name} of a TikTok editorial team.")
+            prompt = (f"{anrede} {auftrag}\n\n{quelle_teil(quelle, 3500)}\n\nVARIANTS:\n{texte}"
+                      f"\nKeep variant order. Return exactly {len(varianten)} numeric scores, each 1-10."
+                      '\nReturn ONLY JSON: {"scores": [...], "kritik": ["one concrete fix per variant"]}')
+            start = len(ROLLEN_LOG)
             try:
-                summen[i] += float(s) * (1.5 if False else 1)
-            except (TypeError, ValueError):
-                pass
-    best = max(range(len(varianten)), key=lambda i: summen[i])
-    # S1 Stimmen-Budget: Skript-Note = Schnitt der Kritiker fuer die gewaehlte Variante (None, wenn kein Kritiker zaehlt)
-    skript_note = round(summen[best] / len(urteile), 1) if urteile else None
-    if not urteile:
-        print("  WARNUNG: kein gueltiger Skript-Kritiker (ausgefallen oder = Autor-Modell) -> Skript-Note fehlt, keine ElevenLabs-Stimme")
-    import os
-    print(f"  Kritiker ({len(urteile)}): Punkte {summen} -> Variante {best}, Skript-Note {skript_note}"
-          if os.environ.get("GITHUB_ACTIONS") != "true" else f"  Kritiker ({len(urteile)}): Variante {best}")
-    return best, urteile, skript_note
+                r = ruf(name, prompt, nische, cfg, key="scores", mit_skills=not kurz,
+                        model="auto:smart" if not kurz and name == "Fakten-Kritiker" else "auto")
+            except (RuntimeError, ValueError, TimeoutError):
+                continue
+            scores = r.get("scores") if isinstance(r, dict) else None
+            if not isinstance(scores, list) or len(scores) != len(varianten):
+                continue
+            noten = [stimmen.skriptnote(s) for s in scores]
+            if None in noten:
+                continue
+            eintrag = ROLLEN_LOG[-1] if len(ROLLEN_LOG) > start else {}
+            modell = modell_id(eintrag.get("model"))
+            if (eintrag.get("rolle") != name or not modell or not schreiber
+                    or None in schreiber or modell in schreiber):
+                break
+            urteile[name] = r
+            for i, note in enumerate(noten):
+                summen[i] += Decimal(str(note))
+            break
+    best = max(range(len(varianten)), key=summen.__getitem__)
+    # Die Grenze gilt vor jeder Anzeigerundung. Auch den nächsten Float unter 8 erhalten.
+    note = None
+    if urteile:
+        mittel = summen[best] / len(urteile)
+        note = float(mittel)
+        if mittel < 8 <= note:
+            import math
+            note = math.nextafter(8, 0)
+    print(f"  Kritiker ({len(urteile)}): Variante {best}" +
+          (f", Skript-Note {note}" if os.environ.get("GITHUB_ACTIONS") != "true" else ""))
+    return best, urteile, note
 
 
 def endnote(d, vorher, note, quelle, nische, cfg):

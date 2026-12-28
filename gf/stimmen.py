@@ -200,12 +200,23 @@ LETZTE_INFO = {}   # S1: el_zeichen + ausweichstimme des letzten Aufrufs -> scri
 STIMMEN_MINDESTNOTE = 8   # S1: ElevenLabs erst, wenn das SKRIPT schon >= 8 hat
 
 
+def skriptnote(wert):
+    if isinstance(wert, bool) or not isinstance(wert, (float, int, str)):
+        return None
+    try:
+        zahl = float(wert)
+    except (ValueError, OverflowError):
+        return None
+    return zahl if 1 <= zahl <= 10 else None
+
+
 def stimme(zeilen, cfg, ordner, thema, skript_note=None):
     """Erzeugt alle verfuegbaren Fassungen, Kritiker waehlt, schreibt voice.mp3. Liefert (woerter, art, kritik).
     Mit cfg["elevenlabs"] spricht ElevenLabs (Nicos Abo, echte Wortzeiten), aber nur bei Skript-Note >= 8 und im Tageslimit (S1);
     sonst Ausweichstimme (Gemini-TTS, sonst bisheriger Fallback), in LETZTE_INFO["ausweichstimme"] markiert."""
     import tonabnahme
     soll_motor = "elevenlabs" if cfg.get("elevenlabs") else "gemini"
+    skript_note = skriptnote(skript_note)
     LETZTE_INFO.clear()
     LETZTE_INFO.update(soll_motor=soll_motor, soll_profil=tonabnahme.profil(soll_motor, cfg))
     LETZTE_INFO.update(el_zeichen=0, ausweichstimme=None, skript_note=skript_note)
