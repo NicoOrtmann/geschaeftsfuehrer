@@ -2,16 +2,22 @@
  "abteilungen": {
   "ai-tricks": {
    "videos": 2,
-   "experiment": "Reduziere die Gesamtlänge jedes Videos auf maximal 20 Sekunden (statt 28‑30 Sekunden) und beobachte die 3‑Sekunden‑Retention sowie die durchschnittliche Watch‑Time.",
-   "themen": "Prompt‑Optimierung: So erzwingst du bei ChatGPT echte Quellenangaben in nur 20 Sekunden."
+   "experiment": "Overlay‑Text auf maximal 5 Wörter reduzieren und gleichzeitig den Hook mit einem konkreten Nutzen‑Versprechen starten (z. B. „Spare 30 % Zeit mit diesem Prompt“)",
+   "themen": [
+    "Prompt‑Optimierung: Wie du in 20 Sekunden perfekte Blog‑Überschriften generierst",
+    "Bild‑Erstellung: So erzielst du fotorealistische KI‑Bilder ohne Artefakte"
+   ]
   },
   "geschichte": {
    "videos": 2,
-   "experiment": "Ändere den Hook zu einem prägnanten, zählenden Einstieg (z. B. „242.000 Leben verloren in einer einzigen Nacht“) und vermeide alle Eigennamen sowie Datumsangaben in den ersten 5 Sekunden.",
-   "themen": "Historisches Rätsel: Die verheerende Katastrophe, bei der 242.000 Menschen in einer Nacht starben."
+   "experiment": "Hook‑Struktur ändern: Immer mit einer genauen Opfer‑/Objekt‑Zahl innerhalb der ersten drei Worte beginnen (z. B. „112 Opfer“, „150 Tiere“) und dabei die visuelle Szene exakt zum genannten Substantiv ausrichten",
+   "themen": [
+    "112 Opfer: Das vergessene Massaker von 1733 in der spanischen Kolonie",
+    "150 Tiere: Das rätselhafte Verschwinden der Schafherde von Loughcrew"
+   ]
   }
  },
- "fokus_des_tages": "Optimierung von Hook‑Formulierungen und Video‑Länge, um die kritischen ersten Sekunden zu stärken und die Median‑Views über 1.000 zu bringen.",
- "risiken": "Mögliche LLM‑Ausfälle (API‑Limits), unzureichende Bildmaterialien ohne passende Lizenzen, versehentliche Nutzung von Eigennamen/Datumsangaben im Hook, Überschreitung der 28‑Sekunden‑Grenze bei geschichte‑Videos, zu geringe Likes, wenn das neue Format nicht sofort ankommt.",
- "datum": "2026-12-27"
+ "fokus_des_tages": "Steigerung der 3‑Sekunden‑Retention durch optimierte Hooks und ultra‑kurze Overlay‑Texte",
+ "risiken": "Hook‑Änderungen könnten die Klickrate senken, Gefahr von Fakten‑Fehlern bei schnellen Recherchen, Gefahr, dass die Videos die 30‑Sekunden‑Grenze überschreiten und damit Watch‑Time penalisiert wird",
+ "datum": "2026-12-28"
 }
