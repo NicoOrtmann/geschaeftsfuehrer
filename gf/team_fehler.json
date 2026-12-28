@@ -1,72 +1,42 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"wahl\": 0, \"begruendung\": \"Das Thema hat das höchste virale Potenzial, da es ein konkretes, zeitkritisches Problem (Etsy-Verkäufe) mit einem messbaren Zeitvorteil (30 Sekunden) verbindet. Es bietet einen direkten Mehrwert für eine große Zielgruppe, ist durch die Struktur von Prompt-Engineering 100% faktisch belegbar und vermeidet die 'bloat'-Problematik längerer Themen wie Mahlzeitenpläne.\"}"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Das Thema Krypto-KI-Lügen trifft perfekt den Nerv des aktuellen Kanals (hoher Widerspruch und Sicherheitsbezug wie bei Halluzinationen), erzielt mit 9/10 extremen Sog im Feed durch den Aufdeckungs-Charakter und liefert mit 10/10 absolute Fakten-Sicherheit, da bekannte KI-Modelle bei Finanzdaten und Token-Vorteilen nachweisbar halluzinieren. Die Optionen aus der Regieanweisung sowie die anderen Alternativen fallen in puncto Scroll-Stopping-Power deutlich ab.\"\n}"
  },
  {
   "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Etsy‑Beschreibung in 30 Sek: Prompt‑Trick\",\n  \"prompt_schlecht\": \"Schreibe eine Produktbeschreibung für mein Etsy‑Produkt.\",\n  \"trick\": \"Füge hinzu: Zielgruppe 20‑30‑Jährige, umweltbewusst; Stil locker, USP handgemacht; nutze 3‑Satz‑Struktur.\",\n  \"schritte\": [\n    \"Prompt tippen\",\n    \"Trick anhängen\",\n    \"Beschreibung kopieren\"\n  ],\n  \"hook\": [\n    \"Kurz & stark\",\n    \"Produkt‑Boost\",\n    \"Jetzt nutzen!\"\n  ]\n}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\n  \"titel\": \"Bessere Texte durch Rollen-Trick\",\n  \"prompt_schlecht\": \"Schreibe eine E-Mail an meine Lehrerin, warum ich die Hausaufgaben vergessen habe.\",\n  \"trick\": \"Du bist ein erfahrener Rhetorik-Coach. Schreibe so, dass meine Lehrerin Verständnis zeigt und mir eine zweite Chance gibt.\",\n  \"schritte\": [\n    \"Prompt ohne Rolle eingeben\",\n    \"Rolle und Ziel hinzufügen\",\n    \"Ergebnis direkt vergleichen\"\n  ],\n  \"hook\": [\n    \"Hausaufgabe verpennt?\",\n    \"Schreib so!\",\n    \"Erfolg garantiert\"\n  ]\n}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"titel\": \"Format: 3 Punkte statt Fließtext\",\n  \"prompt_schlecht\": \"Erkläre mir, warum der Himmel blau ist, einfach und kurz.\",\n  \"trick\": \"Antworte nur als 3 stichpunktartige Bullets ohne Einleitung und Schluss.\",\n  \"schritte\": [\n    \"Prompt kopieren\",\n    \"Trick anhängen\",\n    \"Unterschied checken\"\n  ],\n  \"hook\": [\n    \"Fließtext?\",\n    \"NEIN.\",\n    \"3 Punkte.\"\n  ]\n}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\n  \"titel\": \"So gibt dir die KI endlich bessere Tipps\",\n  \"prompt_schlecht\": \"Schreibe einen Ernährungsplan für mich, damit ich mehr Energie für den Sport habe.\",\n  \"trick\": \"Stelle mir vorher 5 Fragen zu meinem Alltag, Essgewohnheiten und Zielen, bevor du den Plan erstellst.\",\n  \"schritte\": [\n    \"Prompt mit Trick abschicken\",\n    \"Fragen der KI beantworten\",\n    \"Perfekten Plan erhalten\"\n  ],\n  \"hook\": [\n    \"Stopp!\",\n    \"Frag die KI\",\n    \"nach DEINEM Leben\"\n  ]\n}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\n  \"titel\": \"ChatGPT korrigiert sich selbst\",\n  \"prompt_schlecht\": \"Geschenk für besten Freund (17, Gym, Zocken, 20€ Budget). Was soll ich kaufen?\",\n  \"trick\": \"Kritisiere deine eigenen Vorschläge knallhart und ersetze langweilige 0815-Ideen durch bessere.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Selbstkritik-Satz anhängen\",\n    \"Perfektes Ergebnis erhalten\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"kritisiert\",\n    \"sich selbst!\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"titel\": \"KI-Entscheidung: 3 Optionen + Rat\",\n  \"prompt_schlecht\": \"Hilf mir, ein Geschenk für meine Freundin zu finden.\",\n  \"trick\": \"Gib mir genau 3 Optionen und sag mir ehrlich, welche ich nehmen soll.\",\n  \"schritte\": [\n    \"Prompt ins ChatGPT\",\n    \"3 Optionen lesen\",\n    \"Empfehlung kopieren\"\n  ],\n  \"hook\": [\n    \"Gib das an:\",\n    \"KI wird ehrlich.\",\n    \"Keine Ausreden.\"\n  ]\n}"
+  "antwort": "{\n  \"titel\": \"Krypto-Mythen: KI lügt nicht mehr!\",\n  \"prompt_schlecht\": \"Nenne die Vorteile von Krypto‑Coins für Anfänger.\",\n  \"trick\": \"und liefere zu jedem Vorteil ein realistisches Gegenbeispiel.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort prüfen\"\n  ],\n  \"hook\": [\n    \"Krypto-Mythen?\",\n    \"KI sagt mehr\",\n    \"Fakten prüfen!\"\n  ]\n}"
  },
  {
   "rolle": "Experiment-Richter",
-  "model": "gemma-4-26b-a4b-it",
-  "antwort": "```json\n{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Beide haben die Aufgabe bearbeitet. Antwort B ist jedoch deutlich besser, da sie die spezifischen Anweisungen des 'Trick Prompts' (genau 3 Optionen + ehrliche Empfehlung) perfekt umsetzt und durch die Tabellenform sofort einen konkreten Nutzen bietet. Antwort A ist hingegen sehr generisch und zwingt den Nutzer erst durch Rückfragen in die Arbeit, statt direkt Lösungen zu liefern.\"}\n```"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": true,\n  \"grund\": \"Beide Antworten liefern die gewünschten Vorteile ohne Ablehnung. Antwort B ergänzt jedes Vorteil mit einem nachvollziehbaren Gegenbeispiel, wodurch der Leser nicht nur die positiven Aspekte, sondern auch mögliche Fallstricke sofort erkennt – das ist für einen durchschnittlichen Nutzer informativer und praktischer als die reine Auflistung in Antwort A.\"\n}"
  },
  {
   "rolle": "Autor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"zeilen\": [\n    \"Du bekommst sofort 3 Geschenkideen\",\n    \"Normal: 'Hilf mir, ein Geschenk für meine Freundin zu finden' – ChatGPT fragt nach Anlass, Budget, Interessen…\",\n    \"Gib mir genau 3 Optionen und sag mir ehrlich, welche ich nehmen soll.\",\n    \"Jetzt liefert die KI drei konkrete Geschenkideen und nennt klar die beste Wahl.\",\n    \"Unterschied: Das zweite Ergebnis listet sofort 3 Optionen, das erste nur Fragen stellt.\",\n    \"Einfach den Prompt ändern und du bekommst sofort die Liste.\",\n    \"Kommentiere ‘GESCHENK’, wenn du das probierst\"\n  ],\n  \"beats\": [\n    {\"art\": \"hook\", \"hl\": [\"Geschenkideen\"]},\n    {\"art\": \"chat_schlecht\"},\n    {\"art\": \"prompt\"},\n    {\"art\": \"chat_gut\"},\n    {\"art\": \"vergleich\"},\n    {\"art\": \"schritte\"},\n    {\"art\": \"wort\"}\n  ],\n  \"hook_text\": [\n    \"Du bekommst\",\n    \"sofort 3\",\n    \"Geschenkideen\"\n  ],\n  \"cta\": {\n    \"frage\": \"Willst du das testen?\",\n    \"a\": \"JA\",\n    \"b\": \"NEIN\"\n  },\n  \"caption\": \"So bekommst du sofort 3 konkrete Geschenkideen – probier den Prompt aus!\"\n}"
+  "antwort": "{\n  \"zeilen\": [\n    \"ChatGPT liefert sofort Vor- und Gegenbeispiele zu Krypto‑Vorteilen!\",\n    \"Normaler Prompt: „Nenne die Vorteile von Krypto‑Coins für Anfänger.“\",\n    \"Antwort: nur Vorteile, keine Gegenbeispiele – nur Aufzählung.\",\n    \"Trick‑Prompt: Nenne die Vorteile von Krypto‑Coins für Anfänger und liefere zu jedem Vorteil ein realistisches Gegenbeispiel.\",\n    \"Jetzt gibt’s zu jedem Vorteil ein realistisches Gegenbeispiel, das fehlt vorher.\",\n    \"Vorteil: Hohe Renditechancen – Gegenbeispiel: Volatilität kann schnell Verluste bringen.\",\n    \"Kommentiere „KryptoPrompt“, wenn du das ausprobierst.\"\n  ],\n  \"beats\": [\n    { \"art\": \"hook\", \"hl\": [\"ChatGPT\", \"Gegenbeispiele\"] },\n    { \"art\": \"chat_schlecht\", \"sticker\": \"VORHER\" },\n    { \"art\": \"chat_schlecht\" },\n    { \"art\": \"prompt\", \"sticker\": \"TRICK\" },\n    { \"art\": \"vergleich\" },\n    { \"art\": \"chat_gut\" },\n    { \"art\": \"wort\", \"hl\": [\"KryptoPrompt\"] }\n  ],\n  \"hook_text\": [\n    \"ChatGPT gibt\",\n    \"Gegenbeispiele\",\n    \"zu Krypto\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kommentiere\",\n    \"a\": \"KryptoPrompt\",\n    \"b\": \"wenn du's\"\n  },\n  \"caption\": \"ChatGPT liefert sofort Vor- und Gegenbeispiele zu Krypto‑Vorteilen – probier den Trick‑Prompt aus!\"\n}"
  },
  {
   "rolle": "Kritiker",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"note\": 4,\n  \"fixes\": [\n    \"Ersetze den schwachen Einstieg 'Du bekommst sofort 3 Geschenkideen' durch einen harten Schmerz-Hook (z. B. 'Schluss mit nutzlosen ChatGPT-Gegenfragen beim Geschenke-Kaufen!').\",\n    \"Kürze das Skript drastisch auf unter 25 Sekunden und zeige im Video direkt den genauen Prompt im Splitscreen, statt ihn nur vorzulesen.\",\n    \"Entferne die umständliche Erklärung des Unterschieds; blende stattdessen links ein rotes 'Falsch' (Fragen) und rechts ein grünes 'Richtig' (3 konkrete Optionen) ein.\"\n  ]\n}\n```"
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "antwort": "{\"note\": 3, \"fixes\": [\"Starte mit einem stummb-Test-freundlichen Hook in den ersten 2 Sekunden (z. B. „Diese eine Einstellung verhindert Krypto-Verluste!\") mit maximal 8 Wörtern im Bild.\", \"Zeige den normalen Prompt vs. Trick-Prompt side-by-side visuell, damit der Kopier-Wert sofort erkennbar ist.\", \"Beende mit einem einsatzbereiten CTA-Satz und einer 8-Wort-Overlay-Zeile, die den exakten Prompt zum Kopieren liefert.\"]}"
+ },
+ {
+  "rolle": "Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"note\": 4,\n\"fixes\": [\n\"Hook ist zu passiv und generisch ('liefert...'). Frame 0 muss ein absurdes Visuell oder einen heftigen Imperativ zeigen (z.B. 'So zwingst du ChatGPT zur Wahrheit'), statt nur die Funktionsweise zu benennen.\",\n\"Zu lang und zu langsam für die aktuellen Retention-Daten (<3.9s Watch-Time). Streiche die 'Normaler Prompt'-Erklärung komplett und zeig den Trick sofort; unter 15 Sekunden halten.\",\n\"Kein konkreter Copy-Paste-Output im ersten Frame. Der exakte Trick-Prompt muss als lesbarer Text-Overlay in den ersten 2 Sekunden sichtbar sein, damit man ihn sofort fotografieren kann.\"\n]\n}"
  },
  {
   "rolle": "Ehrlichkeits-Pruefer",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"probleme\": []}"
+  "antwort": "{\n \"probleme\": [\n  {\n   \"zeile\": 2,\n   \"warum\": \"Die normale Antwort listet viele Vorteile. Die Behauptung 'nur Aufzählung' ist korrekt, aber die Formulierung 'keine Gegenbeispiele' suggeriert eine bewusste Vernachlässigung. Der eigentliche Unterschied zum Trick liegt in der Struktur (Tabelle mit Gegenbeispielen), nicht nur im Fehlen. Zudem wird in der echten Antwort ein Vorteil 'Transparente Technologie' genannt, der im Script gar nicht vorkommt, was die Repräsentation verzerrt.\"\n  },\n  {\n   \"zeile\": 5,\n   \"warum\": \"In der echten Trick-Antwort ist das Gegenbeispiel zu 'Hohe Renditechancen' sehr spezifisch: 'Ein Coin, der heute 10 % steigt, kann morgen 15 % fallen. Viele Anfänger verlieren dadurch schnell ihr eingesetztes Kapital.' Das Script reduziert dies auf die vage Aussage 'Volatilität kann schnell Verluste bringen'. Das verfehlt die konkrete, anschauliche Illustration des 'realistischen Gegenbeispiels', die den Wert des Prompts ausmacht.\"\n  }\n ]\n}"
  },
  {
   "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"zeile\": \"Schluss mit langweiligen Geschenken – so knackst du jedes Mal den perfekten Treffer\"}\n```"
- },
- {
-  "rolle": "Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"note\": 5,\n  \"fixes\": [\n    \"Hook präziser und ergebnisorientierter gestalten – z. B. „So bekommst du sofort 3 perfekte Geschenkideen von ChatGPT“ – und sofort im Bild zeigen.\",\n    \"Den exakten Prompt klar als Overlay‑Text (inkl. Anführungszeichen) einblenden, damit Anfänger ihn wortwörtlich kopieren können.\",\n    \"Die Gegenüberstellung der beiden ChatGPT‑Antworten visuell stark kontrastieren (Farben, schnelle Schnitte) und das Video auf max. 30 Sekunden kürzen, um die Retention zu erhöhen.\"\n  ]\n}"
- },
- {
-  "rolle": "Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"note\": 4,\n  \"fixes\": [\n    \"Hook sofort mit einer konkreten Zahl und dem Ergebnis starten (z. B. „3 perfekte Geschenkideen in 5 Sekunden – ohne Fragen!“) – das muss in den ersten 2 Sekunden sichtbar und gesprochen sein.\",\n    \"Den exakten Prompt‑Text klar und vollständig einblenden (inkl. Platzhalter für Anlass, Budget, Interessen) und gleichzeitig laut vorlesen, damit Zuschauer den Trick sofort nachmachen können.\",\n    \"Das Intro weglassen und sofort das fertige Ergebnis (die 3 Geschenkideen) zeigen, damit das Video stumm bereits den Nutzen liefert und die Retention in den ersten Sekunden steigt.\"\n  ]\n}"
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"zeilen\": [\n    \"Krypto-Analyse ohne Bullshit-Falle.\",\n    \"Zuerst nur die rosigen Vorteile.\",\n    \"Dann das harte Gegenbeispiel dazu.\",\n    \"Nenne Vorteile... und liefere jeweils ein Gegenbeispiel.\",\n    \"Volatilität schlägt Renditechance.\",\n    \"Keine Emotionen, nur Fakten.\",\n    \"Kommentiere 'GEGENBEISPIEL' jetzt.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"Ohne Bullshit\"\n      ],\n      \"sticker\": [\n        \"KRYPTO TRICK\"\n      ],\n      \"stempel\": \"WACHT AUS\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\n        \"rosig\"\n      ],\n      \"sticker\": [\n        \"VORHER:\"\n      ],\n      \"stempel\": \"NAJA\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"Gegenbeispiel\"\n      ],\n      \"sticker\": [\n        \"NACHHER:\"\n      ],\n      \"stempel\": \"KLAR\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Gegenbeispiel\"\n      ],\n      \"worte\": [\n        \"Gegenbeispiel\"\n      ],\n      \"sticker\": [\n        \"TIPP:\"\n      ]\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\n        \"Volatilität\"\n      ],\n      \"zahl\": \"1\",\n      \"zahlKlein\": \"Punkt\"\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\n        \"Fakten\"\n      ]\n    },\n    {\n      \"art\": \"hook\",\n      \"hl\": []\n    }\n  ],\n  \"hook_text\": [\n    \"KRYPTO\",\n    \"TRICK\",\n    \"KEIN LÜGE\"\n  ],\n  \"cta\": {\n    \"frage\": \"Willst du das?\",\n    \"a\": \"JA\",\n    \"b\": \"NEIN\"\n  },\n  \"caption\": \"Krypto-Analyse ohne Bullshit-Falle. Trick: Nenne Vorteile... und liefere jeweils ein Gegenbeispiel. Kommentiere GEGENBEISPIEL.\"\n}"
  }
 ]

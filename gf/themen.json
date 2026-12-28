@@ -695,12 +695,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "Erstelle in einem Prompt eine einfache Schritt‑für‑Schritt‑Anleitung zum Einrichten einer privaten Cloud",
-   "Wie du ChatGPT einen schnellen Vergleich von 3 Handy‑Tarifen mit Preis‑ und Daten‑Details liefern lässt",
-   "Prompt für ein kreatives 30‑Wort‑Story‑Prompt für deine Schreibblockade",
-   "Erhalte per Prompt eine übersichtliche Übersicht über deine monatlichen Abos und Kosten",
-   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
-   "KI lügt dich bei den Vorteilen von Krypto-Coins an.",
    "Hör auf, ChatGPT nach deinen Hochzeits-Glückwünschen zu fragen.",
    "Wie du mit einem Prompt sofort ein 5‑Punkte‑Checklisten‑Template für deine Steuererklärung bekommst",
    "Sofortige Zusammenfassung von Chatverläufen in Stichpunkten per Prompt",
@@ -708,7 +702,11 @@
    "Wie du ChatGPT eine Gliederung für ein 5‑Minuten‑YouTube‑Video zum Thema Nachhaltigkeit schreiben lässt",
    "Prompt für eine sofortige SEO‑Keyword‑Liste zu deinem Blog‑Post‑Thema",
    "Wie du ChatGPT dir einen 7‑Tage‑Mahlzeiten‑Plan mit Einkaufsliste gibt",
-   "Prompt, um automatisch ein Anschreiben für eine Praktikumsbewerbung zu generieren"
+   "Prompt, um automatisch ein Anschreiben für eine Praktikumsbewerbung zu generieren",
+   "Erstelle in einem Prompt eine einfache Schritt‑für‑Schritt‑Anleitung zum Einrichten einer privaten Cloud",
+   "Prompt für ein kreatives 30‑Wort‑Story‑Prompt für deine Schreibblockade",
+   "Erhalte per Prompt eine übersichtliche Übersicht über deine monatlichen Abos und Kosten",
+   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -878,7 +876,9 @@
    "Erstelle in 30 Sekunden einen personalisierten Reise‑Itinerary für ein Wochenende in Berlin",
    "Prompt, der ChatGPT zwingt, dir die Top‑3 Lern‑Apps für Mathe zu nennen, inkl. kurzer Bewertung",
    "Erstelle in einem Prompt eine 3‑Spalten‑Tabelle für deine Fitness‑Übungen, Wiederholungen und Pause",
-   "Erhalte mit einem Prompt eine kurze, überzeugende Produkt‑Beschreibung für Etsy in 30 Sekunden"
+   "Erhalte mit einem Prompt eine kurze, überzeugende Produkt‑Beschreibung für Etsy in 30 Sekunden",
+   "Wie du ChatGPT einen schnellen Vergleich von 3 Handy‑Tarifen mit Preis‑ und Daten‑Details liefern lässt",
+   "KI lügt dich bei den Vorteilen von Krypto-Coins an."
   ]
  }
 }
