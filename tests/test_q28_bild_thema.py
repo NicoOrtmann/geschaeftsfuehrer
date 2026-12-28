@@ -73,7 +73,8 @@ class Vorgaben(unittest.TestCase):
     def test_gesperrte_zahl_nicht_weiter_verlangen(self):
         # Wortlaut der Tagespläne vom 25., 26. und 28.12.
         for text in ("Hook‑Struktur ändern: Immer mit einer genauen Opfer‑/Objekt‑Zahl innerhalb der ersten drei Worte beginnen",
-                     "Hook‑Struktur: Beginn mit exakter Opferzahl in den ersten drei Worten", "Open the hook with an exact number"):
+                     "Hook‑Struktur: Beginn mit exakter Opferzahl in den ersten drei Worten", "Open the hook with an exact number",
+                     "Start the hook with numbers", "Open the hook by counting the victims"):
             with self.subTest(text=text):
                 self.assertEqual(self.experiment(text, ["zahl"]), "")
                 self.assertEqual(self.experiment(text, []), text)

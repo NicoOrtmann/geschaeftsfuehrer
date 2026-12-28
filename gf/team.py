@@ -546,12 +546,14 @@ def kritiker_runde(varianten, quelle, nische, cfg):
             prompt = (f"{anrede} {auftrag}{einstiegsrahmen()}\n\n{quelle_teil(quelle, 3500)}\n\nVARIANTS:\n{texte}"
                       f"\nKeep variant order. Return exactly {len(varianten)} numeric scores, each 1-10."
                       '\nReturn ONLY JSON: {"scores": [...], "kritik": ["one concrete fix per variant"]}')
-            start = len(ROLLEN_LOG)
+            start, r = len(ROLLEN_LOG), None
             try:
                 r = ruf(name, prompt, nische, cfg, key="scores", mit_skills=not kurz,
                         model="auto:smart" if not kurz and name == "Fakten-Kritiker" else "auto")
-            except (RuntimeError, ValueError, TimeoutError):
+            except (RuntimeError, TimeoutError):
                 continue
+            except ValueError:   # geantwortet, aber nur Prosa: unlesbar, kein Ausfall
+                pass
             eintrag = ROLLEN_LOG[-1] if len(ROLLEN_LOG) > start else {}
             modell = modell_id(eintrag.get("model"))
             unabhaengig = (eintrag.get("rolle") == name and modell and schreiber
@@ -965,7 +967,7 @@ def einstieg_planen(cfg):
     # Keine widersprüchliche Zählvorgabe neben einer gesperrten Zahl. "Von Zahlen-Hook zu ..." verlangt keine.
     ziel = re.sub(r"\b(von|from)\s+\S*(zahl|count|number)\S*", "", cfg.get("experiment") or "", flags=re.I)
     if "zahl" in HOOK_PLAN[1] and (re.search(r"zählend|zaehlend|zahl(en)?[ -]?(hook|einstieg)|mit (einer )?zahl|number.first", ziel, re.I)
-                                  or re.search(r"hook|einstieg|beginn|opening", ziel, re.I) and re.search(r"zahl\b|\b(number|count)\b", ziel, re.I)):
+                                  or re.search(r"hook|einstieg|beginn|opening", ziel, re.I) and re.search(r"zahl\b|\b(numbers?|count(ing)?)\b", ziel, re.I)):
         cfg["experiment"] = ""
 
 

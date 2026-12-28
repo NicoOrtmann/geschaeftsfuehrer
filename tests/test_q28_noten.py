@@ -45,6 +45,19 @@ class Noten(unittest.TestCase):
         (_, urteile, note), _ = self.runde([[9, 9]] * 4, texte=("A", "B"), kurz=True)   # Kurzform repariert den Ausfall
         self.assertEqual((len(urteile), note), (4, 9))
 
+    def test_reine_prosa_sperrt_echter_ausfall_nicht(self):
+        def antwort(prompt, **kw):
+            auto.LETZTES_MODELL[0] = modell
+            if "Stil-Kritiker" in prompt:
+                if ausfall:
+                    raise RuntimeError("LLM nicht erreichbar")
+                return "Das Skript ist schwach."
+            auto.LETZTES_MODELL[0] = "judge"
+            return '{"scores": [9]}'
+        for modell, ausfall, soll in (("judge", False, None), ("writer", False, 9), ("judge", True, 9)):
+            with self.subTest(modell=modell, ausfall=ausfall), patch.object(auto, "llm", side_effect=antwort):
+                self.assertEqual(team.kritiker_runde([{"zeilen": ["A"]}], "Q", "geschichte", {})[2], soll)
+
     def test_vertauscht_und_gleichstand(self):
         for werte, texte, sieger in [([7, 9], "AB", 1), ([9, 7], "BA", 0), ([8, 8], "AB", 0)]:
             (best, urteile, note), wege = self.runde([werte]*4, texte=texte)

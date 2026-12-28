@@ -113,6 +113,10 @@ Nicht prüfbar: ob Untertitel und Stimme in echten Videos zeitlich passen. `prop
 
 - **HTTP 402 und 429 beim Versand** gelten als unklar, nicht als Ablehnung. Lokal ist nicht belegt, dass die Plattform dabei nichts anlegt.
 
+- **Strengere Kritikerprüfung:** Ein unlesbares unabhängiges Urteil sperrt jetzt die Note. In der nächsten Abnahme zählen, wie oft `skript_note_fehlt` auftritt.
+
+**Review:** Ein zweiter Kontext bekam Spec, Diff und Testergebnisse. Erste Runde nicht merge-fähig mit sieben Funden, sechs behoben, HTTP 402/429 bewusst konservativ belassen. Zweite Runde merge-fähig, zwei kleine Restfunde danach ebenfalls behoben und getestet, aber nicht erneut gegengelesen.
+
 ### Eine Entscheidung für dich
 
 Die Kritiker folgen gelernten Regeln, die gerade gesperrte Einstiege verlangen. Ich nenne ihnen die Sperren jetzt als Tatsache, sage ihnen aber nicht, wie sie werten sollen. Eine Anweisung wie „dafür keine Punkte abziehen“ hatte ich eingebaut und nach dem Review entfernt, weil sie den Maßstab ändert. Reicht der Hinweis im nächsten Entwurf nicht, musst du festlegen, was Vorrang hat: Rotation oder gelernte Regeln.
@@ -148,4 +152,4 @@ node tools/untertitel_probe.mjs
 
 Bestand: gleicher Runner mit den Namen aus `tests/` ohne `test_`. `s3_looks` immer direkt vor `s3_render_props` im selben Aufruf, der zweite Test nutzt dessen Musikdateien.
 
-**Ergebnis am Endstand:** 39 von 40 Gruppen grün, 272 Unittests plus 119 und 20 Einzelprüfungen. Rot ist eine Prüfung in `s3_looks`, am Altstand genauso: Die Prozesssperre blockiert dort `npx`. Außerhalb der Sperre bestätigt Remotion alle sechs Kompositionen mit 60 fps. Eine weitere `s3_looks`-Prüfung wird ohne Referenzvideo übersprungen. Bestehende Tests sind unverändert.
+**Ergebnis am Endstand:** 39 von 40 Gruppen grün, 273 Unittests plus 119 und 20 Einzelprüfungen. Rot ist eine Prüfung in `s3_looks`, am Altstand genauso: Die Prozesssperre blockiert dort `npx`. Außerhalb der Sperre bestätigt Remotion alle sechs Kompositionen mit 60 fps. Eine weitere `s3_looks`-Prüfung wird ohne Referenzvideo übersprungen. Bestehende Tests sind unverändert.

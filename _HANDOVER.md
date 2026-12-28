@@ -21,5 +21,6 @@ a5b562c nie ohne 2cf982f übernehmen: Sonst gilt die reguläre Antwort `publishi
 ## Offen
 - Nico: Merge, Entwurf mit echtem Kontingent, bei Bedarf Vorrang zwischen Rotation und gelernten Regeln.
 - `main` hat neuere Zustands-Commits (mindestens be0189b). Vor dem Merge abgleichen, `gf/posted.json`, `gf/themen.json` und Logs von `main` behalten.
+- Ein Probe-Merge gegen den lokalen `main` (be0189b) lief ohne Konflikte.
 - Die Projektkarte im Vault ist nicht geändert. Die Spec erlaubt nur diesen Ordner, der Vault-Sync würde pushen.
 - Nächster Befehl `py -3.12 -B gf/diagnose_2812.py`.
