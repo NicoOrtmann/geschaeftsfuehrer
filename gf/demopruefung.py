@@ -8,7 +8,9 @@ FERTIG = re.compile(
     r"\b(?:keine(?:rlei)? (?:lücken|platzhalter|offenen felder)|(?:versand|abschick|sende)(?:fertig|bereit)"
     r"|lückenlos\w*|(?:direkt|sofort) (?:absenden|abschicken|verschicken)|alles ausgefüllt)\b")
 FELD = re.compile(
-    r"\[[^\]\n]+\]|<[^>\n]+>|\{[^}\n]+\}|_{2,}|(?:bitte|hier|noch|selbst|musst du).{0,55}"
+    r"\[[^\]\n]*\]|<[^>\n]*>|\{[^}\n]*\}|_{2,}|"
+    r"\b(?:kundennummer|name|adresse):[ \t]*(?:\Z|\r?\n[ \t]*(?=\r?\n|\Z))|"
+    r"(?:bitte|hier|noch|selbst|musst du).{0,55}"
     r"(?:ergänzen|ausfüllen|eintragen|einfügen|ersetzen|nachtragen)|"
     r"(?:trage|füge|ergänze|ersetze) (?:hier |bitte |dein)|(?:kundennummer|name|adresse) (?:fehlt|ergänzen|ausfüllen|eintragen|einfügen|ersetzen|nachtragen)")
 SORTIERT = re.compile(
