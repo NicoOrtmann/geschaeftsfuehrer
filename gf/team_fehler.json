@@ -1,112 +1,57 @@
 [
  {
-  "rolle": "Rechercheur",
+  "rolle": "Themen-Kritiker",
   "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"titel\": \"Overtoun Bridge\"}"
+  "antwort": "{\"wahl\": 1, \"begruendung\": \"Der Hook 'Hör auf, ChatGPT deine Bildunterschrift ohne Zielgruppe zu geben' ist hochgradig praxisnah, adressiert ein direktes Schmerzproblem vieler Creator (schlechte Content-Qualität) und verspricht eine sofortige, konkrete Verbesserung. Er schlägt die anderen Optionen, da er sowohl die Scroll-Stopp-Power durch den direkten Callout nutzt als auch faktisch präzise auf bewährten Prompting-Methoden basiert.\"}"
  },
  {
-  "rolle": "Beleg-Pruefer",
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"titel\": \"Instagram-Captions ohne Zielgruppe sind Schrott\",\n  \"prompt_schlecht\": \"Schreibe eine Instagram-Bildunterschrift für mein neues Skateboard-Video\",\n  \"trick\": \"Schreibe im Tonfall von TikTok-Creator Nico (19) mit max. 3 Emojis und direktem Call-to-Action.\",\n  \"schritte\": [\n    \"Schlecht-Prompt eintippen\",\n    \"Extra-Zeile anhängen\",\n    \"Fertigen Text kopieren\"\n  ],\n  \"hook\": [\n    \"Niemand liest\",\n    \"deine boring\",\n    \"Captions!\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"titel\": \"Brief von Opa verstehen\",\n  \"prompt_schlecht\": \"Erklär mir diesen Behördenbrief ganz einfach für mich\",\n  \"trick\": \"Du bist ein lockerer Kumpel und erklärst es einem 15-Jährigen ohne Fachwörter.\",\n  \"schritte\": [\n    \"Brieftext in ChatGPT kopieren\",\n    \"Rolle und Ziel anhängen\",\n    \"Einfache Erklärung sofort lesen\"\n  ],\n  \"hook\": [\n    \"Behördenbrief\",\n    \"voll\",\n    \"verwirrend?\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"titel\": \"Endlich die perfekte Entscheidung treffen\",\n  \"prompt_schlecht\": \"Was soll ich mir für ein neues Fahrrad kaufen?\",\n  \"trick\": \"Gib mir 3 Optionen mit Vor- und Nachteilen und sage mir am Ende klar, welche ich nehmen soll.\",\n  \"schritte\": [\n    \"Frage eingeben\",\n    \"Trick anhängen\",\n    \"Empfehlung nutzen\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"hilft nicht?\",\n    \"Hier ist die Lösung!\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": true,\n  \"grund\": \"Antwort A blockiert den Nutzer mit einer langen Gegenfragen-Liste, während Antwort B direkt liefert, was verlangt wurde: konkrete Optionen mit Vor- und Nteilen sowie eine klare Struktur.\"\n}\n```"
+ },
+ {
+  "rolle": "Autor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+  "antwort": "{\n  \"zeilen\": [\n    \"ChatGPT gibt sofort 3 fertige Fahrrad‑Optionen!\",\n    \"Normaler Prompt: 'Was soll ich mir für ein neues Fahrrad kaufen?' – ChatGPT fragt erst fünf Details.\",\n    \"Gib mir 3 Optionen mit Vor- und Nachteilen und sage mir am Ende klar, welche ich nehmen soll.\",\n    \"Jetzt liefert die KI sofort drei konkrete Modelle mit Vor‑ und Nachteilen.\",\n    \"City‑Bike: günstig, bequem, wenig Speed.\",\n    \"Rennrad: leicht, schnell, teuer.\",\n    \"Mountainbike: robust, geländetauglich, schwer.\",\n    \"Klarer Tipp: Nimm das City‑Bike, weil es am besten zu deinem Alltag passt.\",\n    \"Kommentiere „Fahrrad“, wenn du das probierst!\"\n  ],\n  \"beats\": [\n    {\"art\": \"hook\", \"hl\": [\"ChatGPT\"], \"zahl\": \"3\"},\n    {\"art\": \"chat_schlecht\", \"sticker\": \"VORHER:\", \"hl\": [\"Normaler Prompt\"]},\n    {\"art\": \"prompt\", \"sticker\": \"TRICK:\", \"hl\": [\"3 Optionen\"], \"zahl\": \"3\"},\n    {\"art\": \"vergleich\", \"hl\": [\"jetzt\"]},\n    {\"art\": \"schritte\", \"hl\": [\"City‑Bike\"]},\n    {\"art\": \"schritte\", \"hl\": [\"Rennrad\"]},\n    {\"art\": \"schritte\", \"hl\": [\"Mountainbike\"]},\n    {\"art\": \"schritte\", \"hl\": [\"Klarer Tipp\"]},\n    {\"art\": \"wort\", \"hl\": [\"Fahrrad\"]}\n  ],\n  \"hook_text\": [\n    \"ChatGPT gibt\",\n    \"sofort 3\",\n    \"Optionen!\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kommentiere „Fahrrad“\",\n    \"a\": \"wenn du\",\n    \"b\": \"probierst\"\n  },\n  \"caption\": \"ChatGPT liefert sofort 3 fertige Fahrrad‑Optionen – kein Rätsel, gleich die besten Tipps!\"\n}"
  },
  {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Dogs were leaping from the bridge into the ravine below\"}"
+  "rolle": "Kritiker",
+  "model": "gemini-3.5-flash",
+  "antwort": "```json\n{\n  \"note\": 3,\n  \"fixes\": [\n    \"Hook komplett umbauen: Starte bei 0.0s mit einer Anweisung statt einer langweiligen Aussage (z. B. 'Zwing ChatGPT zu einer sofortigen Kaufentscheidung' statt 'ChatGPT gibt 3 Optionen').\",\n    \"Verwirrende Struktur auflösen: Der Prompt ist mitten im Text versteckt. Zeige glasklar 'Falscher Prompt' (rot) vs. 'Perfekter Prompt' (grün) als Text-Overlay zum Kopieren.\",\n    \"Unnötigen Filler streichen: Die Aufzählung von City-Bike/Rennrad/MTB kostet wertvolle Sekunden und bietet keinen KI-Mehrwert. Schneide direkt zum fertigen ChatGPT-Ergebnis.\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Beleg-Pruefer",
+  "rolle": "Autor",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"zeilen\": [\n    \"Zwing ChatGPT zu einer harten Kaufentscheidung!\",\n    \"Wer normal fragt...\",\n    \"...bekommt nur nervige Gegenfragen zurück.\",\n    \"Der Trick: Gib mir 3 Optionen...\",\n    \"...und sag mir am Ende klar, welche ich nehmen soll.\",\n    \"Sofort kriegst du Vor- und Nachteile...\",\n    \"...plus eine direkte Empfehlung.\",\n    \"Probier es aus.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Kaufentscheidung\"],\n      \"sticker\": [\"KAUGENTSCHEID\", \"SOFORT\"],\n      \"stempel\": \"JETZT\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"normal fragt\"],\n      \"sticker\": [\"NORMAL\", \"FRAGE\"]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Gegenfragen\"],\n      \"stempel\": \"NERVIG\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"3 Optionen\"],\n      \"sticker\": [\"BESSERER\", \"PROMPT\"],\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"welche ich nehmen soll\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Vor- und Nachteile\"],\n      \"sticker\": [\"ERGEBNIS\", \"SAUBER\"],\n      \"stempel\": \"BESSER\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Empfehlung\"]\n    },\n    {\n      \"art\": \"wort\",\n      \"hl\": [\"Probier es aus\"],\n      \"worte\": [\"Probier\", \"aus\"],\n      \"stempel\": \"KLAR\"\n    }\n  ],\n  \"hook_text\": [\n    \"Zwing ChatGPT\",\n    \"zu einer harten\",\n    \"Kaufentscheidung!\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kommentiere das Wort:\",\n    \"a\": \"ENTSCHEIDUNG\",\n    \"b\": \"FERTIG\"\n  },\n  \"caption\": \"Schluss mit ewigen Gegenfragen: So zwingst du ChatGPT zu einer echten Empfehlung.\"\n}\n```"
+ },
+ {
+  "rolle": "Ehrlichkeits-Pruefer",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "```json\n{\n  \"belegt\": true,\n  \"nummern\": [\n    1,\n    2,\n    3,\n    4\n  ]\n}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\n  \"fakten\": [12, 14, 16],\n  \"offen\": []\n}\n```"
+  "antwort": "{\"probleme\": []}"
  },
  {
   "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"varianten\": [\n{\n\"mechanismus\": \"liste\",\n\"titel\": \"3 reasons dogs jump\",\n\"zeilen\": [\n\"300 dogs jumped off this one bridge.\",\n\"Locals call it the Dog Suicide Bridge.\",\n\"One reason: steep foliage hides the drop.\",\n\"Two reason: mink scent lures them over.\",\n\"But 50 dogs died from the fall.\",\n\"A 2014 study found mice nests nearby.\",\n\"Seven out of ten dogs chased the scent.\",\n\"Is it just animal instinct or a trap?\",\n\"Comment MINK if you believe it.\",\n\"300 dogs jumped off this one bridge.\"\n],\n\"caption\": \"300 dogs jumped off this bridge. Is it mink? #echoesofthepast #mystery\"\n},\n{\n\"mechanismus\": \"warnung\",\n\"titel\": \"Never walk dogs here\",\n\"zeilen\": [\n\"Never walk your dog near Overtoun Bridge.\",\n\"Five dogs jumped here in six months.\",\n\"300 jumps recorded since the 1950s.\",\n\"Locals call it the Bridge of Death.\",\n\"Steepest drop hides behind thick foliage.\",\n\"Mink urine scent pulls dogs over the rail.\",\n\"Five dogs died in that single year.\",\n\"The fall is fifteen meters to rocky ground.\",\n\"Would you risk your dog's life here?\",\n\"Comment RISK if you would not.\"\n],\n\"caption\": \"Never walk your dog here. 300 jumps recorded. #overtounbridge #dogmystery\"\n},\n{\n\"mechanismus\": \"frage\",\n\"titel\": \"Why do they jump\",\n\"zeilen\": [\n\"Why do dogs jump off Overtoun Bridge?\",\n\"300 dogs jumped here since 1950.\",\n\"50 of them died in the fall.\",\n\"Locals call it the Dog Suicide Bridge.\",\n\"Steep foliage makes the ground look flat.\",\n\"Mink scent draws dogs to the edge.\",\n\"Seven dogs chased mink scent in a test.\",\n\"But owner says he saw spirits nearby.\",\n\"Is it scent or something supernatural?\",\n\"Comment SPIRIT if you believe ghosts.\"\n],\n\"caption\": \"Why do dogs jump? 300 recorded. Is it mink? #dogs #scotland #history\"\n}\n]\n}"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"zeile\": \"Schluss mit ChatGPT-Rückfragen beim Fahrradkauf!\"}\n```"
  },
  {
-  "rolle": "Hook-Kritiker",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"scores\": [8, 6, 7], \"kritik\": [\"Variant 0: Strong start with the '300 dogs' count; fix: remove 'Locals call it...' and jump straight into the mystery of why they jumped to maintain 3-second tension.\", \"Variant 1: 'Never walk your dog' is a bit cliché/instructional; fix: start directly with the specific count '300 dogs leaped to their deaths' to align with the proven 'count-first' rule.\", \"Variant 2: The question 'Why do...' is a weak opener per your rules; fix: Lead with the specific count '300 dogs jumped' and treat the 'why' as the curiosity gap to be solved.\"]}"
- },
- {
-  "rolle": "Retention-Kritiker",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"scores\": [7, 5, 4], \"kritik\": [\"Variant 0: Strong start with the number, but 'Seven out of ten' is too vague—use the specific 300/50 count to maintain intensity.\", \"Variant 1: Too many filler words ('Never walk your dog', 'Would you risk'). Focus on the action verbs: '300 dogs jumped' is the anchor.\", \"Variant 2: Fails the retention rules by opening with a question instead of the hook-stat. The 'spirits' line is a weak pivot; stick to the concrete scent-trap evidence.\"]}"
- },
- {
-  "rolle": "Fakten-Kritiker",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\n  \"scores\": [4, 7, 4],\n  \"kritik\": [\n    \"Remove fabricated claims not present in the source material, specifically the '2014 study', 'mice nests', and 'seven out of ten dogs' statistic.\",\n    \"Correct 'Five dogs died in that single year' to 'At least five dogs jumped in six months in 2005' to accurately reflect the fact sheet.\",\n    \"Remove unverified claims about a test with 'seven dogs' and the statement that the owner saw spirits, as the source states the owners believed animal scent (mink) caused the jumps.\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Stil-Kritiker",
-  "model": "Qwen3.6-27B",
-  "antwort": "\n\n{\"scores\": [5, 3, 4], \"kritik\": [\"Replace the robotic 'One reason/Two reason' list with a flowing causal chain ('The drop is hidden. The scent pulls them. They jump.') and correct 'mice' to 'mink' to match the source.\", \"Rewrite the opening to lead with the exact count within the first three words ('300 dogs leaped...'), remove the bridge name from the first five seconds, and replace passive phrasing with active verbs.\", \"Delete the opening question entirely, start immediately with the count ('300 dogs jumped...'), and replace the unsupported 'spirits' claim with the documented scent paradox to keep the script factual and aligned with the source.\"]}"
- },
- {
-  "rolle": "Chefredakteur",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"titel\": \"The Bridge of Death\", \"zeilen\": [\"300 dogs jumped from this stone bridge.\", \"50 dogs died on the rocks below.\", \"The high walls hide the steep drop.\", \"Dogs catch the scent of nearby mink.\", \"They chase the smell over the edge.\", \"Some call it a trap for animals.\", \"Others see a more sinister mystery.\", \"The scent theory remains the only lead.\", \"Comment MINK if you think it is instinct.\"], \"caption\": \"300 dogs jumped from this bridge. Scientists blame the scent of mink, but the mystery remains.\"}"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3.6-flash",
-  "antwort": "{\"zeile\": \"3 reasons 300 dogs jumped this bridge—#3 is deadly.\"}"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 0,\n      \"art\": \"falsch\",\n      \"warum\": \"Das Skript behauptet, es gäbe \\\"3 Gründe\\\" für das Springen der Hunde, was im Quelltext nicht erwähnt wird. Der Quelltext nennt zwar 300 springende Hunde, aber keine Aufzählung von drei Gründen.\"\n    },\n    {\n      \"zeile\": 2,\n      \"art\": \"ungenau\",\n      \"warum\": \"Der Quelltext beschreibt die Brücke als über einen steilen, 15 m tiefen Schlucht zu führen, erwähnt jedoch nicht ausdrücklich, dass \\\"hohe Mauern\\\" den Abfall verbergen. Die Formulierung ist eine lose Interpretation.\"\n    },\n    {\n      \"zeile\": 5,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Ausdruck \\\"ein Fang für Tiere\\\" (\\\"trap for animals\\\") wird im Quelltext nicht verwendet. Dort wird die Brücke als \\\"Dog Suicide Bridge\\\" bzw. \\\"Bridge of Death\\\" bezeichnet.\"\n    },\n    {\n      \"zeile\": 7,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Quelltext nennt neben der Duft‑Theorie auch andere Erklärungsansätze (z. B. paranormale Aktivitäten). Die Aussage, dass die Duft‑Theorie die \\\"einzige\\\" Spur sei, widerspricht dem Quelltext.\"\n    }\n  ]\n}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"neu\": {\n    \"0\": \"0. About 300 dogs have jumped the bridge since the 1950s, many falling to their deaths.\",\n    \"5\": \"5. Locals dub it the Dog Suicide Bridge.\",\n    \"7\": \"7. The scent theory is just one of several explanations.\"\n  }\n}"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 2,\n      \"art\": \"ungenau\",\n      \"warum\": \"Der Quelltext erwähnt zwar die steile Schlucht und den Abhang, aber er spricht nicht davon, dass „hohe Wände“ den Abgrund verbergen. Diese Formulierung ist eine freie Interpretation, nicht wörtlich aus der Quelle.\"\n    }\n  ]\n}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zquotes\": [\n    \"Since the 1950s, locals have referred to the bridge as the \\\"Bridge of Death\\\" or the \\\"Dog Suicide Bridge\\\", as it was reported that dogs were leaping from the bridge into the ravine below.\",\n    \"Research has found at least 300 dogs have been recorded jumping from the bridge, with at least 50 dogs dying from the fall.\"\n  ]\n}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"300 jumps, 50 deaths, research – #3 is lethal\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"Research has found at least 300 dogs have been recorded jumping from the bridge, with at least 50 dogs dying from the fall.\"\n]\n}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Three arches span a ravine draw dogs – #3 deadly\"}"
- },
- {
-  "rolle": "Autor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\":\"3 dog jumps that made Overtoun Bridge deadly\"}"
- },
- {
-  "rolle": "Autor",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\"zeile\": \"Never let dogs jump Overtoun Bridge!\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+  "rolle": "Kritiker",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\n  \"note\": 4,\n  \"fixes\": [\n    \"Hook-Schwachstelle: Zu viel Text und Kontext am Anfang. Starte direkt mit dem Frust und der exakten Prompt-Formel ohne Einleitung.\",\n    \"Tempo-Problem: Die Aufzählung der drei Fahrradtypen ist zu lang und langatmig. Sofort visuell im Split-Screen oder als Text-Overlay in unter 2 Sekunden durchknallen.\",\n    \"Copyability: Der finale Prompt muss wortwörtlich und ultragroß im Bild eingeblendet werden, damit man ihn ohne Nachdenken abfotografieren oder kopieren kann.\"\n  ]\n}"
  }
 ]

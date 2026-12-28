@@ -1,21 +1,5 @@
 [
  {
-  "palette": "sunset",
-  "hook": "zoom",
-  "uebergang": "pixel",
-  "chat": "dunkel",
-  "muster": "streifen",
-  "erzaehlung": "klassisch"
- },
- {
-  "palette": "lime",
-  "hook": "split",
-  "uebergang": "flip",
-  "chat": "hell",
-  "muster": "gitter",
-  "erzaehlung": "mythos"
- },
- {
   "palette": "candy",
   "hook": "stapel",
   "uebergang": "wischer",
@@ -158,5 +142,21 @@
   "chat": "terminal",
   "muster": "kreise",
   "erzaehlung": "klassisch"
+ },
+ {
+  "palette": "sunset",
+  "hook": "zoom",
+  "uebergang": "pixel",
+  "chat": "dunkel",
+  "muster": "streifen",
+  "erzaehlung": "ergebnis_zuerst"
+ },
+ {
+  "palette": "lime",
+  "hook": "split",
+  "uebergang": "flip",
+  "chat": "terminal",
+  "muster": "gitter",
+  "erzaehlung": "ergebnis_zuerst"
  }
 ]
