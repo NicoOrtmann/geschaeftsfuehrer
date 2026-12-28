@@ -60,7 +60,7 @@ class Durchgang(unittest.TestCase):
                 (auto, dict(OUT=out, STATE=self.root / "state.json", llm=self.llm, ROOT=self.root)),
                 (gehirn, dict(system_prompt=lambda *a, **k: "")),
                 (post, dict(POSTED=self.root / "posted.json", hochladen=self.zaehler("Upload", "lokal"),
-                            api=self.zaehler("Post", (201, {"post": {"_id": "probe", "status": "published"}})))),
+                            api=self.zaehler("Post", (201, {"post": {"_id": "probe", "status": "publishing"}})))),
                 (team, dict(ruf=self.mit_rolle(team.ruf), themen_wahl=lambda n, c: NAME + ": The mill record lists forty burned looms."
                             if n == "geschichte" else "Lernplan mit Pausen")),
                 (medien, dict(wikipedia=lambda s, **k: ARTIKEL, commons=lambda *a, **k: [], musik=nichts, laden=self.laden,

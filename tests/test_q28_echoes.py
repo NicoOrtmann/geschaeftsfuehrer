@@ -66,20 +66,21 @@ class GleicheRegelFuerAlle(unittest.TestCase):
             self.assertIn(teil, p)
         self.assertNotIn("- warnung:", p)
 
-    def test_kritiker_bewerten_innerhalb_derselben_vorgabe(self):
+    def test_kritiker_kennen_sperren_ohne_bewertungsanweisung(self):
         _, urteile, note = team.kritiker_runde([{"zeilen": ZEILEN}], QUELLE, "geschichte", CFG)
         self.assertEqual((len(urteile), note), (4, 8))
         for name in team.KRITIKER:
             self.assertEqual(len(self.prompts[name]), 2)
             for p in self.prompts[name]:   # Lang- und Kurzform
-                for teil in ("beleg, geheimnis, frage", "blocked right now: zahl, ergebnis", "keyword comment CTA",
-                             "only your own criterion", "1-10"):
+                for teil in ("blocked by code right now: zahl, ergebnis", "keyword comment CTA", "1-10"):
                     self.assertIn(teil, p)
+                for teil in ("points", "override", "may only"):   # Skala und Maßstab bleiben Nicos Entscheidung
+                    self.assertNotIn(teil, p)
 
     def test_ohne_plan_kein_zusatz(self):
         with patch.object(team, "HOOK_PLAN", [None, []]):
             team.kritiker_runde([{"zeilen": ZEILEN}], QUELLE, "geschichte", CFG)
-        self.assertNotIn("blocked right now", self.prompts["Hook-Kritiker"][0])
+        self.assertNotIn("blocked by code", self.prompts["Hook-Kritiker"][0])
 
     def test_ziffernhinweis_nur_bei_gesperrter_zahl(self):
         self.assertNotIn("digit", serie.hook_anweisung(["frage"], "en", gesperrt=["pov"]))

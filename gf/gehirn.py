@@ -99,7 +99,8 @@ def artikel_format(thema):
                 and not re.match(r"(a|an|one|someone|nobody|the strangest|the most)\b", name, re.I))
 
 
-SCHULGEWALT = re.compile(r"\b(school|kindergarten|college|university|campus)\b.*\b(shooting|massacre|murders?|stabbing|killings?)\b", re.I)
+_SCHULE, _GEWALT = r"\b(school|kindergarten|college|university|campus)\b", r"\b(shooting|massacre|murders?|stabbing|killings?)\b"
+SCHULGEWALT = re.compile(f"{_SCHULE}.*{_GEWALT}|{_GEWALT}.*{_SCHULE}", re.I)
 
 
 def schulgewalt(thema):

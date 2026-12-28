@@ -24,7 +24,7 @@ class Personen(unittest.TestCase):
                 ("Peter Example Portrait (cropped)", self.TEXT, True), ("Headshot of Peter Example", self.TEXT, True),
                 ("Peter Example Portrait (cropped)", self.TEXT + " Peter Example held the keys.", False),
                 ("Portrait of Eldham Hall", self.TEXT, False), ("Ruins after the blaze", self.TEXT, False),
-                ("Firemen with ladder", self.TEXT, False)]:
+                ("Firemen with ladder", self.TEXT, False), ("Firefighters searching wreckage (cropped)", self.TEXT, False)]:
             with self.subTest(titel=titel, text=text[-20:]):
                 self.assertIs(team.fremde_person(bild(titel), text), fremd)
         self.assertFalse(team.fremde_person({"url": "x"}, self.TEXT))
@@ -79,13 +79,14 @@ class Vorgaben(unittest.TestCase):
                 self.assertEqual(self.experiment(text, []), text)
         for text in ("Hook‑Typ von Zahlen‑Hook zu Paradox‑Hook ändern – sonst gleiche Struktur.",
                      "Hook‑Typ von \"count‑trauma\" zu \"impossible paradox\" ändern", "Video-Länge auf exakt 27 Sekunden reduzieren",
-                     "Anzahl der Schnitte verdoppeln"):
+                     "Anzahl der Schnitte verdoppeln", "Make the hook speak to our account audience"):
             with self.subTest(text=text):
                 self.assertEqual(self.experiment(text, ["zahl"]), text)
 
     def test_keine_gewalt_an_schulen(self):
         for name, weg in [("Example Elementary School shooting: x y", True), ("Example High School massacre: x", True),
-                          ("2001 Example College murders: x", True), ("Mary Celeste: Ten sailors left a ship.", False),
+                          ("2001 Example College murders: x", True),
+                          ("Massacre at Example University: x", True), ("Mary Celeste: Ten sailors left a ship.", False),
                           ("Example School fire of 1908: The doors opened inwards.", False), ("Boston Massacre: Five died.", False)]:
             with self.subTest(name=name):
                 self.assertIs(gehirn.schulgewalt(name), weg)

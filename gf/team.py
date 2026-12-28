@@ -49,7 +49,7 @@ def bildbezug(bild, aussage):
     return bool(anker) and len(anker & bildtext) >= min(2, len(anker))
 
 
-PERSONENBILD = re.compile(r"portrait|porträt|headshot|mugshot|\(cropped\)", re.I)
+PERSONENBILD = re.compile(r"portrait|porträt|headshot|mugshot", re.I)
 
 
 def fremde_person(bild, text):
@@ -58,7 +58,7 @@ def fremde_person(bild, text):
     titel = re.sub(r"^File:|\.\w+$", "", str(bild.get("titel") or ""))
     if not PERSONENBILD.search(titel):
         return False
-    woerter = lambda s: set(re.findall(r"[^\W\d_]{3,}", PERSONENBILD.sub(" ", s).casefold())) - beleg.STOP
+    woerter = lambda s: set(re.findall(r"[^\W\d_]{3,}", PERSONENBILD.sub(" ", s).casefold())) - beleg.STOP - {"cropped"}
     return not woerter(titel) & woerter(text)
 
 
@@ -523,21 +523,19 @@ def autoren():
             if e.get("rolle") in {"Autor", "Chefredakteur", "Korrektor"}}
 
 
-def einstiegsrahmen(schluss="Score how well the script works within them, and score only your own criterion."):
-    """Feste Vorgaben, die der Autor nicht ändern kann, auch den Kritikern nennen. 22.-28.12. verlangte die Rotation in allen
-    15 gescheiterten Echoes-Skripten Frage, Warnung oder Aufzählung und die gelernten Kritikerregeln verboten genau das.
-    Skala, Mindestnote und Zahl der Urteile bleiben unverändert."""
+def einstiegsrahmen(zusatz=""):
+    """Den Kritikern nur Tatsachen nennen: 22.-28.12. verlangten sie Einstiegstypen, die der Code gerade sperrte.
+    Bewusst keine Anweisung, wie sie das werten sollen. Maßstab, Skala und Mindestnote sind Nicos Entscheidung."""
     if not HOOK_PLAN[0]:
         return ""
-    return ("\n\nFIXED CHANNEL CONSTRAINTS (enforced by code, the writer cannot change them; they override learned rules that say "
-            f"otherwise): line 1 may only use one of these opening types: {', '.join(HOOK_PLAN[0][:3])}"
-            + (f"; blocked right now: {', '.join(HOOK_PLAN[1])}" if HOOK_PLAN[1] else "")
-            + ". The last line must be a keyword comment CTA. Neither add nor subtract points for these fixed choices. " + schluss)
+    return ("\n\nCONTEXT: "
+            + (f"these opening types are blocked by code right now: {', '.join(HOOK_PLAN[1])}. " if HOOK_PLAN[1] else "")
+            + "The last line has to be a keyword comment CTA." + (" " + zusatz if zusatz else ""))
 
 
 def kritiker_runde(varianten, quelle, nische, cfg):
     from decimal import Decimal
-    urteile = {}
+    urteile, unbrauchbar = {}, set()
     schreiber = autoren()
     summen = [Decimal(0)] * len(varianten)
     texte = json.dumps([{"nr": i, "zeilen": v["zeilen"]} for i, v in enumerate(varianten)], ensure_ascii=False)
@@ -554,17 +552,19 @@ def kritiker_runde(varianten, quelle, nische, cfg):
                         model="auto:smart" if not kurz and name == "Fakten-Kritiker" else "auto")
             except (RuntimeError, ValueError, TimeoutError):
                 continue
-            scores = r.get("scores") if isinstance(r, dict) else None
-            if not isinstance(scores, list) or len(scores) != len(varianten):
-                continue
-            noten = [stimmen.skriptnote(s) for s in scores]
-            if None in noten:
-                continue
             eintrag = ROLLEN_LOG[-1] if len(ROLLEN_LOG) > start else {}
             modell = modell_id(eintrag.get("model"))
-            if (eintrag.get("rolle") != name or not modell or not schreiber
-                    or None in schreiber or modell in schreiber):
+            unabhaengig = (eintrag.get("rolle") == name and modell and schreiber
+                           and None not in schreiber and modell not in schreiber)
+            scores = r.get("scores") if isinstance(r, dict) else None
+            noten = [stimmen.skriptnote(s) for s in scores] if isinstance(scores, list) else []
+            if len(noten) != len(varianten) or None in noten:
+                if unabhaengig:
+                    unbrauchbar.add(name)
+                continue
+            if not unabhaengig:
                 break
+            unbrauchbar.discard(name)
             urteile[name] = r
             for i, note in enumerate(noten):
                 summen[i] += Decimal(str(note))
@@ -572,7 +572,8 @@ def kritiker_runde(varianten, quelle, nische, cfg):
     best = max(range(len(varianten)), key=summen.__getitem__)
     # Die Grenze gilt vor jeder Anzeigerundung. Auch den nächsten Float unter 8 erhalten.
     note = None
-    if urteile:
+    # Ein unabhängiges, aber auch in der Kurzform unlesbares Urteil kann niedrig gemeint sein. Dann keine Freigabe aus dem Rest.
+    if urteile and not unbrauchbar:
         mittel = summen[best] / len(urteile)
         note = float(mittel)
         if mittel < 8 <= note:
@@ -964,7 +965,7 @@ def einstieg_planen(cfg):
     # Keine widersprüchliche Zählvorgabe neben einer gesperrten Zahl. "Von Zahlen-Hook zu ..." verlangt keine.
     ziel = re.sub(r"\b(von|from)\s+\S*(zahl|count|number)\S*", "", cfg.get("experiment") or "", flags=re.I)
     if "zahl" in HOOK_PLAN[1] and (re.search(r"zählend|zaehlend|zahl(en)?[ -]?(hook|einstieg)|mit (einer )?zahl|number.first", ziel, re.I)
-                                  or re.search(r"hook|einstieg|beginn|opening", ziel, re.I) and re.search(r"zahl\b|number|count", ziel, re.I)):
+                                  or re.search(r"hook|einstieg|beginn|opening", ziel, re.I) and re.search(r"zahl\b|\b(number|count)\b", ziel, re.I)):
         cfg["experiment"] = ""
 
 

@@ -201,9 +201,8 @@ def _skript_note(d, autor_modell, nische, cfg):
     schreiber = team.autoren() | {team.modell_id(autor_modell)}
     if None in schreiber:
         return None, {}
-    # 28.12.: Punktabzug für fehlende Overlays und Schnitte, die es beim Skript noch nicht gibt. Bild prüft später video_kritik.
-    rahmen = team.einstiegsrahmen("You see only the spoken text. On-screen text, prompts and cuts are designed and checked later, "
-                                  "so judge the words, not missing visuals.")
+    # 28.12.: Punktabzug für fehlende Overlays und Schnitte, die es beim Skript noch nicht gibt. Nur die Tatsache nennen.
+    rahmen = team.einstiegsrahmen("You see only the spoken text. On-screen text, prompts and cuts are designed and checked in a later step.")
     for modell in ("auto:smart", "auto"):
         start = len(team.ROLLEN_LOG)
         try:

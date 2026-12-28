@@ -36,7 +36,14 @@ class Noten(unittest.TestCase):
                            [float("nan"), 9], [9, float("inf")], [0, 9], [11, 9], ["x", 10]):
                 with self.subTest(kurz=kurz, falsch=falsch):
                     (best, urteile, note), _ = self.runde([[7, 9], [7, 7], falsch, falsch], kurz)
-                    self.assertEqual((best, len(urteile), note), (1, 2, 8))
+                    self.assertEqual((best, len(urteile), note), (1, 2, None))   # nur die guten Stimmen zu behalten wäre eine Auswahl
+
+    def test_unbrauchbares_urteil_ist_kein_freifahrtschein(self):
+        for falsch in ([2, "schlecht"], [2], {}):
+            (_, _, note), _ = self.runde([[9, 9], [9, 9], [9, 9], falsch])
+            self.assertIsNone(note)
+        (_, urteile, note), _ = self.runde([[9, 9]] * 4, texte=("A", "B"), kurz=True)   # Kurzform repariert den Ausfall
+        self.assertEqual((len(urteile), note), (4, 9))
 
     def test_vertauscht_und_gleichstand(self):
         for werte, texte, sieger in [([7, 9], "AB", 1), ([9, 7], "BA", 0), ([8, 8], "AB", 0)]:

@@ -278,7 +278,8 @@ def _annahme(d):
     for teil in (d, eintrag):
         if any(teil.get(k) for k in ("error", "errors", "fehler")) or teil.get("success", True) is not True:
             return None
-        if str(teil.get("status", "ok")).lower() not in ("ok", "success", "accepted", "published", "posted", "sent"):
+        # "publishing" ist die reguläre Antwort auf publishNow, so in allen 35 Einträgen von posted.json.
+        if str(teil.get("status", "ok")).lower() not in ("ok", "success", "accepted", "publishing", "published", "posted", "sent"):
             return None
         for feld in ("_id", "id"):
             if feld in teil:

@@ -32,7 +32,7 @@ class Kritik(unittest.TestCase):
     def test_kritiker_gleiche_vorgabe_und_nur_sprechertext(self):
         note, _ = tricks._skript_note({"zeilen": ZEILEN}, "writer", "ai-tricks", {"sprache": "de"})
         self.assertEqual((note, len(self.prompts)), (8, 1))
-        for teil in ("ergebnis, beleg, geheimnis", "blocked right now: pov, zahl", "keyword comment CTA",
-                     "only the spoken text", "1-10", "harsh", *ZEILEN):
+        for teil in ("blocked by code right now: pov, zahl", "keyword comment CTA", "only the spoken text", "1-10", "harsh", *ZEILEN):
             self.assertIn(teil, self.prompts[0])
-        self.assertNotIn("your own criterion", self.prompts[0])   # hier gibt es nur einen Kritiker
+        for teil in ("points", "override", "judge the words"):
+            self.assertNotIn(teil, self.prompts[0])

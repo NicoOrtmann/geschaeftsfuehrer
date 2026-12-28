@@ -44,7 +44,7 @@ class Termin(unittest.TestCase):
         self.ton = mock(tonabnahme, "automatisch", b"test")
         self.sync = mock(gf, "zustand_sichern")
         self.upload = mock(post, "hochladen", "lokal")
-        self.api = mock(post, "api", (201, {"post": {"_id": "test", "status": "published"}}))
+        self.api = mock(post, "api", (201, {"post": {"_id": "test", "status": "publishing"}}))
         self.tid = gf.laufdaten(KANAL, 1)["termin_id"]
         self.a = self.ordner("Mathe")
         self.b = self.ordner("Reise")
@@ -115,6 +115,13 @@ class Termin(unittest.TestCase):
                 self.assertNotEqual(next(iter(self.marker().values()))["status_s1"], "gepostet")
                 self.assertIn("Duplikat", gf.poste(KANAL, self.b))
                 self.api.assert_called_once()
+
+    def test_echte_annahme_mit_laufender_veroeffentlichung(self):
+        # Alle 35 Einträge in gf/posted.json tragen status "publishing".
+        self.api.return_value = (201, {"post": {"_id": "abc", "status": "publishing"}, "message": "ok"})
+        self.assertTrue(gf.poste(KANAL, self.a).startswith("gepostet"))
+        eintrag = next(iter(self.marker().values()))
+        self.assertEqual((eintrag["status_s1"], eintrag["antwort"]), ("gepostet", {"_id": "abc", "status": "publishing"}))
 
     def test_vor_post_darf_wiederangelaufen_werden(self):
         self.sync.side_effect = RuntimeError("nicht gesichert")
