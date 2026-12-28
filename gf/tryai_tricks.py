@@ -182,7 +182,7 @@ def _hook_regel(cfg):
     """S2: Hook-Typ aus der Rotation (team.HOOK_PLAN) statt fester Beispiel-Hooks - die wurden 10.-13.12. woertlich kopiert
     ('Hoer auf, ChatGPT so zu fragen' 3x, 'Dieser Prompt/Zusatz ...' 4x)."""
     import serie, team
-    return serie.hook_anweisung((team.HOOK_PLAN[0] or ["ergebnis"])[:1], cfg.get("sprache", "en"))
+    return serie.hook_anweisung((team.HOOK_PLAN[0] or ["ergebnis"])[:1], cfg.get("sprache", "en"), gesperrt=team.HOOK_PLAN[1] or ())
 
 
 def _gueltig(d):
@@ -201,12 +201,15 @@ def _skript_note(d, autor_modell, nische, cfg):
     schreiber = team.autoren() | {team.modell_id(autor_modell)}
     if None in schreiber:
         return None, {}
+    # 28.12.: Punktabzug für fehlende Overlays und Schnitte, die es beim Skript noch nicht gibt. Bild prüft später video_kritik.
+    rahmen = team.einstiegsrahmen("You see only the spoken text. On-screen text, prompts and cuts are designed and checked later, "
+                                  "so judge the words, not missing visuals.")
     for modell in ("auto:smart", "auto"):
         start = len(team.ROLLEN_LOG)
         try:
             r = _ruf("Kritiker",
                  "You are a harsh TikTok editor. Score this script 1-10 for: hook strength in the first 2 seconds, clarity for a beginner, "
-                 "and whether a viewer can copy the trick right away. List the 3 most important concrete fixes.\n\n"
+                 "and whether a viewer can copy the trick right away. List the 3 most important concrete fixes." + rahmen + "\n\n"
                  + "\n".join(d["zeilen"]) + '\nReturn ONLY JSON: {"note": 1-10, "fixes": ["..."]}', nische, cfg, key="note", model=modell)
         except (RuntimeError, ValueError, TimeoutError):
             return None, {}
