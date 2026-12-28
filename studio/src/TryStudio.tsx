@@ -4,6 +4,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Easing, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Cover, CoverProps, KeywordCta, KwCta, LOOKS, setzen, LookCaptions, LookDeko, LookFonts, LookGrund} from './Look';
+import {wortgruppe} from './woerter';
 
 type Wort = {s: number; e: number; t: string; hl?: boolean};
 type Szene = {s: number; e: number; art: string; tag?: string; schritt?: number; [k: string]: any};
@@ -319,13 +320,13 @@ const Tracker: React.FC<{tr: StudioProps['tracker']; szenen: Szene[]; t: number;
 
 // ---------------------------------------------------------------- Untertitel: aktives Wort im Textmarker (Vorbild promptifex)
 const Untertitel: React.FC<{woerter: Wort[]; t: number}> = ({woerter, t}) => {
-  const i = woerter.findIndex((w) => t >= w.s - 0.02 && t < w.e + 0.15);
-  if (i < 0) return null;
-  const start = Math.max(0, i - (i % 3)), gruppe = woerter.slice(start, start + 3);
+  const jetzt = wortgruppe(woerter, t);
+  if (!jetzt) return null;
+  const {gruppe, aktiv} = jetzt;
   return (
     <div style={{position: 'absolute', left: 60, right: 60, top: 1430, textAlign: 'center'}}>
       {gruppe.map((w, k) => {
-        const akt = start + k === i;
+        const akt = k === aktiv;
         return <span key={k} style={{display: 'inline-block', margin: '0 8px', padding: '4px 16px', borderRadius: 14, fontFamily: SANS, fontWeight: 900, fontSize: 58,
           color: akt ? '#111' : T.ink, background: akt ? T.a2 : 'transparent', transform: `scale(${akt ? 1.06 : 1})`,
           textShadow: akt || !T.dunkel ? undefined : '0 4px 18px rgba(0,0,0,0.6)'}}>{w.t.replace(/[*]/g, '')}</span>;

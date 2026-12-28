@@ -49,6 +49,19 @@ def bildbezug(bild, aussage):
     return bool(anker) and len(anker & bildtext) >= min(2, len(anker))
 
 
+PERSONENBILD = re.compile(r"portrait|porträt|headshot|mugshot|\(cropped\)", re.I)
+
+
+def fremde_person(bild, text):
+    """24.12.: Über 'How did a twenty-year-old kill twenty-six people?' stand das Porträt eines Unbeteiligten aus demselben
+    Artikel. Ein Porträt nur, wenn ein Wort seines Titels im Ereignisnamen oder im gesprochenen Text vorkommt."""
+    titel = re.sub(r"^File:|\.\w+$", "", str(bild.get("titel") or ""))
+    if not PERSONENBILD.search(titel):
+        return False
+    woerter = lambda s: set(re.findall(r"[^\W\d_]{3,}", PERSONENBILD.sub(" ", s).casefold())) - beleg.STOP
+    return not woerter(titel) & woerter(text)
+
+
 def bild_id(bild):
     return bild.get("sha1") or bild.get("dateiseite") or bild.get("titel", "").casefold() or bild["url"]
 
@@ -675,6 +688,10 @@ def bildregie(d, nische, cfg, ordner):
         regie.append({"suche": [], "ki": f"{cfg.get('bildstil')}, {d['zeilen'][len(regie)]}"})
     kandidaten = []
     if cfg.get("bildquelle") == "commons":
+        gesprochen = QUELL_TITEL + " " + " ".join(d["zeilen"])
+        # Ereignisbilder zuerst: Das erste geladene Bild steht als Titelbild hinter dem Einstieg.
+        THEMEN_POOL[:] = sorted((k for k in THEMEN_POOL if not fremde_person(k, gesprochen)),
+                                key=lambda k: not bildbezug(k, QUELL_TITEL))
         pool = THEMEN_POOL
         print(f"  Themen-Pool: {len(pool)} freie, zeitlich passende Archivbilder zu '{QUELL_TITEL}' (Ereignisjahr {EREIGNIS_JAHR[0]})")
         for i, p in enumerate(regie[:len(d["zeilen"])]):
@@ -845,7 +862,9 @@ def cta_erzwingen(d, nische, cfg, runden=4):
     raise kritiker_check.HarteSperre(f"kein Keyword-CTA nach {runden} Umbau-Runden")
 
 
-NACHRANGIG = ("pov", "frage", "liste", "warnung")   # Echoes: erst wenn kein belegbarer Einstiegstyp frei ist
+# Echoes: erst, wenn kein belegbarer Einstiegstyp frei ist. Try AI hat kein Quellenmaterial: "beleg" führte zu erfundenen
+# Quellen ("Der offizielle OpenAI-Report zeigt es schwarz auf weiß."), 6 von 34 Einstiegen vom 18. bis 28.12.
+NACHRANGIG = {"geschichte": ("pov", "frage", "liste", "warnung"), "ai-tricks": ("beleg",)}
 
 
 def gedaechtnis_laden(nische):
@@ -856,10 +875,10 @@ def gedaechtnis_laden(nische):
     if nische == "ai-tricks" and "liste" in erlaubt:
         erlaubt.remove("liste")
         gesperrt.append("liste")
-    if nische == "geschichte":
-        # Menge und Sperren bleiben. Bei Gleichstand gewann bisher die Listenposition: Aufzählung, Befehl, Frage. Diese
-        # Typen brauchen Zusätze, die ein Artikel selten hergibt ("Never let dogs jump Overtoun Bridge!"). Belegbare zuerst.
-        erlaubt.sort(key=lambda t: NACHRANGIG.index(t) + 1 if t in NACHRANGIG else 0)
+    # Menge und Sperren bleiben. Bei Echoes gewann bei Gleichstand bisher die Listenposition: Aufzählung, Befehl, Frage. Diese
+    # Typen brauchen Zusätze, die ein Artikel selten hergibt ("Never let dogs jump Overtoun Bridge!"). Belegbare zuerst.
+    hinten = NACHRANGIG.get(nische, ())
+    erlaubt.sort(key=lambda t: hinten.index(t) + 1 if t in hinten else 0)
     HOOK_PLAN[0], HOOK_PLAN[1] = erlaubt, gesperrt
     FAMILIEN_GESPERRT.clear()
     FAMILIEN_GESPERRT.update(e["familie"] for e in frueher[-serie.SPERRE_FAMILIE:] if e.get("familie"))
@@ -942,10 +961,10 @@ def hook_belegen(d, quelle, nische, cfg, runden=2):
 def einstieg_planen(cfg):
     import wochenbrief
     wochenbrief.anwenden(cfg.get("_muse"), HOOK_PLAN[0] or [])
-    # Keine widersprüchliche Zählvorgabe neben einer gesperrten Zahl.
-    if "zahl" in HOOK_PLAN[1] and re.search(
-            r"zählend|zaehlend|zahl(en)?[ -]?(hook|einstieg)|mit (einer )?zahl|number.first",
-            cfg.get("experiment") or "", re.I):
+    # Keine widersprüchliche Zählvorgabe neben einer gesperrten Zahl. "Von Zahlen-Hook zu ..." verlangt keine.
+    ziel = re.sub(r"\b(von|from)\s+\S*(zahl|count|number)\S*", "", cfg.get("experiment") or "", flags=re.I)
+    if "zahl" in HOOK_PLAN[1] and (re.search(r"zählend|zaehlend|zahl(en)?[ -]?(hook|einstieg)|mit (einer )?zahl|number.first", ziel, re.I)
+                                  or re.search(r"hook|einstieg|beginn|opening", ziel, re.I) and re.search(r"zahl\b|number|count", ziel, re.I)):
         cfg["experiment"] = ""
 
 

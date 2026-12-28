@@ -61,7 +61,12 @@ def messen(video):
     starts = [float(x) for x in re.findall(r"freeze_start: ([\d.]+)", r)]
     enden = [float(x) for x in re.findall(r"freeze_end: ([\d.]+)", r)] + [dauer] * (len(re.findall(r"freeze_start", r)) - len(re.findall(r"freeze_end", r)))
     stand = max([e - s for s, e in zip(starts, enden)], default=0.0)
-    return {"dauer": round(dauer, 1), "schnitte": len(schnitte), "erster": round(schnitte[0], 2) if schnitte else dauer,
+    # Hook in den props belegt kein sichtbares Titelbild (LESSONS #15). Ein einfarbiges erstes Bild hat fast keine Streuung.
+    import numpy as np
+    bild0 = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-frames:v", "1", "-vf", "scale=108:192,format=gray",
+                                          "-f", "rawvideo", "-"], capture_output=True).stdout, np.uint8)
+    return {"bild0_streuung": round(float(bild0.std()), 1) if bild0.size else 0.0,
+            "dauer": round(dauer, 1), "schnitte": len(schnitte), "erster": round(schnitte[0], 2) if schnitte else dauer,
             "abstand": round(dauer / (len(schnitte) + 1), 2), "stand_max": round(stand, 1), "laengste": round(laengste, 1),
             "wechsel": [round(t, 2) for t in schnitte]}
 
@@ -103,7 +108,7 @@ class HarteSperre(RuntimeError):
     """Video verstoesst gegen eine harte Code-Sperre und wird nach den Umbau-Runden ausgelassen (kein Slot-Fehler)."""
 
 
-HART = {"erster": 2.0, "laengste": 4.0}   # Nico 12.12.: erster Bildwechsel <= 2,0 s, danach nichts laenger als 4 s
+HART = {"erster": 2.0, "laengste": 4.0, "bild0": 8.0}   # bild0: echte Videos vom 20. bis 26.12. liegen bei 31 bis 43 # Nico 12.12.: erster Bildwechsel <= 2,0 s, danach nichts laenger als 4 s
 
 
 def hook_text(props):
@@ -140,6 +145,8 @@ def code_sperren(messung, props, script, cfg):
         v.append({"code": "erster", "text": f"erster Bildwechsel erst bei {messung['erster']} s (Pflicht: spaetestens {HART['erster']} s)"})
     if messung.get("laengste", 0) > HART["laengste"]:
         v.append({"code": "laengste", "text": f"ein Bild steht {messung['laengste']} s (Pflicht: hoechstens {HART['laengste']} s ohne Wechsel)"})
+    if messung.get("bild0_streuung", HART["bild0"]) < HART["bild0"]:
+        v.append({"code": "frame0", "text": "erstes Bild ist leer, der Hook muss ab Bild 0 sichtbar sein"})
     if not hook_text(props or {}):
         v.append({"code": "hook", "text": "kein Hook-Text in Frame 0 (props)"})
     zeilen = (script or {}).get("zeilen") or [""]

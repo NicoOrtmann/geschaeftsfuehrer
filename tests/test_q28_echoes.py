@@ -39,9 +39,9 @@ class Rotation(unittest.TestCase):
                 erlaubt, ist = self.plan("geschichte", letzte)
                 self.assertEqual((sorted(erlaubt), ist), (sorted(soll), gesperrt))
 
-    def test_try_ai_behaelt_reihenfolge(self):
+    def test_try_ai_behaelt_reihenfolge_bis_auf_quellen(self):
         soll, _ = serie.mechanismus_plan("ai-tricks", [post("pov")])
-        self.assertEqual(self.plan("ai-tricks", ["pov"])[0], [m for m in soll if m != "liste"])
+        self.assertEqual(self.plan("ai-tricks", ["pov"])[0], [m for m in soll if m not in ("liste", "beleg")] + ["beleg"])
 
 
 class GleicheRegelFuerAlle(unittest.TestCase):
