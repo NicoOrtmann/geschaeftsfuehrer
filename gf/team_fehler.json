@@ -1,117 +1,72 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"1997 Setagaya murder\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"The bodies of 44-year-old Mikio Miyazawa, 41-year-old Yasuko Miyazawa, and their children, eight-year-old Niina and six-year-old Rei, were discovered...\",\n\"Mikio, Yasuko, and Niina had been stabbed to death while Rei had been strangled.\"\n]\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Family murdered during home invasion; killer never identified\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1,2,3,4]}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [1, 2, 4, 5, 6, 8, 10, 13, 15],\n  \"offen\": []\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Circleville letters\"}"
- },
- {
   "rolle": "Themen-Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"wahl\": 0, \"begruendung\": \"Das Thema hat das höchste virale Potenzial, da es ein konkretes, zeitkritisches Problem (Etsy-Verkäufe) mit einem messbaren Zeitvorteil (30 Sekunden) verbindet. Es bietet einen direkten Mehrwert für eine große Zielgruppe, ist durch die Struktur von Prompt-Engineering 100% faktisch belegbar und vermeidet die 'bloat'-Problematik längerer Themen wie Mahlzeitenpläne.\"}"
+ },
+ {
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Scoring: Highway of Tears – scroll power 8/10, fact safety 6/10 (sensitive, some contested details). SS Waratah – scroll power 7/10, fact safety 9/10 (well‑documented 1900 disappearance, clear numbers). Mary Celeste – scroll power 6/10, fact safety 8/10 (classic tale but mixed myth/ fact). The SS Waratah balances strong curiosity‑driving mystery with highly reliable historical records, making it the safest yet still highly viral choice.\"\n}"
+  "antwort": "{\n  \"titel\": \"Etsy‑Beschreibung in 30 Sek: Prompt‑Trick\",\n  \"prompt_schlecht\": \"Schreibe eine Produktbeschreibung für mein Etsy‑Produkt.\",\n  \"trick\": \"Füge hinzu: Zielgruppe 20‑30‑Jährige, umweltbewusst; Stil locker, USP handgemacht; nutze 3‑Satz‑Struktur.\",\n  \"schritte\": [\n    \"Prompt tippen\",\n    \"Trick anhängen\",\n    \"Beschreibung kopieren\"\n  ],\n  \"hook\": [\n    \"Kurz & stark\",\n    \"Produkt‑Boost\",\n    \"Jetzt nutzen!\"\n  ]\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"titel\": \"SS Waratah\"}"
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\n  \"titel\": \"Bessere Texte durch Rollen-Trick\",\n  \"prompt_schlecht\": \"Schreibe eine E-Mail an meine Lehrerin, warum ich die Hausaufgaben vergessen habe.\",\n  \"trick\": \"Du bist ein erfahrener Rhetorik-Coach. Schreibe so, dass meine Lehrerin Verständnis zeigt und mir eine zweite Chance gibt.\",\n  \"schritte\": [\n    \"Prompt ohne Rolle eingeben\",\n    \"Rolle und Ziel hinzufügen\",\n    \"Ergebnis direkt vergleichen\"\n  ],\n  \"hook\": [\n    \"Hausaufgabe verpennt?\",\n    \"Schreib so!\",\n    \"Erfolg garantiert\"\n  ]\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"fakten\": [\n    \"Waratah was a commercial steamship of the British Blue Anchor Line engaged in the transportation of passengers, cargo and mail between London and Sydney at the turn of the 20th century.\",\n    \"On the night of 27–28 July 1909 and while on only her second voyage, Waratah, along with 92 passengers and a crew of 119, disappeared somewhere between Durban and Cape Town off the South African coast.\",\n    \"On 15 September 1907, William Lund and Sons shipping company, doing business as the Blue Anchor Line, contracted with Barclay, Curle and Company shipbuilders of Glasgow to build what was to be their newest flagship.\",\n    \"The liner was finally launched on 12 September 1908, with Elizabeth Ann Taverner, wife of Agent-General of Victoria John Taverner, serving as sponsor.\",\n    \"Waratah was 465 feet (142 m) long between perpendiculars, 59 feet 4 inches (18.08 m) across her beam, with a mean draft of 30 feet 4+1⁄2 inches (9.26 m); her tonnages were 9,339 GRT, 6,004 NRT, and about 10,000 DWT.\",\n    \"The ship’s twin quadruple expansion engines produced 1,003 nhp and gave her a top rated speed of 13+1⁄2 knots (15.5 mph; 25.0 km/h).\",\n    \"The hull was divided into seven watertight compartments, had a cellular double bottom along her entire length and twin bilge keels to improve rolling.\",\n    \"Waratah’s passenger certificate permitted her to carry a total of 432 people: 128 first‑class passengers, 160 third‑class passengers and a crew complement of 144.\",\n    \"Waratah was not equipped with a wireless telegraph (known as a Marconi).\",\n    \"Sea trials were held on 23 October 1908 in the Firth of Clyde, during which Waratah maintained a mean speed of 15 knots over several runs on the measured mile.\"\n  ],\n  \"offen\": [\n    \"The exact location of Waratah’s wreck has never been found.\",\n    \"The cause of Waratah’s disappearance remains a mystery.\",\n    \"Whether design stability issues contributed to the loss is disputed.\"\n  ]\n}"
- },
- {
-  "rolle": "Autor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"list\",\n      \"titel\": \"211 Vanished: Waratah Mystery\",\n      \"zeilen\": [\n        \"211 people vanished; #1 mystery still haunts the sea\",\n        \"The SS Waratah set sail from Durban in July 1909\",\n        \"She carried 92 passengers and a crew of 119\",\n        \"Her hull had seven watertight compartments and a double bottom\",\n        \"Yet she lacked a wireless telegraph, rare for ships then\",\n        \"Stormy seas and a sudden power loss were reported\",\n        \"But no wreckage or lifeboats were ever found\",\n        \"The strongest clue is a single floating hatch recovered later\",\n        \"Comment MYSTERY if you think the ocean kept her secret?\"\n      ],\n      \"caption\": \"211 souls vanished on the Waratah’s second voyage—what really happened?\"\n    },\n    {\n      \"mechanismus\": \"warning\",\n      \"titel\": \"Never Sail Without Radio\",\n      \"zeilen\": [\n        \"Never board a ship without a wireless telegraph\",\n        \"The SS Waratah was a British liner bound for Sydney\",\n        \"On 27 July 1909 she left Durban with 211 aboard\",\n        \"She boasted seven watertight compartments and a double-bottom hull\",\n        \"The design shifted weight, hurting stability\",\n        \"Storms battered the coast as night fell\",\n        \"No distress signal; silence followed\",\n        \"Only a lone hatch washed ashore weeks later\",\n        \"Comment SURVIVE if you"
- },
- {
-  "rolle": "Autor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"list\",\n      \"titel\": \"Waratah: 211 Lost Without a Trace\",\n      \"zeilen\": [\n        \"211 people, no wreckage, no"
- },
- {
-  "rolle": "Autor",
+  "rolle": "Ideen-Chef",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"The Cargo Trap\",\n      \"zeilen\": [\n        \"Never trust a ship built to sink.\",\n        \"Two hundred people boarded her second voyage.\",\n        \"She carried 500 extra passengers in holds.\",\n        \"Four decks rose high above the waves.\",\n        \"But the heavy cargo shifted below.\",\n        \"She vanished off the African coast.\",\n        \"No wreckage or bodies were ever found.\",\n        \"No radio signal reached the world.\",\n        \"The secret lies in the hull design.\",\n        \"Comment CARGO if you doubt the experts.\"\n      ],\n      \"caption\": \"The ship built to be unsinkable vanished without a trace. Was it design or storm?\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"The Silent Vanishing\",\n      \"zeilen\": [\n        \"How did 211 people disappear without a trace?\",\n        \"The SS Waratah left London in 1909.\",\n        \"She carried 92 passengers and 119 crew.\",\n        \"Her hull had seven watertight compartments.\",\n        \"But no radio silence was reported.\",\n        \"She vanished between Durban and Cape Town.\",\n        \"Investigations found nothing in the sea.\",\n        \"The cause remains a total mystery today.\",\n        \"The truth is buried under deep water.\",\n        \"Comment OCEAN to share your hardest theory.\"\n      ],\n      \"caption\": \"211 souls vanished in seconds. The investigation found no wreckage, no clues, no answers.\"\n    },\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"Three Flaws of the Waratah\",\n      \"zeilen\": [\n        \"Three flaws destroyed a modern flagship.\",\n        \"First, no wireless telegraph on board.\",\n        \"Second, heavy cotton bales in holds.\",\n        \"Third, four decks of unstable weight.\",\n        \"Two hundred people sailed into the night.\",\n        \"She never sent a single distress call.\",\n        \"She sank somewhere off South Africa.\",\n        \"No piece of wood has ever surfaced.\",\n        \"The ocean kept her final secret safe.\",\n        \"Comment SILENT if you feel the dread.\"\n      ],\n      \"caption\": \"Three fatal design errors led to the greatest maritime mystery of the 20th century.\"\n    }\n  ]\n}"
+  "antwort": "{\n  \"titel\": \"Format: 3 Punkte statt Fließtext\",\n  \"prompt_schlecht\": \"Erkläre mir, warum der Himmel blau ist, einfach und kurz.\",\n  \"trick\": \"Antworte nur als 3 stichpunktartige Bullets ohne Einleitung und Schluss.\",\n  \"schritte\": [\n    \"Prompt kopieren\",\n    \"Trick anhängen\",\n    \"Unterschied checken\"\n  ],\n  \"hook\": [\n    \"Fließtext?\",\n    \"NEIN.\",\n    \"3 Punkte.\"\n  ]\n}"
  },
  {
-  "rolle": "Hook-Kritiker",
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\n  \"titel\": \"So gibt dir die KI endlich bessere Tipps\",\n  \"prompt_schlecht\": \"Schreibe einen Ernährungsplan für mich, damit ich mehr Energie für den Sport habe.\",\n  \"trick\": \"Stelle mir vorher 5 Fragen zu meinem Alltag, Essgewohnheiten und Zielen, bevor du den Plan erstellst.\",\n  \"schritte\": [\n    \"Prompt mit Trick abschicken\",\n    \"Fragen der KI beantworten\",\n    \"Perfekten Plan erhalten\"\n  ],\n  \"hook\": [\n    \"Stopp!\",\n    \"Frag die KI\",\n    \"nach DEINEM Leben\"\n  ]\n}"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"titel\": \"ChatGPT korrigiert sich selbst\",\n  \"prompt_schlecht\": \"Geschenk für besten Freund (17, Gym, Zocken, 20€ Budget). Was soll ich kaufen?\",\n  \"trick\": \"Kritisiere deine eigenen Vorschläge knallhart und ersetze langweilige 0815-Ideen durch bessere.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Selbstkritik-Satz anhängen\",\n    \"Perfektes Ergebnis erhalten\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"kritisiert\",\n    \"sich selbst!\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"titel\": \"KI-Entscheidung: 3 Optionen + Rat\",\n  \"prompt_schlecht\": \"Hilf mir, ein Geschenk für meine Freundin zu finden.\",\n  \"trick\": \"Gib mir genau 3 Optionen und sag mir ehrlich, welche ich nehmen soll.\",\n  \"schritte\": [\n    \"Prompt ins ChatGPT\",\n    \"3 Optionen lesen\",\n    \"Empfehlung kopieren\"\n  ],\n  \"hook\": [\n    \"Gib das an:\",\n    \"KI wird ehrlich.\",\n    \"Keine Ausreden.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "gemma-4-26b-a4b-it",
+  "antwort": "```json\n{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Beide haben die Aufgabe bearbeitet. Antwort B ist jedoch deutlich besser, da sie die spezifischen Anweisungen des 'Trick Prompts' (genau 3 Optionen + ehrliche Empfehlung) perfekt umsetzt und durch die Tabellenform sofort einen konkreten Nutzen bietet. Antwort A ist hingegen sehr generisch und zwingt den Nutzer erst durch Rückfragen in die Arbeit, statt direkt Lösungen zu liefern.\"}\n```"
+ },
+ {
+  "rolle": "Autor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"zeilen\": [\n    \"Du bekommst sofort 3 Geschenkideen\",\n    \"Normal: 'Hilf mir, ein Geschenk für meine Freundin zu finden' – ChatGPT fragt nach Anlass, Budget, Interessen…\",\n    \"Gib mir genau 3 Optionen und sag mir ehrlich, welche ich nehmen soll.\",\n    \"Jetzt liefert die KI drei konkrete Geschenkideen und nennt klar die beste Wahl.\",\n    \"Unterschied: Das zweite Ergebnis listet sofort 3 Optionen, das erste nur Fragen stellt.\",\n    \"Einfach den Prompt ändern und du bekommst sofort die Liste.\",\n    \"Kommentiere ‘GESCHENK’, wenn du das probierst\"\n  ],\n  \"beats\": [\n    {\"art\": \"hook\", \"hl\": [\"Geschenkideen\"]},\n    {\"art\": \"chat_schlecht\"},\n    {\"art\": \"prompt\"},\n    {\"art\": \"chat_gut\"},\n    {\"art\": \"vergleich\"},\n    {\"art\": \"schritte\"},\n    {\"art\": \"wort\"}\n  ],\n  \"hook_text\": [\n    \"Du bekommst\",\n    \"sofort 3\",\n    \"Geschenkideen\"\n  ],\n  \"cta\": {\n    \"frage\": \"Willst du das testen?\",\n    \"a\": \"JA\",\n    \"b\": \"NEIN\"\n  },\n  \"caption\": \"So bekommst du sofort 3 konkrete Geschenkideen – probier den Prompt aus!\"\n}"
+ },
+ {
+  "rolle": "Kritiker",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"scores\": [4, 3, 3],\n  \"kritik\": [\n    \"Variant 0 fails the truth test by claiming she carried 500 extra passengers and bad-mouths the hull with unverified speculation; lead with the exact victim count ('211 souls') directly.\",\n    \"Variant 1 uses a direct question in the hook, which violates the strict channel rule banning questions in the first 3 seconds, resulting in lowest retention.\",\n    \"Variant 2 introduces proper names and complex framing instead of leading instantly with the raw victim count and the active verb of disappearance.\"\n  ]\n}\n```"
+  "antwort": "```json\n{\n  \"note\": 4,\n  \"fixes\": [\n    \"Ersetze den schwachen Einstieg 'Du bekommst sofort 3 Geschenkideen' durch einen harten Schmerz-Hook (z. B. 'Schluss mit nutzlosen ChatGPT-Gegenfragen beim Geschenke-Kaufen!').\",\n    \"Kürze das Skript drastisch auf unter 25 Sekunden und zeige im Video direkt den genauen Prompt im Splitscreen, statt ihn nur vorzulesen.\",\n    \"Entferne die umständliche Erklärung des Unterschieds; blende stattdessen links ein rotes 'Falsch' (Fragen) und rechts ein grünes 'Richtig' (3 konkrete Optionen) ein.\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Retention-Kritiker",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "{\"scores\": [3, 2, 4], \"kritik\": [\"Variant 0 violates the strict rule against adding outside facts (500 extra passengers in holds, heavy cargo shifted) not present in the source text.\", \"Variant 1 starts with a forbidden direct question in the hook ('How did...'), which ruins 3-second retention according to channel rules.\", \"Variant 2 violates the rule against using proper names in the first five seconds ('SS Waratah'), but it correctly avoids meta-questions and filler.\"]}"
- },
- {
-  "rolle": "Fakten-Kritiker",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "{\"scores\": [3, 6, 4], \"kritik\": [\"Variant 0 invents major false claims not in the fact sheet: '500 extra passengers in holds' and 'Four decks rose high above the waves' are fabricated.\", \"Variant 1 is mostly factual to the sheet, but line 5 'no radio silence was reported' is slightly confused phrasing regarding the lack of a Marconi wireless telegraph.\", \"Variant 2 introduces unverified claims not in the fact sheet: 'heavy cotton bales in holds' and 'four decks of unstable weight'.\"]}"
- },
- {
-  "rolle": "Stil-Kritiker",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "{\"scores\": [3, 2, 3], \"kritik\": [\"Variant 0 violates multiple hard rules: uses passive construction, a forbidden meta-opener, and brings in unverified facts (500 extra passengers in holds, cargo shifted) not present in the source text.\", \"Variant 1 violates the core rule against questions in the hook, uses a date and proper name in the first five seconds, and includes weak, forbidden verbs like 'vanished'.\", \"Variant 2 violates the rules by using a list/number breakdown in the hook ('Three flaws'), introduces proper names/dates, and relies on weak verbs instead of immediate active violence/concrete noun counts.\"]}"
- },
- {
-  "rolle": "Chefredakteur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Waratah: 211 Souls Vanished\",\n  \"zeilen\": [\n    \"211 souls vanished on the night of July 1909.\",\n    \"The brand‑new Waratah sailed her second voyage alone.\",\n    \"She carried passengers, cargo and mail between London and Sydney.\",\n    \"Crucially, she had no wireless telegraph to call for help.\",\n    \"Her hull featured seven watertight compartments and a double bottom.\",\n    \"Yet no distress signal was ever received as she disappeared.\",\n    \"Searches found no wreckage, leaving her fate a complete mystery.\",\n    \"The ocean kept her secret safe for a century.\",\n    \"Comment MYSTERY if you feel the dread.\"\n  ],\n  \"caption\": \"211 souls vanished on Waratah’s second voyage, leaving a century‑old mystery.\"\n}"
+  "rolle": "Ehrlichkeits-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"probleme\": []}"
  },
  {
   "rolle": "Autor",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"zeile\": \"3 secrets of this doomed ship - #3 is impossible\"}\n```"
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"zeile\": \"Schluss mit langweiligen Geschenken – so knackst du jedes Mal den perfekten Treffer\"}\n```"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "{\"zeile\": \"Never board a ship lacking a wireless telegraph.\"}"
- },
- {
-  "rolle": "Faktenpruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
- },
- {
-  "rolle": "Korrektor",
+  "rolle": "Kritiker",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Why did 92 passengers and 119 crew vanish July 1909?\"}"
+  "antwort": "{\n  \"note\": 5,\n  \"fixes\": [\n    \"Hook präziser und ergebnisorientierter gestalten – z. B. „So bekommst du sofort 3 perfekte Geschenkideen von ChatGPT“ – und sofort im Bild zeigen.\",\n    \"Den exakten Prompt klar als Overlay‑Text (inkl. Anführungszeichen) einblenden, damit Anfänger ihn wortwörtlich kopieren können.\",\n    \"Die Gegenüberstellung der beiden ChatGPT‑Antworten visuell stark kontrastieren (Farben, schnelle Schnitte) und das Video auf max. 30 Sekunden kürzen, um die Retention zu erhöhen.\"\n  ]\n}"
  },
  {
-  "rolle": "Faktenpruefer",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n \"probleme\": [\n  {\n   \"zeile\": 1,\n   \"art\": \"ungenau\",\n   \"warum\": \"The source does not state that the ship sailed 'alone'. It mentions her crew and passengers aboard and implies normal operation, but the word 'alone' could imply no other ships were nearby or she was unmanned (which contradicts the crew count), making it a loose/inventive dramatic phrasing not supported by the text.\"\n  },\n  {\n   \"zeile\": 4,\n   \"art\": \"falsch\",\n   \"warum\": \"The source states the hull had a 'cellular double bottom'. It does not mention 'seven watertight compartments' in the provided text. While this might be a true fact from the full Wikipedia article, it is not present in the provided SOURCE/FACT SHEET, so based strictly on the provided source, this is an unsupported claim (invented/not in source).\"\n  }\n ]\n}"
+  "rolle": "Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"note\": 4,\n  \"fixes\": [\n    \"Hook sofort mit einer konkreten Zahl und dem Ergebnis starten (z. B. „3 perfekte Geschenkideen in 5 Sekunden – ohne Fragen!“) – das muss in den ersten 2 Sekunden sichtbar und gesprochen sein.\",\n    \"Den exakten Prompt‑Text klar und vollständig einblenden (inkl. Platzhalter für Anlass, Budget, Interessen) und gleichzeitig laut vorlesen, damit Zuschauer den Trick sofort nachmachen können.\",\n    \"Das Intro weglassen und sofort das fertige Ergebnis (die 3 Geschenkideen) zeigen, damit das Video stumm bereits den Nutzen liefert und die Retention in den ersten Sekunden steigt.\"\n  ]\n}"
  }
 ]
