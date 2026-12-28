@@ -32,6 +32,9 @@ def grund(z):
     note = re.search(r"Skript-Note (\d+(?:\.\d+)?) < 8\b", text)
     if note and float(note[1]) < 8:
         return "Skriptnote unter 8"
+    # Bis 27.12. stand die Ursache nur im Feld ausweichstimme, der Text nannte den Sammelgrund.
+    if "finale Tonabnahme" in text and z.get("ausweichstimme") == "skript_note_unter_8":
+        return "Skriptnote unter 8"
     return next((name for muster, name in GRUENDE if muster in text), "Sonstige")
 
 

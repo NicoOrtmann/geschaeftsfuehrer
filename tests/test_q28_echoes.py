@@ -225,3 +225,17 @@ class Fruehsperre(unittest.TestCase):
                 gehirn.naechstes_thema("probe", cfg, lambda p, **k: prompts.append(p) or '["A b: c d"]')
         self.assertIn("Wikimedia Commons", prompts[0])
         self.assertNotIn("Wikimedia Commons", prompts[1])
+
+
+class Diagnosegrund(unittest.TestCase):
+    def test_sammelgrund_nennt_die_protokollierte_ursache(self):
+        import diagnose_2812 as diagnose
+        sperre = "gesperrt (Stimmprofil oder finale Tonabnahme fehlt oder weicht ab)"
+        for extra, soll in (({"ausweichstimme": "skript_note_unter_8"}, "Skriptnote unter 8"), ({}, "Stimmprofil oder Tonabnahme"),
+                            ({"ausweichstimme": "tageslimit"}, "Stimmprofil oder Tonabnahme")):
+            self.assertEqual(diagnose.grund({"ereignis": "video", "post": sperre, **extra}), soll)
+        for note, soll in ((None, "Skriptnote fehlt"), (7.99, "Skriptnote unter 8")):   # Meldungen seit 28.12.
+            try:
+                stimmen.freigabe(auto.NICHEN["geschichte"], note)
+            except RuntimeError as e:
+                self.assertEqual(diagnose.grund({"ereignis": "fehler", "fehler": str(e)}), soll)
