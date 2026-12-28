@@ -1,57 +1,242 @@
 [
  {
-  "rolle": "Themen-Kritiker",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\"wahl\": 1, \"begruendung\": \"Der Hook 'Hör auf, ChatGPT deine Bildunterschrift ohne Zielgruppe zu geben' ist hochgradig praxisnah, adressiert ein direktes Schmerzproblem vieler Creator (schlechte Content-Qualität) und verspricht eine sofortige, konkrete Verbesserung. Er schlägt die anderen Optionen, da er sowohl die Scroll-Stopp-Power durch den direkten Callout nutzt als auch faktisch präzise auf bewährten Prompting-Methoden basiert.\"}"
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Lake Bodom murders\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Instagram-Captions ohne Zielgruppe sind Schrott\",\n  \"prompt_schlecht\": \"Schreibe eine Instagram-Bildunterschrift für mein neues Skateboard-Video\",\n  \"trick\": \"Schreibe im Tonfall von TikTok-Creator Nico (19) mit max. 3 Emojis und direktem Call-to-Action.\",\n  \"schritte\": [\n    \"Schlecht-Prompt eintippen\",\n    \"Extra-Zeile anhängen\",\n    \"Fertigen Text kopieren\"\n  ],\n  \"hook\": [\n    \"Niemand liest\",\n    \"deine boring\",\n    \"Captions!\"\n  ]\n}\n```"
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "```json\n{\n\"belegt\": false,\n\"zitate\": []\n}\n```"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Brief von Opa verstehen\",\n  \"prompt_schlecht\": \"Erklär mir diesen Behördenbrief ganz einfach für mich\",\n  \"trick\": \"Du bist ein lockerer Kumpel und erklärst es einem 15-Jährigen ohne Fachwörter.\",\n  \"schritte\": [\n    \"Brieftext in ChatGPT kopieren\",\n    \"Rolle und Ziel anhängen\",\n    \"Einfache Erklärung sofort lesen\"\n  ],\n  \"hook\": [\n    \"Behördenbrief\",\n    \"voll\",\n    \"verwirrend?\"\n  ]\n}\n```"
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Undressed girlfriend found on top of tent, stabbed\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich die perfekte Entscheidung treffen\",\n  \"prompt_schlecht\": \"Was soll ich mir für ein neues Fahrrad kaufen?\",\n  \"trick\": \"Gib mir 3 Optionen mit Vor- und Nachteilen und sage mir am Ende klar, welche ich nehmen soll.\",\n  \"schritte\": [\n    \"Frage eingeben\",\n    \"Trick anhängen\",\n    \"Empfehlung nutzen\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"hilft nicht?\",\n    \"Hier ist die Lösung!\"\n  ]\n}\n```"
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"nummern\": [1]\n}"
  },
  {
-  "rolle": "Experiment-Richter",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": true,\n  \"grund\": \"Antwort A blockiert den Nutzer mit einer langen Gegenfragen-Liste, während Antwort B direkt liefert, was verlangt wurde: konkrete Optionen mit Vor- und Nteilen sowie eine klare Struktur.\"\n}\n```"
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [1, 3, 19, 20, 35, 38, 40],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"titel\": \"Bear Brook murders\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Hunter found metal drum at Bear Brook\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"belegt\": true, \"nummern\": [2]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [9, 10, 11, 13, 14],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"1906 San Francisco earthquake\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"facts\": [\n\"A magnitude 7.9 earthquake struck the coast of Northern California at 05:12 am Pacific Standard Time on Wednesday, April 18, 1906.\",\n\"The event had a maximum Mercalli intensity of XI (Extreme).\",\n\"Extensive fires broke out in San Francisco and lasted for several days.\",\n\"More than 3,000 people died.\",\n\"Over 80% of the city was destroyed.\",\n\"The event is remembered as the deadliest earthquake in the history of the United States.\",\n\"The maximum observed surface displacement was about 20 feet (6 m).\",\n\"Geodetic measurements show displacements of up to 28 feet (8.5 m).\",\n\"The strong shaking of the main shock lasted about 42 seconds.\",\n\"Between 227,000 and 300,000 people were left homeless out of a population of about 410,000.\"\n],\n\"offen\": [\n\"The total number of deaths is still uncertain, with various reports presenting a range of 700–3,000+.\",\n\"The exact location of the epicenter remains subject to significant uncertainty, with analyses supporting an offshore location but not pinpointing it precisely.\",\n\"Early death counts ignored and unrecorded hundreds of fatalities in Chinatown.\"\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"West Mesa murders\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n\"Eleven women were killed and their remains were found buried in 2009 in the desert on the West Mesa of Albuquerque, New Mexico.\",\n\"Satellite imagery taken between 2003 and 2005 shows tire marks and patches of disturbed soil in the area where the remains were recovered.\",\n\"On February 2, 2009, a woman walking a dog found a human bone on the West Mesa and reported it to police.\",\n\"Michelle Valdez was four months pregnant at the time of her death.\",\n\"Syllania Edwards, a 15-year-old runaway from Lawton, Oklahoma, was the only African American and the only victim from out of state.\",\n\"Nine women with similar backgrounds remain missing, raising concern that there might be more victims.\",\n\"On December 9, 2010, Albuquerque police released six photos of seven other unidentified women who may also be linked to West Mesa.\",\n\"Fred Reynolds, a pimp who reportedly had photos of missing sex workers, died of natural causes in January 2009.\",\n\"Co-workers said Lorenzo Montoya had talked about killing women and burying them on the West Mesa.\",\n\"In December 2006, Montoya strangled 19-year-old sex worker Shericka Hill and was shot to death by the teen's boyfriend.\"\n],\n\"offen\": [\n\"Several suspects have been named, but none were arrested or charged.\",\n\"While the killings are believed to the work of a serial killer, the involvement of a sex trafficking ring has also been suspected.\",\n\"An anonymous tip linked the murders to a suspect from El Salvador.\",\n\"Police would not say how or where they had obtained the photos released in 2010.\",\n\"No official suspects have ever been named in connection with the murders.\"\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Hindenburg disaster\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"facts\": [\n\"The Hindenburg disaster occurred on May 6, 1937, in Manchester Township, New Jersey, United States.\",\n\"The airship was the LZ 129 Hindenburg, a Nazi-era German commercial passenger-carrying rigid airship.\",\n\"It was the longest class of flying machine and the largest airship by envelope volume.\",\n\"The airship was filled with hydrogen.\",\n\"The accident caused 35 fatalities (13 passengers and 22 crewmen) among the 97 people on board.\",\n\"An additional fatality occurred on the ground.\",\n\"The Hindenburg had made ten trips to the United States without any incidents prior to May 3, 1937.\",\n\"The 1937 season began with a round-trip passage to Rio de Janeiro, Brazil, in late March.\",\n\"Captain Max Pruss charted a course over Manhattan Island, creating a public spectacle.\",\n\"The disaster marked the abrupt end of the airship era.\"\n],\n\"offen\": [\n\"The cause of ignition is disputed with various theories put forward.\",\n\"The initial fuel for the ensuing fire is disputed with various theories put forward.\",\n\"Eyewitness statements disagree on where the fire initially broke out.\"\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"titel\": \"Ivan Orlov (survivor)\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"titel\": \"Thames Torso Murders\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "```json\n{\n\"belegt\": false,\n\"zitate\": []\n}\n```"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Dismembered bodies found in the River Thames\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n1,\n2,\n3,\n4\n]\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [1, 6, 8, 9, 10, 17, 19, 24, 28, 32],\n\"offen\": []\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"titel\": \"Johnstown Flood\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash",
+  "antwort": "```json\n{\n  \"fakten\": [\n    \"The Johnstown Flood occurred on Friday, May 31, 1889, after the catastrophic failure of the South Fork Dam, 14 miles (23 km) upstream of Johnstown, Pennsylvania.\",\n    \"The rupture released 14.55 million cubic meters of water, with a volumetric flow rate that temporarily equaled the average flow rate of the Mississippi River.\",\n    \"The flood killed 2,208 people, making it the worst flash flood in U.S. history in terms of loss of life.\",\n    \"The disaster caused US$17 million in damage, equivalent to $551 million in 2025.\",\n    \"The heavy rainfall event generated an estimated 6 to 10 inches (150 to 250 mm) of rain in 24 hours over the region.\",\n    \"Lake Conemaugh was located 450 feet (140 m) in elevation above Johnstown, measuring about 2 miles (3.2 km) long, 1 mile (1.6 km) wide, and 60 feet (18 m) deep near the dam.\",\n    \"The dam was lowered by 3 feet (0.91 m) from its original height of 72 feet (22 m) to fit a carriageway, and a fish screen was added to the spillway.\",\n    \"Original relief pipes and valves had been sold off for scrap and were not replaced, leaving no mechanism to lower the lake's water level during an emergency.\",\n    \"Clara Barton led the American Red Cross along with 50 volunteers in relief efforts, receiving aid from across the U.S. and 18 foreign countries.\",\n    \"Following legal defeats for survivors trying to recover damages, American Tort law evolved in the 20th century to allow strict liability in certain circumstances rather than fault-based liability.\"\n  ],\n  \"offen\": [\n    \"Whether the physical alterations to the dam definitively caused the breach (the text states they are only 'thought to have increased the vulnerability of the dam').\",\n    \"Legal fault or financial liability of the South Fork Fishing and Hunting Club owners (survivors suffered a series of legal defeats attempting to recover damages).\"\n  ]\n}\n```"
  },
  {
   "rolle": "Autor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"zeilen\": [\n    \"ChatGPT gibt sofort 3 fertige Fahrrad‑Optionen!\",\n    \"Normaler Prompt: 'Was soll ich mir für ein neues Fahrrad kaufen?' – ChatGPT fragt erst fünf Details.\",\n    \"Gib mir 3 Optionen mit Vor- und Nachteilen und sage mir am Ende klar, welche ich nehmen soll.\",\n    \"Jetzt liefert die KI sofort drei konkrete Modelle mit Vor‑ und Nachteilen.\",\n    \"City‑Bike: günstig, bequem, wenig Speed.\",\n    \"Rennrad: leicht, schnell, teuer.\",\n    \"Mountainbike: robust, geländetauglich, schwer.\",\n    \"Klarer Tipp: Nimm das City‑Bike, weil es am besten zu deinem Alltag passt.\",\n    \"Kommentiere „Fahrrad“, wenn du das probierst!\"\n  ],\n  \"beats\": [\n    {\"art\": \"hook\", \"hl\": [\"ChatGPT\"], \"zahl\": \"3\"},\n    {\"art\": \"chat_schlecht\", \"sticker\": \"VORHER:\", \"hl\": [\"Normaler Prompt\"]},\n    {\"art\": \"prompt\", \"sticker\": \"TRICK:\", \"hl\": [\"3 Optionen\"], \"zahl\": \"3\"},\n    {\"art\": \"vergleich\", \"hl\": [\"jetzt\"]},\n    {\"art\": \"schritte\", \"hl\": [\"City‑Bike\"]},\n    {\"art\": \"schritte\", \"hl\": [\"Rennrad\"]},\n    {\"art\": \"schritte\", \"hl\": [\"Mountainbike\"]},\n    {\"art\": \"schritte\", \"hl\": [\"Klarer Tipp\"]},\n    {\"art\": \"wort\", \"hl\": [\"Fahrrad\"]}\n  ],\n  \"hook_text\": [\n    \"ChatGPT gibt\",\n    \"sofort 3\",\n    \"Optionen!\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kommentiere „Fahrrad“\",\n    \"a\": \"wenn du\",\n    \"b\": \"probierst\"\n  },\n  \"caption\": \"ChatGPT liefert sofort 3 fertige Fahrrad‑Optionen – kein Rätsel, gleich die besten Tipps!\"\n}"
+  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"3 warning signs that doomed the South Fork Dam\",\n      \"zeilen\": [\n        \"3 warning signs that doomed the South Fork Dam\",\n        \"You live 14 miles upstream in Johnstown.\",\n        \"First, workers lowered the 72‑foot dam by three feet.\",\n        \"Second, a fish screen blocked the spillway during rains.\",\n        \"Third, original relief pipes were sold for scrap.\",\n        \"Then 6‑10 inches of rain fell in just one day.\",\n        \"The breach released 14.55 million cubic meters, flooding like the Mississippi.\",\n        \"Comment DAM if you think the owners ignored the danger.\"\n      ],\n      \"caption\": \"3 warning signs that doomed the South Fork Dam – comment DAM if you think it was negligence.\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"Never trust a dam without emergency valves\",\n      \"zeilen\": [\n        \"Never trust a dam without emergency valves\",\n        \"You stand in Johnstown, 14 miles from the South Fork Dam.\",\n        \"The 72‑foot dam was cut three feet lower.\",\n        \"A fish screen blocked the spillway.\",\n        \"Relief pipes were sold, no emergency lowering.\",\n        \"Six to ten inches of rain fell in a day.\",\n        \"The breach released 14.55 million cubic meters, matching the Mississippi.\",\n        \"Comment VALVE if you think missing pipes caused disaster.\"\n      ],\n      \"caption\": \"Never trust a dam without emergency valves – comment VALVE if you agree.\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"Why did a wealthy club ignore a cracked dam?\",\n      \"zeilen\": [\n        \"Why did a wealthy club ignore a cracked dam?\",\n        \"You are in Johnstown, just 14 miles downstream.\",\n        \"The dam stored Lake Conemaugh for a private club.\",\n        \"Members lowered the dam three feet for a road.\",\n        \"They removed the original relief pipes for scrap.\",\n        \"Rainfall poured 6‑10 inches in 24 hours, swelling the lake.\",\n        \"When it burst, 14.55 million cubic meters swept the valley.\",\n        \"Comment WHY if you think profit drove the disaster.\"\n      ],\n      \"caption\": \"Why did a wealthy club ignore a cracked dam? Comment WHY with your take.\"\n    }\n  ]\n}"
  },
  {
-  "rolle": "Kritiker",
-  "model": "gemini-3.5-flash",
-  "antwort": "```json\n{\n  \"note\": 3,\n  \"fixes\": [\n    \"Hook komplett umbauen: Starte bei 0.0s mit einer Anweisung statt einer langweiligen Aussage (z. B. 'Zwing ChatGPT zu einer sofortigen Kaufentscheidung' statt 'ChatGPT gibt 3 Optionen').\",\n    \"Verwirrende Struktur auflösen: Der Prompt ist mitten im Text versteckt. Zeige glasklar 'Falscher Prompt' (rot) vs. 'Perfekter Prompt' (grün) als Text-Overlay zum Kopieren.\",\n    \"Unnötigen Filler streichen: Die Aufzählung von City-Bike/Rennrad/MTB kostet wertvolle Sekunden und bietet keinen KI-Mehrwert. Schneide direkt zum fertigen ChatGPT-Ergebnis.\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"Zwing ChatGPT zu einer harten Kaufentscheidung!\",\n    \"Wer normal fragt...\",\n    \"...bekommt nur nervige Gegenfragen zurück.\",\n    \"Der Trick: Gib mir 3 Optionen...\",\n    \"...und sag mir am Ende klar, welche ich nehmen soll.\",\n    \"Sofort kriegst du Vor- und Nachteile...\",\n    \"...plus eine direkte Empfehlung.\",\n    \"Probier es aus.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Kaufentscheidung\"],\n      \"sticker\": [\"KAUGENTSCHEID\", \"SOFORT\"],\n      \"stempel\": \"JETZT\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"normal fragt\"],\n      \"sticker\": [\"NORMAL\", \"FRAGE\"]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Gegenfragen\"],\n      \"stempel\": \"NERVIG\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"3 Optionen\"],\n      \"sticker\": [\"BESSERER\", \"PROMPT\"],\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"welche ich nehmen soll\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Vor- und Nachteile\"],\n      \"sticker\": [\"ERGEBNIS\", \"SAUBER\"],\n      \"stempel\": \"BESSER\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Empfehlung\"]\n    },\n    {\n      \"art\": \"wort\",\n      \"hl\": [\"Probier es aus\"],\n      \"worte\": [\"Probier\", \"aus\"],\n      \"stempel\": \"KLAR\"\n    }\n  ],\n  \"hook_text\": [\n    \"Zwing ChatGPT\",\n    \"zu einer harten\",\n    \"Kaufentscheidung!\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kommentiere das Wort:\",\n    \"a\": \"ENTSCHEIDUNG\",\n    \"b\": \"FERTIG\"\n  },\n  \"caption\": \"Schluss mit ewigen Gegenfragen: So zwingst du ChatGPT zu einer echten Empfehlung.\"\n}\n```"
- },
- {
-  "rolle": "Ehrlichkeits-Pruefer",
+  "rolle": "Hook-Kritiker",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"probleme\": []}"
+  "antwort": "{\n  \"scores\": [\n    3,\n    2,\n    4\n  ],\n  \"kritik\": [\n    \"Starts with a passive list ('3 warning signs') and leads with a place name rather than a high-stakes number or active verb; replace the first line with '2,208 people died because this dam was gutted.'\",\n    \"Opens with a generic advice slogan ('Never trust...') which creates no curiosity gap; deliver the shock of the specific failure (e.g., 'They sold the dam's safety pipes for scrap') immediately.\",\n    \"Uses a banned direct question in the hook ('Why did...'), which correlates with low retention; switch to a declarative statement highlighting the negligence or the death toll.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Retention-Kritiker",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"scores\": [3, 2, 2], \"kritik\": [\"Variant 0 violates core rules: uses a forbidden direct question in the hook ('3 warning signs'), includes no specific victim/animal count in the first three words, exceeds 30 seconds, and relies on weak verbs.\", \"Variant 1 violates multiple rules: uses a meta-opener/passive opening ('Never trust'), lacks a victim count in the first three words, and includes a direct question CTA.\", \"Variant 2 violates retention rules: opens with a forbidden direct question instead of a high-impact concrete fact, exceeds the 30-second target, and uses weak framing.\"]}\n```"
+ },
+ {
+  "rolle": "Fakten-Kritiker",
+  "model": "gemini-3.5-flash",
+  "antwort": "{\"scores\": [6, 9, 5], \"kritik\": [\"In Line 2, correct the geography: Johnstown was 14 miles downstream of the dam (the dam was upstream of Johnstown), so change '14 miles upstream in Johnstown' to '14 miles downstream'.\", \"Clarify in Line 7 that it was the temporary flow rate of the flood (not the total volume) that matched the Mississippi River.\", \"Remove the unverified detail about a 'cracked dam' in Line 1, as the fact sheet only documents physical alterations (lowered dam, missing valves, fish screen), not a pre-existing crack.\"]}"
+ },
+ {
+  "rolle": "Stil-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"scores\": [7, 6, 4],\n  \"kritik\": [\n    \"Replace the flat \\\"You live 14 miles upstream in Johnstown\\\" with a vivid image (e.g., \\\"Imagine standing 14 miles upstream as the water roars\\\") and tighten the opening line to feel less like a list.\",\n    \"Swap the generic \\\"Never trust a dam without emergency valves\\\" for a concrete, punchy claim and use stronger verbs (e.g., \\\"They sliced the 72‑foot dam three feet short\\\") to boost storytelling energy.\",\n    \"Eliminate the question in the hook and the \\\"You are\\\" intro; start with a declarative, human‑sounding line like \\\"A wealthy club let a cracked dam drown a town\\\" and keep the focus on concrete actions.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"titel\": \"2,208 died when this gutted dam broke\", \"zeilen\": [\"2,208 people died because this gutted dam broke.\", \"Workers sold the emergency relief pipes for scrap.\", \"They lowered the wall by three feet for a road.\", \"A fish screen blocked the only spillway.\", \"Ten inches of rain fell in twenty-four hours.\", \"A wall of water matched the Mississippi River.\", \"Comment SCRAP if human greed caused this.\"], \"caption\": \"2,208 people died because this gutted dam broke – comment SCRAP if you agree.\"}"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"titel\": \"2,208 died because workers gutted this dam\", \"zeilen\": [\"2,208 died when this gutted dam broke.\", \"Workers stripped out the emergency pipes for scrap.\", \"They lowered the wall by three feet.\", \"A heavy fish screen choked the spillway.\", \"Ten inches of rain hammered the hills.\", \"A wall of water surged down the valley.\", \"The torrent matched the Mississippi River's flow.\", \"Comment SCRAP if corporate greed caused this.\"], \"caption\": \"2,208 died because safety pipes were sold for scrap. Comment SCRAP if you agree.\"}"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"titel\": \"2208 people died when this gutted dam broke\", \"zeilen\": [\"2,208 people died when this gutted dam broke.\", \"Workers stripped the safety pipes and sold them.\", \"They lowered the wall by three feet for carriages.\", \"A heavy fish screen blocked the spillway completely.\", \"Then ten inches of relentless rain hammered the region.\", \"A wall of water surged fourteen miles downstream.\", \"It equaled the flow of the Mississippi River.\", \"Comment SCRAP if you blame the owners.\"], \"caption\": \"2,208 died because safety valves were sold for scrap – comment SCRAP.\"}"
  },
  {
   "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"zeile\": \"Schluss mit ChatGPT-Rückfragen beim Fahrradkauf!\"}\n```"
+  "model": "gemini-flash-lite-latest",
+  "antwort": "{\"zeile\": \"Three fatal changes doomed the South Fork Dam.\"}"
  },
  {
-  "rolle": "Kritiker",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "{\n  \"note\": 4,\n  \"fixes\": [\n    \"Hook-Schwachstelle: Zu viel Text und Kontext am Anfang. Starte direkt mit dem Frust und der exakten Prompt-Formel ohne Einleitung.\",\n    \"Tempo-Problem: Die Aufzählung der drei Fahrradtypen ist zu lang und langatmig. Sofort visuell im Split-Screen oder als Text-Overlay in unter 2 Sekunden durchknallen.\",\n    \"Copyability: Der finale Prompt muss wortwörtlich und ultragroß im Bild eingeblendet werden, damit man ihn ohne Nachdenken abfotografieren oder kopieren kann.\"\n  ]\n}"
+  "rolle": "Autor",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "{\"zeile\": \"Never ignore structural warning signs in a aging dam.\"}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"probleme\": [{\"zeile\": 3, \"art\": \"falsch\", \"warum\": \"The source states that a fish screen was added to the spillway, but it does not claim it blocked the spillway 'completely'.\"}, {\"zeile\": 4, \"art\": \"ungenau\", \"warum\": \"The source says '6 to 10 inches', not specifically ten inches; stating 'ten inches' implies a specific fact rather than a range.\"}]}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"neu\": {\"3\": \"A fish screen was added to the spillway.\"}}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 3,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Quelltext erwähnt zwar die Absenkung des Damms, aber es gibt keinen Hinweis darauf, dass ein Fischgitter (fish screen) am Überlauf angebracht wurde. Diese Angabe ist im bereitgestellten Quellmaterial nicht enthalten.\"\n    },\n    {\n      \"zeile\": 4,\n      \"art\": \"ungenau\",\n      \"warum\": \"Der Text sagt, dass 6‑10 Zoll Regen in 24 Stunden gefallen sind. Die Aussage „zehn Zoll Regen“ stellt den Höchstwert als exakten Wert dar, obwohl die Quelle eine Spanne angibt.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "{\"neu\": {\"3\": \"A fish screen was added to the spillway.\"}}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"probleme\": []}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "{\"zeile\": \"How did a dam release 14.55 million cubic meters?\"}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"probleme\": []}\n```"
+ },
+ {
+  "rolle": "Hook-Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"scores\": [3], \"kritik\": [\"The hook fails because it starts with a question instead of the concrete 'number of victims' as proven effective for the channel, it mentions the dam (proper noun/place) too early, and the CTA at the end violates the 'no questions' rule.\"]}"
+ },
+ {
+  "rolle": "Retention-Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"scores\": [4], \"kritik\": [\"The hook fails the 'no proper names/dates' rule and is too long; start immediately with the victim count or the catastrophic scale to grab attention, and remove the audience question to align with your high-retention data.\"]}"
+ },
+ {
+  "rolle": "Fakten-Kritiker",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "{\"scores\": [3], \"kritik\": [\"Variant 0 violates multiple high-priority rules: opens with a forbidden direct question in the hook ('How did a dam release...'), uses weak/banned meta-framing, exceeds 40 seconds in pacing intent, and lacks a concrete victim/casualty count in the first 3 words. To fix: Lead directly with the casualty count or exact volume ('2,208 dead' or '14.55 million cubic meters of water'), use active past-tense verbs ('ripped', 'drained'), cut all questions, and keep total runtime under 30 seconds.\"]}"
+ },
+ {
+  "rolle": "Stil-Kritiker",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"scores\": [3], \"kritik\": [\"Variant 0 violates multiple high-priority rules: the hook uses a forbidden direct question instead of leading with a specific count or impact, lacks active verb urgency in the first three words, exceeds 7 words in the opening sentence, and includes a banned audience call-to-action ('Comment SCRAP'). Completely rewrite to lead with a specific victim count or mass of water, use active verbs, keep it under 30 seconds, and match the Frame 0 visual directly to the first concrete noun.\"]}\n```"
+ },
+ {
+  "rolle": "Bild-Regisseur",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "{\"plan\": [\n  {\n    \"suche\": [\"South Fork Dam reservoir 1889\", \"Johnstown Flood lake ruins\"],\n    \"pexels\": \"rushing river water\",\n    \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, massive earthen dam reservoir overflow, 19th century, vertical 9:16\"\n  },\n  {\n    \"suche\": [\"Victorian iron workers 1880s\", \"industrial laborers 19th century\"],\n    \"pexels\": \"abandoned industrial factory\",\n    \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, Victorian factory workers dismantling metal pipes, 19th century, vertical 9:16\"\n  },\n  {\n    \"suche\": [\"horse carriage dam 1880s\", \"South Fork dam spillway\"],\n    \"pexels\": \"horse carriage old street\",\n    \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, workers lowering stone dam wall for carriages, 19th century, vertical 9:16\"\n  },\n  {\n    \"suche\": [\"dam spillway grate 19th century\", \"reservoir spillway historical\"],\n    \"pexels\": \"flowing water dam\",\n    \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, iron fish screen grate on a stone spillway, 19th century, vertical 9:16\"\n  },\n  {\n    \"suche\": [\"heavy rain storm 19th century painting\", \"storm over valley historical\"],\n    \"pexels\": \"heavy rain storm\",\n    \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, relentless torrential rain over a mountain valley, 19th century, vertical 9:16\"\n  },\n  {\n    \"suche\": [\"Johnstown flood wave ruins\", \"flood destruction 1889\"],\n    \"pexels\": \"destructive flash flood\",\n    \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, monstrous wall of water destroying a 19th century town, vertical 9:16\"\n  },\n  {\n    \"suche\": [\"Mississippi river flood historical\", \"rushing river current 19th century\"],\n    \"pexels\": \"massive river flow\",\n    \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, roaring massive river current like the Mississippi, 19th century, vertical 9:16\"\n  },\n  {\n    \"suche\": [\"19th century industrialists portraits\", \"Victorian wealthy men\"],\n    \"pexels\": \"vintage typewriter typing\",\n    \"ki\": \"cinematic historical painting, moody chiaroscuro, sepia and deep shadows, film grain, epic atmosphere, stern 19th century wealthy factory owners in a boardroom, vertical 9:16\"\n  }\n]}"
+ },
+ {
+  "rolle": "Bild-Kritiker",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"wahl\": [[], [], [], [], [], [], [], []]}\n```"
  }
 ]
