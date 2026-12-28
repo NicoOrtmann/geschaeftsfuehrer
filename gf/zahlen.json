@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28 11:08",
+ "stand": "2026-12-28 12:39",
  "videos": [
   {
    "id": "6b23a5a3dacb8f4ff1aeaa22",
@@ -834,7 +834,7 @@
    "halt_1s": 0.67,
    "halt_3s": 0.44,
    "halt_ende": 0.03669000000000001,
-   "abschluss": 0.0383,
+   "abschluss": 0.0382,
    "post_id": "6b1853331850be9a2a49bee1",
    "mechanismus": null,
    "sehdauer_s": 5.3,
