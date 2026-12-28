@@ -215,14 +215,22 @@ def stimme(zeilen, cfg, ordner, thema, skript_note=None):
     Mit cfg["elevenlabs"] spricht ElevenLabs (Nicos Abo, echte Wortzeiten), aber nur bei Skript-Note >= 8 und im Tageslimit (S1);
     sonst Ausweichstimme (Gemini-TTS, sonst bisheriger Fallback), in LETZTE_INFO["ausweichstimme"] markiert."""
     import tonabnahme
-    soll_motor = "elevenlabs" if cfg.get("elevenlabs") else "gemini"
+    soll_motor = "elevenlabs" if cfg.get("elevenlabs") or cfg.get("nur_elevenlabs") else "gemini"
     skript_note = skriptnote(skript_note)
     LETZTE_INFO.clear()
     LETZTE_INFO.update(soll_motor=soll_motor, soll_profil=tonabnahme.profil(soll_motor, cfg))
     LETZTE_INFO.update(el_zeichen=0, ausweichstimme=None, skript_note=skript_note)
+    if cfg.get("nur_elevenlabs") and not LETZTE_INFO["soll_profil"]:
+        LETZTE_INFO["sperrgrund"] = "stimmprofil_fehlt"
+        raise RuntimeError("Stimmprofil fehlt [stimmprofil_fehlt]")
     if cfg.get("elevenlabs"):
+        grund = None
         try:
-            if skript_note is None or float(skript_note) < STIMMEN_MINDESTNOTE:
+            if skript_note is None:
+                grund = "skript_note_fehlt"
+                raise RuntimeError("Skript-Note fehlt")
+            if skript_note < STIMMEN_MINDESTNOTE:
+                grund = "skript_note_unter_8"
                 raise RuntimeError(f"Skript-Note {skript_note} < {STIMMEN_MINDESTNOTE} -> kein ElevenLabs (Stimmen-Budget)")
             import elevenlabs
             wav, w = elevenlabs.tts(zeilen, cfg["elevenlabs"], ordner)
@@ -233,14 +241,17 @@ def stimme(zeilen, cfg, ordner, thema, skript_note=None):
             LETZTE_INFO["stimmprofil"] = tonabnahme.profil("elevenlabs", cfg)
             return w, "elevenlabs", "ElevenLabs " + cfg["elevenlabs"].get("name", "")
         except Exception as e:
+            if not grund:
+                grund = ("tageslimit" if "Tageslimit" in str(e) else "reserve" if "knapp" in str(e)
+                         else "audio_verarbeitung" if isinstance(e, subprocess.SubprocessError) else "elevenlabs_fehler")
+            LETZTE_INFO["sperrgrund"] = grund
             if cfg.get("nur_elevenlabs"):
-                raise RuntimeError(f"ElevenLabs nicht moeglich, kein Video mit Ersatzstimme: {str(e)[:160]}")
-            grund = str(e)
-            # nur ein Kuerzel speichern (landet in script.json und im oeffentlichen gf/log), keine Kontozahlen
-            LETZTE_INFO["ausweichstimme"] = ("skript_note_unter_8" if "Skript-Note" in grund else "tageslimit" if "Tageslimit" in grund
-                                             else "reserve" if "knapp" in grund else "elevenlabs_fehler")
-            print(f"  AUSWEICHSTIMME statt ElevenLabs: {LETZTE_INFO['ausweichstimme']}"
-                  + (f" ({grund[:160]})" if os.environ.get("GITHUB_ACTIONS") != "true" else ""))
+                meldung = {"tageslimit": "Tageslimit", "reserve": "Reserve geschützt",
+                           "audio_verarbeitung": "Lokale Tonverarbeitung fehlgeschlagen",
+                           "elevenlabs_fehler": "ElevenLabs Dienstfehler"}.get(grund, str(e))
+                raise RuntimeError(f"{meldung} [{grund}], keine Ersatzstimme") from None
+            LETZTE_INFO["ausweichstimme"] = grund
+            print(f"  AUSWEICHSTIMME statt ElevenLabs: {grund}")
     kandidaten, zeiten = {}, {}
     for motor, sname in (("kokoro", cfg.get("kokoro_stimme", "bm_george")), ("gemini", cfg.get("gemini_stimme", "Charon"))):
         if motor == "kokoro" and not cfg.get("kokoro_erlaubt"):
