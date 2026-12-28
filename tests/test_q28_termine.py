@@ -159,6 +159,14 @@ class Termin(unittest.TestCase):
         gf.produziere(KANAL)
         self.assertEqual(self.ton.call_args.args[0], self.a)
 
+    def test_altvertrag_gleicher_titel_in_zwei_ordnern_sperrt(self):
+        (self.b/"script.json").write_text((self.a/"script.json").read_text())
+        self.bau.return_value = "Mathe", {"ok": True}, False
+        with self.assertRaises(SystemExit):
+            gf.produziere(KANAL)
+        self.assertIn("mehrdeutig", gf._tag(TAG)[-1]["fehler"])
+        self.upload.assert_not_called()
+
     def test_fremdes_ziel_oder_abweichender_titel_nie_verwenden(self):
         for ziel in (self.b, self.root, self.a / "fehlt"):
             with self.subTest(ziel=ziel):

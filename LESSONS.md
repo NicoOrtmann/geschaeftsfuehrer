@@ -2,6 +2,20 @@
 
 Format: **Fehler → Ursache → neue Regel → wo umgesetzt**. Neueste oben. Vor Code-Änderungen die neuesten 15 Einträge lesen.
 
+## 28.12.2026 · Widersprüchliche Regeln und stille Freigaben
+
+| Fehler | Ursache | Neue Regel | Umsetzung |
+|---|---|---|---|
+| Echoes erreichte die Skriptnote 8 kaum, Einstiege wie „Never let dogs jump Overtoun Bridge!“. | Rotation, gelernte Regeln, Tagesplan und Kritiker gaben sich widersprechende Vorgaben. Bei Gleichstand entschied die Listenposition. | Eine harte Vorgabe allen Rollen gleich nennen. Bei jeder neuen Sperre prüfen, wer noch das Gegenteil verlangt. | `team.einstiegsrahmen`, `serie.hook_anweisung(gesperrt=…)`, `team.NACHRANGIG`, `team.einstieg_planen` |
+| `{}` der Faktenprüfung galt als bestanden, `facts` statt `fakten` als leeres Faktenblatt. | `.get(feld, [])` macht aus einer fehlenden Antwort ein Ergebnis. | Fehlendes Pflichtfeld ist kein Urteil. Nächste Route fragen, danach sperren. | `team.ruf`, `team.faktenpruefer`, `tests/test_q28_echoes.py` |
+| 7,975 wurde als 8,0 freigegeben. | Rundung vor dem Grenzvergleich. | Grenzen immer mit dem ungerundeten Wert vergleichen. | `team.kritiker_runde`, `tests/test_q28_noten.py` |
+| Text nach Note und Beleg geändert, trotzdem gesprochen. | Prüfungen hingen am Ablauf, nicht an der Fassung. | Freigabe an den genauen Wortlaut binden und direkt vor der Stimme vergleichen. | `team._bauen`, `tryai_tricks.bauen`, `tests/test_q28_durchgang.py` |
+| Porträt eines Unbeteiligten über der Tatfrage, Videonote 9. | Jedes zeitlich passende Artikelbild durfte Titelbild werden. | Porträts nur bei Namensnennung, Ereignisbilder zuerst. Videos ansehen, Noten reichen nicht. | `team.fremde_person`, `tests/test_q28_bild_thema.py` |
+| Try AI zitierte erfundene Umfragen und Reports. | Der Einstiegstyp „beleg“ wurde ohne Quellenmaterial vergeben. | Einen Typ nur vorgeben, wenn die Abteilung das Material dafür hat. | `team.NACHRANGIG` |
+| Eigener Fehler: `s3_render_props` rot nach neuer Testaufteilung. | Der Test nutzt Musikdateien, die `s3_looks` im selben Ordner erzeugt. | `s3_looks` und `s3_render_props` immer zusammen und in dieser Reihenfolge starten. | `docs/QUALITAET-2812.md` |
+
+**Bewährt:** `gf/team_fehler.json` liegt in jedem Zustands-Commit. `git show <commit>:gf/team_fehler.json` zeigt die echten Rollenantworten. Das klärte in Minuten, was die Fehlermeldungen offenließen.
+
 ## 23.12.2026 · Modellwechsel
 
 Lauf 51390091046 scheiterte trotz erreichbarem Flash Lite. Der Starttest und die Produktionskette verwendeten verschiedene Modelllisten. Eine bestätigte Alternative beim Ausfall des ersten Modells ausprobieren und ihren Alias für die Videokritik sperren. In freellm_start.py, auto.py und kritiker_video.py umgesetzt. test_produktionsausfall.py prüft auch fehlende Bestätigung und aktive Sperre.
