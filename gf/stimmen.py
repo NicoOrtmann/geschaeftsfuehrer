@@ -210,6 +210,25 @@ def skriptnote(wert):
     return zahl if 1 <= zahl <= 10 else None
 
 
+def sperre_vor_dienst(cfg, skript_note):
+    """(Kürzel, Meldung), wenn schon vor dem ersten Dienstaufruf feststeht, dass ElevenLabs nicht spricht. Sonst None."""
+    import tonabnahme
+    if cfg.get("nur_elevenlabs") and not tonabnahme.profil("elevenlabs", cfg):
+        return "stimmprofil_fehlt", "Stimmprofil fehlt"
+    note = skriptnote(skript_note)
+    if cfg.get("elevenlabs") and note is None:
+        return "skript_note_fehlt", "Skript-Note fehlt"
+    if cfg.get("elevenlabs") and note < STIMMEN_MINDESTNOTE:
+        return "skript_note_unter_8", f"Skript-Note {note} < {STIMMEN_MINDESTNOTE} -> kein ElevenLabs (Stimmen-Budget)"
+
+
+def freigabe(cfg, skript_note):
+    """Gleiche Entscheidung wie in stimme(), aber vor Bildregie, Downloads und Videoordner."""
+    sperre = sperre_vor_dienst(cfg, skript_note)
+    if sperre and cfg.get("nur_elevenlabs"):
+        raise RuntimeError(f"{sperre[1]} [{sperre[0]}], keine Ersatzstimme")
+
+
 def stimme(zeilen, cfg, ordner, thema, skript_note=None):
     """Erzeugt alle verfuegbaren Fassungen, Kritiker waehlt, schreibt voice.mp3. Liefert (woerter, art, kritik).
     Mit cfg["elevenlabs"] spricht ElevenLabs (Nicos Abo, echte Wortzeiten), aber nur bei Skript-Note >= 8 und im Tageslimit (S1);
@@ -220,18 +239,14 @@ def stimme(zeilen, cfg, ordner, thema, skript_note=None):
     LETZTE_INFO.clear()
     LETZTE_INFO.update(soll_motor=soll_motor, soll_profil=tonabnahme.profil(soll_motor, cfg))
     LETZTE_INFO.update(el_zeichen=0, ausweichstimme=None, skript_note=skript_note)
-    if cfg.get("nur_elevenlabs") and not LETZTE_INFO["soll_profil"]:
-        LETZTE_INFO["sperrgrund"] = "stimmprofil_fehlt"
-        raise RuntimeError("Stimmprofil fehlt [stimmprofil_fehlt]")
+    grund, meldung = sperre_vor_dienst(cfg, skript_note) or (None, None)
+    if grund and cfg.get("nur_elevenlabs"):
+        LETZTE_INFO["sperrgrund"] = grund
+        freigabe(cfg, skript_note)
     if cfg.get("elevenlabs"):
-        grund = None
         try:
-            if skript_note is None:
-                grund = "skript_note_fehlt"
-                raise RuntimeError("Skript-Note fehlt")
-            if skript_note < STIMMEN_MINDESTNOTE:
-                grund = "skript_note_unter_8"
-                raise RuntimeError(f"Skript-Note {skript_note} < {STIMMEN_MINDESTNOTE} -> kein ElevenLabs (Stimmen-Budget)")
+            if grund:
+                raise RuntimeError(meldung)
             import elevenlabs
             wav, w = elevenlabs.tts(zeilen, cfg["elevenlabs"], ordner)
             LETZTE_INFO["el_zeichen"] = elevenlabs.LETZTE_ZEICHEN[0]

@@ -117,6 +117,10 @@ def naechstes_thema(nische, cfg, llm):
                      "topic as '<exact English Wikipedia article title>: <one-line hook>'. The title before the colon is only "
                      "used for research, the rules below apply to the hook after it. No invented, unverifiable or anonymous "
                      "cases ('a man', 'a family', 'a worker'). " if beleg else "")
+                  # 28.12.: 9 von 56 Terminen fielen erst nach der Recherche am Bildbestand aus
+                  + ("The video may only show real, freely licensed images of the event itself. Prefer events with many "
+                     "historical photographs, drawings or documents on Wikimedia Commons; avoid modern cases without public images. "
+                     if beleg and cfg.get("ki_bilder") is False else "")
                   + (f"Already done, do not repeat: {b['erledigt'][-60:]}\n" if b["erledigt"] else "")
                   + (f"Learned rules to respect:\n{regeln(nische)}\n" if regeln(nische) else "")
                   + 'Return ONLY a JSON array of strings.')
