@@ -1,25 +1,15 @@
 {
  "geschichte": {
   "offen": [
-   "Burger Chef murders: Four employees stabbed in a shallow woods.",
-   "Fort Worth Missing Trio: Three girls snatched from a crowded mall.",
-   "Murder of the Grimes sisters: Two sisters frozen in a roadside ditch.",
-   "Wineville Poultry Farm murders: Three boys buried under a chicken coop.",
-   "Death of Elisa Lam: One body trapped inside a locked tank.",
-   "Beaumont children disappearance: Three children stolen from a crowded beach.",
-   "Walker family murders: Four bodies slaughtered inside a Christmas home.",
-   "1991 Austin yogurt shop murders: Four girls burned inside a locked shop.",
-   "Colonial Parkway murders: Eight bodies dumped along a dark forest road.",
-   "Erdington murders: Two women murdered 157 years apart in identical spots.",
-   "Villisca axe murders: Eight skulls smashed inside locked rooms.",
-   "Keddie murders: Four victims crushed inside a mountain cabin.",
-   "Hinterkaifeck murders: Six victims smashed with a heavy mattock.",
-   "Hinterkaifeck murders: Six skulls crushed with a heavy pickaxe.",
    "Cleveland Torso Murderer: Twelve torsos dumped in a burning junkyard.",
    "Axeman of New Orleans: Six victims hacked inside their own beds.",
    "Gatton murders: Three siblings beaten beside a stalled cart.",
-   "Highway of Tears: Eighteen women snatched from a single road.",
-   "Mary Celeste: Ten sailors fled a floating ship."
+   "Burger Chef murders: Four employees stabbed in a shallow woods.",
+   "Murder of the Grimes sisters: Two sisters frozen in a roadside ditch.",
+   "Wineville Poultry Farm murders: Three boys buried under a chicken coop.",
+   "Colonial Parkway murders: Eight bodies dumped along a dark forest road.",
+   "Erdington murders: Two women murdered 157 years apart in identical spots.",
+   "Villisca axe murders: Eight skulls smashed inside locked rooms."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -690,7 +680,17 @@
    "Thames Torso Murders: Four torsos dumped in a dark city river.",
    "Setagaya family murder: Four bodies slaughtered inside a silent home.",
    "Circleville Letter Writer: One booby-trap gun aimed at a driver.",
-   "SS Waratah: 211 passengers swallowed by a calm sea."
+   "SS Waratah: 211 passengers swallowed by a calm sea.",
+   "Death of Elisa Lam: One body trapped inside a locked tank.",
+   "Walker family murders: Four bodies slaughtered inside a Christmas home.",
+   "Highway of Tears: Eighteen women snatched from a single road.",
+   "Mary Celeste: Ten sailors fled a floating ship.",
+   "1991 Austin yogurt shop murders: Four girls burned inside a locked shop.",
+   "Hinterkaifeck murders: Six skulls crushed with a heavy pickaxe.",
+   "Beaumont children disappearance: Three children stolen from a crowded beach.",
+   "Hinterkaifeck murders: Six victims smashed with a heavy mattock.",
+   "Keddie murders: Four victims crushed inside a mountain cabin.",
+   "Fort Worth Missing Trio: Three girls snatched from a crowded mall."
   ]
  },
  "ai-tricks": {
