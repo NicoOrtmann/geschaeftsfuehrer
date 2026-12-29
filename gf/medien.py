@@ -59,7 +59,7 @@ def wikipedia(thema, zeichen=7000):
             try:
                 treffer = _get("https://en.wikipedia.org/w/api.php?" + q2)[1] + treffer
             except Exception:
-                pass
+                AUSFAELLE[0] += 1   # Suche läuft weiter, ein leeres Ergebnis ist dann aber kein Befund
         treffer = list(dict.fromkeys(treffer))
         schlecht = ("in popular culture", "list of", "disambiguation", "in fiction", "(film)", "(novel)", "(song)", "(album)")
         gut = [x for x in treffer if not any(s in x.lower() for s in schlecht)]
@@ -132,6 +132,7 @@ def commons_kategorie(titel, n=24):
                                     "gcmtitle": f"Category:{titel}", "gcmtype": "file", "gcmlimit": n,
                                     "prop": "imageinfo", "iiprop": "url|size|sha1|extmetadata", "iiurlwidth": 1280})
         antwort = _get("https://commons.wikimedia.org/w/api.php?" + q)
+        AUSFAELLE[0] += "error" in antwort
         return _commons_dateien(antwort.get("query", {}).get("pages", {}))
     except Exception as e:
         AUSFAELLE[0] += 1
@@ -151,7 +152,9 @@ def artikel_bilder(titel, n=40):
         q = urllib.parse.urlencode({"action": "query", "format": "json", "titles": titel, "redirects": 1,
                                     "generator": "images", "gimlimit": n, "prop": "imageinfo",
                                     "iiprop": "url|size|sha1|extmetadata", "iiurlwidth": 1280})
-        seiten = _get("https://en.wikipedia.org/w/api.php?" + q).get("query", {}).get("pages", {})
+        antwort = _get("https://en.wikipedia.org/w/api.php?" + q)
+        AUSFAELLE[0] += "error" in antwort
+        seiten = antwort.get("query", {}).get("pages", {})
     except Exception as e:
         AUSFAELLE[0] += 1
         print(f"  Artikelbilder-Fehler ({titel}): {e}")

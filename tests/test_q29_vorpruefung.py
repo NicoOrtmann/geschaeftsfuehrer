@@ -28,7 +28,7 @@ class Vorpruefung(unittest.TestCase):
         self.artikel, self.bilder, self.offen = {}, {}, []
         self.enterContext(patch.object(gehirn, "THEMEN", tmp / "themen.json"))
         self.enterContext(patch.object(auto, "STATE", tmp / "state.json"))
-        self.enterContext(patch.multiple(team, BISHER=[], FAMILIEN_GESPERRT=set(), VORPRUEFUNG={}))
+        self.enterContext(patch.multiple(team, BISHER=[], FAMILIEN_GESPERRT=set(), VORPRUEFUNG={}, ARTIKELTITEL={}, VORPRUEF_ZEIT=[0.0]))
         self.wiki = self.enterContext(patch.object(medien, "wikipedia", side_effect=lambda s: self.artikel.get(s)))
         self.enterContext(patch.object(medien, "artikel_bilder", side_effect=lambda t: self.bilder.get(t, [])))
         self.enterContext(patch.object(medien, "commons", return_value=[]))
@@ -188,12 +188,63 @@ class Vorpruefung(unittest.TestCase):
             team.recherche(t, "geschichte", CFG)
         self.assertFalse([p for p in self.prompts if "exact English Wikipedia article title" in p])
 
+    def test_zeitgrenze_beendet_die_netzabfragen(self):
+        # Dauerhaftes 429: jede Abfrage schläft rund 95 s.
+        uhr = [0.0]
+
+        def langsam(s):
+            uhr[0] += 95
+            medien.AUSFAELLE[0] += 1
+        for i in range(12):
+            self.thema(f"Quay {i} fire")
+        with patch.object(medien, "wikipedia", side_effect=langsam) as wiki, patch.object(team.time, "monotonic", side_effect=lambda: uhr[0]):
+            for _ in range(3):   # mehrere Themenwahlen in einem Bau
+                self.assertTrue(self.waehlen()[0])
+        self.assertLessEqual(wiki.call_count, 3)
+
+    def test_rettungssatz_darf_die_familiensperre_nicht_umgehen(self):
+        roh = self.thema("Harbour fire", "Six iron doors rattled in the wind.")
+        gut = self.thema("Station fire")
+        self.offen += ["Reserve a: x", "Reserve b: y", "Reserve c: z"]
+        self.artikel["Harbour fire"] = ("Harbour fire", "The Harbour fire began after three murders, a robbery and the killing of two victims in 1889. " * 14, "u")
+        with patch.object(team, "FAMILIEN_GESPERRT", {"verbrechen"}):
+            self.assertNotIn(team.serie.familie(roh), {"verbrechen"})
+            wahl, b = self.waehlen()
+        self.assertEqual(wahl, gut)
+        self.assertIn(roh, b["offen"])
+
+    def test_hoechstens_eine_themenplanung_je_wahl(self):
+        for i in range(4):
+            self.thema(f"Quay {i} fire", art=False)
+        for antwort in (RuntimeError("LLM nicht erreichbar"), json.dumps([f"Pier {i} fire: x" for i in range(4)])):
+            with self.subTest(antwort=str(antwort)[:20]), patch.object(gehirn, "system_prompt", return_value=""), \
+                    patch.object(team, "archivreserve", return_value=None):
+                self.llm.reset_mock()
+                self.llm.side_effect = [antwort] * 9
+                self.assertIsNone(self.waehlen()[0])
+                self.assertEqual(self.llm.call_count, 1)
+
     def test_andere_kanaele_unberuehrt(self):
         self.assertEqual(team.vorpruefen("Ein Trick", auto.NICHEN["ai-tricks"])[0], "Ein Trick")
         self.wiki.assert_not_called()
 
 
 class Fehlerzaehler(unittest.TestCase):
+    def test_verdeckter_fehler_der_titelsuche_und_fehlerobjekte(self):
+        def get(url):
+            if "opensearch" in url:
+                raise OSError("429")
+            return {"query": {"search": []}}
+        with patch.object(medien, "_get", side_effect=get):
+            n = medien.AUSFAELLE[0]
+            self.assertIsNone(medien.wikipedia("x"))
+            self.assertGreater(medien.AUSFAELLE[0], n)
+        with patch.object(medien, "_get", return_value={"error": {"code": "ratelimited"}}):
+            for f in (medien.artikel_bilder, medien.commons_kategorie):
+                n = medien.AUSFAELLE[0]
+                self.assertEqual(f("x"), [])
+                self.assertGreater(medien.AUSFAELLE[0], n, f.__name__)
+
     def test_netzfehler_ist_kein_leeres_ergebnis(self):
         with patch.object(medien, "_get", side_effect=OSError("aus")), patch.object(medien, "_COMMONS_PAUSE_BIS", 0.0):
             for f in (medien.wikipedia, medien.artikel_bilder, medien.commons, medien.commons_kategorie):

@@ -2,7 +2,7 @@
 Themen-Kritiker -> Rechercheur (Wikipedia) -> Autor (3 Varianten) -> 4 Kritiker -> Chefredakteur
 -> Faktenpruefer gegen die Quelle (bis 2 Korrekturrunden) -> Bild-Regie -> Bild-Kritiker -> Render v3.
 Protokoll jedes Schritts: team.json im Video-Ordner."""
-import json, asyncio, datetime, hashlib, os, pathlib, random, re
+import json, asyncio, datetime, hashlib, os, pathlib, random, re, time
 import auto, beleg, gehirn, bilder, medien, kritiker_video, serie, stimmen, remotion_echoes
 
 ROLLEN_LOG = []
@@ -139,6 +139,8 @@ def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True, *, 
 
 MIN_BILDBESTAND = 8      # Bilder insgesamt, vor Zeitfilter und Bildkritik
 VORPRUEF_THEMEN = 12     # je Themenwahl, rund 8 s Wikimedia-Abfragen pro Thema
+VORPRUEF_BUDGET_S = 240  # je Bau. Bei Drosselung schläft eine einzelne Abfrage bis zu 95 s.
+VORPRUEF_ZEIT = [0.0]    # verbraucht im aktuellen Bau, _bauen setzt zurück
 VORPRUEFUNG = {}         # Thema -> (Thema oder None, Grund), nur eindeutige Befunde
 ARTIKELTITEL = {}        # Themenname -> bestätigter Artikeltitel, spart den ersten Rechercheaufruf
 
@@ -160,14 +162,19 @@ def bildbestand(titel):
 
 def vorpruefen(thema, cfg):
     """29.12.: 7 Themen verbrauchten knappe Modellaufrufe, bevor Artikel oder Archivbilder fehlten. Beides ist frei abfragbar.
-    Verwirft nur, was auch später scheitert. Reichen die Bilder trotz Teilausfall, zählt das. Ein negativer Befund bei
-    Ausfall ist keiner, das Thema bleibt als unsicher. -> (Thema oder None, Grund, sicher?)"""
+    Bildgrenzen nie strenger als im Bau. Der Name muss den Artikel finden, so verlangt es die Themenplanung. Ein Modell
+    könnte manchen falschen Namen noch auflösen, das kostet aber genau die Aufrufe, die hier gespart werden.
+    Reichen die Bilder trotz Teilausfall, zählt das. Ein negativer Befund bei Ausfall ist keiner, das Thema bleibt
+    als unsicher. -> (Thema oder None, Grund, sicher?)"""
     if cfg.get("quelle") != "wikipedia" or cfg.get("bildquelle") != "commons" or ki_bilder_erlaubt(cfg):
         return thema, "ohne Vorprüfung", True
     if thema in VORPRUEFUNG:
         return VORPRUEFUNG[thema]
-    ausfaelle = medien.AUSFAELLE[0]
+    if VORPRUEF_ZEIT[0] >= VORPRUEF_BUDGET_S:
+        return thema, "Zeitgrenze der Vorprüfung erreicht, unsicher", False
+    ausfaelle, start = medien.AUSFAELLE[0], time.monotonic()
     ergebnis = _vorpruefen(thema, cfg)
+    VORPRUEF_ZEIT[0] += time.monotonic() - start
     if not ergebnis[0] and medien.AUSFAELLE[0] != ausfaelle:
         return thema, f"Wikimedia gestört, unsicher ({ergebnis[1]})", False
     VORPRUEFUNG[thema] = (*ergebnis, True)
@@ -210,11 +217,19 @@ def themen_wahl(nische, cfg):
             unsicher.append(t)
         return geprueft[t] and sicher
 
+    geplant = []
+
+    def planer(*a, **k):   # je Wahl höchstens ein Modellaufruf für neue Themen, auch wenn viele verworfen werden
+        if geplant:
+            raise RuntimeError("in dieser Themenwahl schon geplant")
+        geplant.append(1)
+        return auto.llm(*a, **k)
+
     mit_vorpruefung = cfg.get("quelle") == "wikipedia" and cfg.get("bildquelle") == "commons" and not ki_bilder_erlaubt(cfg)
     for _ in range(VORPRUEF_THEMEN if mit_vorpruefung else 6):
         if len(kand) == 3 or len(kand) + len(unsicher) >= 6:
             break
-        t = gehirn.naechstes_thema(nische, cfg, auto.llm)
+        t = gehirn.naechstes_thema(nische, cfg, planer)
         if not t:
             break
         name = t.split(":")[0].lower().replace("the ", "").strip()
@@ -227,7 +242,9 @@ def themen_wahl(nische, cfg):
             zurueck.append(t)
             continue
         if brauchbar(t):   # Verworfene bleiben in 'erledigt'
-            kand.append(t)
+            # Ein Satz aus dem Artikel kann in eine andere Familie fallen als der geplante Zusatz.
+            ersetzt = geprueft[t] != t and serie.familie(geprueft[t]) in FAMILIEN_GESPERRT
+            (zurueck if ersetzt else kand).append(t)
     if not kand and not unsicher:   # nur familien-gesperrte Themen da: Rotation ist kein Grund, den Slot zu verlieren
         gesperrt, zurueck = zurueck, []
         for t in gesperrt:   # ebenfalls geprüft, das erste belegte zählt
@@ -1119,6 +1136,7 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
 
     ROLLEN_LOG.clear()
     TORE.clear()
+    VORPRUEF_ZEIT[0] = 0.0
     auto.GENUTZTE_MODELLE.clear()   # S1: Video-Kritiker darf keines dieser Modelle sein
     NACHWEISE.clear()
     CLIPS.clear()

@@ -2,6 +2,14 @@
 
 Format: **Fehler → Ursache → neue Regel → wo umgesetzt**. Neueste oben. Vor Code-Änderungen die neuesten 15 Einträge lesen.
 
+## 29.12.2026 · Freie Prüfungen vor knappen Modellaufrufen
+
+| Fehler | Ursache | Neue Regel | Umsetzung |
+|---|---|---|---|
+| Sieben Echoes-Themen verbrauchten Modellaufrufe und scheiterten erst danach an Bildern oder Artikel. | Die kostenlose Prüfung lag hinter der bezahlten Kette aus Kritik, Recherche und Faktenblatt. | Was frei abfragbar ist, zuerst prüfen. | `team.vorpruefen`, `tests/test_q29_vorpruefung.py` |
+| Eigener Fehler: erste Fassung war bei überlasteter Commons-Suche wirkungslos. | Attrappen kannten nur „geht“ und „geht nicht“. | Neue Abfragen einmal an echten Daten messen. Störung, negativer und positiver Befund getrennt behandeln. | `medien.AUSFAELLE` |
+| Codex arbeitete nachts im selben Ordner weiter, sieben Commits fehlten im Merge. | Vor dem Merge nur den Arbeitsbaum geprüft, nicht das Reflog. | Vor Merge und Push Reflog und neue Commits des Zweigs ansehen. Eigene Kopie je Bearbeiter. | dieser Eintrag |
+
 ## 28.12.2026 · Widersprüchliche Regeln und stille Freigaben
 
 | Fehler | Ursache | Neue Regel | Umsetzung |
