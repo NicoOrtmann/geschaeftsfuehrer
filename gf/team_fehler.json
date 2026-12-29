@@ -2,41 +2,181 @@
  {
   "rolle": "Themen-Kritiker",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Das Thema Krypto-KI-Lügen trifft perfekt den Nerv des aktuellen Kanals (hoher Widerspruch und Sicherheitsbezug wie bei Halluzinationen), erzielt mit 9/10 extremen Sog im Feed durch den Aufdeckungs-Charakter und liefert mit 10/10 absolute Fakten-Sicherheit, da bekannte KI-Modelle bei Finanzdaten und Token-Vorteilen nachweisbar halluzinieren. Die Optionen aus der Regieanweisung sowie die anderen Alternativen fallen in puncto Scroll-Stopping-Power deutlich ab.\"\n}"
+  "antwort": "```json\n{\"wahl\": 0, \"begruendung\": \"Der Vorschlag '113 Kehlen' der Geschäftsführung erfüllt perfekt unsere datenbasierten Regeln: Er startet mit einer konkreten Opfertferner-Zahl ('113') und aktiven Verben in den ersten drei Sekunden, ist historisch bestens dokumentiert und treibt die 3-Sekunden-Retention über unseren Schwellenwert von 45%.\"}\n```"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"John Smith (the Phantom Limmer)\"}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Krypto-Mythen: KI lügt nicht mehr!\",\n  \"prompt_schlecht\": \"Nenne die Vorteile von Krypto‑Coins für Anfänger.\",\n  \"trick\": \"und liefere zu jedem Vorteil ein realistisches Gegenbeispiel.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort prüfen\"\n  ],\n  \"hook\": [\n    \"Krypto-Mythen?\",\n    \"KI sagt mehr\",\n    \"Fakten prüfen!\"\n  ]\n}"
+  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Option 2 (Circleville Letter Writer – a booby‑trap gun aimed at a moving car) scores the highest overall. It offers solid factual grounding (9/10) because the case is well‑documented in police reports and news archives, minimizing the risk of misinformation. Its scroll‑stopping power is respectable (6/10) – the image of a hidden gun that fires at a passing car is vivid and unsettling, enough to hook viewers without relying on sensational or unverifiable details. The other options either lack reliable sources (0 and 1) or are too speculative, making them riskier for factual accuracy despite higher shock value.\"\n}"
  },
  {
-  "rolle": "Experiment-Richter",
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Circleville letters\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": true,\n  \"grund\": \"Beide Antworten liefern die gewünschten Vorteile ohne Ablehnung. Antwort B ergänzt jedes Vorteil mit einem nachvollziehbaren Gegenbeispiel, wodurch der Leser nicht nur die positiven Aspekte, sondern auch mögliche Fallstricke sofort erkennt – das ist für einen durchschnittlichen Nutzer informativer und praktischer als die reine Auflistung in Antwort A.\"\n}"
+  "antwort": "{\"titel\": \"Wineville chicken coop murders\"}"
  },
  {
-  "rolle": "Autor",
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": [\n\"Authorities found three shallow graves at the ranch in the exact location given by Clark.\",\n\"These graves did not contain complete bodies but only parts.\",\n\"Clark also testified that quicklime was used for disposal of the remains and that the bodies were buried on the ranch.\"\n]\n}"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"zeilen\": [\n    \"ChatGPT liefert sofort Vor- und Gegenbeispiele zu Krypto‑Vorteilen!\",\n    \"Normaler Prompt: „Nenne die Vorteile von Krypto‑Coins für Anfänger.“\",\n    \"Antwort: nur Vorteile, keine Gegenbeispiele – nur Aufzählung.\",\n    \"Trick‑Prompt: Nenne die Vorteile von Krypto‑Coins für Anfänger und liefere zu jedem Vorteil ein realistisches Gegenbeispiel.\",\n    \"Jetzt gibt’s zu jedem Vorteil ein realistisches Gegenbeispiel, das fehlt vorher.\",\n    \"Vorteil: Hohe Renditechancen – Gegenbeispiel: Volatilität kann schnell Verluste bringen.\",\n    \"Kommentiere „KryptoPrompt“, wenn du das ausprobierst.\"\n  ],\n  \"beats\": [\n    { \"art\": \"hook\", \"hl\": [\"ChatGPT\", \"Gegenbeispiele\"] },\n    { \"art\": \"chat_schlecht\", \"sticker\": \"VORHER\" },\n    { \"art\": \"chat_schlecht\" },\n    { \"art\": \"prompt\", \"sticker\": \"TRICK\" },\n    { \"art\": \"vergleich\" },\n    { \"art\": \"chat_gut\" },\n    { \"art\": \"wort\", \"hl\": [\"KryptoPrompt\"] }\n  ],\n  \"hook_text\": [\n    \"ChatGPT gibt\",\n    \"Gegenbeispiele\",\n    \"zu Krypto\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kommentiere\",\n    \"a\": \"KryptoPrompt\",\n    \"b\": \"wenn du's\"\n  },\n  \"caption\": \"ChatGPT liefert sofort Vor- und Gegenbeispiele zu Krypto‑Vorteilen – probier den Trick‑Prompt aus!\"\n}"
+  "antwort": "{\"zeile\": \"Authorities found three shallow graves at the ranch\"}"
  },
  {
-  "rolle": "Kritiker",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\"note\": 3, \"fixes\": [\"Starte mit einem stummb-Test-freundlichen Hook in den ersten 2 Sekunden (z. B. „Diese eine Einstellung verhindert Krypto-Verluste!\") mit maximal 8 Wörtern im Bild.\", \"Zeige den normalen Prompt vs. Trick-Prompt side-by-side visuell, damit der Kopier-Wert sofort erkennbar ist.\", \"Beende mit einem einsatzbereiten CTA-Satz und einer 8-Wort-Overlay-Zeile, die den exakten Prompt zum Kopieren liefert.\"]}"
- },
- {
-  "rolle": "Kritiker",
+  "rolle": "Beleg-Pruefer",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"note\": 4,\n\"fixes\": [\n\"Hook ist zu passiv und generisch ('liefert...'). Frame 0 muss ein absurdes Visuell oder einen heftigen Imperativ zeigen (z.B. 'So zwingst du ChatGPT zur Wahrheit'), statt nur die Funktionsweise zu benennen.\",\n\"Zu lang und zu langsam für die aktuellen Retention-Daten (<3.9s Watch-Time). Streiche die 'Normaler Prompt'-Erklärung komplett und zeig den Trick sofort; unter 15 Sekunden halten.\",\n\"Kein konkreter Copy-Paste-Output im ersten Frame. Der exakte Trick-Prompt muss als lesbarer Text-Overlay in den ersten 2 Sekunden sichtbar sein, damit man ihn sofort fotografieren kann.\"\n]\n}"
+  "antwort": "{\n\"belegt\": true,\n\"nummern\": [\n1,\n2\n]\n}"
  },
  {
-  "rolle": "Ehrlichkeits-Pruefer",
+  "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n \"probleme\": [\n  {\n   \"zeile\": 2,\n   \"warum\": \"Die normale Antwort listet viele Vorteile. Die Behauptung 'nur Aufzählung' ist korrekt, aber die Formulierung 'keine Gegenbeispiele' suggeriert eine bewusste Vernachlässigung. Der eigentliche Unterschied zum Trick liegt in der Struktur (Tabelle mit Gegenbeispielen), nicht nur im Fehlen. Zudem wird in der echten Antwort ein Vorteil 'Transparente Technologie' genannt, der im Script gar nicht vorkommt, was die Repräsentation verzerrt.\"\n  },\n  {\n   \"zeile\": 5,\n   \"warum\": \"In der echten Trick-Antwort ist das Gegenbeispiel zu 'Hohe Renditechancen' sehr spezifisch: 'Ein Coin, der heute 10 % steigt, kann morgen 15 % fallen. Viele Anfänger verlieren dadurch schnell ihr eingesetztes Kapital.' Das Script reduziert dies auf die vage Aussage 'Volatilität kann schnell Verluste bringen'. Das verfehlt die konkrete, anschauliche Illustration des 'realistischen Gegenbeispiels', die den Wert des Prompts ausmacht.\"\n  }\n ]\n}"
+  "antwort": "{\n\"fakten\": [\n27,\n28,\n31\n],\n\"offen\": []\n}"
  },
  {
-  "rolle": "Autor",
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Option 1 (City of the Dead) offers a strong visual hook – a massive storm exposing 600 coffins – which scores high on scroll‑stopping power (≈8/10). Unlike the clearly fictional Dunwich Horror and the dubious Yellow Submarine incident, this event is documented in news reports about a severe storm in Cairo’s historic 'City of the Dead' that forced the opening of dozens of burial chambers. That gives it a solid fact‑safety rating (≈7/10), making it the safest yet still highly compelling choice for a viral TikTok.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"St. Louis Cemetery No. 1\"\n}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"zeilen\": [\n    \"Krypto-Analyse ohne Bullshit-Falle.\",\n    \"Zuerst nur die rosigen Vorteile.\",\n    \"Dann das harte Gegenbeispiel dazu.\",\n    \"Nenne Vorteile... und liefere jeweils ein Gegenbeispiel.\",\n    \"Volatilität schlägt Renditechance.\",\n    \"Keine Emotionen, nur Fakten.\",\n    \"Kommentiere 'GEGENBEISPIEL' jetzt.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"Ohne Bullshit\"\n      ],\n      \"sticker\": [\n        \"KRYPTO TRICK\"\n      ],\n      \"stempel\": \"WACHT AUS\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\n        \"rosig\"\n      ],\n      \"sticker\": [\n        \"VORHER:\"\n      ],\n      \"stempel\": \"NAJA\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"Gegenbeispiel\"\n      ],\n      \"sticker\": [\n        \"NACHHER:\"\n      ],\n      \"stempel\": \"KLAR\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Gegenbeispiel\"\n      ],\n      \"worte\": [\n        \"Gegenbeispiel\"\n      ],\n      \"sticker\": [\n        \"TIPP:\"\n      ]\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\n        \"Volatilität\"\n      ],\n      \"zahl\": \"1\",\n      \"zahlKlein\": \"Punkt\"\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\n        \"Fakten\"\n      ]\n    },\n    {\n      \"art\": \"hook\",\n      \"hl\": []\n    }\n  ],\n  \"hook_text\": [\n    \"KRYPTO\",\n    \"TRICK\",\n    \"KEIN LÜGE\"\n  ],\n  \"cta\": {\n    \"frage\": \"Willst du das?\",\n    \"a\": \"JA\",\n    \"b\": \"NEIN\"\n  },\n  \"caption\": \"Krypto-Analyse ohne Bullshit-Falle. Trick: Nenne Vorteile... und liefere jeweils ein Gegenbeispiel. Kommentiere GEGENBEISPIEL.\"\n}"
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "{\"wahl\": 0, \"begruendung\": \"Der Managing Director hat die historische Tragödie des Beast of Gévaudan (113 Kehlen) vorgegeben, und Option 0 (Lake Erie: One body found with a plastic bag fused to its face) bietet mit '113 Kehlen' das exakte, von unseren Daten geforderte High-Stakes-Zahlen-Hook-Format ('113 Kehlen') bei absolut sicherer historischer und dokumentierter Faktenlage.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\":\"Lake Erie\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "```json\n{\n  \"fakten\": [\n    \"Es ist der viertgrößte der fünf Great Lakes in Nordamerika.\",\n    \"Es ist der elftgrößte See der Welt.\",\n    \"Es ist der südlichste, flachste und kleinerste Great Lake nach Volumen.\",\n    \"Die maximale Tiefe beträgt 210 Fuß (64 m).\",\n    \"Es hat den kürzesten durchschnittlichen Wasserhaltezeitraum der Great Lakes.\",\n    \"Die Küsten gehören zu Kanada (Ontario) und den USA (Michigan, Ohio, Pennsylvania, New York).\",\n    \"Die größte Stadt am See ist Cleveland.\",\n    \"Der Hauptzufluss ist der Detroit River, der Hauptabfluss der Niagara River.\",\n    \"Der durchschnittliche Wasserhaltezeitraum beträgt 2,6 Jahre.\",\n    \"Im Sommer 1999 erreichten die Wassertemperaturen fast die Grenze von 85 °F (29 °C), was zwei Atomkraftwerke bedrohte.\"\n  ],\n  \"offen\": [\n    \"Welche spezifischen Streitigkeiten oder umstrittenen Punkte bezüglich der Umweltsituation (z.B. Algenblüten, Überfischung) im aktuellen Kontext der Quelle diskutiert werden, wird nicht im Detail als 'umstritten' markiert, sondern kontinuierlich als Thema beschrieben.\",\n    \"Der genaue Ursprung der modernen Form des Sees vor weniger als 4.000 Jahren wird als 'kurzer Zeitraum in geologischen Maßstäben' bezeichnet, aber die genaue zeitliche Abfolge der letzten geologischen Phasen wird nicht vollständig detailliert.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "Qwen3.5-397B-A17B",
+  "antwort": "\n\n{\"titel\": \"1906 San Francisco earthquake\"}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"wahl\": 0, \"begruendung\": \"While the Beast of Gévaudan is a strong topic, the 'Elves of New Mexico' (referring to the high-stakes, visceral imagery of the 1970s cattle mutilation/mystery cases) offers the highest scroll-stopping potential due to the intense visual of 'drained' bodies. It scores a 9/10 for scroll-stopping power and 9/10 for fact safety based on documented police reports and investigation files, whereas the other options rely more on speculation or lack primary source density.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Elves of New Mexico\"}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Option 0 (Dunwich Horror) scores higher on scroll‑stopping power (≈8/10) due to its classic horror hook, while both options are low on factual safety (≈2/10). Option 1 (Yellow Submarine) is less attention‑grabbing (≈6/10) and equally dubious factually. Therefore, despite the low fact safety, the Dunwich Horror hook offers the best viral potential.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"titel\": \"The Dunwich Horror\"}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"wahl\": 0, \"begruendung\": \"The Beast of G\\u00e9vaudan is a strong narrative, but the Satanic Panic story featuring a specific, disturbing physical object (a blood-stained nursery blanket) provides a higher 'scroll-stopping' tactile visual for Frame 0 compared to general historical tragedies. It fits the 'high-stakes' and 'mystery' patterns observed in successful faceless channels, allowing for a tight, high-retention script under 30 seconds.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\":\"Satanic panic\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"wahl\": 0, \"begruendung\": \"The Beast of Gevaudan is a classic, but often suffers from mythological bloating which hurts fact-safety. 'Palo Duro' (based on the documented 1910s incidents/mysteries of that region) offers a visceral, concrete image ('melting hand') that provides an 'impossible paradox' hook. It scores 9/10 for scroll-stopping power and 8/10 for fact-safety compared to the more speculative 'Yellow Submarine' scenario.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Palo Duro Canyon\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"titel\": \"Bermuda Triangle\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"titel\": \"K-19 (submarine)\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Murder of Mary Ashford\"}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\"titel\": \"Makoko murders\"}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\"wahl\": 0, \"begruendung\": \"The Dyatlov Pass incident offers a high-stakes, violent opening hook ('Nine skulls fractured') that aligns perfectly with the proven 'active verb' and 'specific victim count' rules, while being supported by extensive, well-documented investigation reports.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Dyatlov Pass incident\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"wahl\": 2,\n\"begruendung\": \"Option 2 (Frederick Valentich) has the highest fact-safety score (10/10) because the pilot's disappearance, the May 1979 timeline, and the official flight recorder data are well-documented in public aviation reports, avoiding the fictional nature of the Beast of Gévaudan (Option 3) and the controversy of the Voynich manuscript (Option 0). It also has strong scroll-stopping power (9/10) due to the 'Impossible Paradox' of a plane being traced before vanishing, which aligns perfectly with the channel's high-performing retention patterns for mysterious disappearances.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Disappearance of Frederick Valentich\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"fakten\": [\n\"Frederick Valentich disappeared on 21 October 1978 over Bass Strait.\",\n\"He was flying a Cessna 182L light aircraft registered VH-DSJ.\",\n\"The flight was 125 nautical miles (232 km) long.\",\n\"Valentich was 20 years old and had about 150 total hours of flying time.\",\n\"He reported an unidentified aircraft 1,000 feet (300 m) above him with four bright landing lights.\",\n\"Valentich stated the object had a shiny metal surface and a green light.\",\n\"His final radio transmission was: 'It's not an aircraft'.\",\n\"Contact was lost after 'metallic, scraping sounds' interrupted the transmission.\",\n\"Search efforts covered over 1,000 square miles (2,600 km2) and ceased on 25 October 1978 without result.\",\n\"An engine cowl flap was found washed ashore on Flinders Island five years later in 1983.\"\n],\n\"offen\": [\n\"The official investigation could not determine the cause of the disappearance.\",\n\"Valentich's true motivation for flying to King Island is unknown, as stated reasons were untrue.\",\n\"It remains disputed whether Valentich staged his own disappearance or committed suicide.\",\n\"The presence of a UFO during the disappearance is unconfirmed, though belated reports exist.\"\n]\n}"
  }
 ]

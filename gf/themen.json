@@ -1,25 +1,25 @@
 {
  "geschichte": {
   "offen": [
-   "Burger Chef murders: Four employees stabbed in a shallow woods.",
-   "Fort Worth Missing Trio: Three girls snatched from a crowded mall.",
-   "Murder of the Grimes sisters: Two sisters frozen in a roadside ditch.",
-   "Wineville Poultry Farm murders: Three boys buried under a chicken coop.",
-   "Death of Elisa Lam: One body trapped inside a locked tank.",
-   "Beaumont children disappearance: Three children stolen from a crowded beach.",
-   "Walker family murders: Four bodies slaughtered inside a Christmas home.",
-   "1991 Austin yogurt shop murders: Four girls burned inside a locked shop.",
-   "Colonial Parkway murders: Eight bodies dumped along a dark forest road.",
-   "Erdington murders: Two women murdered 157 years apart in identical spots.",
+   "Yuba County Five: Five abandoned cars locked on a freezing snow ridge.",
+   "The Mad Butcher of Kingsbury Run: Twelve skeletons dumped in an industrial ravine.",
+   "Oak Island mystery: Two hundred wooden beams buried inside a flooded shaft.",
+   "Kyiv vampire: Six victims drained inside a dark railway station.",
+   "The Axeman of New Orleans: Six doors smashed open by a heavy iron chisel.",
+   "Disappearance of Jim Sullivan: One abandoned guitar locked inside a desert car.",
+   "The Lead Masks Case: Two lead masks strapped over empty eye sockets.",
+   "Jamison family deaths: Four skeletal remains scattered across a steep timber ridge.",
+   "Wendigo Man: One victim's face carved with ritualistic knife marks.",
    "Villisca axe murders: Eight skulls smashed inside locked rooms.",
-   "Keddie murders: Four victims crushed inside a mountain cabin.",
-   "Hinterkaifeck murders: Six victims smashed with a heavy mattock.",
-   "Hinterkaifeck murders: Six skulls crushed with a heavy pickaxe.",
-   "Cleveland Torso Murderer: Twelve torsos dumped in a burning junkyard.",
    "Axeman of New Orleans: Six victims hacked inside their own beds.",
    "Gatton murders: Three siblings beaten beside a stalled cart.",
-   "Highway of Tears: Eighteen women snatched from a single road.",
-   "Mary Celeste: Ten sailors fled a floating ship."
+   "Burger Chef murders: Four employees stabbed in a shallow woods.",
+   "Point Pleasant: Four girls killed by a shadow that left no prints.",
+   "Tamam Shud case: One dead body dragged across an empty beach.",
+   "The Beale ciphers: Three metal boxes buried under a stone slab.",
+   "The Somerton Man: One poisoned label ripped from a trouser pocket.",
+   "Voynich manuscript: One hundred parchment pages written in an unreadable cipher.",
+   "Kehoe-Morrison case: Fifty pounds of dynamite detonated beneath a school floor."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -690,23 +690,51 @@
    "Thames Torso Murders: Four torsos dumped in a dark city river.",
    "Setagaya family murder: Four bodies slaughtered inside a silent home.",
    "Circleville Letter Writer: One booby-trap gun aimed at a driver.",
-   "SS Waratah: 211 passengers swallowed by a calm sea."
+   "SS Waratah: 211 passengers swallowed by a calm sea.",
+   "Death of Elisa Lam: One body trapped inside a locked tank.",
+   "Walker family murders: Four bodies slaughtered inside a Christmas home.",
+   "Highway of Tears: Eighteen women snatched from a single road.",
+   "Mary Celeste: Ten sailors fled a floating ship.",
+   "1991 Austin yogurt shop murders: Four girls burned inside a locked shop.",
+   "Hinterkaifeck murders: Six skulls crushed with a heavy pickaxe.",
+   "Beaumont children disappearance: Three children stolen from a crowded beach.",
+   "Hinterkaifeck murders: Six victims smashed with a heavy mattock.",
+   "Keddie murders: Four victims crushed inside a mountain cabin.",
+   "Fort Worth Missing Trio: Three girls snatched from a crowded mall.",
+   "Cleveland Torso Murderer: Twelve torsos dumped in a burning junkyard.",
+   "Colonial Parkway murders: Eight bodies dumped along a dark forest road.",
+   "Murder of the Grimes sisters: Two sisters frozen in a roadside ditch.",
+   "Linda Bamberger: One body stripped inside a locked Manhattan hotel.",
+   "Aokigahara: One camera trap caught a figure walking backward.",
+   "Phantom Limmer: One man hanged by a rope that snapped in public.",
+   "Circleville Letter Writer: One booby-trap gun aimed at a moving car.",
+   "Wineville Poultry Farm murders: Three boys buried under a chicken coop.",
+   "City of the Dead: 600 coffins dug open by a single storm surge.",
+   "Lake Erie: One body found with a plastic bag fused to its face.",
+   "Elves of New Mexico: One family found drained and posed on their sofa.",
+   "Dunwich Horror: Three skeletons dragged from a sealed Victorian crypt.",
+   "Satanic Panic: One nursery blanket stained with a child's blood.",
+   "Palo Duro: One body found with a pocket watch melting its hand.",
+   "Bermuda Triangle: One plane dove inverted without a single ripple.",
+   "Yellow Submarine: 30 sailors crushed by a silent radioactive wake.",
+   "Erdington murders: Two women murdered 157 years apart in identical spots.",
+   "Makoko Murders: Three skeletons hidden inside a concrete drainpipe.",
+   "The Dyatlov Pass incident: Nine skulls fractured inside a slashed tent.",
+   "Disappearance of Frederick Valentich: One pilot dragged through green clouds."
   ]
  },
  "ai-tricks": {
   "offen": [
-   "Hör auf, ChatGPT nach deinen Hochzeits-Glückwünschen zu fragen.",
-   "Wie du mit einem Prompt sofort ein 5‑Punkte‑Checklisten‑Template für deine Steuererklärung bekommst",
-   "Sofortige Zusammenfassung von Chatverläufen in Stichpunkten per Prompt",
-   "Erhalte eine strukturierte Kosten‑Aufstellung für ein DIY‑Möbelprojekt mit nur einem Prompt",
-   "Wie du ChatGPT eine Gliederung für ein 5‑Minuten‑YouTube‑Video zum Thema Nachhaltigkeit schreiben lässt",
-   "Prompt für eine sofortige SEO‑Keyword‑Liste zu deinem Blog‑Post‑Thema",
    "Wie du ChatGPT dir einen 7‑Tage‑Mahlzeiten‑Plan mit Einkaufsliste gibt",
    "Prompt, um automatisch ein Anschreiben für eine Praktikumsbewerbung zu generieren",
    "Erstelle in einem Prompt eine einfache Schritt‑für‑Schritt‑Anleitung zum Einrichten einer privaten Cloud",
    "Prompt für ein kreatives 30‑Wort‑Story‑Prompt für deine Schreibblockade",
    "Erhalte per Prompt eine übersichtliche Übersicht über deine monatlichen Abos und Kosten",
-   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post"
+   "Finde sofort den besten Hashtag‑Mix für deinen Instagram‑Post",
+   "Hör auf, ChatGPT nach deinen Hochzeits-Glückwünschen zu fragen.",
+   "Wie du mit einem Prompt sofort ein 5‑Punkte‑Checklisten‑Template für deine Steuererklärung bekommst",
+   "Wie du ChatGPT eine Gliederung für ein 5‑Minuten‑YouTube‑Video zum Thema Nachhaltigkeit schreiben lässt",
+   "Prompt für eine sofortige SEO‑Keyword‑Liste zu deinem Blog‑Post‑Thema"
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -878,7 +906,9 @@
    "Erstelle in einem Prompt eine 3‑Spalten‑Tabelle für deine Fitness‑Übungen, Wiederholungen und Pause",
    "Erhalte mit einem Prompt eine kurze, überzeugende Produkt‑Beschreibung für Etsy in 30 Sekunden",
    "Wie du ChatGPT einen schnellen Vergleich von 3 Handy‑Tarifen mit Preis‑ und Daten‑Details liefern lässt",
-   "KI lügt dich bei den Vorteilen von Krypto-Coins an."
+   "KI lügt dich bei den Vorteilen von Krypto-Coins an.",
+   "Sofortige Zusammenfassung von Chatverläufen in Stichpunkten per Prompt",
+   "Erhalte eine strukturierte Kosten‑Aufstellung für ein DIY‑Möbelprojekt mit nur einem Prompt"
   ]
  }
 }
