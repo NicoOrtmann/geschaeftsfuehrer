@@ -137,11 +137,82 @@ def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True, *, 
     raise ValueError(f"{rolle}: kein JSON nach {len(modelle)} Versuchen")
 
 
+MIN_BILDBESTAND = 8      # Bilder insgesamt, vor Zeitfilter und Bildkritik
+VORPRUEF_THEMEN = 12     # je Themenwahl, rund 8 s Wikimedia-Abfragen pro Thema
+VORPRUEFUNG = {}         # Thema -> (Thema oder None, Grund), nur eindeutige Befunde
+ARTIKELTITEL = {}        # Themenname -> bestätigter Artikeltitel, spart den ersten Rechercheaufruf
+
+
+def quellen_benutzt(nische):
+    try:
+        return [x.lower() for x in json.loads(auto.STATE.read_text(encoding="utf-8")).get(f"{nische}_quellen", [])[-60:]]
+    except Exception:
+        return []
+
+
+def bildbestand(titel):
+    """Freie Bilder aus dem Artikel und der Commons-Suche zum Artikelnamen."""
+    suchbilder = [k for k in medien.commons(titel, 12) if bildbezug(k, titel)]
+    if medien.commons_suche_ausgefallen():
+        suchbilder = medien.commons_kategorie(titel)
+    return einmalige_bilder(medien.artikel_bilder(titel) + suchbilder)
+
+
+def vorpruefen(thema, cfg):
+    """29.12.: 7 Themen verbrauchten knappe Modellaufrufe, bevor Artikel oder Archivbilder fehlten. Beides ist frei abfragbar.
+    Verwirft nur, was auch später scheitert. Reichen die Bilder trotz Teilausfall, zählt das. Ein negativer Befund bei
+    Ausfall ist keiner, das Thema bleibt als unsicher. -> (Thema oder None, Grund, sicher?)"""
+    if cfg.get("quelle") != "wikipedia" or cfg.get("bildquelle") != "commons" or ki_bilder_erlaubt(cfg):
+        return thema, "ohne Vorprüfung", True
+    if thema in VORPRUEFUNG:
+        return VORPRUEFUNG[thema]
+    ausfaelle = medien.AUSFAELLE[0]
+    ergebnis = _vorpruefen(thema, cfg)
+    if not ergebnis[0] and medien.AUSFAELLE[0] != ausfaelle:
+        return thema, f"Wikimedia gestört, unsicher ({ergebnis[1]})", False
+    VORPRUEFUNG[thema] = (*ergebnis, True)
+    return VORPRUEFUNG[thema]
+
+
+def _vorpruefen(thema, cfg):
+    name = thema.split(":", 1)[0].strip()
+    q = medien.wikipedia(name)
+    if not q or len(q[1]) < 800:
+        return None, "kein belastbarer Artikel"
+    if not _passt(thema, q):
+        # Der Artikel stimmt, nur der geplante Zusatz steht nicht darin.
+        ohne_the = lambda s: re.sub(r"^the ", "", s.casefold())
+        satz = artikelsatz(q[1]) if ohne_the(q[0]) == ohne_the(name) else None
+        if not satz or not _passt(f"{name}: {satz}", q):
+            return None, f"Artikel '{q[0]}' passt nicht"
+        thema = f"{name}: {satz}"
+    if q[0].lower() in quellen_benutzt(cfg.get("_nische", "geschichte")):
+        return None, f"Quelle '{q[0]}' schon benutzt"
+    alle = bildbestand(q[0])
+    # Das Ereignisjahr steht erst nach dem Faktenblatt fest, stammt aber immer aus Thema oder Artikel.
+    jahre = {int(j) for j in re.findall(r"(?<!\d)(1[0-9]{3}|20[0-2][0-9])(?!\d)", f"{thema} {q[1]}")}
+    passend = max((len(zeit_bilder(alle, j)) for j in jahre), default=len(alle))
+    if len(alle) < MIN_BILDBESTAND or passend < MIN_ECHTE_BILDER:
+        return None, f"höchstens {passend} von {len(alle)} Bildern zeitlich passend"
+    ARTIKELTITEL[name] = q[0]
+    return thema, f"{len(alle)} Bilder, bis zu {passend} zeitlich passend"
+
+
 def themen_wahl(nische, cfg):
     """3 Kandidaten aus dem Backlog, ein Kritiker waehlt den staerksten; die anderen gehen zurueck."""
-    kand, zurueck = [], []
-    for _ in range(6):
-        if len(kand) == 3:
+    kand, zurueck, geprueft, unsicher = [], [], {}, []
+
+    def brauchbar(t):
+        geprueft[t], grund, sicher = vorpruefen(t, cfg)
+        if not geprueft[t] or not sicher:
+            print(f"  Vorprüfung: {t.split(':')[0]} -> {grund}")
+        if geprueft[t] and not sicher:
+            unsicher.append(t)
+        return geprueft[t] and sicher
+
+    mit_vorpruefung = cfg.get("quelle") == "wikipedia" and cfg.get("bildquelle") == "commons" and not ki_bilder_erlaubt(cfg)
+    for _ in range(VORPRUEF_THEMEN if mit_vorpruefung else 6):
+        if len(kand) == 3 or len(kand) + len(unsicher) >= 6:
             break
         t = gehirn.naechstes_thema(nische, cfg, auto.llm)
         if not t:
@@ -155,8 +226,20 @@ def themen_wahl(nische, cfg):
             print(f"  Themenfamilie '{fam}' gerade gesperrt -> spaeter: {t.split(':')[0]}")
             zurueck.append(t)
             continue
-        kand.append(t)
-    if zurueck:   # familien-gesperrte Themen bleiben im Backlog (hinten)
+        if brauchbar(t):   # Verworfene bleiben in 'erledigt'
+            kand.append(t)
+    if not kand and not unsicher:   # nur familien-gesperrte Themen da: Rotation ist kein Grund, den Slot zu verlieren
+        gesperrt, zurueck = zurueck, []
+        for t in gesperrt:   # ebenfalls geprüft, das erste belegte zählt
+            if kand:
+                zurueck.append(t)
+            elif brauchbar(t):
+                print(f"  Themenfamilie: kein anderes Thema verfuegbar -> nehme {t.split(':')[0]}")
+                kand = [t]
+    if not kand:   # nichts sicher belegt: unsichere Themen wie vor der Vorprüfung
+        kand, unsicher = unsicher[:3], unsicher[3:]
+    zurueck += unsicher
+    if zurueck:   # familien-gesperrte und unsichere Themen bleiben im Backlog (hinten)
         tj = json.loads(gehirn.THEMEN.read_text(encoding="utf-8"))
         tb = tj[nische]
         for k in zurueck:
@@ -165,21 +248,15 @@ def themen_wahl(nische, cfg):
             if k not in tb["offen"]:
                 tb["offen"].append(k)
         gehirn.THEMEN.write_text(json.dumps(tj, indent=1, ensure_ascii=False), encoding="utf-8")
-    if not kand and zurueck:   # nur familien-gesperrte Themen da: Rotation ist kein Grund, den Slot zu verlieren
-        print(f"  Themenfamilie: kein anderes Thema verfuegbar -> nehme {zurueck[0].split(':')[0]}")
-        kand = [zurueck.pop(0)]
-        tj = json.loads(gehirn.THEMEN.read_text(encoding="utf-8"))
-        if kand[0] in tj[nische]["offen"]:
-            tj[nische]["offen"].remove(kand[0])
-            tj[nische]["erledigt"].append(kand[0])
-            gehirn.THEMEN.write_text(json.dumps(tj, indent=1, ensure_ascii=False), encoding="utf-8")
+    if not kand and mit_vorpruefung and nische == "geschichte":
+        return archivreserve(quellen_benutzt(nische), set())
     if len(kand) < 2:
-        return kand[0] if kand else None
+        return geprueft[kand[0]] if kand else None
     r = ruf("Themen-Kritiker",
             "You pick the topic with the best chance to go viral on TikTok AND to be told 100% factually from well-documented "
             "sources. Score each 1-10 for scroll-stopping power and for fact safety.\n"
             + (f"Today's direction from the managing director: {cfg.get('themen_hinweis')}\n" if cfg.get("themen_hinweis") else "")
-            + "\n".join(f"{i}. {k}" for i, k in enumerate(kand))
+            + "\n".join(f"{i}. {geprueft[k]}" for i, k in enumerate(kand))
             + '\nReturn ONLY JSON: {"wahl": <index>, "begruendung": "..."}', nische, cfg, key="wahl")
     w = int(r.get("wahl", 0)) if str(r.get("wahl", "0")).isdigit() else 0
     w = w if 0 <= w < len(kand) else 0
@@ -191,8 +268,8 @@ def themen_wahl(nische, cfg):
                 b["erledigt"].remove(k)
             b["offen"].append(k)
     gehirn.THEMEN.write_text(json.dumps(t, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(f"  Themen-Kritiker waehlt: {kand[w]}")
-    return kand[w]
+    print(f"  Themen-Kritiker waehlt: {geprueft[kand[w]]}")
+    return geprueft[kand[w]]
 
 
 def _passt(thema, q):
@@ -287,7 +364,7 @@ def recherche(thema, nische, cfg, *, hook_neu=False):
     if cfg.get("quelle") != "wikipedia":
         return None, ""
     such = thema.split(":")[0].strip()
-    vorschlag = ruf("Rechercheur", f"Give the exact English Wikipedia article title for this topic: {thema}\n"
+    vorschlag = ARTIKELTITEL.get(such) or ruf("Rechercheur", f"Give the exact English Wikipedia article title for this topic: {thema}\n"
                     'Return ONLY JSON: {"titel": "..."}', nische, cfg, key="titel", mit_skills=False).get("titel", "")
     q = k = None
     for s in dict.fromkeys(x for x in (vorschlag, such) if x):
@@ -427,11 +504,14 @@ def ersatz_aus_artikel(thema):
     """Ersatzthema am Artikel aufbauen. Alle Beleg- und Bildprüfungen folgen unverändert."""
     name = thema.split(":", 1)[0].strip()
     q = medien.wikipedia(name)
-    if q and q[0].casefold() == name.casefold() and len(q[1]) >= 800:
-        for satz in beleg.saetze(q[1], abkuerzungen_schuetzen=True)[:3]:
-            if 8 <= len(satz.split()) <= 45 and ":" not in satz and not beleg.dementi(satz):
-                return f"{name}: {satz}"
-    return thema
+    satz = artikelsatz(q[1]) if q and q[0].casefold() == name.casefold() and len(q[1]) >= 800 else None
+    return f"{name}: {satz}" if satz else thema
+
+
+def artikelsatz(text):
+    """Erster tragfähiger Satz aus der Einleitung, sonst None."""
+    return next((s for s in beleg.saetze(text, abkuerzungen_schuetzen=True)[:3]
+                 if 8 <= len(s.split()) <= 45 and ":" not in s and not beleg.dementi(s)), None)
 
 
 # Artikel mit eigenem zeitgenössischem Bildmaterial. Nur Kandidaten, keine Freigabe.
@@ -1052,10 +1132,7 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
     if cfg.get("render") == "tryai":
         import tryai_tricks
         return tryai_tricks.bauen(nische, cfg, thema)
-    try:
-        schon = [x.lower() for x in json.loads(auto.STATE.read_text(encoding="utf-8")).get(f"{nische}_quellen", [])[-60:]]
-    except Exception:
-        schon = []
+    schon = quellen_benutzt(nische)
     versucht = set()
     for versuch in range(vorcheck_versuche):
         try:
@@ -1079,11 +1156,7 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
         EREIGNIS_JAHR[0] = ereignis_jahr(thema, quelle)
         if cfg.get("bildquelle") != "commons":
             break
-        artikelbilder = medien.artikel_bilder(QUELL_TITEL)
-        suchbilder = [k for k in medien.commons(QUELL_TITEL, 12) if bildbezug(k, QUELL_TITEL)]
-        if medien.commons_suche_ausgefallen():
-            suchbilder = medien.commons_kategorie(QUELL_TITEL)
-        alle = einmalige_bilder(artikelbilder + suchbilder)
+        alle = bildbestand(QUELL_TITEL)
         n = len(alle)
         pool = zeit_bilder(alle, EREIGNIS_JAHR[0])
         passend = len(pool)

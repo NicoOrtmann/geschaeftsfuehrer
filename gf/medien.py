@@ -9,6 +9,9 @@ FREI = re.compile(r"(?:public domain(?: mark(?: 1\.0)?)?|pd|cc[ -]?(?:zero|0)(?:
 NENNUNG = re.compile(r"^cc[ -]by(-sa)?( \d\.\d)?$", re.I)   # erlaubt mit Urhebernennung (kein NC/ND)
 
 
+AUSFAELLE = [0]   # gescheiterte Wikimedia-Abfragen. None oder [] allein sagt nicht, ob es nichts gibt oder nichts ankam.
+
+
 def _lizenz(meta):
     """'frei' (gemeinfrei/CC0), 'nennung' (CC BY/BY-SA -> Urheber in die Caption) oder None."""
     l = re.sub("<.*?>", "", meta.get("LicenseShortName", {}).get("value", "")).strip()
@@ -72,6 +75,7 @@ def wikipedia(thema, zeichen=7000):
         seite = next(iter(_get("https://en.wikipedia.org/w/api.php?" + q)["query"]["pages"].values()))
         return titel, seite.get("extract", "")[:zeichen], "https://en.wikipedia.org/wiki/" + urllib.parse.quote(titel.replace(" ", "_"))
     except Exception as e:
+        AUSFAELLE[0] += 1
         print(f"  Wikipedia-Fehler: {e}")
         return None
 
@@ -100,6 +104,7 @@ def commons(suche, n=8):
     """Freie Bilder von Commons. Ein API-Fehler zählt nicht als leere Trefferliste."""
     global _COMMONS_PAUSE_BIS
     if time.monotonic() < _COMMONS_PAUSE_BIS:
+        AUSFAELLE[0] += 1
         return []
     try:
         q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search",
@@ -107,6 +112,7 @@ def commons(suche, n=8):
                                     "prop": "imageinfo", "iiprop": "url|size|sha1|extmetadata", "iiurlwidth": 1280})
         antwort = _get("https://commons.wikimedia.org/w/api.php?" + q)
         if "error" in antwort:
+            AUSFAELLE[0] += 1
             code = antwort["error"].get("code", "unbekannt")
             print(f"  Commons-Suche ausgefallen ({code})")
             if code == "cirrussearch-too-busy-error":
@@ -114,6 +120,7 @@ def commons(suche, n=8):
             return []
         return _commons_dateien(antwort.get("query", {}).get("pages", {}))
     except Exception as e:
+        AUSFAELLE[0] += 1
         print(f"  Commons-Fehler ({suche}): {e}")
         return []
 
@@ -127,6 +134,7 @@ def commons_kategorie(titel, n=24):
         antwort = _get("https://commons.wikimedia.org/w/api.php?" + q)
         return _commons_dateien(antwort.get("query", {}).get("pages", {}))
     except Exception as e:
+        AUSFAELLE[0] += 1
         print(f"  Commons-Kategoriefehler ({titel}): {e}")
         return []
 
@@ -145,6 +153,7 @@ def artikel_bilder(titel, n=40):
                                     "iiprop": "url|size|sha1|extmetadata", "iiurlwidth": 1280})
         seiten = _get("https://en.wikipedia.org/w/api.php?" + q).get("query", {}).get("pages", {})
     except Exception as e:
+        AUSFAELLE[0] += 1
         print(f"  Artikelbilder-Fehler ({titel}): {e}")
         return []
     out = []
