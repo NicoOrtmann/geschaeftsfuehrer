@@ -1,177 +1,47 @@
 [
  {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Hinterkaifeck murders\"}"
- },
- {
   "rolle": "Themen-Kritiker",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"wahl\": 1,\n  \"begruendung\": \"Beaumont children disappearance scores 9/10 for scroll‑stopping power (famous, mysterious, high‑stakes) and 10/10 for fact safety – the case is extensively documented by police reports, newspapers, and scholarly research. The Fort Worth Missing Trio is less historically established and has fewer verifiable sources, giving it a lower fact‑safety score (6/10) despite decent intrigue. Therefore, index 1 offers the best viral potential while guaranteeing factual accuracy.\"\n}"
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Der DIY‑Möbel‑Kosten‑Prompt kombiniert hohen Unterhaltungswert (visuelle Vorher‑Nachher‑Kosten‑Aufstellung, DIY‑Trends sind TikTok‑Magnet) mit gut kontrollierbaren Fakten (Preise für Standard‑Materialien lassen sich aus verlässlichen Quellen wie Baumärkten ableiten). Damit erreicht er sowohl hohe Scroll‑Stop‑Power (≈8/10) als auch sichere Faktenbasis (≈7/10) und bietet das größte virale Potenzial im Vergleich zu den anderen Optionen.\"\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Beaumont children\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"Jane Nartare Beaumont ... were three Australian siblings who disappeared from Glenelg Beach near Adelaide, South Australia, on 26 January 1966 ... in an unsolved disappearance case and a suspected abduction and murder.\",\n    \"when Jim returned home early from his trip around 15:00, he immediately drove to the crowded beach. Unable to locate the children, he returned...\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\n  \"fakten\": [\n    \"Am 26. Januar 1966 (Australia Day) verschwanden die drei Geschwister Jane, Arnna und Grant Beaumont am Glenelg Beach bei Adelaide.\",\n    \"Die Kinder fuhren um 8:45 Uhr allein mit dem Bus zum Strand und sollten mit dem 12:00-Uhr-Bus zurückkehren.\",\n    \"Augenzeugen sahen die Kinder im Colley Reserve mit einem ca. 35 Jahre alten, großen, sonnengebräunten Mann mit hellbraunem Haar.\",\n    \"Obwohl die Kinder als schüchtern galten, spielten sie laut Zeugen entspannt und freudig mit dem fremden Mann.\",\n    \"Jane kaufte in Wenzel's Bakery Pasteten und eine Fleischpastete mit einer 1-Pfund-Note.\",\n    \"Die Mutter hatte den Kindern nur sechs Schilling und sechs Pence mitgegeben, was auf Geld von einer dritten Person hindeutet.\",\n    \"Der verdächtige Mann fragte einen Zeugen, ob jemand an den Sachen der Kinder gewesen sei, da deren Geld „fehle“.\",\n    \"Gegen 12:15 Uhr wurden die Kinder dabei beobachtet, wie sie gemeinsam mit dem Mann vom Strand wegspatzierten.\",\n    \"Um 14:45 Uhr sah eine Zeugin die Gruppe erneut; der Mann trug eine Flugtasche, die der von Jane ähnelte.\",\n    \"Bis heute wurde keines der 17 mitgeführten Besitztümer der Kinder, wie Kleidung oder Handtücher, gefunden.\"\n  ],\n  \"offen\": [\n    \"Die Identität des unbekannten Mannes ist ungeklärt.\",\n    \"Der Verbleib der Kinder und ihrer Habseligkeiten ist bis heute unbekannt.\",\n    \"Es ist unklar, ob die Kinder den Mann bereits von früheren Strandbesuchen kannten („Boyfriend am Strand“).\",\n    \"Der genaue Zeitpunkt der letzten Sichtung durch den Postboten blieb strittig, da er seine Aussage zum Zeitpunkt später korrigierte.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Keddie murders\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\"belegt\": false, \"zitate\": []}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"titel\": \"Fort Worth missing trio\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
+  "rolle": "Ideen-Chef",
   "model": "gemini-3.1-flash-lite-preview",
-  "antwort": "{\"belegt\": true, \"zitate\": [\"The car the girls were driving was left behind in the parking lot at the mall; the girls have not been seen since.\"]}"
+  "antwort": "{\n  \"titel\": \"DIY-Möbel planen: So sparst du Geld\",\n  \"prompt_schlecht\": \"Erstelle eine Kostenaufstellung für ein DIY-Regal aus Holz.\",\n  \"trick\": \"Erstelle eine Tabelle mit Material, Menge, Preis pro Einheit, geschätzten Gesamtkosten und einer Spalte für Spar-Tipps.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Tabelle prüfen\",\n    \"Materialliste nutzen\"\n  ],\n  \"hook\": [\n    \"DIY-Budget-Hack\",\n    \"Regal bauen\",\n    \"KI spart Geld\"\n  ]\n}"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\n  \"fakten\": [\n    \"Am 23. Dezember 1974 verschwanden Mary Rachel Trlica (17), Lisa Renee Wilson (14) und Julie Ann Moseley (9) in Fort Worth, Texas.\",\n    \"Die Mädchen verschwanden während eines Weihnachtseinkaufs im Seminary South Shopping Center.\",\n    \"Ihr Fahrzeug, ein 1972er Oldsmobile 98, wurde verlassen auf dem oberen Sears-Parkplatz des Einkaufszentrums gefunden.\",\n    \"Im Auto befanden sich bereits gekaufte Weihnachtsgeschenke, was darauf hindeutet, dass die Mädchen am Nachmittag zum Wagen zurückgekehrt waren.\",\n    \"Die 9-jährige Julie Ann Moseley kam nur kurzfristig mit, weil sie den Tag nicht allein verbringen wollte.\",\n    \"Renee Wilson wollte spätestens um 16:00 Uhr zurück sein, um sich für eine Weihnachtsfeier mit ihrem Freund vorzubereiten.\",\n    \"Rachels Ehemann erhielt am Tag nach dem Verschwinden einen Brief, laut dem die Mädchen für eine Woche nach Houston gefahren seien.\",\n    \"Der Brief war formal an 'Thomas A. Trlica' adressiert, obwohl Rachel ihren Mann normalerweise 'Tommy' nannte.\",\n    \"Die Unterschrift 'Rachel' auf dem Umschlag war zunächst mit einem 'e' statt einem 'l' geschrieben und wurde nachträglich korrigiert.\",\n    \"Trotz tausender Spuren und hunderter Interviews wurden die Mädchen seit dem Tag ihres Verschwindens nie wieder gesehen.\"\n  ],\n  \"offen\": [\n    \"Die Echtheit des Briefes (Ergebnisse von Handschriftenexperten und dem FBI waren uneinheitlich).\",\n    \"Die Identität einer Person, die laut einem Zeugen im Plattenladen bei den Mädchen gesehen wurde.\",\n    \"Die exakte Postleitzahl des Poststempels auf dem Brief (76038 oder 76088).\",\n    \"Ob die Mädchen tatsächlich entführt wurden oder – wie von der Polizei anfangs vermutet – weggelaufen sind.\",\n    \"Der Verbleib der Mädchen und die Klärung des Schicksals des Trios.\"\n  ]\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "openai/gpt-oss-20b",
-  "antwort": "{\"titel\":\"1906 San Francisco earthquake\"}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\n  \"fakten\": [\n    \"Am Mittwoch, den 18. April 1906, um 05:12 Uhr PST, traf ein Erdbeben der Magnitude 7,9 die Küste Nordkaliforniens.\",\n    \"Es gilt mit über 3.000 Toten als das tödlichste Erdbeben in der Geschichte der Vereinigten Staaten.\",\n    \"Mehr als 80 % der Stadt San Francisco wurden zerstört, wobei Großbrände mehrere Tage lang wüteten.\",\n    \"Die maximale Intensität auf der Mercalli-Skala erreichte die Stufe XI (Extrem).\",\n    \"Zwischen 227.000 und 300.000 Menschen wurden obdachlos bei einer damaligen Gesamtbevölkerung von etwa 410.000.\",\n    \"Die Erschütterungen waren von Oregon bis Los Angeles und landeinwärts bis nach Zentral-Nevada spürbar.\",\n    \"Die maximale beobachtete Oberflächenverschiebung betrug 20 Fuß (6 m), geodätische Messungen zeigten bis zu 28 Fuß (8,5 m).\",\n    \"Die Ruptur der San-Andreas-Verwerfung erstreckte sich über eine Gesamtlänge von 296 Meilen (476 km).\",\n    \"Ein lokaler Tsunami mit einer Amplitude von etwa 3 Zoll (7,6 cm) wurde beim San Francisco Presidio registriert.\",\n    \"Im Jahr 2005 wurde historisches Filmmaterial des Ereignisses in das National Film Registry der Library of Congress aufgenommen.\"\n  ],\n  \"offen\": [\n    \"Die exakte Zahl der Todesopfer (Schätzungen reichen von 700 bis über 3.000).\",\n    \"Die genaue Magnitude (Schätzungen auf der Momenten-Magnituden-Skala variieren von 7,7 bis 8,3).\",\n    \"Der exakte Ort des Epizentrums (Diskussion zwischen der Stadt Olema und einer Lage vor der Küste).\",\n    \"Die tatsächliche Länge des Risses (Diskrepanz zwischen seismologischen Daten und Triangulationsdaten von 310 Meilen).\"\n  ]\n}"
- },
- {
-  "rolle": "Autor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"list\",\n      \"titel\": \"1906 San Francisco quake: 3 shocking facts\",\n      \"zeilen\": [\n        \"Three shocking facts about the 1906 San Francisco quake\",\n        \"At 5"
- },
- {
-  "rolle": "Autor",
+  "rolle": "Ideen-Chef",
   "model": "gemini-3.1-flash-lite-preview",
-  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"liste\",\n      \"titel\": \"The 1906 Rupture\",\n      \"zeilen\": [\n        \"3,000 deaths and 80 percent of a city destroyed.\",\n        \"The 1906 San Francisco earthquake remains a brutal scar.\",\n        \"It struck at dawn with a massive magnitude 7.9.\",\n        \"The ground tore open for nearly 300 miles.\",\n        \"Shaking traveled from Oregon all the way to Nevada.\",\n        \"Fires raged for days, consuming what survived the shock.\",\n        \"But the epicenter's true location remains a heated debate.\",\n        \"Modern analysis now points to an offshore source.\",\n        \"Nature erased the city in less than one minute.\",\n        \"Comment QUAKE if you could have survived this chaos.\"\n      ],\n      \"caption\": \"The 1906 San Francisco earthquake destroyed 80% of the city. How could this happen so fast? #history #mystery\"\n    },\n    {\n      \"mechanismus\": \"warnung\",\n      \"titel\": \"The Deadly Shift\",\n      \"zeilen\": [\n        \"Never ignore the signs of a dormant tectonic fault.\",\n        \"In 1906, the San Andreas fault unleashed absolute terror.\",\n        \"More than 3,000 lives vanished in a single morning.\",\n        \"Over 80 percent of San Francisco crumbled into ruins.\",\n        \"The earth shifted 20 feet in under 60 seconds.\",\n        \"Seismic waves stretched from Los Angeles to central Nevada.\",\n        \"Fires finished what the extreme shaking began.\",\n        \"Yet researchers still argue over the exact rupture length.\",\n        \"This remains America's deadliest natural disaster to date.\",\n        \"Comment FAULT if you think nature remains unpredictable.\"\n      ],\n      \"caption\": \"America's deadliest earthquake left 3,000 dead and a city in ashes. Nature is unpredictable. #history #sf\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"San Francisco's Secret\",\n      \"zeilen\": [\n        \"Why did this massive rupture vanish beneath the ocean?\",\n        \"In 1906, San Francisco faced an extreme magnitude 7.9.\",\n        \"Over 80 percent of the city turned into rubble.\",\n        \"More than 3,000 people died during the chaos.\",\n        \"Violent fires burned for days, fueled by broken lines.\",\n        \"The rupture length reached a staggering 296 miles.\",\n        \"Even scientists today clash over the true epicenter.\",\n        \"New evidence suggests the fault snapped far offshore.\",\n        \"The official history hides this tectonic uncertainty.\",\n        \"Comment OCEAN if you believe the truth is hidden.\"\n      ],\n      \"caption\": \"The 1906 earthquake is a mystery. Where did the rupture really begin? #unsolved #history\"\n    }\n  ]\n}"
+  "antwort": "{\n  \"titel\": \"Schreiben: E-Mails, die jeder liest\",\n  \"prompt_schlecht\": \"Schreib eine E-Mail an meinen Chef, dass ich am Freitag früher gehen muss.\",\n  \"trick\": \"Handle als Kommunikationsexperte und schreibe für einen vielbeschäftigten Manager, der kurze, klare Fakten liebt.\",\n  \"schritte\": [\n    \"Einfachen Prompt schreiben\",\n    \"Rolle und Ziel ergänzen\",\n    \"Bessere Antwort erhalten\"\n  ],\n  \"hook\": [\n    \"Chef nervt?\",\n    \"Schreib besser!\",\n    \"Dieser Prompt hilft\"\n  ]\n}"
  },
  {
-  "rolle": "Hook-Kritiker",
+  "rolle": "Ideen-Chef",
   "model": "gemini-3.1-flash-lite-preview",
-  "antwort": "{\"scores\": [4, 3, 2], \"kritik\": [\"Variant 0: The hook '3,000 deaths and 80 percent of a city destroyed' is strong, but the rest of the script is too expository; remove the filler lines about epicenter debates to keep viewers engaged.\", \"Variant 1: Starting with 'Never ignore...' is meta-commentary which drops retention; replace the first line with the '3,000 lives' stat to match your channel's best-performing patterns.\", \"Variant 2: The hook 'Why did this massive rupture vanish...' is a question, which your channel data shows performs poorly; lead immediately with the concrete death count instead.\"]}"
+  "antwort": "{\n  \"titel\": \"Entscheidungen treffen ohne Bauchweh\",\n  \"prompt_schlecht\": \"Welches Handy soll ich mir kaufen: iPhone 15 oder Samsung S23?\",\n  \"trick\": \"Gib mir 3 Optionen, bewerte sie kritisch und nenne mir eine klare Empfehlung mit Begründung.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick dranhängen\",\n    \"Empfehlung direkt nutzen\"\n  ],\n  \"hook\": [\n    \"Entscheidung?\",\n    \"KI hilft\",\n    \"Bessere Wahl\"\n  ]\n}"
  },
  {
-  "rolle": "Retention-Kritiker",
-  "model": "gemini-3.1-flash-lite-preview",
-  "antwort": "{\"scores\": [6, 5, 4], \"kritik\": [\"Variant 0: Good start, but 'remains a brutal scar' is weak filler; replace with a violent verb like 'obliterated'.\", \"Variant 1: Violates rules by using 'vanished' and 'unpredictable'; replace with active, violent verbs like 'crushed' or 'shattered'.\", \"Variant 2: Hook is a 'Why' question, which violates the channel's negative-correlation rule for questions; start directly with the death toll.\"]}"
- },
- {
-  "rolle": "Fakten-Kritiker",
-  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-  "antwort": "{\n  \"scores\": [4, 5, 4],\n  \"kritik\": [\n    \"Replace the vague claim \\\"The 1906 San Francisco earthquake remains a brutal scar.\\\" with a sourced fact about the death toll and city destruction.\",\n    \"Change the inaccurate claim \\\"More than 3,000 lives vanished in a single morning\\\" to a precise statement about the number of deaths and timing as given in the source.\",\n    \"Rewrite the speculative line \\\"Why did this massive rupture vanish beneath the ocean?\\\" to a factual statement about the 296‑mile rupture length mentioned in the source.\"\n  ]\n}"
- },
- {
-  "rolle": "Stil-Kritiker",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\n  \"scores\": [\n    9,\n    2,\n    1\n  ],\n  \"kritik\": [\n    \"Split the first sentence to stay under 8 words and replace the AI-metaphor 'brutal scar' with a concrete verb like 'shattered'.\",\n    \"Replace the generic 'Never ignore' warning with the death count and delete the banned weak verb 'vanished'.\",\n    \"Remove the opening question and the meta-commentary about 'official history' to avoid the 21% retention drop-off.\"\n  ]\n}"
- },
- {
-  "rolle": "Chefredakteur",
-  "model": "gemini-3-flash-preview",
-  "antwort": "```json\n{\n  \"titel\": \"The 1906 Shattering\",\n  \"zeilen\": [\n    \"Three thousand bodies crushed by falling stone.\",\n    \"Eighty percent of the streets burned to ash.\",\n    \"In 1906, California ripped apart at dawn.\",\n    \"The earth's crust tore open for 296 miles.\",\n    \"Extreme shaking reached Intensity Eleven on the scale.\",\n    \"Shockwaves traveled from Oregon into the Nevada desert.\",\n    \"Massive fires consumed what survived the initial shock.\",\n    \"Scientists still debate the earthquake's exact origin point.\",\n    \"Nature erased the city in forty-two seconds.\",\n    \"Comment QUAKE if you would have stayed.\"\n  ],\n  \"caption\": \"The 1906 San Francisco earthquake destroyed 80% of the city. One minute of shaking changed American history forever.\"\n}\n```"
- },
- {
-  "rolle": "Autor",
+  "rolle": "Experiment-Richter",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"3 deadly facts: 3,000 dead, 80% destroyed, 296‑mile rupture\"}"
+  "antwort": "{\n  \"beide_erledigt\": false,\n  \"b_klar_besser\": true,\n  \"grund\": \"Antwort A liefert zwar einen Vergleich, endet jedoch abrupt und gibt keine klare Kaufempfehlung, sodass die gestellte Frage nicht vollständig beantwortet wird. Antwort B hingegen präsentiert kompakte Stärken/Schwächen-Tabellen, gibt eine eindeutige Empfehlung und erklärt sie verständlich – das ist für einen durchschnittlichen Nutzer deutlich hilfreicher.\"\n}"
  },
  {
-  "rolle": "Autor",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-20b",
-  "antwort": "{\"zeile\":\"Never ignore quake alerts: 3,000 died, 80% destroyed.\"}"
+  "antwort": "{\"titel\":\"Entscheide Outfit in 3 Schritten\",\"prompt_schlecht\":\"Welches Outfit soll ich heute in der Sportklasse tragen?\",\"trick\":\"Gib mir deine Entscheidung in einem Satz und erkläre kurz, warum.\",\"schritte\":[\"Prompt eingeben\",\"Antwort abwarten\",\"Ergebnis prüfen\"],\"hook\":[\"Entscheide!\",\"Ja oder Nein!\"]}"
  },
  {
-  "rolle": "Faktenpruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 0,\n      \"art\": \"ungenau\",\n      \"warum\": \"Die Quelle gibt \\\"mehr als 3 000 Tote\\\" und \\\"über 80 % der Stadt zerstört\\\" an. Die Formulierung \\\"3 000\\\" bzw. \\\"80 %\\\" rundet ab und weicht leicht vom Wortlaut der Quelle ab.\"\n    },\n    {\n      \"zeile\": 1,\n      \"art\": \"falsch\",\n      \"warum\": \"Die Quelle spricht von der Zerstörung von über 80 % der Stadt, nicht davon, dass 80 % der Straßen zu Asche verbrannt seien. Diese Aussage wird im Quelltext nicht erwähnt.\"\n    },\n    {\n      \"zeile\": 2,\n      \"art\": \"ungenau\",\n      \"warum\": \"Der Ausdruck \\\"bei Tagesanbruch\\\" ist dramatisch; das Beben ereignete sich um 05:12 Uhr, also vor Sonnenaufgang, aber die Quelle nennt keinen \\\"Tagesanbruch\\\".\"\n    },\n    {\n      \"zeile\": 6,\n      \"art\": \"ungenau\",\n      \"warum\": \"Die Quelle berichtet von ausgedehnten Bränden, die nach dem Beben ausbrachen, erwähnt jedoch nicht ausdrücklich, dass sie \\\"was vom ersten Schock überlebte\\\" verzehrten. Die Formulierung ist daher nicht exakt belegt.\"\n    },\n    {\n      \"zeile\": 8,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Quelltext gibt an, dass die starke Erschütterung etwa 42 Sekunden dauerte. Die Aussage, dass die Stadt in 42 Sekunden \\\"ausgelöscht\\\" wurde, geht über die Quelle hinaus und ist nicht belegt.\"\n    }\n  ]\n}"
- },
- {
-  "rolle": "Korrektor",
+  "rolle": "Experiment-Richter",
   "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-  "antwort": "{\"neu\": {\"1\": \"Over 80% of the city was destroyed.\", \"8\": \"Shaking lasted 42 seconds.\"}}"
+  "antwort": "{\"beide_erledigt\": false, \"b_klar_besser\": true, \"grund\": \"A liefert nur allgemeine, tabellarische Tipps ohne konkrete Outfit‑Empfehlung, während B eine klare, direkte Antwort gibt, die die Frage sofort beantwortet.\"}"
  },
  {
-  "rolle": "Faktenpruefer",
-  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 0,\n      \"art\": \"falsch\",\n      \"warum\": \"Die Quelle gibt an, dass mehr als 3.000 Menschen starben und über 80 % der Stadt zerstört wurden; die Angabe von exakt 3.000 Toten und \\\"80 %\\\" ist nicht korrekt.\"\n    },\n    {\n      \"zeile\": 2,\n      \"art\": \"falsch\",\n      \"warum\": \"Die Behauptung, Kalifornien sei \\\"gerissen\\\" worden, ist im Quelltext nicht zu finden und stellt eine übertriebene, nicht belegte Aussage dar.\"\n    },\n    {\n      \"zeile\": 5,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Quelltext erwähnt nur das Beben (Shaking) und dass es bis zentral Nevada spürbar war; \\\"Schockwellen\\\", die in den Nevada-Wüstenbereich reisten, sind nicht belegt.\"\n    },\n    {\n      \"zeile\": 6,\n      \"art\": \"ungenau\",\n      \"warum\": \"Während die Quelle von umfangreichen Feuer berichtet, die mehrere Tage dauerten, wird nicht gesagt, dass diese allesamt das überlebende Gebiet nach dem ersten Beben verzehrt haben.\"\n    }\n  ]\n}"
- },
- {
-  "rolle": "Korrektor",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"neu\":{\"0\":\"Never ignore quake alerts: over 3,000 died, over 80% destroyed.\",\"2\":\"In 1906, a magnitude‑7.9 quake struck Northern California at 5:12 am.\",\"5\":\"Shaking felt from Oregon to Los Angeles, and into central Nevada.\"}}"
+  "antwort": "{\n  \"titel\": \"AI fragt zuerst: perfektes Geschenk finden\",\n  \"prompt_schlecht\": \"Ich brauche ein Geschenk für meine 16‑jährige Freundin, die Musik liebt.\",\n  \"trick\": \"Bitte stelle mir zuerst 3 gezielte Fragen, bevor du Geschenkideen gibst.\",\n  \"schritte\": [\"Prompt eingeben\", \"AI fragt dich\", \"Ideen erhalten\"],\n  \"hook\": [\"AI fragt\", \"zuerst dich\", \"Supergeschenk!\"]\n}"
  },
  {
-  "rolle": "Faktenpruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 6,\n      \"art\": \"ungenau\",\n      \"warum\": \"Der Quelltext spricht von „Extensive fires soon broke out in San Francisco and lasted for several days.“ Er sagt nicht ausdrücklich, dass die Feuer alles zerstörten, was nach dem Erdbeben übrig geblieben war. Die Formulierung ist daher etwas dramatischer als der ursprüngliche Wortlaut.\"\n    }\n  ]\n}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": true,\n  \"zitate\": [\n    \"More than 3,000 people died and over 80% of the city was destroyed.\",\n    \"More than 3,000 people died and over 80% of the city was destroyed.\"\n  ]\n}"
- },
- {
-  "rolle": "Korrektor",
-  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-  "antwort": "{\"zeile\": \"Why more than 3,000 die and over 80% destroyed?\"}"
- },
- {
-  "rolle": "Faktenpruefer",
+  "rolle": "Experiment-Richter",
   "model": "openai/gpt-oss-20b",
-  "antwort": "{\"probleme\": []}"
- },
- {
-  "rolle": "Hook-Kritiker",
-  "model": "openai/gpt-oss-20b",
-  "antwort": "{\"scores\":[3,4,2,7,6,6,7,6,5,1],\"kritik\":[\"Replace the question with a statement that hints at the cause – e.g., ‘Over 3,000 died and 80% destroyed – here’s why’\",\"Add a hook to the fact – e.g., ‘80% of San Francisco destroyed – but the city survived’\",\"Turn the straight fact into a promise – e.g., ‘A 7.9 quake hit at 5:12 am – what followed shocked the world’\",\"Add intrigue – e.g., ‘The earth’s crust tore open for 296 miles – see how the shockwave spread’\",\"Make it more vivid – e.g., ‘Intensity XI – the earth shook so hard it…’\",\"Show the scale – e.g., ‘From Oregon to Los Angeles – the quake shook the entire West Coast’\",\"Add drama – e.g., ‘Fires broke out and raged for days – here’s why’\",\"Add urgency – e.g., ‘Scientists still debate the quake’s origin – find out why’\",\"Add a twist – e.g., ‘42 seconds of shaking – what happened next?’\",\"Remove the CTA; replace with a stronger hook or leave out altogether\"]}"
- },
- {
-  "rolle": "Retention-Kritiker",
-  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-  "antwort": "{\n  \"scores\": [2, 5, 3, 7, 5, 4, 6, 3, 5, 2, 6],\n  \"kritik\": [\n    \"Replace the question with a concrete, shocking statement about deaths or destruction to create curiosity.\",\n    \"Add a striking contrast or specific figure (e.g., death toll) to make the claim more compelling.\",\n    \"Swap the generic date fact for a vivid impact detail that promises a reveal.\",\n    \"Link the 296‑mile rupture to a vivid consequence (fires, casualties) to deepen the hook.\",\n    \"Rephrase the intensity claim to describe its tangible effect, e.g., “shaking that toppled historic buildings.”\",\n    \"Focus on a specific shocking detail rather than a broad geographic sweep.\",\n    \"Combine the fire claim with the death toll to create a stronger, more concrete hook.\",\n    \"Replace the vague debate claim with a concrete, surprising fact that the video will clarify.\",\n    \"Add a tangible outcome (e.g., “killing 3,000”) to give the 42‑second duration real impact.\",\n    \"Remove the CTA from the opening hook and replace it with a concrete, shocking fact.\",\n    \"Specify exactly what is darker (e.g., the fire death toll) to make the contrast concrete.\"\n  ]\n}"
- },
- {
-  "rolle": "Fakten-Kritiker",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"scores\": [9, 10, 10, 9, 10, 10, 8, 2, 1, 7],\n  \"kritik\": [\n    \"Replace the rhetorical question with a direct statement to keep it factual, e.g., \\\"More than 3,000 died and over 80% of the city was destroyed.\\\"\",\n    \"No change needed; the claim is fully supported.\",\n    \"No change needed; the claim matches the source exactly.\",\n    \"No change needed; the rupture length of 296 miles is documented.\",\n    \"No change needed; the intensity XI is confirmed.\",\n    \"No change needed; the geographic extent of shaking is verified.\",\n    \"Specify that the fires destroyed much of the city, e.g., \\\"Massive fires consumed most of the remaining structures after the shock.\\\"\",\n    \"Replace the unsupported claim with a supported fact, e.g., \\\"Scientists continue to study the details of the rupture’s mechanics.\\\"\",\n    \"Remove the unsupported duration claim or replace it with a fact from the source (the source does not give a shaking duration).\",\n    \"The CTA is fine, but you could make it more specific to the video, e.g., \\\"Comment QUAKE if you think you could survive the 1906 disaster.\\\"\"\n  ]\n}"
- },
- {
-  "rolle": "Stil-Kritiker",
-  "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-  "antwort": "{\n  \"scores\": [4],\n  \"kritik\": [\n    \"Remove the opening question, drop the date and time, replace with a vivid 8‑word concrete image (e.g., \\\"1906 quake ripped 296 mi of crust\\\"), and keep the CTA for later.\"\n  ]\n}"
- },
- {
-  "rolle": "Bild-Regisseur",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"plan\": [\n    {\n      \"suche\": [\n        \"1906 San Francisco earthquake casualties\",\n        \"San Francisco 1906 death toll photograph\"\n      ],\n      \"pexels\": \"stormy city sky\",\n      \"ki\": \"Cinematic historical painting of a devastated San Francisco street in 1906, moody chiaroscuro, sepia tones, deep shadows, film grain, epic atmosphere, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"San Francisco 1906 destruction aerial view\",\n        \"San Francisco 1906 ruins photograph\"\n      ],\n      \"pexels\": \"abandoned urban ruins\",\n      \"ki\": \"Cinematic historical painting of San Francisco after the 1906 earthquake showing more than 80% of the city in ruins, moody chiaroscuro, sepia palette, deep shadows, film grain, epic atmosphere, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"1906 magnitude 7.9 earthquake map\",\n        \"San Francisco earthquake 5:12 am record\"\n      ],\n      \"pexels\": \"morning fog landscape\",\n      \"ki\": \"Cinematic historical painting of a sunrise over Northern California on April 18 1906, indicating a magnitude‑7.9 earthquake at 5:12 am, moody chiaroscuro, sepia, deep shadows, film grain, epic atmosphere, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"1906 earthquake surface rupture map\",\n        \"San Francisco earthquake 296 mile fault rupture\"\n      ],\n      \"pexels\": \"cracked earth closeup\",\n      \"ki\": \"Cinematic historical painting of the 296‑mile surface rupture caused by the 1906 San Francisco earthquake, showing a jagged fissure across the earth's crust, moody chiaroscuro, sepia tones, deep shadows, film grain, epic atmosphere, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"1906 earthquake Mercalli intensity XI\",\n        \"San Francisco earthquake intensity map\"\n      ],\n      \"pexels\": \"shaking ground\",\n      \"ki\": \"Cinematic historical painting depicting extreme shaking at Mercalli intensity XI during the 1906 San Francisco quake, buildings trembling, dust clouds, moody chiaroscuro, sepia, deep shadows, film grain, epic atmosphere, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"1906 earthquake felt area map\",\n        \"San Francisco earthquake felt Oregon Los Angeles\"\n      ],\n      \"pexels\": \"mountain range sunrise\",\n      \"ki\": \"Cinematic historical painting illustrating the vast area where the 1906 quake was felt—from Oregon to Los Angeles and central Nevada, with faint tremor lines across the landscape, moody chiaroscuro, sepia, deep shadows, film grain, epic atmosphere, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"1906 San Francisco fire photograph\",\n        \"San Francisco earthquake fire aftermath\"\n      ],\n      \"pexels\": \"burning city night\",\n      \"ki\": \"Cinematic historical painting of massive fires engulfing the remnants of San Francisco after the 1906 earthquake, flames licking ruined wooden structures, moody chiaroscuro, sepia, deep shadows, film grain, epic atmosphere, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"1906 San Francisco earthquake hypocenter debate\",\n        \"San Francisco earthquake epicenter controversy\"\n      ],\n      \"pexels\": \"old map zoom\",\n      \"ki\": \"Cinematic historical painting showing scientists in 1906 debating the exact origin point of the San Francisco earthquake, with maps and seismographs on a wooden table, moody chiaroscuro, sepia, deep shadows, film grain, epic atmosphere, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"1906 earthquake duration 42 seconds\",\n        \"San Francisco quake 42 seconds record\"\n      ],\n      \"pexels\": \"clock closeup ticking\",\n      \"ki\": \"Cinematic historical painting capturing the moment of the 42‑second shaking of the 1906 San Francisco earthquake, a clock face superimposed over trembling streets, moody chiaroscuro, sepia, deep shadows, film grain, epic atmosphere, vertical 9:16\"\n    },\n    {\n      \"suche\": [\n        \"1906 San Francisco newspaper headline quake\",\n        \"San Francisco earthquake 1906 newspaper front page\"\n      ],\n      \"pexels\": \"typewriter typing\""
- },
- {
-  "rolle": "Bild-Kritiker",
-  "model": "openai/gpt-oss-20b",
-  "antwort": "{\"wahl\":[[],[],[7.0],[],[],[],[],[],[],[]]}"
+  "antwort": "{\"beide_erledigt\": false, \"b_klar_besser\": false, \"grund\": \"Antwort A liefert konkrete Geschenkideen, Antwort B liefert lediglich Fragen, ohne die eigentliche Wunschliste zu nennen. Daher hat B die Aufgabe nicht erfüllt, und ist somit nicht besser als A für einen normalen Nutzer, der sofort eine Geschenkidee erhalten möchte.\"}"
  }
 ]
