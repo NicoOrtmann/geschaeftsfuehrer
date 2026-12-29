@@ -1,8 +1,8 @@
 # Auto-Shorts · lokale Qualität 28.12.2026
 Weiter · Bericht lesen, über Merge entscheiden, danach je Kanal ein Entwurf mit GF_POSTEN=0.
-Ziel · Alle acht Pakete der [Spec](docs/specs/CODEX-QUALITAET-2812.md) ausschließlich in dieser Arbeitskopie prüfen.
+Ziel · Alle acht Pakete der [Spec](specs/CODEX-QUALITAET-2812.md) ausschließlich in dieser Arbeitskopie prüfen.
 
-Branch `codex/gf-qualitaet-2812` ab 403b37c. Begonnen von Codex, ab 20:08 fortgeführt von Claude Code. Kein Push, kein Merge, keine externe Aktion, Betrieb unverändert. [Bericht](docs/QUALITAET-2812.md) mit Zahlen, Tabellen und Befehlen.
+Branch `codex/gf-qualitaet-2812` ab 403b37c. Begonnen von Codex, ab 20:08 fortgeführt von Claude Code. Kein Push, kein Merge, keine externe Aktion, Betrieb unverändert. [Bericht](QUALITAET-2812.md) mit Zahlen, Tabellen und Befehlen.
 
 ## Stand der Pakete
 | Paket | Status | Commits |
