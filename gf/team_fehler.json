@@ -1,77 +1,37 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "Qwen3.6-27B",
-  "antwort": "\n\n{\"wahl\": 0, \"begruendung\": \"Scores 8/10 for scroll-stopping power and 7/10 for fact safety. It directly leverages the channel’s proven retention triggers: a concrete victim count paired with a violent active verb, which fixes the current 3-second drop-off. Unlike the cipher options, it delivers the high-stakes historical urgency the data demands, while remaining 100% factual by sticking to documented police records and avoiding speculative conspiracy.\"}"
- },
- {
-  "rolle": "Rechercheur",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\"titel\": \"Tamam Shud case\"}\n```"
+  "antwort": "```json\n{\n  \"wahl\": 0,\n  \"begruendung\": \"Der Managing Director gibt das Thema vor: Aktuelle KI-Fehler bei Reiserouten und wie man sie sofort korrigiert. Dieses Thema erzielt die beste Kombination aus reeller Faktenlage (bekannte Halluzinationen bei Routenplanungen) und starkem Scroll-Stop-Potenzial durch den direkten Alltags-Schmerzpunkt.\"\n}\n```"
  },
  {
-  "rolle": "Themen-Kritiker",
+  "rolle": "Ideen-Chef",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Oak Island features 200 buried wooden beams in a flooded shaft, scoring a 9 for scroll-stopping power due to its massive scale and an 8 for fact safety backed by extensive historical excavation records.\"\n}"
+  "antwort": "```json\n{\n  \"titel\": \"Bessere SEO Keywords mit ChatGPT\",\n  \"prompt_schlecht\": \"Erstelle eine Keyword-Liste für meinen Blogpost über vegane Ernährung.\",\n  \"trick\": \"Füge hinzu: Sortiere nach Suchvolumen, setze die Konkurrenz daneben und nenne 3 Long-Tail-Keywords.\",\n  \"schritte\": [\n    \"Thema in ChatGPT tippen\",\n    \"SEO Zusatz-Trick anhängen\",\n    \"Sofort Keyword-Liste kopieren\"\n  ],\n  \"hook\": [\n    \"Schlechtes SEO?\",\n    \"Stopp das.\",\n    \"Nutze diesen Trick\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "poolside/laguna-xs-2.1",
-  "antwort": "{\"titel\": \"Oak Island\"}"
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"titel\": \"Stopp KI-Ratespiele: Frag mich zuerst!\",\n  \"prompt_schlecht\": \"Erklär mir die französische Revolution für die Schule.\",\n  \"trick\": \"Stell mir zuerst drei Fragen, bevor du antwortest.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Den Trick anhängen\",\n    \"Gezielt Fragen beantworten\"\n  ],\n  \"hook\": [\n    \"Stopp\",\n    \"das\",\n    \"Ratespiel!\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "gemma-4-26b-a4b-it",
-  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"The island is best known for theories about buried treasure and historical artifacts, and for the many attempts to find them.\", \"Treasure hunters have searched the island since the late 18th century, and accounts of its \\\"Money Pit\\\" have been published since 1857.\", \"Repeated excavations and investigations have not resolved the mystery, which has become part of North American folklore.\"]}\n```"
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"titel\": \"Lass ChatGPT seinen eigenen Fehler finden\",\n  \"prompt_schlecht\": \"Erklär mir die Photosynthese so, dass ich es sofort kapiere.\",\n  \"trick\": \"Suche nach 2 Logikfehlern oder ungenauen Begriffen in deiner Antwort und korrigiere sie sofort.\",\n  \"schritte\": [\n    \"1. Prompt normal eingeben\",\n    \"2. Kritik-Satz anhängen\",\n    \"3. Perfekte Antwort kopieren\"\n  ],\n  \"hook\": [\n    \"Stopp!\",\n    \"Lass die KI\",\n    \"sich selbst\",\n    \"testen!\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Themenhook-Korrektor",
-  "model": "Qwen3.5-397B-A17B",
-  "antwort": "\n\n{\"zeile\": \"two types of bedrock that lie under Oak Island\"}"
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"titel\": \"Endlich keine Romane mehr von ChatGPT\",\n  \"prompt_schlecht\": \"Erklär mir die Fotosynthese für mein Referat\",\n  \"trick\": \"Antworte in genau drei Sätzen und nutze nur Wörter für Fünftklässler\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Satz-Limit anhängen\",\n    \"Sofort kürzeren Text lesen\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"schreibt\",\n    \"zu viel?\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Beleg-Pruefer",
-  "model": "nvidia/nemotron-3.5-lightning:free",
-  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"titel\": \"Endlich kein langweiliges Zeug mehr\",\n  \"prompt_schlecht\": \"Erkläre mir die Französische Revolution so, dass ich es verstehe.\",\n  \"trick\": \"Fang mit einer absurden Analogie aus dem echten Leben an und halte die Sätze kurz.\",\n  \"schritte\": [\n    \"Normalen Prompt tippen\",\n    \"Analogie-Trick anhängen\",\n    \"Fertige Antwort lesen\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"erklärt\",\n    \"langweilig!\"\n  ]\n}\n```"
  },
  {
-  "rolle": "Rechercheur",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"fakten\": [13, 14, 18], \"offen\": []}\n```"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "gemini-3.6-flash",
-  "antwort": "```json\n{\n  \"wahl\": 0,\n  \"begruendung\": \"Option 0 (The Axeman of New Orleans) scores 9/10 for scroll-stopping power and 9/10 for fact safety. It features concrete numbers, high-stakes violence, and documented police records, aligning directly with our channel rules to maximize 3-second retention.\"\n}\n```"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Axeman of New Orleans\"}"
- },
- {
-  "rolle": "Themen-Kritiker",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Historical tragedy direction chosen directly by the managing director ('113 Kehlen – Der blutige Fluch des Beast of Gévaudan'). It hits the absolute top score for scroll-stopping power (9/10) by featuring the exact winning formula of leading with a specific victim count ('113 throats') within the first three words, combining high-stakes violence with a well-documented 18th-century historical record (10/10 fact safety).\"\n}"
- },
- {
-  "rolle": "Rechercheur",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"titel\": \"Beale ciphers\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
- },
- {
-  "rolle": "Themenhook-Korrektor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"zeile\": \"Innkeeper opened box, gave three ciphertexts; friend decode one\"}"
- },
- {
-  "rolle": "Beleg-Pruefer",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
+  "rolle": "Ideen-Chef",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"titel\": \"Endlich die perfekte Entscheidung treffen\",\n  \"prompt_schlecht\": \"Erklär mir die Vor- und Nachteile von nem Hund als Haustier.\",\n  \"trick\": \"Gib mir genau 3 Optionen mit EINER klaren Empfehlung begründet.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Trick-Satz dranhängen\",\n    \"Klare Empfehlung nutzen\"\n  ],\n  \"hook\": [\n    \"Schluss\",\n    \"mit\",\n    \"ChatGPT-Gewäsch!\"\n  ]\n}\n```"
  }
 ]
