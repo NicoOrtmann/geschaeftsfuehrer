@@ -1,37 +1,57 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"wahl\": 0,\n  \"begruendung\": \"Der Managing Director gibt das Thema vor: Aktuelle KI-Fehler bei Reiserouten und wie man sie sofort korrigiert. Dieses Thema erzielt die beste Kombination aus reeller Faktenlage (bekannte Halluzinationen bei Routenplanungen) und starkem Scroll-Stop-Potenzial durch den direkten Alltags-Schmerzpunkt.\"\n}\n```"
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\n  \"wahl\": 2,\n  \"begruendung\": \"Steuererklärung betrifft extrem viele Menschen, hat eine hohe Relevanz im Alltag und bietet ein klares, sofort kopierbares Ergebnis (5-Punkte-Checkliste), was ideal für eine hohe Retention und Speichern-Raten ist.\"\n}\n```"
  },
  {
   "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Bessere SEO Keywords mit ChatGPT\",\n  \"prompt_schlecht\": \"Erstelle eine Keyword-Liste für meinen Blogpost über vegane Ernährung.\",\n  \"trick\": \"Füge hinzu: Sortiere nach Suchvolumen, setze die Konkurrenz daneben und nenne 3 Long-Tail-Keywords.\",\n  \"schritte\": [\n    \"Thema in ChatGPT tippen\",\n    \"SEO Zusatz-Trick anhängen\",\n    \"Sofort Keyword-Liste kopieren\"\n  ],\n  \"hook\": [\n    \"Schlechtes SEO?\",\n    \"Stopp das.\",\n    \"Nutze diesen Trick\"\n  ]\n}\n```"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Steuer‑Checkliste in 1 Prompt\",\n  \"prompt_schlecht\": \"Erstelle eine 5‑Punkte‑Checkliste für meine Steuererklärung.\",\n  \"trick\": \"Füge gleich ein Beispiel für Einnahmen und Ausgaben in die erste Zeile ein.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Antwort kopieren\",\n    \"Checkliste anwenden\"\n  ],\n  \"hook\": [\n    \"Steuerstress?\",\n    \"5 Punkte fix\",\n    \"Checkliste fix!\"\n  ]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "gemini-3.7-flash",
+  "antwort": "```json\n{\n  \"beide_erledigt\": false,\n  \"b_klar_besser\": false,\n  \"grund\": \"Beide Antworten brechen vorzeitig ab und liefern nicht die geforderten 5 Punkte der Checkliste (A bricht bei Punkt 2 ab, B bei Punkt 4).\"\n}\n```"
  },
  {
   "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Stopp KI-Ratespiele: Frag mich zuerst!\",\n  \"prompt_schlecht\": \"Erklär mir die französische Revolution für die Schule.\",\n  \"trick\": \"Stell mir zuerst drei Fragen, bevor du antwortest.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Den Trick anhängen\",\n    \"Gezielt Fragen beantworten\"\n  ],\n  \"hook\": [\n    \"Stopp\",\n    \"das\",\n    \"Ratespiel!\"\n  ]\n}\n```"
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Welches Sommer‑Hobby? 3 Optionen + Tipp\",\n  \"prompt_schlecht\": \"Ich möchte ein neues Sommer‑Hobby starten. Nenne mir 3 Optionen und empfehle das beste.\",\n  \"trick\": \"Fasse jedes Hobby in 2 Sätzen zusammen, nummeriere und markiere die Empfehlung mit ★\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"3 Hobbys\",\n    \"Wähle das Top\"\n  ]\n}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Lass ChatGPT seinen eigenen Fehler finden\",\n  \"prompt_schlecht\": \"Erklär mir die Photosynthese so, dass ich es sofort kapiere.\",\n  \"trick\": \"Suche nach 2 Logikfehlern oder ungenauen Begriffen in deiner Antwort und korrigiere sie sofort.\",\n  \"schritte\": [\n    \"1. Prompt normal eingeben\",\n    \"2. Kritik-Satz anhängen\",\n    \"3. Perfekte Antwort kopieren\"\n  ],\n  \"hook\": [\n    \"Stopp!\",\n    \"Lass die KI\",\n    \"sich selbst\",\n    \"testen!\"\n  ]\n}\n```"
+  "rolle": "Experiment-Richter",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Antwort B hält sich strikt an die im Trick-Prompt definierten Formatierungsregeln (2 Sätze pro Punkt, Nummerierung, ★ bei der Empfehlung), während Antwort A diese ignoriert und eine längere, unformatierte Aufzählung mit Vor- und Nachteilen liefert, die nicht gefordert war.\"}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Autor",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich keine Romane mehr von ChatGPT\",\n  \"prompt_schlecht\": \"Erklär mir die Fotosynthese für mein Referat\",\n  \"trick\": \"Antworte in genau drei Sätzen und nutze nur Wörter für Fünftklässler\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Satz-Limit anhängen\",\n    \"Sofort kürzeren Text lesen\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"schreibt\",\n    \"zu viel?\"\n  ]\n}\n```"
+  "antwort": "```json\n{\n  \"zeilen\": [\n    \"ChatGPT labert nur noch Müll.\",\n    \"„Ich möchte ein neues Sommer-Hobby starten. Nenne mir 3 Optionen und empfehle das beste.“\",\n    \"Das Ergebnis: Zeilenlang, unübersichtlich und voller Labertext.\",\n    \"Füge diesen einen Befehl hinzu.\",\n    \"„Fasse jedes Hobby in 2 Sätzen zusammen, nummeriere und markiere die Empfehlung mit ★“\",\n    \"Jetzt sitzt jeder Punkt und der Sieger steht sofort fest.\",\n    \"Kopiere einfach diesen Befehl.\",\n    \"Welches Sommer-Hobby probierst du?\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Müll\"],\n      \"sticker\": [\"STOPP\", \"CHATGPT\"],\n      \"stempel\": \"FAIL\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Sommer-Hobby\"],\n      \"sticker\": [\"NORMAL\", \"PROMPT\"]\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"Labertext\"],\n      \"stempel\": \"LANG\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Befehl\"],\n      \"sticker\": [\"DER TRICK\", \"NEU\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"★\"],\n      \"stempel\": \"KURZ\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"Sieger\"],\n      \"stempel\": \"KLAR\"\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\"Kopiere\", \"den\", \"Befehl\"]\n    },\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Sommer-Hobby\"],\n      \"stempel\": \"START\"\n    }\n  ],\n  \"hook_text\": [\n    \"SCHLUSS\",\n    \"MIT\",\n    \"MÜLL\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welches Sommer-Hobby startest du?\",\n    \"a\": \"SUP\",\n    \"b\": \"RADELN\"\n  },\n  \"caption\": \"Schluss mit langweiligen KI-Texten. So zwingst du ChatGPT zu kurzen Antworten.\"\n}\n```"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich kein langweiliges Zeug mehr\",\n  \"prompt_schlecht\": \"Erkläre mir die Französische Revolution so, dass ich es verstehe.\",\n  \"trick\": \"Fang mit einer absurden Analogie aus dem echten Leben an und halte die Sätze kurz.\",\n  \"schritte\": [\n    \"Normalen Prompt tippen\",\n    \"Analogie-Trick anhängen\",\n    \"Fertige Antwort lesen\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"erklärt\",\n    \"langweilig!\"\n  ]\n}\n```"
+  "rolle": "Kritiker",
+  "model": "gemini-3.1-flash-lite",
+  "antwort": "{\n  \"note\": 4,\n  \"fixes\": [\n    \"Der Hook ist zu passiv; starte mit dem konkreten Befehl („Schreib das nicht mehr so...“) statt mit der bloßen Feststellung, dass ChatGPT schlecht ist.\",\n    \"Die 'Lösung' wird zu spät gezeigt; der Vorher-Nachher-Vergleich muss in den ersten 3 Sekunden visuell und akustisch direkt aufeinanderprallen.\",\n    \"Der CTA ist zu schwach; frage nicht nach dem Hobby, sondern fordere einen Kommentar (z.B. 'CODE') für den gesamten Prompt, um die Engagement-Rate zu pushen.\"\n  ]\n}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Autor",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich die perfekte Entscheidung treffen\",\n  \"prompt_schlecht\": \"Erklär mir die Vor- und Nachteile von nem Hund als Haustier.\",\n  \"trick\": \"Gib mir genau 3 Optionen mit EINER klaren Empfehlung begründet.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Trick-Satz dranhängen\",\n    \"Klare Empfehlung nutzen\"\n  ],\n  \"hook\": [\n    \"Schluss\",\n    \"mit\",\n    \"ChatGPT-Gewäsch!\"\n  ]\n}\n```"
+  "antwort": "```json\n{\n  \"zeilen\": [\n    \"Schreib das nie wieder so zu ChatGPT!\",\n    \"Wenn du einfach nur fragst, bekommst du viel zu viel Text.\",\n    \"Ich möchte ein neues Sommer-Hobby starten. Nenne mir 3 Optionen.\",\n    \"Das ist die langweilige Antwort mit Romanen.\",\n    \"Füg stattdessen diesen einen Befehl hinzu.\",\n    \"Fasse jedes Hobby in 2 Sätzen zusammen und markiere den Sieger mit Sternchen.\",\n    \"Jetzt kriegst du sofort den perfekten, kurzen Überblick.\",\n    \"Kommentiere SOMMER, wenn du den Trick nutzt.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Schreib\", \"das\"],\n      \"sticker\": [\"STOPP\", \"JETZT\"],\n      \"stempel\": \"FALSCH\",\n      \"robo\": \"meh\",\n      \"worte\": [\"Schreib\", \"das\", \"nicht\"]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"zuviel\", \"Text\"],\n      \"sticker\": [\"NORMAL\", \"PROMPT\"],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Sommer\", \"Hobby\"],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"langweilige\", \"Antwort\"],\n      \"stempel\": \"SCHLECHT\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"einen\", \"Befehl\"],\n      \"sticker\": [\"TRICK\", \"PROMPT\"],\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"2 Sätzen\", \"Sternchen\"],\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"perfekten\", \"Überblick\"],\n      \"stempel\": \"VIEL BESSER\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"wort\",\n      \"hl\": [\"SOMMER\"],\n      \"sticker\": [\"KOMMENTAR\", \"JETZT\"],\n      \"robo\": \"wow\",\n      \"worte\": [\"Kommentiere\", \"SOMMER\"]\n    }\n  ],\n  \"hook_text\": [\n    \"SCHREIB DAS\",\n    \"NIEMALS SO\",\n    \"ZU CHATGPT\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kommentiere SOMMER für den Prompt\",\n    \"a\": \"SOMMER\",\n    \"b\": \"JETZT\"\n  },\n  \"caption\": \"Schreib diesen Zusatz in ChatGPT und du bekommst sofort saubere, kurze Antworten statt Romanen.\"\n}\n```"
+ },
+ {
+  "rolle": "Ehrlichkeits-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 2,\n      \"warum\": \"Kein konkreter Schmerzpunkt oder klares Ergebnis für die ersten Sekunden (verletzt die Regel zur 1s- und 3s-Retention).\"\n    },\n    {\n      \"zeile\": 7,\n      \"warum\": \"Nutzt ein generelles CTA-Wort statt des geforderten konkreten Schlagwort-Kommentars oder einer Vorhersage-Frage.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "gemini-3-flash-preview",
+  "antwort": "```json\n{\n  \"zeilen\": [\n    \"ChatGPT hört endlich auf zu labern.\",\n    \"Wenn du nach Sommerhobbys fragst, schreibt die KI ganze Romane.\",\n    \"Diesen unnötigen Text am Anfang liest doch sowieso niemand.\",\n    \"Aber mit einem kleinen Zusatz wird die Antwort perfekt.\",\n    \"Schreib dazu: Fasse jedes Hobby in zwei Sätzen zusammen.\",\n    \"Jetzt kriegst du kurze Fakten und klare Markierungen.\",\n    \"Kein Smalltalk mehr, sondern sofort die beste Empfehlung.\",\n    \"So sparst du Zeit und kriegst direkt Ergebnisse.\",\n    \"Schreib mal STERN in die Kommentare.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"ChatGPT\",\n        \"stoppt\"\n      ]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"sticker\": [\n        \"VORHER:\",\n        \"VIEL TEXT\"\n      ],\n      \"stempel\": \"ZU VIEL\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\n        \"unnötig\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Zusatz\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Zwei Sätze\"\n      ],\n      \"stempel\": \"DER TRICK\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"sticker\": [\n        \"NACHHER:\",\n        \"PERFEKT\"\n      ],\n      \"stempel\": \"BESSER\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\n        \"kein\",\n        \"Smalltalk\"\n      ]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": \"SPART ZEIT\"\n    },\n    {\n      \"art\": \"robo\",\n      \"robo\": \"froh\"\n    }\n  ],\n  \"hook_text\": [\n    \"ChatGPT hört\",\n    \"endlich auf\",\n    \"zu labern\"\n  ],\n  \"cta\": {\n    \"frage\": \"Schreib STERN in die Kommentare\",\n    \"a\": \"STERN\",\n    \"b\": \"...\"\n  },\n  \"caption\": \"So zwingst du ChatGPT zu kurzen Antworten ohne Smalltalk. ⏱️\"\n}\n```"
+ },
+ {
+  "rolle": "Ehrlichkeits-Pruefer",
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\"probleme\": [{\"zeile\": 4, \"warum\": \"Redundante Wiederholung der Anweisung aus Zeile 3; verstößt gegen die Kanal-Regel 'Keine redundanten Wiederholungen' und verschwendet Zeit im Kurzvideo.\"}, {\"zeile\": 6, \"warum\": \"Die Behauptung 'sofort die beste Empfehlung' ist faktisch falsch (misrepresented result), da die markierte Empfehlung (★) in der 'Trick Answer' erst an dritter Stelle steht und nicht am Anfang.\"}]}"
  }
 ]
