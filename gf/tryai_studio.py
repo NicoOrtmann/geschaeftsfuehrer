@@ -84,6 +84,12 @@ def pruefen(r, fmt, k, a, b, d):
     """Ehrlichkeit + Lesbarkeit erzwingen; alles Unbrauchbare wird zu einer sicheren Szene repariert, nie verworfen."""
     f = FORMATE[fmt]
     zahlen_ok = {str(len(a)), str(len(b))}
+    material = [*d["zeilen"], a, b, k["prompt_gut"]]
+
+    def enthalten(text):
+        return isinstance(text, str) and text.strip() and any(
+            re.search(r"(?<!\w)" + re.escape(text.strip()) + r"(?!\w)", quelle, re.I) for quelle in material)
+
     szenen, vorher = [], []
     roh = r.get("szenen") if isinstance(r.get("szenen"), list) else []
     for i, satz in enumerate(d["zeilen"]):
@@ -120,7 +126,9 @@ def pruefen(r, fmt, k, a, b, d):
         if art in ("liste", "slots"):
             for punkte in (z.get("punkte"), k.get("schritte")):
                 if (isinstance(punkte, list) and 2 <= len(punkte) <= 5
-                        and all(isinstance(p, str) and 0 < len(p.strip()) <= 30 for p in punkte)):
+                        and all(enthalten(p) and len(p.strip()) <= 30 for p in punkte)):
+                    if not enthalten(z.get("ueber")):
+                        z.pop("ueber", None)
                     z["punkte"] = [p.strip() for p in punkte]
                     break
             else:
@@ -133,17 +141,17 @@ def pruefen(r, fmt, k, a, b, d):
                 art, z = "titel", _titel(satz)
             else:
                 z["worte"] = [w.upper() for w in ws]
-        if art == "dialog" and not (z.get("a") and z.get("b")):
+        felder = {"dialog": ("a", "b"), "klick": ("frage", "knopf", "ergebnis")}
+        if art in felder and not all(enthalten(z.get(feld)) for feld in felder[art]):
             art, z = "titel", _titel(satz)
         if len(vorher) >= 2 and vorher[-1] == vorher[-2] == art:
             art = "wort" if art != "wort" else "titel"
             z = {"worte": [w.upper() for w in satz.split()[:3]]} if art == "wort" else _titel(satz)
         if art == "titel":
-            eins, zwei = str(z.get("zeile1") or "").strip(), str(z.get("zeile2") or "").strip()
-            z.update(_titel(satz) if not eins or len(eins) > 32 or len(zwei) > 40 else {"zeile1": eins, "zeile2": zwei})
+            z = {**_titel(satz), "schritt": z.get("schritt")}
         z["art"] = art
         tag = z.get("tag")
-        z["tag"] = tag if isinstance(tag, str) and len(tag) <= 24 else ""
+        z["tag"] = tag if enthalten(tag) and len(tag) <= 24 else ""
         try:
             z["schritt"] = max(0, min(5, int(z.get("schritt") or 0)))
         except (TypeError, ValueError, OverflowError):

@@ -989,16 +989,26 @@ def einstieg_planen(cfg):
         cfg["experiment"] = ""
 
 
-def _endfassung_pruefen(d, quelle, nische, cfg):
+def _fakten_einmal(d, quelle, nische, cfg, urteile):
+    # Gilt genau für einen Bau mit einer Quelle, inklusive Ersatz-Hooks und CTA.
+    wortlaut = tuple(d["zeilen"])
+    if wortlaut not in urteile:
+        urteile[wortlaut] = faktenpruefer(d, quelle, nische, cfg)
+    return urteile[wortlaut]
+
+
+def _endfassung_pruefen(d, quelle, nische, cfg, urteile=None):
     """Fakten der ganzen Fassung. Liegt der Fehler nur in anderen Zeilen als Einstieg und Schluss, genau eine Reparatur."""
-    ok, probleme = faktenpruefer(d, quelle, nische, cfg)
+    if urteile is None:
+        urteile = {}
+    ok, probleme = _fakten_einmal(d, quelle, nische, cfg, urteile)
     mitte = range(1, len(d["zeilen"]) - 1)
     andere = bool(probleme) and all(type(p.get("zeile")) is int and p["zeile"] in mitte for p in probleme)
     if not ok and andere:
         neu = korrektor(d, quelle, nische, cfg, probleme)
         if neu["zeilen"][0] == d["zeilen"][0] and neu["zeilen"] != d["zeilen"]:
             d = neu
-            ok, probleme = faktenpruefer(d, quelle, nische, cfg)
+            ok, probleme = _fakten_einmal(d, quelle, nische, cfg, urteile)
     if ok:
         d["_belegt"] = tuple(d["zeilen"])
     return d, ok, andere
@@ -1007,12 +1017,14 @@ def _endfassung_pruefen(d, quelle, nische, cfg):
 ERSATZ_MAX = 3
 
 
-def finaler_einstieg(d, quelle, nische, cfg, ersatz=()):
+def finaler_einstieg(d, quelle, nische, cfg, ersatz=(), *, urteile=None):
     """Scheitert der neue Einstieg, zählen bereits vorhandene Zeilen dieses Laufs. Jede braucht dieselben Prüfungen."""
     import kritiker_check
+    if urteile is None:
+        urteile = {}
     rest, versucht = list(d["zeilen"][1:]), set()
     try:
-        return _einstieg_binden(d, quelle, nische, cfg)
+        return _einstieg_binden(d, quelle, nische, cfg, urteile)
     except kritiker_check.HarteSperre as e:
         if nische != "geschichte" or getattr(e, "andere_zeile", False):
             raise
@@ -1025,7 +1037,7 @@ def finaler_einstieg(d, quelle, nische, cfg, ersatz=()):
                 kand = hook_belegen(dict(d, zeilen=[zeile, *rest]), quelle, nische, cfg, runden=0)
             except kritiker_check.HarteSperre:
                 continue
-            kand, ok, andere = _endfassung_pruefen(kand, quelle, nische, cfg)
+            kand, ok, andere = _endfassung_pruefen(kand, quelle, nische, cfg, urteile)
             if ok:
                 print(f"  Einstieg: vorhandene belegte Zeile statt '{str(e)[:60]}'")
                 kand["mechanismus"] = serie.mechanismus(zeile)
@@ -1035,7 +1047,7 @@ def finaler_einstieg(d, quelle, nische, cfg, ersatz=()):
         raise
 
 
-def _einstieg_binden(d, quelle, nische, cfg):
+def _einstieg_binden(d, quelle, nische, cfg, urteile):
     import kritiker_check
     vorher = d["zeilen"][0]
     d = hook_belegen(d, quelle, nische, cfg)
@@ -1043,7 +1055,7 @@ def _einstieg_binden(d, quelle, nische, cfg):
         d = hook_erzwingen(d, nische, cfg, quelle, runden=2)
         d = hook_belegen(d, quelle, nische, cfg, runden=0)
     if nische == "geschichte" and d["zeilen"][0] != vorher:
-        d, ok, andere = _endfassung_pruefen(d, quelle, nische, cfg)
+        d, ok, andere = _endfassung_pruefen(d, quelle, nische, cfg, urteile)
         if not ok:
             sperre = kritiker_check.HarteSperre(("Endfassung" if andere else "Neuer Einstieg") + " scheitert an Faktenprüfung")
             sperre.andere_zeile = andere
@@ -1129,12 +1141,9 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
     ersatz = [beleg.kernaussage(HOOK_BELEG.get("thema", "")), d["zeilen"][0], varianten[best]["zeilen"][0],
               *(v["zeilen"][0] for v in varianten)]
     d = hook_erzwingen(d, nische, cfg, quelle)
-    beanstandet = {}
+    faktenurteile = {}
     for runde in range(5):
-        wortlaut = tuple(d["zeilen"])
-        if wortlaut not in beanstandet:
-            beanstandet[wortlaut] = faktenpruefer(d, quelle, nische, cfg)
-        ok, probleme = beanstandet[wortlaut]
+        ok, probleme = _fakten_einmal(d, quelle, nische, cfg, faktenurteile)
         if ok:
             print(f"  Faktenpruefer: bestanden (Runde {runde + 1})")
             d["_belegt"] = tuple(d["zeilen"])
@@ -1146,7 +1155,7 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
         if runde == 4:
             raise RuntimeError("Fakten nach 5 Runden nicht sauber -> verworfen")
         d = korrektor(d, quelle, nische, cfg, probleme)
-    d = finaler_einstieg(d, quelle, nische, cfg, ersatz=ersatz)
+    d = finaler_einstieg(d, quelle, nische, cfg, ersatz=ersatz, urteile=faktenurteile)
     d["familie"] = serie.familie(thema)   # dieselbe Eingabe wie bei der Themenwahl
     gruende = serie.sperren(nische, {"hook": d["zeilen"][0], "thema": thema, "quelle": url, "mechanismus": d["mechanismus"],
                                      "familie": d["familie"]}, frueher)
@@ -1154,7 +1163,7 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
         raise kritiker_check.HarteSperre(f"vor dem Rendern: {'; '.join(gruende)}")
     d = cta_erzwingen(d, nische, cfg)
     endfassung = tuple(d["zeilen"])
-    if d.pop("_belegt", None) != endfassung and not faktenpruefer(d, quelle, nische, cfg)[0]:
+    if d.pop("_belegt", None) != endfassung and not _fakten_einmal(d, quelle, nische, cfg, faktenurteile)[0]:
         raise kritiker_check.HarteSperre("Endfassung scheitert an Faktenprüfung")
     skript_note = endnote(d, rohtext, skript_note, quelle, nische, cfg)
     stimmen.freigabe(cfg, skript_note)   # 28.12.: Bildregie und Downloads liefen für Texte, die nie gesprochen werden durften

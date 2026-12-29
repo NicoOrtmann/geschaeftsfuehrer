@@ -392,6 +392,26 @@ def entwurf_merken(nische, ordner):
 
 def _posted_setzen(schluessel, wert, ergaenzen=False, erwartet=None):
     """posted.json frisch von der Platte lesen (nach pull --rebase kann sie vom Remote kommen) und NUR den eigenen Eintrag aendern."""
+    # os.replace allein verhindert kein Überschreiben zwischen zwei Lesern.
+    # Stabile Sperrdatei im lokalen Ausgabeverzeichnis, Freigabe durch close
+    # auch bei Prozessabbruch. Keine Wartezeit und kein erneuter Versand.
+    lock = post.POSTED.parent / "out" / ".posted.lock"
+    lock.parent.mkdir(exist_ok=True)
+    with lock.open("a+b") as sperre:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                sperre.seek(0)
+                msvcrt.locking(sperre.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(sperre, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as e:
+            raise RuntimeError("Termin-Kennzeichen in Bearbeitung, Ausgang abgleichen") from e
+        _marker_schreiben(schluessel, wert, ergaenzen, erwartet)
+
+
+def _marker_schreiben(schluessel, wert, ergaenzen, erwartet):
     p = _marker()
     if erwartet is not None and p.get(schluessel) != erwartet:
         raise RuntimeError("Termin-Kennzeichen geändert, Ausgang unklar")
