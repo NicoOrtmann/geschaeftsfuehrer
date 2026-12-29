@@ -21,10 +21,10 @@ def lesen(vault, heute, kanal):
             text = pfad.read_text(encoding="utf-8-sig")
         except (OSError, UnicodeError, RuntimeError):
             return {}
-        teil = re.search(r"^## Hook-Muster der Woche[ \t]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
-        if not teil:
+        teile = re.findall(r"^## Hook-Muster der Woche[ \t]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+        if len(teile) != 1:
             return {}
-        block = teil.group(1)
+        block = teile[0]
         marke = f"Muster {KANAL[kanal]}:"
         zeilen = [z for z in block.splitlines() if z.startswith(marke)]
         if len(zeilen) == 1:
