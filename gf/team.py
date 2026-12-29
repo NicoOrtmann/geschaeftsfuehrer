@@ -49,6 +49,19 @@ def bildbezug(bild, aussage):
     return bool(anker) and len(anker & bildtext) >= min(2, len(anker))
 
 
+PERSONENBILD = re.compile(r"portrait|porträt|headshot|mugshot", re.I)
+
+
+def fremde_person(bild, text):
+    """24.12.: Über 'How did a twenty-year-old kill twenty-six people?' stand das Porträt eines Unbeteiligten aus demselben
+    Artikel. Ein Porträt nur, wenn ein Wort seines Titels im Ereignisnamen oder im gesprochenen Text vorkommt."""
+    titel = re.sub(r"^File:|\.\w+$", "", str(bild.get("titel") or ""))
+    if not PERSONENBILD.search(titel):
+        return False
+    woerter = lambda s: set(re.findall(r"[^\W\d_]{3,}", PERSONENBILD.sub(" ", s).casefold())) - beleg.STOP - {"cropped"}
+    return not woerter(titel) & woerter(text)
+
+
 def bild_id(bild):
     return bild.get("sha1") or bild.get("dateiseite") or bild.get("titel", "").casefold() or bild["url"]
 
@@ -86,24 +99,36 @@ def ruf(rolle, prompt, nische, cfg, model="auto", key=None, mit_skills=True, *, 
     system = gehirn.system_prompt(nische, cfg, vorbilder=rolle in gehirn.VORBILD_ROLLEN) if mit_skills else None
     optionen = {"kritik": True} if rolle == "Kritiker" or rolle in KRITIKER else {}
     modelle = ([model] + [m for m in ("auto:smart", "auto") if m != model])[:json_versuche]
+    nachsatz = ("\n\nIMPORTANT: answer with ONE compact JSON object only, no prose."
+                + (f' The object must contain the field "{key}", spelled exactly like this.' if key else ""))
+    ohne_feld = None   # 28.12.: "facts" statt "fakten" galt als leeres Faktenblatt, {} als Zustimmung
     for v, mod in enumerate(modelle):
         auto.LETZTES_MODELL[0] = None
-        txt = auto.llm(prompt if v == 0 else prompt + "\n\nIMPORTANT: answer with ONE compact JSON object only, no prose.",
-                       system=system, model=mod, **optionen)
-        ROLLEN_LOG.append({"rolle": rolle, "model": auto.LETZTES_MODELL[0] or mod, "antwort": (txt or "")[:4000]})
         try:
-            return _als_objekt(gehirn._json(txt or "", key=key), key)
+            txt = auto.llm(prompt if v == 0 else prompt + nachsatz, system=system, model=mod, **optionen)
+        except RuntimeError:
+            if ohne_feld is None:
+                raise
+            break
+        ROLLEN_LOG.append({"rolle": rolle, "model": auto.LETZTES_MODELL[0], "antwort": (txt or "")[:4000]})
+        try:
+            obj = _als_objekt(gehirn._json(txt or "", key=key), key)
+            if key is None or key in obj:
+                return obj
+            ohne_feld = obj
+            print(f"  {rolle}: Feld '{key}' fehlt" + (" -> neuer Versuch" if v + 1 < len(modelle) else ""))
         except ValueError:
             naechster = " -> neuer Versuch" if v + 1 < len(modelle) else ""
             anfang = re.sub(r"\s+", " ", txt or "")[:160]
             print(f"  {rolle}: kein JSON von {auto.LETZTES_MODELL[0] or mod}{naechster} | Anfang: {anfang!r}")
+    if ohne_feld is not None:   # gelesen, aber ohne Feld: der Aufrufer entscheidet wie bisher
+        return ohne_feld
     # Waechter 19.12.: 17./18.12. 0 Posts - FreeLLMAPI-Modelle antworteten nur noch ohne JSON (502/429/Timeout dazwischen).
     # Letzter Versuch direkt ueber den Gratis-Gemini-Key, statt den Slot zu verlieren.
     try:
         auto.LETZTES_MODELL[0] = None
-        txt = auto.llm(prompt + "\n\nIMPORTANT: answer with ONE compact JSON object only, no prose.",
-                       system=system, model=model, nur_gemini=True, **optionen)
-        ROLLEN_LOG.append({"rolle": rolle, "model": auto.LETZTES_MODELL[0] or "gemini", "antwort": (txt or "")[:4000]})
+        txt = auto.llm(prompt + nachsatz, system=system, model=model, nur_gemini=True, **optionen)
+        ROLLEN_LOG.append({"rolle": rolle, "model": auto.LETZTES_MODELL[0], "antwort": (txt or "")[:4000]})
         obj = _als_objekt(gehirn._json(txt or "", key=key), key)
         print(f"  {rolle}: JSON per Gemini-Rueckfall")
         return obj
@@ -351,13 +376,16 @@ FAMILIEN_GESPERRT = set()    # S2: Themenfamilien der letzten 2 Posts
 
 def beleg_pruefer(kern, titel, text, nische, cfg):
     """LLM nennt woertliche Zitate fuer eine umschriebene Kernaussage; beleg.zitat_gueltig prueft sie per Code."""
-    return ruf("Beleg-Pruefer",
+    frage = lambda: ruf("Beleg-Pruefer",
                f"CLAIM: {kern}\n\nSOURCE ARTICLE '{titel}':\n{text[:9000]}\n\nIs the CLAIM explicitly supported by the source? "
                "Quote up to 3 passages WORD FOR WORD (copy exactly, 1-2 sentences each) that state it. If the source does not "
                "state the claim itself (only related background), or if it rejects, doubts or reports the claim only as a "
                "rumour, legend or allegation, answer belegt=false and no quotes.\n"
                'Return ONLY JSON: {"belegt": true|false, "zitate": ["..."]}', nische, cfg, model="auto:smart", key="belegt",
                mit_skills=False)
+    r = frage()
+    # 28.12. 09:03: "belegt": true mit Feld "zquotes". Eine Zusage ohne Zitatliste ist unvollständig, einmal nachfragen.
+    return frage() if r.get("belegt") is True and not isinstance(r.get("zitate"), list) else r
 
 
 def quelle_bauen(titel, url, hook_belege, fakten, offen, text):
@@ -461,7 +489,8 @@ def _autor_einmal(thema, quelle, nische, cfg, versuch):
     r = ruf("Autor",
             f"{cfg['auftrag']}\n\nTOPIC: {thema}\n\n{quelle}\n\n"
             + (f"TODAY'S EXPERIMENT FROM THE MANAGING DIRECTOR (apply it): {cfg.get('experiment')}\n\n" if cfg.get("experiment") else "")
-            + "Write 3 DIFFERENT script variants. " + serie.hook_anweisung(HOOK_PLAN[0] or list(serie.HOOKS), cfg.get("sprache", "en"), n=3)
+            + "Write 3 DIFFERENT script variants. "
+            + serie.hook_anweisung(HOOK_PLAN[0] or list(serie.HOOKS), cfg.get("sprache", "en"), n=3, gesperrt=HOOK_PLAN[1])
             + f"\nPut the mechanism name you used into 'mechanismus'. Format per variant: {FORMAT} "
             "Use only facts from the source/fact sheet if one is given.\n"
             'Return ONLY JSON: {"varianten": [{"mechanismus": "...", "titel": "...", "zeilen": ["..."], "caption": "max 120 chars"}]}' + zusatz,
@@ -479,53 +508,82 @@ KRITIKER = {
 }
 
 
+def modell_id(name):
+    """Router sind kein Nachweis. Bekannte Aliase wie bei der Videokritik zusammenführen."""
+    if not isinstance(name, str):
+        return None
+    kurz = name.strip().casefold().split("/")[-1]
+    if not kurz or kurz in {"auto", "auto:smart", "unknown", "none", "gemini"}:
+        return None
+    return "gemini-3.5-flash-lite" if kurz == "gemini-flash-lite-latest" else kurz
+
+
+def autoren():
+    return {modell_id(e.get("model")) for e in ROLLEN_LOG
+            if e.get("rolle") in {"Autor", "Chefredakteur", "Korrektor"}}
+
+
+def einstiegsrahmen(zusatz=""):
+    """Den Kritikern nur Tatsachen nennen: 22.-28.12. verlangten sie Einstiegstypen, die der Code gerade sperrte.
+    Bewusst keine Anweisung, wie sie das werten sollen. Maßstab, Skala und Mindestnote sind Nicos Entscheidung."""
+    if not HOOK_PLAN[0]:
+        return ""
+    return ("\n\nCONTEXT: "
+            + (f"these opening types are blocked by code right now: {', '.join(HOOK_PLAN[1])}. " if HOOK_PLAN[1] else "")
+            + "The last line has to be a keyword comment CTA." + (" " + zusatz if zusatz else ""))
+
+
 def kritiker_runde(varianten, quelle, nische, cfg):
-    urteile = {}
+    from decimal import Decimal
+    urteile, unbrauchbar = {}, set()
+    schreiber = autoren()
+    summen = [Decimal(0)] * len(varianten)
+    texte = json.dumps([{"nr": i, "zeilen": v["zeilen"]} for i, v in enumerate(varianten)], ensure_ascii=False)
     for name, auftrag in KRITIKER.items():
-        try:
-            r = ruf(name, f"You are the {name} of a TikTok editorial team. {auftrag}\n\n{quelle_teil(quelle, 3500)}\n\nVARIANTS:\n"
-                    + json.dumps([{"nr": i, "zeilen": v["zeilen"]} for i, v in enumerate(varianten)], ensure_ascii=False)
-                    + '\nReturn ONLY JSON: {"scores": [one 1-10 score per variant], "kritik": ["one concrete fix per variant"]}',
-                    nische, cfg, model="auto:smart" if name == "Fakten-Kritiker" else "auto", key="scores")
-            if not isinstance(r, dict) or not r.get("scores"):
-                raise ValueError("keine scores")
-            r["_modell"] = ROLLEN_LOG[-1]["model"]
-            urteile[name] = r
-        except Exception as e:
-            try:   # zweiter Versuch: kurze Form
-                r = ruf(name, f"Score these {len(varianten)} TikTok script variants 1-10 as the {name}. {auftrag}\n"
-                        + json.dumps([v["zeilen"] for v in varianten], ensure_ascii=False)
-                        + '\nAnswer with compact JSON only: {"scores": [..], "kritik": [..]}', nische, cfg,
-                        key="scores", mit_skills=False)
-                if r.get("scores"):
-                    r["_modell"] = ROLLEN_LOG[-1]["model"]
-                    urteile[name] = r
-                    continue
-            except Exception:
-                pass
-            print(f"  {name} ausgefallen: {e}")
-    autoren = {e["model"] for e in ROLLEN_LOG if e["rolle"] in {"Autor", "Chefredakteur", "Korrektor"}}
-    for name in list(urteile):   # S1: Kritiker-Modell != Autor-Modell, sonst zaehlt das Urteil nicht
-        m = urteile[name].pop("_modell", None)
-        if m and m in autoren:
-            print(f"  {name}: gleiches Modell wie der Autor ({m}) -> Urteil zaehlt nicht")
-            del urteile[name]
-    summen = [0.0] * len(varianten)
-    for r in urteile.values():
-        for i, s in enumerate(r.get("scores", [])[:len(varianten)]):
+        for kurz in (False, True):
+            anrede = (f"Score these {len(varianten)} TikTok script variants as the {name}." if kurz
+                      else f"You are the {name} of a TikTok editorial team.")
+            prompt = (f"{anrede} {auftrag}{einstiegsrahmen()}\n\n{quelle_teil(quelle, 3500)}\n\nVARIANTS:\n{texte}"
+                      f"\nKeep variant order. Return exactly {len(varianten)} numeric scores, each 1-10."
+                      '\nReturn ONLY JSON: {"scores": [...], "kritik": ["one concrete fix per variant"]}')
+            start, r = len(ROLLEN_LOG), None
             try:
-                summen[i] += float(s) * (1.5 if False else 1)
-            except (TypeError, ValueError):
+                r = ruf(name, prompt, nische, cfg, key="scores", mit_skills=not kurz,
+                        model="auto:smart" if not kurz and name == "Fakten-Kritiker" else "auto")
+            except (RuntimeError, TimeoutError):
+                continue
+            except ValueError:   # geantwortet, aber nur Prosa: unlesbar, kein Ausfall
                 pass
-    best = max(range(len(varianten)), key=lambda i: summen[i])
-    # S1 Stimmen-Budget: Skript-Note = Schnitt der Kritiker fuer die gewaehlte Variante (None, wenn kein Kritiker zaehlt)
-    skript_note = round(summen[best] / len(urteile), 1) if urteile else None
-    if not urteile:
-        print("  WARNUNG: kein gueltiger Skript-Kritiker (ausgefallen oder = Autor-Modell) -> Skript-Note fehlt, keine ElevenLabs-Stimme")
-    import os
-    print(f"  Kritiker ({len(urteile)}): Punkte {summen} -> Variante {best}, Skript-Note {skript_note}"
-          if os.environ.get("GITHUB_ACTIONS") != "true" else f"  Kritiker ({len(urteile)}): Variante {best}")
-    return best, urteile, skript_note
+            eintrag = ROLLEN_LOG[-1] if len(ROLLEN_LOG) > start else {}
+            modell = modell_id(eintrag.get("model"))
+            unabhaengig = (eintrag.get("rolle") == name and modell and schreiber
+                           and None not in schreiber and modell not in schreiber)
+            scores = r.get("scores") if isinstance(r, dict) else None
+            noten = [stimmen.skriptnote(s) for s in scores] if isinstance(scores, list) else []
+            if len(noten) != len(varianten) or None in noten:
+                if unabhaengig:
+                    unbrauchbar.add(name)
+                continue
+            if not unabhaengig:
+                break
+            unbrauchbar.discard(name)
+            urteile[name] = r
+            for i, note in enumerate(noten):
+                summen[i] += Decimal(str(note))
+            break
+    best = max(range(len(varianten)), key=summen.__getitem__)
+    # Die Grenze gilt vor jeder Anzeigerundung. Auch den nächsten Float unter 8 erhalten.
+    note = None
+    # Ein unabhängiges, aber auch in der Kurzform unlesbares Urteil kann niedrig gemeint sein. Dann keine Freigabe aus dem Rest.
+    if urteile and not unbrauchbar:
+        mittel = summen[best] / len(urteile)
+        note = float(mittel)
+        if mittel < 8 <= note:
+            import math
+            note = math.nextafter(8, 0)
+    print(f"  Kritiker ({len(urteile)}): Variante {best}" +
+          (f", Skript-Note {note}" if os.environ.get("GITHUB_ACTIONS") != "true" else ""))
+    return best, urteile, note
 
 
 def endnote(d, vorher, note, quelle, nische, cfg):
@@ -544,6 +602,8 @@ def chefredakteur(variante, urteile, quelle, nische, cfg, probleme=None):
             "You are the editor-in-chief. Produce the FINAL script: take the chosen variant, apply every valid critique, "
             f"keep it {FORMAT}\n\n{quelle_teil(quelle, 4000)}\n\nCHOSEN VARIANT:\n{json.dumps(variante, ensure_ascii=False)}\n\n"
             f"CRITIQUES:\n{kritik}\n"
+            + ("\n" + serie.hook_anweisung(HOOK_PLAN[0], cfg.get("sprache", "en"), n=3, gesperrt=HOOK_PLAN[1]) + "\n"
+               if HOOK_PLAN[0] else "")
             + (f"\nTHE FACT-CHECKER REJECTED THE LAST VERSION FOR: {probleme}\nFix exactly these points.\n" if probleme else "")
             + hinweis + '\nReturn ONLY JSON: {"titel": "...", "zeilen": ["..."], "caption": "max 120 chars, no hashtags"}',
             nische, cfg, model=STARK, key="zeilen")
@@ -571,15 +631,17 @@ def faktenpruefer(d, quelle, nische, cfg):
                + '\nReturn ONLY JSON: {"probleme": [{"zeile": <line number>, "art": "falsch|ungenau", "warum": "..."}]} '
                '(empty list if everything is supported).')
     r = ruf("Faktenpruefer", auftrag, nische, cfg, model="auto:smart", key="probleme", mit_skills=False)
-    probleme = r.get("probleme", []) if isinstance(r, dict) else []
+    probleme = r.get("probleme") if isinstance(r, dict) else None
+    if not isinstance(probleme, list):   # 28.12. 14:07: {} galt als Zustimmung
+        raise RuntimeError("Faktenprüfung ohne gültige Antwort")
     harte = []
-    for p in probleme if isinstance(probleme, list) else []:
+    for p in probleme:
         if isinstance(p, dict):
-            if str(p.get("art", "falsch")).lower().startswith("falsch"):
+            if not str(p.get("art")).strip().lower().startswith("ungenau"):
                 harte.append(p)
         elif str(p).strip():
             harte.append({"zeile": None, "art": "falsch", "warum": str(p)})
-    weich = len(probleme) - len(harte) if isinstance(probleme, list) else 0
+    weich = len(probleme) - len(harte)
     if weich:
         print(f"  Faktenpruefer: {weich} ungenaue Stelle(n), blockiert nicht")
     return not harte, harte
@@ -629,6 +691,10 @@ def bildregie(d, nische, cfg, ordner):
         regie.append({"suche": [], "ki": f"{cfg.get('bildstil')}, {d['zeilen'][len(regie)]}"})
     kandidaten = []
     if cfg.get("bildquelle") == "commons":
+        gesprochen = QUELL_TITEL + " " + " ".join(d["zeilen"])
+        # Ereignisbilder zuerst: Das erste geladene Bild steht als Titelbild hinter dem Einstieg.
+        THEMEN_POOL[:] = sorted((k for k in THEMEN_POOL if not fremde_person(k, gesprochen)),
+                                key=lambda k: not bildbezug(k, QUELL_TITEL))
         pool = THEMEN_POOL
         print(f"  Themen-Pool: {len(pool)} freie, zeitlich passende Archivbilder zu '{QUELL_TITEL}' (Ereignisjahr {EREIGNIS_JAHR[0]})")
         for i, p in enumerate(regie[:len(d["zeilen"])]):
@@ -799,6 +865,11 @@ def cta_erzwingen(d, nische, cfg, runden=4):
     raise kritiker_check.HarteSperre(f"kein Keyword-CTA nach {runden} Umbau-Runden")
 
 
+# Echoes: erst, wenn kein belegbarer Einstiegstyp frei ist. Try AI hat kein Quellenmaterial: "beleg" führte zu erfundenen
+# Quellen ("Der offizielle OpenAI-Report zeigt es schwarz auf weiß."), 6 von 34 Einstiegen vom 18. bis 28.12.
+NACHRANGIG = {"geschichte": ("pov", "frage", "liste", "warnung"), "ai-tricks": ("beleg",)}
+
+
 def gedaechtnis_laden(nische):
     """S2: Serien-Gedaechtnis des Kontos -> Hook-Rotation und Familien-Sperre fuer diesen Lauf setzen."""
     import kritiker_check
@@ -807,6 +878,10 @@ def gedaechtnis_laden(nische):
     if nische == "ai-tricks" and "liste" in erlaubt:
         erlaubt.remove("liste")
         gesperrt.append("liste")
+    # Menge und Sperren bleiben. Bei Echoes gewann bei Gleichstand bisher die Listenposition: Aufzählung, Befehl, Frage. Diese
+    # Typen brauchen Zusätze, die ein Artikel selten hergibt ("Never let dogs jump Overtoun Bridge!"). Belegbare zuerst.
+    hinten = NACHRANGIG.get(nische, ())
+    erlaubt.sort(key=lambda t: hinten.index(t) + 1 if t in hinten else 0)
     HOOK_PLAN[0], HOOK_PLAN[1] = erlaubt, gesperrt
     FAMILIEN_GESPERRT.clear()
     FAMILIEN_GESPERRT.update(e["familie"] for e in frueher[-serie.SPERRE_FAMILIE:] if e.get("familie"))
@@ -838,7 +913,7 @@ def hook_erzwingen(d, nische, cfg, quelle="", runden=4):
         r = ruf("Autor", "HARD RULE: the opening line of this TikTok script repeats a hook mechanism the channel used in its last "
                 f"posts ('{m}'). Rewrite ONLY line 1 (the hook), max 10 words, "
                 + ("in casual German (du). " if cfg.get("sprache") == "de" else "in English. ")
-                + serie.hook_anweisung([ziel], cfg.get("sprache", "en"))
+                + serie.hook_anweisung([ziel], cfg.get("sprache", "en"), gesperrt=sorted(gesperrt))
                 + ("\nUse only facts from this source:\n" + quelle_teil(quelle, 2500) if quelle else "")
                 + "\n\nSCRIPT:\n" + "\n".join(d["zeilen"]) + '\nReturn ONLY JSON: {"zeile": "..."}', nische, cfg, key="zeile")
         neu = str(r.get("zeile") or "").strip()
@@ -877,7 +952,7 @@ def hook_belegen(d, quelle, nische, cfg, runden=2):
         neu = ruf("Korrektor", "The opening line of this TikTok script claims something the source does not state. Rewrite ONLY "
                   "line 1 (max 10 words) so it states exactly what the source says (same numbers, no added details like body "
                   "parts, causes or feelings), still as a strong hook. "
-                  + serie.hook_anweisung([ziel], cfg.get("sprache", "en"))
+                  + serie.hook_anweisung([ziel], cfg.get("sprache", "en"), gesperrt=HOOK_PLAN[1] or ())
                   + "\n\n" + kontext
                   + '\nReturn ONLY JSON: {"zeile": "..."}', nische, cfg, model=STARK, key="zeile", mit_skills=False)
         z = str(neu.get("zeile") or "").strip()
@@ -889,14 +964,60 @@ def hook_belegen(d, quelle, nische, cfg, runden=2):
 def einstieg_planen(cfg):
     import wochenbrief
     wochenbrief.anwenden(cfg.get("_muse"), HOOK_PLAN[0] or [])
-    # Keine widersprüchliche Zählvorgabe neben einer gesperrten Zahl.
-    if "zahl" in HOOK_PLAN[1] and re.search(
-            r"zählend|zaehlend|zahl(en)?[ -]?(hook|einstieg)|mit (einer )?zahl|number.first",
-            cfg.get("experiment") or "", re.I):
+    # Keine widersprüchliche Zählvorgabe neben einer gesperrten Zahl. "Von Zahlen-Hook zu ..." verlangt keine.
+    ziel = re.sub(r"\b(von|from)\s+\S*(zahl|count|number)\S*", "", cfg.get("experiment") or "", flags=re.I)
+    if "zahl" in HOOK_PLAN[1] and (re.search(r"zählend|zaehlend|zahl(en)?[ -]?(hook|einstieg)|mit (einer )?zahl|number.first", ziel, re.I)
+                                  or re.search(r"hook|einstieg|beginn|opening", ziel, re.I) and re.search(r"zahl\b|\b(numbers?|count(ing)?)\b", ziel, re.I)):
         cfg["experiment"] = ""
 
 
-def finaler_einstieg(d, quelle, nische, cfg):
+def _endfassung_pruefen(d, quelle, nische, cfg):
+    """Fakten der ganzen Fassung. Liegt der Fehler nur in anderen Zeilen als Einstieg und Schluss, genau eine Reparatur."""
+    ok, probleme = faktenpruefer(d, quelle, nische, cfg)
+    mitte = range(1, len(d["zeilen"]) - 1)
+    andere = bool(probleme) and all(type(p.get("zeile")) is int and p["zeile"] in mitte for p in probleme)
+    if not ok and andere:
+        neu = korrektor(d, quelle, nische, cfg, probleme)
+        if neu["zeilen"][0] == d["zeilen"][0]:
+            d = neu
+            ok, probleme = faktenpruefer(d, quelle, nische, cfg)
+    if ok:
+        d["_belegt"] = tuple(d["zeilen"])
+    return d, ok, andere
+
+
+ERSATZ_MAX = 3
+
+
+def finaler_einstieg(d, quelle, nische, cfg, ersatz=()):
+    """Scheitert der neue Einstieg, zählen bereits vorhandene Zeilen dieses Laufs. Jede braucht dieselben Prüfungen."""
+    import kritiker_check
+    rest, versucht = list(d["zeilen"][1:]), set()
+    try:
+        return _einstieg_binden(d, quelle, nische, cfg)
+    except kritiker_check.HarteSperre as e:
+        if nische != "geschichte" or getattr(e, "andere_zeile", False):
+            raise
+        for zeile in dict.fromkeys(str(z).strip() for z in ersatz):
+            if (not 3 <= len(zeile.split()) <= 10 or serie.mechanismus(zeile) in (HOOK_PLAN[1] or [])
+                    or len(versucht) >= ERSATZ_MAX):
+                continue
+            versucht.add(zeile)
+            try:
+                kand = hook_belegen(dict(d, zeilen=[zeile, *rest]), quelle, nische, cfg, runden=0)
+            except kritiker_check.HarteSperre:
+                continue
+            kand, ok, andere = _endfassung_pruefen(kand, quelle, nische, cfg)
+            if ok:
+                print(f"  Einstieg: vorhandene belegte Zeile statt '{str(e)[:60]}'")
+                kand["mechanismus"] = serie.mechanismus(zeile)
+                return kand
+            if andere:
+                break
+        raise
+
+
+def _einstieg_binden(d, quelle, nische, cfg):
     import kritiker_check
     vorher = d["zeilen"][0]
     d = hook_belegen(d, quelle, nische, cfg)
@@ -904,8 +1025,11 @@ def finaler_einstieg(d, quelle, nische, cfg):
         d = hook_erzwingen(d, nische, cfg, quelle, runden=2)
         d = hook_belegen(d, quelle, nische, cfg, runden=0)
     if nische == "geschichte" and d["zeilen"][0] != vorher:
-        if not faktenpruefer(d, quelle, nische, cfg)[0]:
-            raise kritiker_check.HarteSperre("Neuer Einstieg scheitert an Faktenprüfung")
+        d, ok, andere = _endfassung_pruefen(d, quelle, nische, cfg)
+        if not ok:
+            sperre = kritiker_check.HarteSperre(("Endfassung" if andere else "Neuer Einstieg") + " scheitert an Faktenprüfung")
+            sperre.andere_zeile = andere
+            raise sperre
     d["mechanismus"] = serie.mechanismus(d["zeilen"][0])
     return d
 
@@ -983,11 +1107,15 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
     best, urteile, skript_note = kritiker_runde(varianten, quelle, nische, cfg)
     rohtext = list(varianten[best]["zeilen"])
     d = chefredakteur(varianten[best], urteile, quelle, nische, cfg)
+    # Schon vorhandene Zeilen als Ausweg, falls ein umgeschriebener Einstieg später an Beleg oder Fakten scheitert.
+    ersatz = [beleg.kernaussage(HOOK_BELEG.get("thema", "")), d["zeilen"][0], varianten[best]["zeilen"][0],
+              *(v["zeilen"][0] for v in varianten)]
     d = hook_erzwingen(d, nische, cfg, quelle)
     for runde in range(5):
         ok, probleme = faktenpruefer(d, quelle, nische, cfg)
         if ok:
             print(f"  Faktenpruefer: bestanden (Runde {runde + 1})")
+            d["_belegt"] = tuple(d["zeilen"])
             break
         print(f"  Faktenpruefer: NICHT bestanden {probleme}")
         if runde == 3:
@@ -996,14 +1124,18 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
         if runde == 4:
             raise RuntimeError("Fakten nach 5 Runden nicht sauber -> verworfen")
         d = korrektor(d, quelle, nische, cfg, probleme)
-    d = finaler_einstieg(d, quelle, nische, cfg)
+    d = finaler_einstieg(d, quelle, nische, cfg, ersatz=ersatz)
     d["familie"] = serie.familie(thema)   # dieselbe Eingabe wie bei der Themenwahl
     gruende = serie.sperren(nische, {"hook": d["zeilen"][0], "thema": thema, "quelle": url, "mechanismus": d["mechanismus"],
                                      "familie": d["familie"]}, frueher)
     if gruende:
         raise kritiker_check.HarteSperre(f"vor dem Rendern: {'; '.join(gruende)}")
     d = cta_erzwingen(d, nische, cfg)
+    endfassung = tuple(d["zeilen"])
+    if d.pop("_belegt", None) != endfassung and not faktenpruefer(d, quelle, nische, cfg)[0]:
+        raise kritiker_check.HarteSperre("Endfassung scheitert an Faktenprüfung")
     skript_note = endnote(d, rohtext, skript_note, quelle, nische, cfg)
+    stimmen.freigabe(cfg, skript_note)   # 28.12.: Bildregie und Downloads liefen für Texte, die nie gesprochen werden durften
     ordner = auto.OUT / nische / f"{datetime.date.today():%Y-%m-%d}_{auto.slug(d['titel'])}"
     if ordner.exists():
         ordner = ordner.with_name(ordner.name + datetime.datetime.now().strftime("-%H%M"))
@@ -1012,6 +1144,8 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
     plan, echt, regie = bildregie(d, nische, cfg, ordner)
     if not ki_bilder_erlaubt(cfg) and echt < MIN_ECHTE_BILDER:   # 12.12.: 4 Fotos fuer 9 Zeilen -> Wortkarten-Film
         raise kritiker_check.HarteSperre(f"nur {echt} echte Archivbilder (mind. {MIN_ECHTE_BILDER}, KI-Bilder aus)")
+    if tuple(d["zeilen"]) != endfassung:
+        raise kritiker_check.HarteSperre("Text nach Endprüfung geändert")
     woerter, art, stimm_kritik = stimmen.stimme(d["zeilen"], cfg, ordner, thema, skript_note=skript_note)
     dauer = woerter[-1][1] + 1.0
     kritiker_check.laenge_pruefen(dauer, cfg)   # Review 12.12.: Laenge steht nach der Stimme fest -> vor dem Rendern sperren

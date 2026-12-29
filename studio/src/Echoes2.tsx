@@ -547,7 +547,8 @@ export const Echoes2: React.FC<Echoes2Props> = (p) => {
       </AbsoluteFill>
       {!L || L.id === 'akte' ? <Staub t={t} f={f} /> : null}
       {L ? <LookDeko L={L} t={t} dauer={p.dauer} spricht={spricht[f] || false} szenen={p.beats} ctaAn={kwAn} idx={Math.max(0, idx)} fall={p.fall} ort={p.ort}
-        lat={karteBeat?.lat ?? null} lon={karteBeat?.lon ?? null} /> : null}
+        lat={karteBeat?.lat ?? null} lon={karteBeat?.lon ?? null}
+        titelAn={!intro && !ctaAn && b?.art === 'foto' && !!b.titel && ['polaroid', 'lupe', 'voll', undefined].includes(b.variante)} /> : null}
       {!intro && !wortBeat && !kwAn ? (L ? <LookCaptions L={L} woerter={p.woerter} t={t} /> : <Untertitel woerter={p.woerter} t={t} />) : null}
       {kwAn && L ? <KeywordCta L={L} c={p.kw!} t={t} /> : null}
       {kwAn && L ? <LookCaptions L={L} woerter={p.woerter} t={t} /> : null}

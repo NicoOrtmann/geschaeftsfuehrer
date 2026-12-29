@@ -98,10 +98,47 @@ def produziere(nische):
         raise SystemExit(1)
 
 
+def _bauziel(nische, titel, q, versand):
+    """Der QC-Befund gilt für genau einen Bau, unabhängig von Datei-Zeitstempeln."""
+    basis = (auto.OUT / nische).resolve()
+    if "ordner" in q:
+        ziele = [pathlib.Path(q["ordner"]).resolve()]
+    else:
+        # Ältere Adapter ohne QC-Pfad. Keine ungeprüfte Auswahl bei Gleichstand.
+        ziele = [p.parent.resolve() for p in basis.glob("*/script.json")]
+    passend = []
+    for ziel in ziele:
+        datei = ziel / "script.json"
+        if ziel.parent != basis or datei.is_symlink() or not datei.is_file():
+            continue
+        d = json.loads(datei.read_text(encoding="utf-8"))
+        if d.get("titel") == titel or (not versand and len(ziele) == 1 and not d.get("titel")):
+            passend.append((ziel, d))
+    if len(passend) != 1:
+        raise RuntimeError("QC-Ziel fehlt, ist mehrdeutig oder passt nicht zum Titel")
+    return passend[0]
+
+
+def _marker():
+    return json.loads(post.POSTED.read_text(encoding="utf-8")) if post.POSTED.exists() else {}
+
+
+def _termin_belegt(tid, posted):
+    return bool(tid) and any(v.get("termin_id") == tid for v in posted.values())
+
+
 def _produziere(nische, daten):
     import team
     if CI and os.environ.get("GF_POSTEN") == "1" and termine.tagesplan(HEUTE).get(daten.get("termin_id")) is True:
         log("video", **daten, nische=nische, post="ausgelassen (Reserve ohne Freigabe)", sperrt=True)
+        return
+    tid = daten.get("termin_id")
+    versand = os.environ.get("GF_POSTEN", "1") == "1"
+    if versand and tid and (_termin_belegt(tid, _marker()) or any(
+            isinstance(z, dict) and z.get("termin_id") == tid and z.get("ereignis") == "video"
+            and str(z.get("post", "")).startswith("gepostet") for z in _tag(tid[:10]))):
+        # Keine weitere Videozeile, die den vorigen Ausgang überschreiben würde.
+        log("duplikat", **daten, nische=nische, grund="Termin gemeldet oder Ausgang offen, kein Neubau")
         return
     try:                      # Zahlen vor jedem Video frisch holen -> alle Rollen sehen den aktuellen Stand (Nico 08.12.)
         import lernen
@@ -143,12 +180,11 @@ def _produziere(nische, daten):
             print(f"  Bauen fehlgeschlagen ({str(e)[:120]}) -> zweiter Versuch in 60 s")
             import time
             time.sleep(60)
+    ordner, d = _bauziel(nische, titel, q, versand and q.get("ok") and not sperrt)
     bisher.append(titel)
     if getattr(team, 'QUELL_TITEL', None):
         state.setdefault(f'{nische}_quellen', []).append(team.QUELL_TITEL)
     auto.STATE.write_text(json.dumps(state, indent=1, ensure_ascii=False), encoding="utf-8")
-    ordner = max((auto.OUT / nische).glob("*/script.json"), key=lambda f: f.stat().st_mtime).parent
-    d = json.loads((ordner / "script.json").read_text(encoding="utf-8"))
     if info.get("vorgabe") and d.get("zeilen"):
         import serie
         info["treffer"] = serie.mechanismus(d["zeilen"][0]) == info["vorgabe"]
@@ -201,7 +237,7 @@ def tageslimit_erreicht(nische):
     name, konto = next(((n, k) for n, k in konten.items() if nische in k["nischen"] and k.get("aktiv")), (None, None))
     if not konto:
         return False
-    posted = json.loads(post.POSTED.read_text(encoding="utf-8")) if post.POSTED.exists() else {}
+    posted = _marker()
     return sum(1 for v in posted.values() if v["konto"] == name and v["zeit"].startswith(HEUTE)) >= konto.get("max_pro_tag", 3)
 
 
@@ -231,6 +267,30 @@ def serie_sperre(nische, name, ordner, s):
     return ("; ".join(g) if g else None), f0
 
 
+def _annahme(d):
+    """Nur eine eindeutige Annahme durch den Dienst, kein öffentlicher Nachweis."""
+    if not isinstance(d, dict):
+        return None
+    eintrag = d.get("post", d)
+    if not isinstance(eintrag, dict) or not ("id" in eintrag or "_id" in eintrag):
+        return None
+    ids = set()
+    for teil in (d, eintrag):
+        if any(teil.get(k) for k in ("error", "errors", "fehler")) or teil.get("success", True) is not True:
+            return None
+        # "publishing" ist die reguläre Antwort auf publishNow, so in allen 35 Einträgen von posted.json.
+        if str(teil.get("status", "ok")).lower() not in ("ok", "success", "accepted", "publishing", "published", "posted", "sent"):
+            return None
+        for feld in ("_id", "id"):
+            if feld in teil:
+                v = teil[feld]
+                if not isinstance(v, str) or not v.strip():
+                    return None
+                ids.add(v)
+    if len(ids) == 1:
+        return {k: v for k, v in {**d, **eintrag}.items() if k in ("_id", "id", "status")}
+
+
 def poste(nische, ordner):
     if os.environ.get("GF_POSTEN", "1") != "1":
         return entwurf_merken(nische, ordner)
@@ -238,7 +298,10 @@ def poste(nische, ordner):
     name, konto = next(((n, k) for n, k in konten.items() if nische in k["nischen"] and k.get("aktiv")), (None, None))
     if not konto:
         return "kein aktives Konto"
-    posted = json.loads(post.POSTED.read_text(encoding="utf-8")) if post.POSTED.exists() else {}
+    tid = laufdaten(nische, 1)["termin_id"]
+    posted = _marker()
+    if _termin_belegt(tid, posted):
+        return "Duplikat-Termin (bereits gemeldet oder Ausgang offen)"
     if sum(1 for v in posted.values() if v["konto"] == name and v["zeit"].startswith(HEUTE)) >= konto.get("max_pro_tag", 3):
         return "Tageslimit erreicht"
     s = json.loads((ordner / "script.json").read_text(encoding="utf-8")) if (ordner / "script.json").exists() else {}
@@ -259,7 +322,7 @@ def poste(nische, ordner):
         return "gesperrt (bestehende Mediensperre)"
     import tonabnahme
     geplant = os.environ.get("GF_GEPLANT", "")
-    regulaer = CI and termine.tagesplan(HEUTE).get(laufdaten(nische, 1)["termin_id"]) is False
+    regulaer = CI and termine.tagesplan(HEUTE).get(tid) is False
     if regulaer and geplant.startswith(HEUTE):
         video = tonabnahme.automatisch(ordner, nische, auto.NICHEN[nische])
     else:
@@ -268,35 +331,46 @@ def poste(nische, ordner):
         return "gesperrt (Stimmprofil oder finale Tonabnahme fehlt oder weicht ab)"
     # S1: Duplikat-Kennzeichen VOR dem Upload schreiben und (in der Cloud) committen -> ein paralleler/spaeterer Lauf sieht es sofort
     schluessel = ordner.relative_to(ROOT).as_posix()
-    _posted_setzen(schluessel, {"konto": name, "zeit": datetime.datetime.now().isoformat(timespec="minutes"),
-                                "titel": s.get("titel"), "hook": (s.get("zeilen") or [""])[0], "stil": s.get("stil"),
-                                "thema": s.get("thema", ""), "quelle": s.get("quelle", ""), "frame0_hash": f0,
-                                **serie_felder(s), "status_s1": "upload_laeuft"})
+    caption = " ".join((ordner / "caption.txt").read_text(encoding="utf-8").split())
+    marker = {"konto": name, "zeit": datetime.datetime.now().isoformat(timespec="minutes"),
+              "titel": s.get("titel"), "hook": (s.get("zeilen") or [""])[0], "stil": s.get("stil"),
+              "thema": s.get("thema", ""), "quelle": s.get("quelle", ""), "frame0_hash": f0,
+              **serie_felder(s), "status_s1": "upload_laeuft", "termin_id": tid}
+    _posted_setzen(schluessel, marker)
     try:
         zustand_sichern(f"GF: Duplikat-Kennzeichen {ordner.name}")
-    except Exception:
-        _posted_setzen(schluessel, None)   # Kennzeichen nicht gesichert -> kein Upload, Eintrag zurueck (blockiert sonst das Thema)
-        raise
-    caption = " ".join((ordner / "caption.txt").read_text(encoding="utf-8").split())
-    try:
+        # Nach dem Abgleich kann ein anderer Lauf denselben Termin belegt haben.
+        aktuell = _marker()
+        if aktuell.pop(schluessel, None) != marker or _termin_belegt(tid, aktuell):
+            raise RuntimeError("Termin nach Abgleich nicht eindeutig, kein Upload")
         url = post.hochladen(video)
+        if not isinstance(url, str) or not url.strip():
+            raise RuntimeError("Medienadresse fehlt")
     except Exception:
-        _posted_setzen(schluessel, None)   # Upload sicher nicht passiert -> Kennzeichen zurueck
+        _posted_setzen(schluessel, None, erwartet=marker)  # /posts noch nicht aufgerufen
         raise
-    st, d = post.api("POST", "/posts", {
+    body = {
         "content": caption, "mediaItems": [{"type": "video", "url": url}],
         "platforms": [{"platform": "tiktok", "accountId": konto["accountId"]}],
         "tiktokSettings": {"privacy_level": konto.get("privacy", "PUBLIC_TO_EVERYONE"), "allow_comment": True,
                            "allow_duet": True, "allow_stitch": True, "content_preview_confirmed": True,
                            "express_consent_given": True, "is_aigc": True},
-        "publishNow": True})
-    if st not in (200, 201, 202):
-        _posted_setzen(schluessel, None)   # Zernio hat abgelehnt -> nichts gepostet, Kennzeichen zurueck
-        print(f"  Zernio-Antwort: {str(d)[:200]}" if not CI else "  Zernio hat abgelehnt")
-        raise RuntimeError(f"Zernio lehnte den Post ab (HTTP {st})")   # -> Fehlerzeile im Bericht + Exit 1
-    _posted_setzen(schluessel, {"status_s1": "gepostet",
-                                "antwort": {k: v for k, v in {**d, **(d.get("post") or {})}.items() if k in ("_id", "id", "status")}},
-                   ergaenzen=True)
+        "publishNow": True}
+    try:
+        st, d = post.api("POST", "/posts", body)
+    except Exception:
+        st, d = None, None
+    # Eindeutige Ablehnung sowie ausdrücklicher Fehler des alten Adapters ohne
+    # Termin. Ein Transportfehler nach dem Senden ist keine Ablehnung.
+    if st in (400, 401, 403, 404, 405, 413, 415, 422) or (
+            not tid and isinstance(st, int) and st >= 400 and isinstance(d, dict) and d.get("error")):
+        _posted_setzen(schluessel, None, erwartet=marker)
+        raise RuntimeError(f"Zernio lehnte den Post ab (HTTP {st})")
+    antwort = _annahme(d) if st in (200, 201, 202) else None
+    if not antwort:
+        _posted_setzen(schluessel, {"status_s1": "ausgang_unbekannt"}, ergaenzen=True, erwartet=marker)
+        raise RuntimeError("Zernio-Ausgang unklar, vor erneutem Versand abgleichen")
+    _posted_setzen(schluessel, {"status_s1": "gepostet", "antwort": antwort}, ergaenzen=True, erwartet=marker)
     return f"gepostet ({name})"
 
 
@@ -316,16 +390,23 @@ def entwurf_merken(nische, ordner):
     return "Posten aus (GF_POSTEN=0), Entwurf gemerkt"
 
 
-def _posted_setzen(schluessel, wert, ergaenzen=False):
+def _posted_setzen(schluessel, wert, ergaenzen=False, erwartet=None):
     """posted.json frisch von der Platte lesen (nach pull --rebase kann sie vom Remote kommen) und NUR den eigenen Eintrag aendern."""
-    p = json.loads(post.POSTED.read_text(encoding="utf-8")) if post.POSTED.exists() else {}
+    p = _marker()
+    if erwartet is not None and p.get(schluessel) != erwartet:
+        raise RuntimeError("Termin-Kennzeichen geändert, Ausgang unklar")
     if wert is None:
         p.pop(schluessel, None)
     elif ergaenzen:
-        p.setdefault(schluessel, {}).update(wert)
+        p[schluessel].update(wert)
     else:
+        if schluessel in p or _termin_belegt(wert.get("termin_id"), p):
+            raise RuntimeError("Termin oder Ordner bereits belegt")
         p[schluessel] = wert
-    post.POSTED.write_text(json.dumps(p, indent=1, ensure_ascii=False), encoding="utf-8")
+    import tempfile
+    with tempfile.NamedTemporaryFile(mode="w", dir=post.POSTED.parent, encoding="utf-8", delete=False) as tmp:
+        json.dump(p, tmp, indent=1, ensure_ascii=False)
+    os.replace(tmp.name, post.POSTED)
 
 
 def _norm(t):

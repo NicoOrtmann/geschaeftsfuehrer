@@ -3,6 +3,7 @@
 // Keyword-CTA als Schlussbild. Sichere Zone (TikTok-Bedienelemente): x 60-940, y 220-1480; rechts unten liegen die Icons.
 import React from 'react';
 import {AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useVideoConfig} from 'remotion';
+import {wortgruppe} from './woerter';
 
 export type Pal = {bg: string; bg2: string; ink: string; mute: string; karte: string; rand: string; a1: string; a2: string; ok: string; bad: string; dunkel: boolean; glow: string};
 export type LookDef = {id: string; kanal: 'try' | 'echoes'; pal: Pal; kopf: string; text: string; akzent: string; kopfR: number};
@@ -155,8 +156,8 @@ const PixelMaskottchen: React.FC<{t: number; spricht: boolean; P: Pal; freut: bo
   );
 };
 
-export const LookDeko: React.FC<{L: LookDef; t: number; dauer: number; spricht: boolean; szenen: {s: number}[]; ctaAn: boolean; idx: number; fall?: string; ort?: string; lat?: number | null; lon?: number | null}> =
-  ({L, t, dauer, spricht, szenen, ctaAn, idx, fall, ort, lat, lon}) => {
+export const LookDeko: React.FC<{L: LookDef; t: number; dauer: number; spricht: boolean; szenen: {s: number}[]; ctaAn: boolean; idx: number; fall?: string; ort?: string; lat?: number | null; lon?: number | null; titelAn?: boolean}> =
+  ({L, t, dauer, spricht, szenen, ctaAn, idx, fall, ort, lat, lon, titelAn}) => {
   const P = L.pal;
   const fps = useVideoConfig().fps;
   if (L.id === 'papier') return (
@@ -199,7 +200,7 @@ export const LookDeko: React.FC<{L: LookDef; t: number; dauer: number; spricht: 
   if (L.id === 'akte') return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
       <AbsoluteFill style={{border: `26px solid ${P.bg}`, boxShadow: `inset 0 0 0 4px ${P.rand}`}} />
-      <div style={{position: 'absolute', left: 60, top: 196, padding: '8px 22px', background: P.karte, border: `2px solid ${P.rand}`, fontFamily: MASCH, fontWeight: 700, fontSize: 30, color: P.ink, letterSpacing: 2}}>
+      <div style={{position: 'absolute', left: 60, top: 196, opacity: titelAn ? 0 : 1, padding: '8px 22px', background: P.karte, border: `2px solid ${P.rand}`, fontFamily: MASCH, fontWeight: 700, fontSize: 30, color: P.ink, letterSpacing: 2}}>
         {`CASE FILE${fall ? ' · ' + fall.slice(0, 22) : ''}`}</div>
       <svg width="70" height="150" viewBox="0 0 30 64" style={{position: 'absolute', left: 900, top: 150, transform: 'rotate(12deg)'}}>
         <path d="M8 60 V10 a7 7 0 0 1 14 0 V52 a4 4 0 0 1 -8 0 V16" fill="none" stroke="#8C8C8C" strokeWidth="3.2" strokeLinecap="round" /></svg>
@@ -210,7 +211,7 @@ export const LookDeko: React.FC<{L: LookDef; t: number; dauer: number; spricht: 
     const pkt = szenen.map((z) => 80 + (z.s / Math.max(1, dauer)) * 840);
     return (
       <AbsoluteFill style={{pointerEvents: 'none'}}>
-        <svg width="1080" height="80" style={{position: 'absolute', left: 0, top: 206}}>
+        <svg width="1080" height="80" style={{position: 'absolute', left: 0, top: 206, opacity: titelAn ? 0 : 1}}>
           <line x1="80" y1="40" x2="920" y2="40" stroke={P.ink} strokeOpacity="0.25" strokeWidth="5" strokeDasharray="14 12" />
           <line x1="80" y1="40" x2={80 + 840 * k} y2="40" stroke={P.a1} strokeWidth="6" strokeDasharray="14 12" />
           {pkt.map((x, i) => <circle key={i} cx={x} cy="40" r={i <= idx ? 9 : 6} fill={i <= idx ? P.a1 : P.karte} stroke={P.ink} strokeWidth="2.5" />)}
@@ -229,7 +230,7 @@ export const LookDeko: React.FC<{L: LookDef; t: number; dauer: number; spricht: 
   const n = Math.max(1, szenen.length), nr = Math.min(n, idx + 1);
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
-      <div style={{position: 'absolute', left: 70, right: 140, top: 206, display: 'flex', alignItems: 'center', gap: 18}}>
+      <div style={{position: 'absolute', left: 70, right: 140, top: 206, opacity: titelAn ? 0 : 1, display: 'flex', alignItems: 'center', gap: 18}}>
         <div style={{fontFamily: MONO, fontWeight: 800, fontSize: 34, color: P.a1, textShadow: `0 0 16px ${P.glow}`, minWidth: 170}}>{String(nr).padStart(2, '0')}/{String(n).padStart(2, '0')}</div>
         <div style={{flex: 1, height: 10, background: 'rgba(255,255,255,0.08)', borderRadius: 5, position: 'relative'}}>
           {szenen.map((z, i) => <div key={i} style={{position: 'absolute', left: `${(z.s / Math.max(1, dauer)) * 100}%`, top: -8, width: 4, height: 26, background: i <= idx ? P.a1 : P.mute}} />)}
@@ -244,15 +245,15 @@ export const LookDeko: React.FC<{L: LookDef; t: number; dauer: number; spricht: 
 // ---------------------------------------------------------------- Wort-Captions je Look (aktives Wort markiert)
 export const LookCaptions: React.FC<{L: LookDef; woerter: Wort[]; t: number; top?: number}> = ({L, woerter, t, top = 1200}) => {
   const P = L.pal;
-  const i = woerter.findIndex((w) => t >= w.s - 0.02 && t < w.e + 0.15);
-  if (i < 0) return null;
-  const start = Math.max(0, i - (i % 3)), gruppe = woerter.slice(start, start + 3);
+  const jetzt = wortgruppe(woerter, t);
+  if (!jetzt) return null;
+  const {gruppe, aktiv} = jetzt;
   const txt = gruppe.map((w) => w.t.replace(/[*]/g, '')).join(' ');
   const g = passend(txt, 860, L.kanal === 'echoes' ? 70 : 60, 36, L.id === 'zaehler' ? 0.5 : 0.6, 2);
   return (
     <div style={{position: 'absolute', left: 70, right: 150, top, textAlign: 'center', ...kein}}>
       {gruppe.map((w, k) => {
-        const akt = start + k === i;
+        const akt = k === aktiv;
         const s: React.CSSProperties = {display: 'inline-block', margin: '0 8px 6px', padding: '2px 14px', fontSize: g, lineHeight: 1.18, transform: `scale(${akt ? 1.06 : 1})`};
         if (L.id === 'neon') Object.assign(s, {fontFamily: MONO, fontWeight: 800, color: akt ? '#04060A' : P.ink, background: akt ? P.a1 : 'rgba(4,6,10,0.6)', boxShadow: akt ? `0 0 24px ${P.glow}` : undefined});
         else if (L.id === 'bloecke') Object.assign(s, {fontFamily: ARCH, color: akt ? '#fff' : P.ink, background: akt ? P.a1 : 'rgba(255,255,255,0.75)', borderRadius: 8, transform: `rotate(${akt ? -2 : 0}deg) scale(${akt ? 1.06 : 1})`});

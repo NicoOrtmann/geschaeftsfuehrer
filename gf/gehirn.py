@@ -99,17 +99,26 @@ def artikel_format(thema):
                 and not re.match(r"(a|an|one|someone|nobody|the strangest|the most)\b", name, re.I))
 
 
+_SCHULE, _GEWALT = r"\b(school|kindergarten|college|university|campus)\b", r"\b(shooting|massacre|murders?|stabbing|killings?)\b"
+SCHULGEWALT = re.compile(f"{_SCHULE}.*{_GEWALT}|{_GEWALT}.*{_SCHULE}", re.I)
+
+
+def schulgewalt(thema):
+    """Übergabe 22.12.: Gewalttaten an Schulen vor der Themenwahl ausschließen. Geprüft wird nur der Artikelname."""
+    return bool(SCHULGEWALT.search(str(thema).split(":", 1)[0]))
+
+
 def naechstes_thema(nische, cfg, llm):
     """FreeLLMAPI fuehrt einen Themen-Backlog und fuellt ihn selbst auf."""
     t = json.loads(THEMEN.read_text(encoding="utf-8")) if THEMEN.exists() else {}
     b = t.setdefault(nische, {"offen": [], "erledigt": []})
     beleg = cfg.get("quelle") == "wikipedia"   # Nico 13.12.: Echoes nur dokumentierte Ereignisse mit eigenem Artikel
     if beleg:   # alte Einzeiler ohne Artikelnamen fanden nie eine Quelle (Trockenlauf 12./13.12.: 7 von 9) -> ueberspringen
-        weg = [x for x in b["offen"] if not artikel_format(x)]
+        weg = [x for x in b["offen"] if not artikel_format(x) or schulgewalt(x)]
         if weg:
-            b["offen"] = [x for x in b["offen"] if artikel_format(x)]
+            b["offen"] = [x for x in b["offen"] if x not in weg]
             b["erledigt"] += [x for x in weg if x not in b["erledigt"]]
-            print(f"  Themen-Backlog: {len(weg)} Themen ohne Artikelnamen uebersprungen")
+            print(f"  Themen-Backlog: {len(weg)} Themen ohne Artikelnamen oder mit Schulgewalt uebersprungen")
     if len(b["offen"]) < 3:
         prompt = (f"Channel brief: {cfg['auftrag']}\n\nPlan 15 NEW video topics for this channel. Each topic one short line, "
                   "concrete (a specific event/trick/case, not a category), varied, likely to stop the scroll. "
@@ -117,12 +126,16 @@ def naechstes_thema(nische, cfg, llm):
                      "topic as '<exact English Wikipedia article title>: <one-line hook>'. The title before the colon is only "
                      "used for research, the rules below apply to the hook after it. No invented, unverifiable or anonymous "
                      "cases ('a man', 'a family', 'a worker'). " if beleg else "")
+                  # 28.12.: 9 von 56 Terminen fielen erst nach der Recherche am Bildbestand aus
+                  + ("The video may only show real, freely licensed images of the event itself. Prefer events with many "
+                     "historical photographs, drawings or documents on Wikimedia Commons; avoid modern cases without public images. No attacks at schools. "
+                     if beleg and cfg.get("ki_bilder") is False else "")
                   + (f"Already done, do not repeat: {b['erledigt'][-60:]}\n" if b["erledigt"] else "")
                   + (f"Learned rules to respect:\n{regeln(nische)}\n" if regeln(nische) else "")
                   + 'Return ONLY a JSON array of strings.')
         try:
             neu = [str(x).strip() for x in _json(llm(prompt, system=system_prompt(nische, cfg, vorbilder=True))) if str(x).strip()]
-            gut = [x for x in neu if artikel_format(x)] if beleg else neu
+            gut = [x for x in neu if artikel_format(x) and not schulgewalt(x)] if beleg else neu
             b["offen"] += [x for x in gut if x not in b["erledigt"] and x not in b["offen"]]
             print(f"  Themenplanung: +{len(gut)} Themen" + (f" ({len(neu) - len(gut)} ohne Artikelnamen verworfen)" if len(gut) < len(neu) else ""))
         except Exception as e:

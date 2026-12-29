@@ -163,13 +163,17 @@ def mechanismus_plan(nische, frueher, sprache="en"):
     return erlaubt, sorted(gesperrt)
 
 
-def hook_anweisung(erlaubt, sprache="en", n=1):
-    """Prompt-Baustein fuer den Autor: genau diese Mechanismen, mit Struktur-Vorlage statt Beispiel-Hook."""
+def hook_anweisung(erlaubt, sprache="en", n=1, gesperrt=()):
+    """Prompt-Baustein fuer den Autor: genau diese Mechanismen, mit Struktur-Vorlage statt Beispiel-Hook.
+    28.12.: gesperrte Typen nennen. Die gelernten Regeln verlangen sonst weiter die gerade gesperrte Zahl."""
     b = BEISPIEL["de" if sprache == "de" else "en"]
     zeilen = [f"- {t}: {HOOKS[t][0]} Pattern: {b[t]}" for t in erlaubt[:max(n, 1)]]
     return ("HOOK MECHANISM (hard rule, checked by code): line 1 MUST use " + ("this mechanism" if n == 1 else
             f"one of these {n} mechanisms, every variant a different one") + ":\n" + "\n".join(zeilen)
-            + "\nDo not copy the pattern literally; never reuse an opening from the channel's recent videos.")
+            + "\nDo not copy the pattern literally; never reuse an opening from the channel's recent videos."
+            + (f"\nBLOCKED for line 1 right now: {', '.join(gesperrt)}. This overrides any learned rule that asks for them."
+               + (" Line 1 must not contain any digit, 'hundred', 'thousand', 'million' or 'dozen' (in any language)."
+                  if "zahl" in gesperrt else "") if gesperrt else ""))
 
 
 def sperren(nische, kandidat, frueher):
