@@ -185,8 +185,8 @@ def frame0_hash(video, n=16):
     from PIL import Image
     png = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"],
                          capture_output=True).stdout
-    im = Image.open(io.BytesIO(png)).convert("L").resize((n + 1, n))
-    px = list(im.getdata())
+    with Image.open(io.BytesIO(png)) as bild:
+        px = bild.convert("L").resize((n + 1, n)).tobytes()
     bits = "".join("1" if px[r * (n + 1) + c] > px[r * (n + 1) + c + 1] else "0" for r in range(n) for c in range(n))
     return f"{int(bits, 2):0{n * n // 4}x}"
 
