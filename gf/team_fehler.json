@@ -1,77 +1,77 @@
 [
  {
   "rolle": "Themen-Kritiker",
+  "model": "Qwen3.6-27B",
+  "antwort": "\n\n{\"wahl\": 0, \"begruendung\": \"Scores 8/10 for scroll-stopping power and 7/10 for fact safety. It directly leverages the channel’s proven retention triggers: a concrete victim count paired with a violent active verb, which fixes the current 3-second drop-off. Unlike the cipher options, it delivers the high-stakes historical urgency the data demands, while remaining 100% factual by sticking to documented police records and avoiding speculative conspiracy.\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Tamam Shud case\"}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Oak Island features 200 buried wooden beams in a flooded shaft, scoring a 9 for scroll-stopping power due to its massive scale and an 8 for fact safety backed by extensive historical excavation records.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "poolside/laguna-xs-2.1",
+  "antwort": "{\"titel\": \"Oak Island\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemma-4-26b-a4b-it",
+  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"The island is best known for theories about buried treasure and historical artifacts, and for the many attempts to find them.\", \"Treasure hunters have searched the island since the late 18th century, and accounts of its \\\"Money Pit\\\" have been published since 1857.\", \"Repeated excavations and investigations have not resolved the mystery, which has become part of North American folklore.\"]}\n```"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "Qwen3.5-397B-A17B",
+  "antwort": "\n\n{\"zeile\": \"two types of bedrock that lie under Oak Island\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\"fakten\": [13, 14, 18], \"offen\": []}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"wahl\": 0,\n  \"begruendung\": \"Option 0 (The Axeman of New Orleans) scores 9/10 for scroll-stopping power and 9/10 for fact safety. It features concrete numbers, high-stakes violence, and documented police records, aligning directly with our channel rules to maximize 3-second retention.\"\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"titel\": \"Axeman of New Orleans\"}"
+ },
+ {
+  "rolle": "Themen-Kritiker",
   "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"wahl\": 2,\n  \"begruendung\": \"Keine der drei Optionen passt zum aktuellen Redaktionsauftrag über ChatGPTs falsche Reiserouten. Daher wurde die thematisch nächste Option mit dem besten Potenzial für konkreten Alltagsnutzen gewählt (Option 2: Hashtag-Mix für Instagram-Posts).\"\n}\n```"
+  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Historical tragedy direction chosen directly by the managing director ('113 Kehlen – Der blutige Fluch des Beast of Gévaudan'). It hits the absolute top score for scroll-stopping power (9/10) by featuring the exact winning formula of leading with a specific victim count ('113 throats') within the first three words, combining high-stakes violence with a well-documented 18th-century historical record (10/10 fact safety).\"\n}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Instagram Hashtags generieren\",\n  \"prompt_schlecht\": \"Schreibe gute Hashtags für mein Fitness-Foto auf Insta.\",\n  \"trick\": \"Füge hinzu: Sortiere sie in 3 Reichweiten-Stufen von 10k bis 1M und nenne den Grund.\",\n  \"schritte\": [\n    \"Prompt ganz normal eintippen\",\n    \"Den Extra-Befehl anhängen\",\n    \"Richtige Zielgruppen-Tags kopieren\"\n  ],\n  \"hook\": [\n    \"Instagram\",\n    \"Hashtags\",\n    \"nerven?\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich ehrliche Antworten von ChatGPT\",\n  \"prompt_schlecht\": \"Erklär mir Quantenphysik für die Schule.\",\n  \"trick\": \"Antworte wie ein genervter bester Kumpel, benutze nur deutsche Alltagssprache, keine Fachbegriffe und max. 5 Sätze.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Ehrlichen Kumpel-Zusatz anhängen\",\n    \"Sofort klare Antwort lesen\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"lügt\",\n    \"dich an.\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Frag mich zuerst!\",\n  \"prompt_schlecht\": \"Erklär mir Quantenphysik für die Schule.\",\n  \"trick\": \"Stelle mir zuerst 3 Fragen, um mein Vorwissen zu testen, bevor du die Erklärung schreibst.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Fragen beantworten\",\n    \"Perfekte Antwort bekommen\"\n  ],\n  \"hook\": [\n    \"Schluss mit\",\n    \"schlechten\",\n    \"KI-Antworten!\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Lass ChatGPT sich selbst korrigieren\",\n  \"prompt_schlecht\": \"Erklär mir Quantenphysik einfach.\",\n  \"trick\": \"Liste zuerst 3 Schwachstellen oder Lücken in deiner Antwort auf und korrigiere sie direkt.\",\n  \"schritte\": [\n    \"Prompt ganz normal eintippen\",\n    \"Den Zusatz-Satz anhängen\",\n    \"Direkt bessere Antwort lesen\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"lügt\",\n    \"ohne Grund\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich bessere ChatGPT Entscheidungen\",\n  \"prompt_schlecht\": \"Welches Hobby passt zu mir? Ich habe freie Zeit.\",\n  \"trick\": \"Gib mir 3 Optionen und begründe deine Empfehlung.\",\n  \"schritte\": [\n    \"Prompt ohne Trick senden\",\n    \"Extra Befehl anhängen\",\n    \"Vergleich direkt sehen\"\n  ],\n  \"hook\": [\n    \"Stop\",\n    \"falsch\",\n    \"gefragt!\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Experiment-Richter",
+  "rolle": "Rechercheur",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n\"beide_erledigt\": false,\n\"b_klar_besser\": false,\n\"grund\": \"Antwort A ist eine vollständige, nutzbare Antwort mit konkreten Kategorien und Ideen. Antwort B ist ein abgeschnittener Text, der mitten im Satz abbricht ('Es ... '), und liefert daher keine fertige, sichtbare Empfehlung. Außerdem ignoriert B die strikte Anforderung, direkt 3 Optionen zu geben, indem es zuerst lang erklärt, warum es schwer ist, und dann keine vollständigen Optionen präsentiert.\"\n}"
+  "antwort": "{\"titel\": \"Beale ciphers\"}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Beleg-Pruefer",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Perfektes Geschenk: KI berät dich\",\n  \"prompt_schlecht\": \"Welche Geschenkideen passen zu meiner 20‑jährigen Freundin?\",\n  \"trick\": \"Antworte als lockerer Geschenkberater für 20‑jährige Freundinnen.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"Keine Idee?\",\n    \"KI kennt alles\",\n    \"Freundin wow!\"\n  ]\n}"
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
  },
  {
-  "rolle": "Experiment-Richter",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "{\n  \"beide_erledigt\": true,\n  \"b_klar_besser\": true,\n  \"grund\": \"Beide haben die Aufgabe erfüllt, aber Antwort B trifft den Ton der Zielgruppe durch den lockeren, authentischen Vibe und passgenaue, moderne Geschenkideen (wie Pinterest-Vibe und Acetat-Haarklammern) deutlich besser als das generische Standard-Intro von A.\"\n}"
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Innkeeper opened box, gave three ciphertexts; friend decode one\"}"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"So kriegst du perfekte Geschenktipps von ChatGPT!\",\n    \"Schreibst du einfach nur: Welche Geschenke für meine Freundin?\",\n    \"Kommt diese dröge Standard-Antwort mit 08/15-Tipps.\",\n    \"Der Trick: Sag ihm, er soll als lockerer Geschenkberater antworten.\",\n    \"Schon kriegst du stylische Pinterest-Vibes statt langweiliger Gutscheine.\",\n    \"Welche Geschenke suchst du gerade?\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"perfekte\", \"Geschenktipps\"],\n      \"stempel\": \"VIEL BESSER\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Welche\", \"Geschenke\"],\n      \"sticker\": [\"VORHER:\", \"NORMAL\"]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"dröge\", \"Standard-Antwort\"],\n      \"stempel\": \"NAJA\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Geschenkberater\", \"antworten\"],\n      \"sticker\": [\"DER TRICK:\", \"PROMPT\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"stylische\", \"Pinterest-Vibes\"]\n    },\n    {\n      \"art\": \"wort\",\n      \"hl\": [\"Geschenke\"],\n      \"worte\": [\"Geschenke\", \"suchst\"]\n    }\n  ],\n  \"hook_text\": [\n    \"PERFEKTE\",\n    \"GESCHENKTIPPS\",\n    \"VON CHATGPT!\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kommentiere „GESCHENK“ für den Trick\",\n    \"a\": \"GESCHENK\",\n    \"b\": \"KI\"\n  },\n  \"caption\": \"Schluss mit langweiligen KI-Antworten! Mit dieser Rolle klappen die Geschenktipps sofort.\"\n}\n```"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"Geschenke-Chaos für deine Freundin gelöst.\",\n    \"Wer so fragt, bekommt nur langweilige 08/15-Tipps.\",\n    \"Welche Geschenkideen passen zu meiner 20-jährigen Freundin?\",\n    \"Füg einfach eine genaue Experten-Rolle hinzu.\",\n    \"Sofort kriegst du echte Pinterest-Vibes statt langweiliger Gutscheine.\",\n    \"Kommentiere GESCHENK, wenn du das ausprobierst.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Geschenke-Chaos\"],\n      \"stempel\": \"BESSER\",\n      \"robo\": \"wow\",\n      \"worte\": [\"Geschenke\", \"Chaos\", \"gelöst\"]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"langweilige 08/15-Tipps\"],\n      \"sticker\": [\"VORHER:\", \"NORMAL\"],\n      \"stempel\": \"NAJA\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"20-jährigen Freundin\"],\n      \"sticker\": [\"TRICK:\", \"PROMPT\"]\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"Experten-Rolle\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Pinterest-Vibes\"],\n      \"sticker\": [\"NACHHER:\", \"GUT\"],\n      \"stempel\": \"TOP\"\n    },\n    {\n      \"art\": \"wort\",\n      \"hl\": [\"GESCHENK\"]\n    }\n  ],\n  \"hook_text\": [\n    \"Geschenke-Chaos\",\n    \"sofort\",\n    \"gelöst\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welches Geschenk nutzt du?\",\n    \"a\": \"Gutschein\",\n    \"b\": \"Experten-Tipp\"\n  },\n  \"caption\": \"Schluss mit langweiligen Geschenken. Gib ChatGPT einfach diese eine Experten-Rolle.\"\n}\n```"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"So kriegst du perfekte Geschenktipps von ChatGPT.\",\n    \"Wer normal fragt, kriegt langweilige Standard-Antworten.\",\n    \"Schau dir diesen Prompt an.\",\n    \"Antworte als lockerer Geschenkberater für 20‑jährige Freundinnen.\",\n    \"Jetzt kommen direkt stylische Ideen wie handgemachte Kerzen.\",\n    \"Das spart dir jede Menge Zeit.\",\n    \"Schreibe „GESCHENK“ in die Kommentare, wenn du das nächste Mal ChatGPT nutzt.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"perfekte\", \"Geschenktipps\"],\n      \"stempel\": \"BESSER\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"langweilige\"],\n      \"sticker\": [\"VORHER\", \"NORMAL\"]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Prompt\"],\n      \"sticker\": [\"DER TRICK\", \"NEU\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Geschenkberater\"],\n      \"stempel\": \"TOP\",\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"Kerzen\"]\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"Zeit\"]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\"GESCHENK\", \"KOMMENTAR\"],\n      \"hl\": [\"GESCHENK\"]\n    }\n  ],\n  \"hook_text\": [\n    \"PERFEKTE\",\n    \"GESCHENKTIPPS\",\n    \"VON KI\"\n  ],\n  \"cta\": {\n    \"frage\": \"Wie fragst du?\",\n    \"a\": \"NORMAL\",\n    \"b\": \"MIT PROMPT\"\n  },\n  \"caption\": \"Mit diesem einfachen Prompt kriegst du sofort richtig gute Geschenkideen von ChatGPT statt langweiliger Standard-Antworten.\"\n}\n```"
- },
- {
-  "rolle": "Kritiker",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"note\": 2,\n  \"fixes\": [\n    \"Erstellen Sie einen neuen Hook, der die 'langweiligen Standard-Antworten' visuell als roten Kasten zeigt und sofort mit dem 'Perfekten Prompt' (grün) kontrastiert, da der aktuelle Titel zu passiv und langsam ist.\",\n    \"Ersetzen Sie die abstrakte Anweisung 'Schau dir diesen Prompt an' durch den vollständigen, sofort kopierfähigen Prompt-Text im Overlay und sprechen Sie ihn schnell (unter 2 Sekunden) bzw. zeigen Sie das fertige, stylische Ergebnis direkt an, um die Ladezeit zu eliminieren.\",\n    \"Kürzen Sie das Video drastisch auf unter 15 Sekunden, indem Sie die redundanten Zeilen 'Wer normal fragt...' und 'Das spart dir Zeit' streichen, um die Watch-Time-Metrik zu verbessern und den Fokus auf die konkrete Lösung zu legen.\"\n  ]\n}"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"Schluss mit langweiligen Geschenktipps!\",\n    \"Wer normal fragt, kriegt Omas Liste.\",\n    \"Schreib stattdessen genau diesen Satz:\",\n    \"Antworte als lockerer Geschenkberater!\",\n    \"Sofort kriegst du den perfekten Vibe.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Geschenktipps\"],\n      \"stempel\": \"LANGWEILIG\",\n      \"robo\": \"meh\",\n      \"sticker\": [\"VORHER\", \"NORMAL\"]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"normal fragt\"],\n      \"zahl\": 0,\n      \"zahlKlein\": \"08/15\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"genau diesen Satz\"],\n      \"worte\": [\"Geschenkberater\"],\n      \"sticker\": [\"NEU\", \"PROMPT\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Geschenkberater\"],\n      \"stempel\": \"VIEL BESSER\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"perfekten Vibe\"]\n    }\n  ],\n  \"hook_text\": [\n    \"Schluss mit\",\n    \"langweiligen\",\n    \"Geschenken!\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welchen Prompt willst du sehen?\",\n    \"a\": \"GESCHENK\",\n    \"b\": \"IDEEN\"\n  },\n  \"caption\": \"Kommentiere „GESCHENK“, wenn du die perfekten Tipps für deine Freundin suchst.\"\n}\n```"
- },
- {
-  "rolle": "Ehrlichkeits-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"probleme\": []\n}\n```"
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": true, \"nummern\": [1]}"
  }
 ]

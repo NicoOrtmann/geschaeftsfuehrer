@@ -1,25 +1,18 @@
 {
  "geschichte": {
   "offen": [
-   "Yuba County Five: Five abandoned cars locked on a freezing snow ridge.",
+   "Kehoe-Morrison case: Fifty pounds of dynamite detonated beneath a school floor.",
    "The Mad Butcher of Kingsbury Run: Twelve skeletons dumped in an industrial ravine.",
-   "Oak Island mystery: Two hundred wooden beams buried inside a flooded shaft.",
    "Kyiv vampire: Six victims drained inside a dark railway station.",
-   "The Axeman of New Orleans: Six doors smashed open by a heavy iron chisel.",
-   "Disappearance of Jim Sullivan: One abandoned guitar locked inside a desert car.",
-   "The Lead Masks Case: Two lead masks strapped over empty eye sockets.",
-   "Jamison family deaths: Four skeletal remains scattered across a steep timber ridge.",
    "Wendigo Man: One victim's face carved with ritualistic knife marks.",
    "Villisca axe murders: Eight skulls smashed inside locked rooms.",
    "Axeman of New Orleans: Six victims hacked inside their own beds.",
+   "Disappearance of Jim Sullivan: One abandoned guitar locked inside a desert car.",
    "Gatton murders: Three siblings beaten beside a stalled cart.",
    "Burger Chef murders: Four employees stabbed in a shallow woods.",
    "Point Pleasant: Four girls killed by a shadow that left no prints.",
-   "Tamam Shud case: One dead body dragged across an empty beach.",
-   "The Beale ciphers: Three metal boxes buried under a stone slab.",
    "The Somerton Man: One poisoned label ripped from a trouser pocket.",
-   "Voynich manuscript: One hundred parchment pages written in an unreadable cipher.",
-   "Kehoe-Morrison case: Fifty pounds of dynamite detonated beneath a school floor."
+   "Voynich manuscript: One hundred parchment pages written in an unreadable cipher."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -720,7 +713,14 @@
    "Erdington murders: Two women murdered 157 years apart in identical spots.",
    "Makoko Murders: Three skeletons hidden inside a concrete drainpipe.",
    "The Dyatlov Pass incident: Nine skulls fractured inside a slashed tent.",
-   "Disappearance of Frederick Valentich: One pilot dragged through green clouds."
+   "Disappearance of Frederick Valentich: One pilot dragged through green clouds.",
+   "Yuba County Five: Five abandoned cars locked on a freezing snow ridge.",
+   "The Lead Masks Case: Two lead masks strapped over empty eye sockets.",
+   "Jamison family deaths: Four skeletal remains scattered across a steep timber ridge.",
+   "Tamam Shud case: One dead body dragged across an empty beach.",
+   "Oak Island mystery: Two hundred wooden beams buried inside a flooded shaft.",
+   "The Axeman of New Orleans: Six doors smashed open by a heavy iron chisel.",
+   "The Beale ciphers: Three metal boxes buried under a stone slab."
   ]
  },
  "ai-tricks": {
