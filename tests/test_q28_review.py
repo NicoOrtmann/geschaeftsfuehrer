@@ -32,6 +32,28 @@ class Review(unittest.TestCase):
                 self.assertNotIn("100% kostenlos", str(plan))
                 self.assertIn(bild.ZEILEN[1], str(plan["szenen"][1]))
 
+    def test_bildaussage_darf_keine_verneinung_verlieren(self):
+        for satz, szene in [
+            ("Das ist nicht 100% kostenlos.", dict(art="liste", punkte=["100% kostenlos", "Pause"])),
+            ("Das ist nicht 100% kostenlos.", dict(art="dialog", a="100% kostenlos", b="Pause")),
+            ("Das ist nicht immer kostenlos.", dict(art="wort", worte=["immer", "kostenlos"])),
+            ("Du sparst keine 12 Minuten.", dict(art="zahl", wert=12, einheit="Minuten")),
+            ("You do not save 12 minutes.", dict(art="zahl", wert=12, einheit="minutes")),
+        ]:
+            with self.subTest(satz=satz, art=szene["art"]):
+                zeilen = [bild.ZEILEN[0], satz, *bild.ZEILEN[2:]]
+                plan = bild.studio.pruefen({"szenen": [{}, szene, {"art":"vorher_nachher"}]},
+                                            "editorial_karussell", bild.K, satz, "Pause", {"zeilen":zeilen})
+                z = plan["szenen"][1]
+                self.assertEqual(z["art"], "titel")
+                self.assertEqual((z["zeile1"] + " " + z["zeile2"]).strip(), satz)
+
+    def test_vollstaendige_kurze_listenpunkte_bleiben(self):
+        punkte = ["Plan prüfen", "Pause einfügen"]
+        szene = dict(art="liste", punkte=punkte)
+        z = bild.plan([{}, szene, {"art":"vorher_nachher"}], prompt="\n".join(punkte))["szenen"][1]
+        self.assertEqual((z["art"], z["punkte"]), ("liste", punkte))
+
     def test_konkurrenz_zwischen_lesen_und_ersetzen(self):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.enterContext(patch.object(post, "POSTED", root/"posted.json"))

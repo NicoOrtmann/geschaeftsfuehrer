@@ -84,11 +84,13 @@ def pruefen(r, fmt, k, a, b, d):
     """Ehrlichkeit + Lesbarkeit erzwingen; alles Unbrauchbare wird zu einer sicheren Szene repariert, nie verworfen."""
     f = FORMATE[fmt]
     zahlen_ok = {str(len(a)), str(len(b))}
-    material = [*d["zeilen"], a, b, k["prompt_gut"]]
+    # Ganze Zeilen statt Worttreffer. Aus „nicht 100% kostenlos“ darf
+    # kein Versprechen werden, auch wenn es wörtlich in der Antwort steht.
+    material = {zeile.strip().casefold() for text in (*d["zeilen"], a, b, k["prompt_gut"])
+                for zeile in text.splitlines() if zeile.strip()}
 
     def enthalten(text):
-        return isinstance(text, str) and text.strip() and any(
-            re.search(r"(?<!\w)" + re.escape(text.strip()) + r"(?!\w)", quelle, re.I) for quelle in material)
+        return isinstance(text, str) and text.strip().casefold() in material
 
     szenen, vorher = [], []
     roh = r.get("szenen") if isinstance(r.get("szenen"), list) else []
@@ -97,6 +99,9 @@ def pruefen(r, fmt, k, a, b, d):
         art = str(z.get("art", "")).strip()
         if i == 0 or art not in ARTEN:
             # Cover, sichtbarer Titel und Hook-Prüfung beziehen sich auf dieselbe Endfassung.
+            art, z = "titel", _titel(satz)
+        verneint = re.search(r"\b(?:nicht|nie|niemals|kein(?:e|en|em|er|es)?|ohne|weder|no|not|never|without|cannot)\b|n['’]t\b", satz, re.I)
+        if verneint and art in ("zahl", "wort"):
             art, z = "titel", _titel(satz)
         if art == "terminal":
             import textwrap
@@ -118,7 +123,7 @@ def pruefen(r, fmt, k, a, b, d):
         if art == "zahl":
             if not _zahl_passt(z, satz, zahlen_ok):
                 art = "balken"
-            elif str(z.get("unter") or "").casefold() not in satz.casefold():
+            elif not enthalten(z.get("unter")):
                 z.pop("unter", None)
         if art == "balken":
             z.pop("max", None)
@@ -144,7 +149,7 @@ def pruefen(r, fmt, k, a, b, d):
         felder = {"dialog": ("a", "b"), "klick": ("frage", "knopf", "ergebnis")}
         if art in felder and not all(enthalten(z.get(feld)) for feld in felder[art]):
             art, z = "titel", _titel(satz)
-        if len(vorher) >= 2 and vorher[-1] == vorher[-2] == art:
+        if len(vorher) >= 2 and vorher[-1] == vorher[-2] == art and not verneint:
             art = "wort" if art != "wort" else "titel"
             z = {"worte": [w.upper() for w in satz.split()[:3]]} if art == "wort" else _titel(satz)
         if art == "titel":
@@ -167,7 +172,8 @@ def pruefen(r, fmt, k, a, b, d):
     tr = r.get("tracker") if isinstance(r.get("tracker"), dict) else {}
     labels = tr.get("labels")
     if not (isinstance(labels, list) and 3 <= len(labels) <= 5
-            and all(isinstance(x, str) and 0 < len(x.strip()) <= 10 for x in labels)):
+            and all(isinstance(x, str) and 0 < len(x.strip()) <= 10
+                    and (enthalten(x) or re.fullmatch(r"[A-E1-5]", x)) for x in labels)):
         labels = []  # TryStudio zeigt dann die tatsächlichen Schrittnummern.
     tracker = {"art": f["tracker"], "labels": labels}
     if tracker["art"] in ("zeitleiste", "ampeln") and not any(z["schritt"] for z in szenen):
