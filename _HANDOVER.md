@@ -24,3 +24,6 @@ a5b562c nie ohne 2cf982f übernehmen: Sonst gilt die reguläre Antwort `publishi
 - Ein Probe-Merge gegen den lokalen `main` (be0189b) lief ohne Konflikte.
 - Die Projektkarte im Vault ist nicht geändert. Die Spec erlaubt nur diesen Ordner, der Vault-Sync würde pushen.
 - Nächster Befehl `py -3.12 -B gf/diagnose_2812.py`.
+
+## 6a · Modelle
+0900976. Zeitattrappe, Parser, Ausweichrouten und Grenzen. 7 von 9 ersten Testmethoden rot, nach Korrektur 12 neue und 30 weitere grün. 420 s je auto.llm, laufende Socket-Lesevorgänge können überziehen. Nächster Befehl `py -3.12 -B tools/gf_offline.py q28_text q28_noten stimme stimmen_b demopruefung`.
