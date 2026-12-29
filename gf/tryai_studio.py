@@ -63,6 +63,23 @@ def direktor(fmt, k, a, b, d, nische, cfg, kritik=None):
     return _ruf("Kreativ-Direktor", prompt, nische, cfg)
 
 
+def _titel(satz):
+    text = " ".join(satz.split())
+    stelle = text.rfind(" ", 0, 33) if len(text) > 32 else -1
+    return {"zeile1": text[:stelle] if stelle > 0 else text, "zeile2": text[stelle + 1:] if stelle > 0 else ""}
+
+
+def _zahl_passt(z, satz, zahlen_ok):
+    # TryStudio rendert nur positive ganze Ziffernfolgen. 1,5 würde zu 15, -12 zu 12.
+    wert = str(z.get("wert", "")).strip()
+    einheit = str(z.get("einheit") or "").strip()
+    if not re.fullmatch(r"[0-9]{1,15}", wert):
+        return False
+    if wert in zahlen_ok and einheit.casefold() in {"zeichen", "characters"}:
+        return True
+    return bool(re.search(rf"(?<![\w+−-])(?<!\d[.,]){wert}(?!\d|[.,]\d)\s*{re.escape(einheit)}(?!\w)", satz, re.I))
+
+
 def pruefen(r, fmt, k, a, b, d):
     """Ehrlichkeit + Lesbarkeit erzwingen; alles Unbrauchbare wird zu einer sicheren Szene repariert, nie verworfen."""
     f = FORMATE[fmt]
@@ -72,56 +89,79 @@ def pruefen(r, fmt, k, a, b, d):
     for i, satz in enumerate(d["zeilen"]):
         z = dict(roh[i]) if i < len(roh) and isinstance(roh[i], dict) else {}
         art = str(z.get("art", "")).strip()
-        if art not in ARTEN:
-            art = "titel" if i == 0 else random.choice(["chat", "liste", "titel"])
-        if art == "chat":
-            gut = str(z.get("seite", "")).lower().startswith("n")
-            z.update(seite="nachher" if gut else "vorher", prompt=k["prompt_gut"] if gut else k["prompt_schlecht"], antwort=b if gut else a)
-        if art == "terminal":   # Lauf 08.12.: erfundene Befehle ("python exam_coach.py") -> nur der echte Prompt, in Zeilen umgebrochen
+        if i == 0 or art not in ARTEN:
+            # Cover, sichtbarer Titel und Hook-Prüfung beziehen sich auf dieselbe Endfassung.
+            art, z = "titel", _titel(satz)
+        if art == "terminal":
             import textwrap
-            z["zeilen"] = textwrap.wrap(str(k.get("prompt_gut", "")), 34)[:5] or ["Prompt kopieren"]
+            zeilen = textwrap.wrap(k["prompt_gut"], 38, break_long_words=False, break_on_hyphens=False)
+            if len(zeilen) <= 6 and all(len(zeile) <= 38 for zeile in zeilen):
+                z["zeilen"] = zeilen
+            else:   # Das Terminal zeigt nur sechs Zeilen. Der Chat übernimmt den vollständigen Prompt.
+                art, z = "chat", {"seite": "nachher"}
+        if art == "chat":
+            gut = str(z.get("seite", "")).strip().lower() == "nachher"
+            z.pop("marke", None)
+            z.pop("fenster", None)
+            z["durchstreichen"] = not gut and z.get("durchstreichen") is True
+            z.update(seite="nachher" if gut else "vorher", prompt=k["prompt_gut"] if gut else k["prompt_schlecht"], antwort=b if gut else a)
         if art == "vorher_nachher":
+            z.pop("label_v", None)
+            z.pop("label_n", None)
             z.update(vorher=a, nachher=b)
         if art == "zahl":
-            w = re.sub(r"[^\d]", "", str(z.get("wert", "")))
-            if not w or (w not in re.sub(r"[.,]", "", satz) and w not in zahlen_ok):
+            if not _zahl_passt(z, satz, zahlen_ok):
                 art = "balken"
+            elif str(z.get("unter") or "").casefold() not in satz.casefold():
+                z.pop("unter", None)
         if art == "balken":
+            z.pop("max", None)
             z.update(a_wert=len(b), b_wert=len(a), einheit=" Z.", a_label="Mit Trick", b_label="Normal")   # feste Beschriftung = immer ehrlich
         if art in ("liste", "slots"):
-            ps = [str(x)[:30] for x in (z.get("punkte") or []) if str(x).strip()][:5]
-            if len(ps) < 2:
-                ps = [str(x)[:30] for x in (k.get("schritte") or [])][:3] or ["Prompt kopieren", "Thema einsetzen", "Antwort prüfen"]
-            z["punkte"] = ps
+            for punkte in (z.get("punkte"), k.get("schritte")):
+                if (isinstance(punkte, list) and 2 <= len(punkte) <= 5
+                        and all(isinstance(p, str) and 0 < len(p.strip()) <= 30 for p in punkte)):
+                    z["punkte"] = [p.strip() for p in punkte]
+                    break
+            else:
+                art, z = "titel", _titel(satz)
         if art == "wort":
-            ws = [w for w in (z.get("worte") or []) if isinstance(w, str) and w.lower().strip(".,!?") in satz.lower()][:3]
+            gesprochen = set(re.findall(r"\w+(?:-\w+)*", satz.casefold()))
+            worte = z["worte"] if isinstance(z.get("worte"), list) else []
+            ws = [w for w in worte if isinstance(w, str) and w.casefold().strip(".,!?") in gesprochen][:3]
             if len(ws) < 2 or vorher.count("wort") >= 2:
-                art = "titel"; z.setdefault("zeile1", " ".join(satz.split()[:4]).upper())
+                art, z = "titel", _titel(satz)
             else:
                 z["worte"] = [w.upper() for w in ws]
-        if art == "titel":
-            z["zeile1"] = str(z.get("zeile1") or " ".join(satz.split()[:4])).strip()[:32]
-            z["zeile2"] = str(z.get("zeile2") or "")[:40]
         if art == "dialog" and not (z.get("a") and z.get("b")):
-            art = "titel"; z.setdefault("zeile1", " ".join(satz.split()[:4]))
+            art, z = "titel", _titel(satz)
         if len(vorher) >= 2 and vorher[-1] == vorher[-2] == art:
             art = "wort" if art != "wort" else "titel"
-            z.setdefault("worte", [w.upper() for w in satz.split()[:3]]); z.setdefault("zeile1", " ".join(satz.split()[:4]))
+            z = {"worte": [w.upper() for w in satz.split()[:3]]} if art == "wort" else _titel(satz)
+        if art == "titel":
+            eins, zwei = str(z.get("zeile1") or "").strip(), str(z.get("zeile2") or "").strip()
+            z.update(_titel(satz) if not eins or len(eins) > 32 or len(zwei) > 40 else {"zeile1": eins, "zeile2": zwei})
         z["art"] = art
-        z["tag"] = str(z.get("tag") or "")[:24]
+        tag = z.get("tag")
+        z["tag"] = tag if isinstance(tag, str) and len(tag) <= 24 else ""
         try:
             z["schritt"] = max(0, min(5, int(z.get("schritt") or 0)))
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             z["schritt"] = 0
         szenen.append(z); vorher.append(art)
-    if szenen and szenen[0]["art"] != "titel":      # Lauf 08.12. 16:37: Frame 1 ohne fetten Hook -> Kritik 4/5. Szene 1 ist IMMER der Hook-Titel.
-        hook = " ".join(str(h) for h in (k.get("hook") or []) if str(h).strip()) or " ".join(d["zeilen"][0].split()[:6])
-        szenen[0] = {"art": "titel", "zeile1": hook[:32].rsplit(" ", 1)[0] if len(hook) > 32 else hook, "zeile2": "",
-                     "tag": szenen[0].get("tag", ""), "schritt": 0}
-        vorher[0] = "titel"
+    # Der Schluss wird vom CTA ersetzt. Eine Demo dort wäre unsichtbar.
+    mittelteil = szenen[1:-1]
+    seiten = {z["seite"] for z in mittelteil if z["art"] == "chat"}
+    if mittelteil and len(seiten) < 2 and not any(z["art"] == "vorher_nachher" for z in mittelteil):
+        platz = next((i for i in range(len(szenen) - 2, 0, -1) if szenen[i]["art"] not in ("terminal", "chat")), -2)
+        szenen[platz] = dict(art="vorher_nachher", vorher=a, nachher=b, tag="", schritt=szenen[platz]["schritt"])
     theme = r.get("theme") if r.get("theme") in THEMES else random.choice(f["themes"])
     tr = r.get("tracker") if isinstance(r.get("tracker"), dict) else {}
-    tracker = {"art": f["tracker"], "labels": [str(x)[:10] for x in (tr.get("labels") or [])][:5]}
+    labels = tr.get("labels")
+    if not (isinstance(labels, list) and 3 <= len(labels) <= 5
+            and all(isinstance(x, str) and 0 < len(x.strip()) <= 10 for x in labels)):
+        labels = []  # TryStudio zeigt dann die tatsächlichen Schrittnummern.
+    tracker = {"art": f["tracker"], "labels": labels}
     if tracker["art"] in ("zeitleiste", "ampeln") and not any(z["schritt"] for z in szenen):
         n = 0
         for z in szenen[1:-1]:                     # Fortschritt automatisch verteilen
@@ -259,6 +299,7 @@ def cta_szene(d, sprache):
 
 
 def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprache="de", wahl=None):
+    import looks
     job = re.sub(r"[^a-z0-9-]", "", ordner.name.lower())[:60]
     ziel = STUDIO / "public" / "jobs" / job
     ziel.mkdir(parents=True, exist_ok=True)
@@ -267,7 +308,6 @@ def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprac
     sfx = []
     def ton(t, n, v):
         if wahl:   # S3: Klang-Signatur je Look
-            import looks
             f = looks.ton_pfad(n, S, wahl["look"], "ai-tricks")
             if f:
                 sfx.append({"t": round(max(0, t), 3), "f": f, "v": v})
@@ -305,7 +345,7 @@ def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprac
              "serie": serie, "sprache": sprache}
     komp = "TryStudio"
     if wahl:   # S3: Look-Komposition (60 fps), Cover = Frame 0 mit gesprochenem Hook, Keyword-CTA als Schlussbild
-        import kritiker_check, looks
+        import kritiker_check
         komp = wahl["komposition"]
         props["look"] = wahl["look"]
         if wahl.get("musik"):
@@ -316,11 +356,12 @@ def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprac
         wort = kritiker_check.cta_wort(d["zeilen"][-1])
         if wort:
             props["kw"] = {"s": round(grenzen[-2], 3), "wort": wort, "label": looks.texte(sprache)["kommentiere"]}
-        for z in props["szenen"]:   # Beschriftungen in Kanalsprache (Video-QC: Sprache)
-            if z.get("art") == "vorher_nachher":
-                z.setdefault("label_v", looks.texte(sprache)["vorher"]); z.setdefault("label_n", looks.texte(sprache)["nachher"])
-            if z.get("art") == "balken":
-                z.update(a_label=looks.texte(sprache)["mit"], b_label=looks.texte(sprache)["ohne"])
+    labels = looks.texte(sprache)
+    for z in props["szenen"]:
+        if z["art"] == "vorher_nachher":
+            z.update(label_v=labels["vorher"], label_n=labels["nachher"])
+        if z["art"] == "balken":
+            z.update(a_label=labels["mit"], b_label=labels["ohne"])
     (ordner / "props.json").write_text(json.dumps(props, indent=1, ensure_ascii=False), encoding="utf-8")
     npx = shutil.which("npx.cmd") or shutil.which("npx") or "npx"
     p = subprocess.run([npx, "remotion", "render", "src/index.ts", komp, str((ordner / "video.mp4").resolve()),
@@ -329,7 +370,6 @@ def render(ordner, plan, d, woerter, grenzen, dauer, musik=None, serie="", sprac
     if p.returncode:
         raise RuntimeError(f"Remotion {komp}: " + (p.stderr or p.stdout)[-800:])
     if wahl:
-        import looks
         vor, nach, tp = looks.lautheit_normalisieren(ordner / "video.mp4")
         if vor is not None:
             print(f"  Lautheit: {vor:.1f} -> {nach:.1f} LUFS, True Peak {tp:.1f} dBTP")
