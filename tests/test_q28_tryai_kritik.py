@@ -36,3 +36,26 @@ class Kritik(unittest.TestCase):
             self.assertIn(teil, self.prompts[0])
         for teil in ("points", "override", "judge the words"):
             self.assertNotIn(teil, self.prompts[0])
+
+
+class NurWahrheit(unittest.TestCase):
+    """29.12. 19:37: Der Ehrlichkeitsprüfer meldete Schmerzpunkt, CTA-Wort und Wiederholung. Drei von vier Meldungen waren Stil."""
+    def test_ohne_kanalregeln_mit_klarem_gegenstand(self):
+        import auto
+        gesehen = {}
+
+        def llm(prompt, system=None, **k):
+            gesehen["system"], gesehen["prompt"] = system, prompt
+            auto.LETZTES_MODELL[0] = "judge"
+            return '{"probleme": [{"zeile": 1, "warum": "steht in keiner Antwort"}]}'
+        k = dict(prompt_schlecht="Aufgabe X", trick="Zusatz Y", prompt_gut="Aufgabe X\n\nZusatz Y")
+        with patch.object(auto, "llm", side_effect=llm), patch.object(auto, "LETZTES_MODELL", [None]), \
+                patch.object(team, "ROLLEN_LOG", []), patch.object(team.gehirn, "system_prompt", return_value="KANALREGELN"):
+            probleme = tricks._probleme({"zeilen": ZEILEN}, k, "Antwort A", "Antwort B", "ai-tricks", {"sprache": "de"})
+            self.assertEqual([p["warum"] for p in probleme], ["steht in keiner Antwort"])   # Falsches zählt weiter
+            self.assertIsNone(gesehen["system"])
+            for teil in ("Aufgabe X", "Zusatz Y", "Antwort A", "Antwort B", *ZEILEN, "invented results", "unsupported promises",
+                         "only factual truth", "style, hook, pacing, repetition"):
+                self.assertIn(teil, gesehen["prompt"])
+            tricks._ruf("Autor", "p", "ai-tricks", {}, key="probleme")
+            self.assertEqual(gesehen["system"], "KANALREGELN")   # die anderen Rollen behalten sie
