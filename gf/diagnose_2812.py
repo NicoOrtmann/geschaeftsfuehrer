@@ -191,6 +191,8 @@ def bericht(pfad, ende):
     print("\nDrei häufigste Gründe je betroffenem Termin (inkl. Reserve, Mehrfachnennungen möglich)")
     for name in sorted(ursachen, key=lambda n: (-ursachen[n], n))[:3]:
         print(f"- {name} · {ursachen[name]} Termine, {events[name]} Ereignisse")
+    if ursachen["Skriptnote unter 8"]:
+        print("Hinweis zur Notenschranke · Historische Kennzeichen skript_note_unter_8 können auch eine fehlende Note bedeuten.")
     zuletzt = nach_tag[str(ende)]
     print(f"\n{ende} · {zuletzt['fehler']} Fehler, {zuletzt['video']} Videoereignisse")
     for k in sorted(zuletzt.keys() - {"fehler", "video"}):

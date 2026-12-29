@@ -113,6 +113,9 @@ HART = {"erster": 2.0, "laengste": 4.0, "bild0": 8.0}   # bild0: echte Videos vo
 
 def hook_text(props):
     """Hook-Text in Frame 0 aus den Render-props (nicht per KI geraten): Echoes/klassisch props['hook'], TryStudio Szene 1."""
+    if "cover" in props:
+        cover = props["cover"]
+        return str(cover.get("hook") or "").strip() if isinstance(cover, dict) else ""
     h = props.get("hook")
     if isinstance(h, list):
         h = " ".join(str(x) for x in h)
@@ -129,11 +132,27 @@ def laenge_pruefen(dauer, cfg):
         raise HarteSperre(f"Laenge {round(dauer, 1)} s ausserhalb {lo}-{hi} s")
 
 
-def sperren_fuer(ordner, script, cfg):
+def _wortzeiten_passend(ist, soll):
+    if not isinstance(ist, list) or not ist or len(ist) != len(soll):
+        return False
+    try:
+        # Studio und Echoes runden auf Millisekunden. Text und Reihenfolge müssen übereinstimmen.
+        return all(w["t"] == wort and 0 <= w["s"] <= w["e"]
+                   and round(w["s"], 3) == round(s, 3) and round(w["e"], 3) == round(e, 3)
+                   for w, (s, e, wort) in zip(ist, soll))
+    except (TypeError, KeyError, ValueError):
+        return False
+
+
+def sperren_fuer(ordner, script, cfg, *, woerter=None):
     """Fuer umbau_schleife: urteil -> harte Sperren des aktuell gerenderten Videos (Messung aus dem Urteil, props aus dem Ordner)."""
+    soll = tuple(woerter or ())
     def f(urteil):
         props = json.loads((ordner / "props.json").read_text(encoding="utf-8")) if (ordner / "props.json").exists() else {}
-        return code_sperren(urteil["messung"], props, script, cfg)
+        sperren = code_sperren(urteil["messung"], props, script, cfg)
+        if soll and ("audio" in props or "woerter" in props) and not _wortzeiten_passend(props.get("woerter"), soll):
+            sperren.append({"code": "untertitel", "text": "Untertitel weichen von den Wortzeiten der Stimme ab"})
+        return sperren
     return f
 
 
@@ -147,9 +166,12 @@ def code_sperren(messung, props, script, cfg):
         v.append({"code": "laengste", "text": f"ein Bild steht {messung['laengste']} s (Pflicht: hoechstens {HART['laengste']} s ohne Wechsel)"})
     if messung.get("bild0_streuung", HART["bild0"]) < HART["bild0"]:
         v.append({"code": "frame0", "text": "erstes Bild ist leer, der Hook muss ab Bild 0 sichtbar sein"})
-    if not hook_text(props or {}):
+    hook = hook_text(props or {})
+    if not hook:
         v.append({"code": "hook", "text": "kein Hook-Text in Frame 0 (props)"})
     zeilen = (script or {}).get("zeilen") or [""]
+    if hook and "cover" in props and hook != str(zeilen[0]).strip():
+        v.append({"code": "hook", "text": "Titelbild weicht vom geprüften Einstieg ab"})
     if not cta_ok(zeilen[-1]):
         v.append({"code": "cta", "text": "letzte Zeile ist kein Keyword-CTA ('Kommentiere „WORT“' / 'Comment WORD')"})
     lo, hi = (cfg or {}).get("laenge", [12, 45])
@@ -163,8 +185,8 @@ def frame0_hash(video, n=16):
     from PIL import Image
     png = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-frames:v", "1", "-f", "image2pipe", "-vcodec", "png", "-"],
                          capture_output=True).stdout
-    im = Image.open(io.BytesIO(png)).convert("L").resize((n + 1, n))
-    px = list(im.getdata())
+    with Image.open(io.BytesIO(png)) as bild:
+        px = bild.convert("L").resize((n + 1, n)).tobytes()
     bits = "".join("1" if px[r * (n + 1) + c] > px[r * (n + 1) + c + 1] else "0" for r in range(n) for c in range(n))
     return f"{int(bits, 2):0{n * n // 4}x}"
 

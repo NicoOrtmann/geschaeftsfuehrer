@@ -10,6 +10,17 @@ Format: **Fehler → Ursache → neue Regel → wo umgesetzt**. Neueste oben. Vo
 | Eigener Fehler: erste Fassung war bei überlasteter Commons-Suche wirkungslos. | Attrappen kannten nur „geht“ und „geht nicht“. | Neue Abfragen einmal an echten Daten messen. Störung, negativer und positiver Befund getrennt behandeln. | `medien.AUSFAELLE` |
 | Codex arbeitete nachts im selben Ordner weiter, sieben Commits fehlten im Merge. | Vor dem Merge nur den Arbeitsbaum geprüft, nicht das Reflog. | Vor Merge und Push Reflog und neue Commits des Zweigs ansehen. Eigene Kopie je Bearbeiter. | dieser Eintrag |
 
+## 29.12.2026 · Gegenproben vor der Übergabe
+
+| Fehler | Ursache | Neue Regel | Umsetzung |
+|---|---|---|---|
+| Ablehnung ließ sich über denselben Ersatzeinstieg umgehen. | Getrennte Prüfwege teilten sich kein Urteil. | Alle Fassungen eines Baus einschließlich Schluss und Ersatz nach dem exakten Wortlaut wiedererkennen. | `team._fakten_einmal`, `q28_review` |
+| Aus „nicht 100% kostenlos“ wurde ein positives Versprechen. | Eine passende Zeichenfolge genügte. | Kurze Aussagen vollständig belegen und bei Verneinung den ganzen Satz zeigen. | `tryai_studio.pruefen`, `q28_review` |
+| Zwei Schreiber konnten gegenseitig Termindaten überschreiben. | Nur das Ersetzen war atomar. | Die lokale Sperre umfasst auch das Lesen und den Zustandsabgleich. Konkurrenz und Abbruch getrennt prüfen. | `gf._posted_setzen`, `q28_termine`, `q28_review` |
+| Die simulierte Versandannahme deckte den vorhandenen Status `publishing` zunächst nicht ab. | Zu enger Antwortvertrag. | Annahme mit ID und öffentliche Bestätigung getrennt prüfen. | `2cf982f`, `q28_termine` |
+| Sieben offene Archivbilder im Durchgang. | Für die Größe geöffnete Dateien blieben bis zur Speicherbereinigung offen. | Bild unmittelbar im Kontextmanager schließen, Warnungen im Durchlauf kontrollieren. | `remotion_echoes._masse`, `q28_archiv` |
+| Eine verschwundene Prüfkopie machte einen Zwischenlauf unbrauchbar. | Der Runner prüfte seine Isolation nur beim Start. | Vor jedem Folgeprozess auf vorhandene Sperrdatei und Testordner prüfen. Bei Übernahme zuerst HEAD, Status und laufende Prüfläufe abgleichen. | `tools/gf_offline.py`, [Übergabe](docs/uebergabe-2812.md) |
+
 ## 28.12.2026 · Widersprüchliche Regeln und stille Freigaben
 
 | Fehler | Ursache | Neue Regel | Umsetzung |

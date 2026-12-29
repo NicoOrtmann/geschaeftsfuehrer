@@ -52,6 +52,10 @@ sys.addaudithook(guard)
 sys.offline_guard = True
 ''')
 def run(args):
+    # Verschwindet die Testkopie während eines längeren Laufs, darf kein
+    # weiterer Python-Prozess ohne die Prozess- und Netzsperre starten.
+    if not (ziel / "sitecustomize.py").is_file() or not (ziel / "tests").is_dir():
+        raise SystemExit("Isolierte Prüfkopie fehlt, Lauf abgebrochen")
     print(">", *args, flush=True)
     return subprocess.run([sys.executable, "-B", *args], env=env, cwd=ziel).returncode
 if run(["-c", "import sys, pathlib; assert sys.offline_guard; "
@@ -79,6 +83,10 @@ for i, farbe in enumerate(["black", "white", "gray"]):
                     "libx264", "-threads", "2", str(ordner / "video.mp4")], check=True, env=env)
 rc = 0
 for name in sys.argv[1:] or ["termine", "stimme", "demopruefung", "s1_offline"]:
+    if name not in ("altvertrag", "vorprobe") and name not in {
+        p.stem.removeprefix("test_") for p in (ziel / "tests").glob("test_*.py")
+    }:
+        raise SystemExit("Unbekannte oder fehlende Testgruppe: " + name)
     if name == "altvertrag":
         shutil.copyfile(root / "tools/altvertrag.py", ziel / "altvertrag.py")
         status = run(["altvertrag.py"])

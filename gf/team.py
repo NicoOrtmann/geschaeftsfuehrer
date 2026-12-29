@@ -472,6 +472,8 @@ def beleg_pruefer(kern, titel, text, nische, cfg):
     """LLM nennt woertliche Zitate fuer eine umschriebene Kernaussage; beleg.zitat_gueltig prueft sie per Code."""
     frage = lambda: ruf("Beleg-Pruefer",
                f"CLAIM: {kern}\n\nSOURCE ARTICLE '{titel}':\n{text[:9000]}\n\nIs the CLAIM explicitly supported by the source? "
+               "Check the specific names, places, dates, roles, sequence and cause, including premises of questions. "
+               "Do not combine unrelated details from adjacent sentences. "
                "Quote up to 3 passages WORD FOR WORD (copy exactly, 1-2 sentences each) that state it. If the source does not "
                "state the claim itself (only related background), or if it rejects, doubts or reports the claim only as a "
                "rumour, legend or allegation, answer belegt=false and no quotes.\n"
@@ -723,7 +725,8 @@ def faktenpruefer(d, quelle, nische, cfg):
                "- \"falsch\": invented (not in the source), contradicts the source, wrong number/year/place/name, or a theory "
                "presented as proven fact.\n"
                "- \"ungenau\": correct in substance but wording is a bit loose or dramatic.\n"
-               "Never flag questions to the viewer or the call-to-action at the end.\n\n"
+               "Check who did what, in which order, where and when. Distinguish cause from coincidence. "
+               "Check factual premises even in questions and calls to action. Ignore only pure audience requests.\n\n"
                f"{quelle_teil(quelle, 5500)}\n\nSCRIPT:\n" + "\n".join(f"{i}. {z}" for i, z in enumerate(d["zeilen"]))
                + '\nReturn ONLY JSON: {"probleme": [{"zeile": <line number>, "art": "falsch|ungenau", "warum": "..."}]} '
                '(empty list if everything is supported).')
@@ -734,9 +737,9 @@ def faktenpruefer(d, quelle, nische, cfg):
     harte = []
     for p in probleme:
         if isinstance(p, dict):
-            if not str(p.get("art")).strip().lower().startswith("ungenau"):
+            if str(p.get("art")).strip().casefold() != "ungenau":
                 harte.append(p)
-        elif str(p).strip():
+        else:
             harte.append({"zeile": None, "art": "falsch", "warum": str(p)})
     weich = len(probleme) - len(harte)
     if weich:
@@ -755,13 +758,17 @@ def korrektor(d, quelle, nische, cfg, probleme):
             mit_skills=False)
     neu = r.get("neu", {}) if isinstance(r, dict) else {}
     zeilen = list(d["zeilen"])
+    markiert = {p["zeile"] for p in probleme if isinstance(p, dict) and type(p.get("zeile")) is int}
     for k, v in (neu.items() if isinstance(neu, dict) else []):
         try:
             i = int(k)
         except ValueError:
             continue
-        if 0 <= i < len(zeilen) and str(v).strip():
-            zeilen[i] = str(v).strip()
+        if 0 <= i < len(zeilen) and i in markiert and isinstance(v, str):
+            # Manche Korrektoren kopieren die Zeilennummer aus dem Prompt mit.
+            text = re.sub(rf"^{i}[.)]\s+", "", v.strip())
+            if text:
+                zeilen[i] = text
     return dict(d, zeilen=zeilen)
 
 
@@ -1020,6 +1027,16 @@ def hook_erzwingen(d, nische, cfg, quelle="", runden=4):
                                      f"{serie.SPERRE_MECHANISMUS} Posts, auch nach {runden} Umbau-Runden")
 
 
+def _beziehung_pruefen(zeile, text):
+    """Wortüberschneidung allein erkennt weder vertauschte Rollen noch Kausalität."""
+    if zeile.strip().rstrip(".!?").casefold() in text.casefold():
+        return False
+    namen = re.findall(r"\b[A-Z][^\W\d_]+\b", zeile[1:])
+    if len(namen) > 1 or any(not re.search(r"\b" + re.escape(n) + r"\b", text, re.I) for n in namen):
+        return True
+    return bool(re.search(r"\b(before|after|because|caused?|led to|due to|first|last|\d{4})\b", zeile, re.I))
+
+
 def hook_belegen(d, quelle, nische, cfg, runden=2):
     """S2 13.12. (Codex: produktives Gevaudan-Video sagte '113 throats were ripped out', die Quelle nennt 113 Tote):
     auch die GESPROCHENE Zeile 1 braucht eine Belegstelle im Quelltext. Sonst NUR Zeile 1 neu, eng am Beleg, hoechstens
@@ -1028,6 +1045,7 @@ def hook_belegen(d, quelle, nische, cfg, runden=2):
     text = beleg.quelltext(quelle)
     for runde in range(runden + 1):
         r = beleg.pruefe_hook(f"{QUELL_TITEL}: {d['zeilen'][0]}", QUELL_TITEL, text,
+                              nur_zitatpfad=nische == "geschichte" and _beziehung_pruefen(d["zeilen"][0], text),
                               pruefer=lambda kern, t, txt: beleg_pruefer(kern, t, txt, nische, cfg))
         tor(d["zeilen"][0], "hook_zeile_beleg", r["ok"], r["grund"])
         if r["ok"]:
@@ -1068,16 +1086,26 @@ def einstieg_planen(cfg):
         cfg["experiment"] = ""
 
 
-def _endfassung_pruefen(d, quelle, nische, cfg):
+def _fakten_einmal(d, quelle, nische, cfg, urteile):
+    # Gilt genau für einen Bau mit einer Quelle, inklusive Ersatz-Hooks und CTA.
+    wortlaut = tuple(d["zeilen"])
+    if wortlaut not in urteile:
+        urteile[wortlaut] = faktenpruefer(d, quelle, nische, cfg)
+    return urteile[wortlaut]
+
+
+def _endfassung_pruefen(d, quelle, nische, cfg, urteile=None):
     """Fakten der ganzen Fassung. Liegt der Fehler nur in anderen Zeilen als Einstieg und Schluss, genau eine Reparatur."""
-    ok, probleme = faktenpruefer(d, quelle, nische, cfg)
+    if urteile is None:
+        urteile = {}
+    ok, probleme = _fakten_einmal(d, quelle, nische, cfg, urteile)
     mitte = range(1, len(d["zeilen"]) - 1)
     andere = bool(probleme) and all(type(p.get("zeile")) is int and p["zeile"] in mitte for p in probleme)
     if not ok and andere:
         neu = korrektor(d, quelle, nische, cfg, probleme)
-        if neu["zeilen"][0] == d["zeilen"][0]:
+        if neu["zeilen"][0] == d["zeilen"][0] and neu["zeilen"] != d["zeilen"]:
             d = neu
-            ok, probleme = faktenpruefer(d, quelle, nische, cfg)
+            ok, probleme = _fakten_einmal(d, quelle, nische, cfg, urteile)
     if ok:
         d["_belegt"] = tuple(d["zeilen"])
     return d, ok, andere
@@ -1086,12 +1114,14 @@ def _endfassung_pruefen(d, quelle, nische, cfg):
 ERSATZ_MAX = 3
 
 
-def finaler_einstieg(d, quelle, nische, cfg, ersatz=()):
+def finaler_einstieg(d, quelle, nische, cfg, ersatz=(), *, urteile=None):
     """Scheitert der neue Einstieg, zählen bereits vorhandene Zeilen dieses Laufs. Jede braucht dieselben Prüfungen."""
     import kritiker_check
+    if urteile is None:
+        urteile = {}
     rest, versucht = list(d["zeilen"][1:]), set()
     try:
-        return _einstieg_binden(d, quelle, nische, cfg)
+        return _einstieg_binden(d, quelle, nische, cfg, urteile)
     except kritiker_check.HarteSperre as e:
         if nische != "geschichte" or getattr(e, "andere_zeile", False):
             raise
@@ -1104,7 +1134,7 @@ def finaler_einstieg(d, quelle, nische, cfg, ersatz=()):
                 kand = hook_belegen(dict(d, zeilen=[zeile, *rest]), quelle, nische, cfg, runden=0)
             except kritiker_check.HarteSperre:
                 continue
-            kand, ok, andere = _endfassung_pruefen(kand, quelle, nische, cfg)
+            kand, ok, andere = _endfassung_pruefen(kand, quelle, nische, cfg, urteile)
             if ok:
                 print(f"  Einstieg: vorhandene belegte Zeile statt '{str(e)[:60]}'")
                 kand["mechanismus"] = serie.mechanismus(zeile)
@@ -1114,7 +1144,7 @@ def finaler_einstieg(d, quelle, nische, cfg, ersatz=()):
         raise
 
 
-def _einstieg_binden(d, quelle, nische, cfg):
+def _einstieg_binden(d, quelle, nische, cfg, urteile):
     import kritiker_check
     vorher = d["zeilen"][0]
     d = hook_belegen(d, quelle, nische, cfg)
@@ -1122,7 +1152,7 @@ def _einstieg_binden(d, quelle, nische, cfg):
         d = hook_erzwingen(d, nische, cfg, quelle, runden=2)
         d = hook_belegen(d, quelle, nische, cfg, runden=0)
     if nische == "geschichte" and d["zeilen"][0] != vorher:
-        d, ok, andere = _endfassung_pruefen(d, quelle, nische, cfg)
+        d, ok, andere = _endfassung_pruefen(d, quelle, nische, cfg, urteile)
         if not ok:
             sperre = kritiker_check.HarteSperre(("Endfassung" if andere else "Neuer Einstieg") + " scheitert an Faktenprüfung")
             sperre.andere_zeile = andere
@@ -1202,8 +1232,9 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
     ersatz = [beleg.kernaussage(HOOK_BELEG.get("thema", "")), d["zeilen"][0], varianten[best]["zeilen"][0],
               *(v["zeilen"][0] for v in varianten)]
     d = hook_erzwingen(d, nische, cfg, quelle)
+    faktenurteile = {}
     for runde in range(5):
-        ok, probleme = faktenpruefer(d, quelle, nische, cfg)
+        ok, probleme = _fakten_einmal(d, quelle, nische, cfg, faktenurteile)
         if ok:
             print(f"  Faktenpruefer: bestanden (Runde {runde + 1})")
             d["_belegt"] = tuple(d["zeilen"])
@@ -1215,7 +1246,7 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
         if runde == 4:
             raise RuntimeError("Fakten nach 5 Runden nicht sauber -> verworfen")
         d = korrektor(d, quelle, nische, cfg, probleme)
-    d = finaler_einstieg(d, quelle, nische, cfg, ersatz=ersatz)
+    d = finaler_einstieg(d, quelle, nische, cfg, ersatz=ersatz, urteile=faktenurteile)
     d["familie"] = serie.familie(thema)   # dieselbe Eingabe wie bei der Themenwahl
     gruende = serie.sperren(nische, {"hook": d["zeilen"][0], "thema": thema, "quelle": url, "mechanismus": d["mechanismus"],
                                      "familie": d["familie"]}, frueher)
@@ -1223,7 +1254,7 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
         raise kritiker_check.HarteSperre(f"vor dem Rendern: {'; '.join(gruende)}")
     d = cta_erzwingen(d, nische, cfg)
     endfassung = tuple(d["zeilen"])
-    if d.pop("_belegt", None) != endfassung and not faktenpruefer(d, quelle, nische, cfg)[0]:
+    if d.pop("_belegt", None) != endfassung and not _fakten_einmal(d, quelle, nische, cfg, faktenurteile)[0]:
         raise kritiker_check.HarteSperre("Endfassung scheitert an Faktenprüfung")
     skript_note = endnote(d, rohtext, skript_note, quelle, nische, cfg)
     stimmen.freigabe(cfg, skript_note)   # 28.12.: Bildregie und Downloads liefen für Texte, die nie gesprochen werden durften
@@ -1284,7 +1315,7 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
             schnitte[:] = m["schnitte"]
 
         urteil, protokoll = kritiker_video.umbau_schleife(ordner, krit, neu_bauen, mindestnote,
-                                                          sperren=kritiker_check.sperren_fuer(ordner, d, cfg))
+                                                          sperren=kritiker_check.sperren_fuer(ordner, d, cfg, woerter=woerter))
     else:
         urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema)
         if urteil is None:

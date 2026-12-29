@@ -288,7 +288,8 @@ def gestalten(roh, pool):
 def _masse(pfad):
     try:
         from PIL import Image
-        return Image.open(pfad).size
+        with Image.open(pfad) as bild:
+            return bild.size
     except Exception:
         return (0, 0)
 

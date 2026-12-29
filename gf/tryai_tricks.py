@@ -474,7 +474,11 @@ def demo_sichtbar(a, b):
         return False, f"Sprachen verschieden (vorher {_sprache(a)}, nachher {_sprache(b)})"
     # SequenceMatcher kann durch zusätzliche Markdown-Zeichen fast null
     # melden. Gleicher Wortlaut oder identische Prüfausschnitte belegen nichts.
-    if (re.findall(r"[^\W_]+", a.casefold()) == re.findall(r"[^\W_]+", b.casefold())
+    # Die kürzere Karte in TryStudio zeigt nur 110 Zeichen nach Markdown-Bereinigung.
+    def anfang(text):
+        return " ".join(re.sub(r"[*#_`>]+", "", text).split())[:110].casefold()
+    if (anfang(a) == anfang(b)
+            or re.findall(r"[^\W_]+", a.casefold()) == re.findall(r"[^\W_]+", b.casefold())
             or a[:RICHTER_ZEICHEN] == b[:RICHTER_ZEICHEN]):
         return False, "kein Unterschied im Wortlaut oder im sichtbaren Ausschnitt"
     r = difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio()
@@ -635,9 +639,13 @@ def bauen(nische, cfg, thema):
                                      "domaene": d["domaene"]}, frueher)
     if gruende:
         raise kritiker_check.HarteSperre(f"vor dem Rendern: {'; '.join(gruende)}")
+    stimmen.freigabe(cfg, note)
     ht = [str(h).strip() for h in (d.get("hook_text") or []) if str(h).strip()]
     if 2 <= len(ht) <= 3 and all(len(h) <= 18 for h in ht):     # Bildschirm-Hook = gesprochene Zeile 1 (Kritik 08.12.: "LEVEL 1: LEVEL 100: SCHOCK")
         k["hook"] = ht
+    else:
+        import textwrap
+        k["hook"] = textwrap.wrap(final[0], width=18, break_long_words=False, break_on_hyphens=False)
     c = d.get("cta") if isinstance(d.get("cta"), dict) else None
     if c and (len(str(c.get("frage", "")).split()) > 7 or len(str(c.get("a", ""))) > 22 or len(str(c.get("b", ""))) > 22):
         d["cta"] = ({"frage": "Welche Antwort ist besser?", "a": "Normal", "b": "Mit Trick"} if cfg.get("sprache") == "de"
@@ -694,7 +702,7 @@ def bauen(nische, cfg, thema):
 
     mindestnote = cfg.get("mindestnote", 8)
     urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema, hook=d["zeilen"][0]), neu_bauen, mindestnote,
-                                                      sperren=kritiker_check.sperren_fuer(ordner, d, cfg))
+                                                      sperren=kritiker_check.sperren_fuer(ordner, d, cfg, woerter=woerter))
     note = urteil.get("note")
     stil = stile.get(next(r["runde"] for r in protokoll if r.get("beste")), stil)
     sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote, cfg.get("noten_sperre_aktiv", False), harte=urteil.get("harte_sperren"))
@@ -749,7 +757,7 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema, wahl=None):
 
     mindestnote = cfg.get("mindestnote", 8)
     urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema, nische=nische, hook=d["zeilen"][0]), neu_bauen, mindestnote,
-                                                      sperren=kritiker_check.sperren_fuer(ordner, d, cfg))
+                                                      sperren=kritiker_check.sperren_fuer(ordner, d, cfg, woerter=woerter))
     note = urteil.get("note")
     plan = plaene.get(next(r["runde"] for r in protokoll if r.get("beste")), plan)
     sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote, cfg.get("noten_sperre_aktiv", False), harte=urteil.get("harte_sperren"))
