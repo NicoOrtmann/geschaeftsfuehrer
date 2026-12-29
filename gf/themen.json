@@ -1,15 +1,25 @@
 {
  "geschichte": {
   "offen": [
-   "Cleveland Torso Murderer: Twelve torsos dumped in a burning junkyard.",
+   "Yuba County Five: Five abandoned cars locked on a freezing snow ridge.",
+   "The Mad Butcher of Kingsbury Run: Twelve skeletons dumped in an industrial ravine.",
+   "Oak Island mystery: Two hundred wooden beams buried inside a flooded shaft.",
+   "Kyiv vampire: Six victims drained inside a dark railway station.",
+   "The Axeman of New Orleans: Six doors smashed open by a heavy iron chisel.",
+   "Disappearance of Jim Sullivan: One abandoned guitar locked inside a desert car.",
+   "The Lead Masks Case: Two lead masks strapped over empty eye sockets.",
+   "Jamison family deaths: Four skeletal remains scattered across a steep timber ridge.",
+   "Wendigo Man: One victim's face carved with ritualistic knife marks.",
+   "Villisca axe murders: Eight skulls smashed inside locked rooms.",
    "Axeman of New Orleans: Six victims hacked inside their own beds.",
    "Gatton murders: Three siblings beaten beside a stalled cart.",
    "Burger Chef murders: Four employees stabbed in a shallow woods.",
-   "Murder of the Grimes sisters: Two sisters frozen in a roadside ditch.",
-   "Wineville Poultry Farm murders: Three boys buried under a chicken coop.",
-   "Colonial Parkway murders: Eight bodies dumped along a dark forest road.",
-   "Erdington murders: Two women murdered 157 years apart in identical spots.",
-   "Villisca axe murders: Eight skulls smashed inside locked rooms."
+   "Point Pleasant: Four girls killed by a shadow that left no prints.",
+   "Tamam Shud case: One dead body dragged across an empty beach.",
+   "The Beale ciphers: Three metal boxes buried under a stone slab.",
+   "The Somerton Man: One poisoned label ripped from a trouser pocket.",
+   "Voynich manuscript: One hundred parchment pages written in an unreadable cipher.",
+   "Kehoe-Morrison case: Fifty pounds of dynamite detonated beneath a school floor."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -690,7 +700,27 @@
    "Beaumont children disappearance: Three children stolen from a crowded beach.",
    "Hinterkaifeck murders: Six victims smashed with a heavy mattock.",
    "Keddie murders: Four victims crushed inside a mountain cabin.",
-   "Fort Worth Missing Trio: Three girls snatched from a crowded mall."
+   "Fort Worth Missing Trio: Three girls snatched from a crowded mall.",
+   "Cleveland Torso Murderer: Twelve torsos dumped in a burning junkyard.",
+   "Colonial Parkway murders: Eight bodies dumped along a dark forest road.",
+   "Murder of the Grimes sisters: Two sisters frozen in a roadside ditch.",
+   "Linda Bamberger: One body stripped inside a locked Manhattan hotel.",
+   "Aokigahara: One camera trap caught a figure walking backward.",
+   "Phantom Limmer: One man hanged by a rope that snapped in public.",
+   "Circleville Letter Writer: One booby-trap gun aimed at a moving car.",
+   "Wineville Poultry Farm murders: Three boys buried under a chicken coop.",
+   "City of the Dead: 600 coffins dug open by a single storm surge.",
+   "Lake Erie: One body found with a plastic bag fused to its face.",
+   "Elves of New Mexico: One family found drained and posed on their sofa.",
+   "Dunwich Horror: Three skeletons dragged from a sealed Victorian crypt.",
+   "Satanic Panic: One nursery blanket stained with a child's blood.",
+   "Palo Duro: One body found with a pocket watch melting its hand.",
+   "Bermuda Triangle: One plane dove inverted without a single ripple.",
+   "Yellow Submarine: 30 sailors crushed by a silent radioactive wake.",
+   "Erdington murders: Two women murdered 157 years apart in identical spots.",
+   "Makoko Murders: Three skeletons hidden inside a concrete drainpipe.",
+   "The Dyatlov Pass incident: Nine skulls fractured inside a slashed tent.",
+   "Disappearance of Frederick Valentich: One pilot dragged through green clouds."
   ]
  },
  "ai-tricks": {
