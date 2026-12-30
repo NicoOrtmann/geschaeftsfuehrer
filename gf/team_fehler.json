@@ -2,46 +2,56 @@
  {
   "rolle": "Themen-Kritiker",
   "model": "gemini-3-flash-preview",
-  "antwort": "```json\n{\"wahl\": 2, \"begruendung\": \"Nutzt das erfolgreichste Hook-Muster des Kanals ('KI lügt dich an'), das bereits beim Berlin-Video überdurchschnittliche 3s-Retention lieferte. Das Thema Ernährung ist emotionaler und relevanter als Reiseplanung, was die Share-Rate erhöht. Die Halluzination bei Inhaltsstoffen lässt sich visuell perfekt mit Rot/Grün-Kontrast (Falsch vs. Belegt) darstellen, was laut Best Practices die Watchtime maximiert.\"}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Vegane Burger-Lüge stoppen\",\n  \"prompt_schlecht\": \"Erstelle ein Rezept für vegane Burger-Patties aus Schwarzen Bohnen und Haferflocken.\",\n  \"trick\": \"Erstelle eine Nährwert-Tabelle mit Gramm-Angaben pro Zutat und prüfe den Proteingehalt penibel nach.\",\n  \"schritte\": [\n    \"Prompt kopieren\",\n    \"Trick anhängen\",\n    \"Tabelle prüfen\"\n  ],\n  \"hook\": [\n    \"KI\",\n    \"lügt\",\n    \"beim Rezept!\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Experiment-Richter",
-  "model": "gemini-3.8-flash",
-  "antwort": "{\"beide_erledigt\": false, \"b_klar_besser\": false, \"grund\": \"Beide Antworten sind unvollständig und brechen mitten in der Zubereitung ab, bevor die Patties geformt oder gebraten werden. Zudem fehlt bei B die im Trick-Prompt geforderte Nährwerttabelle vollständig.\"}"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Der Rollen-Trick für bessere ChatGPT Antworten\",\n  \"prompt_schlecht\": \"Erkläre mir, wie die Einkommensteuer funktioniert.\",\n  \"trick\": \"Schlüpfe in die Rolle eines strengen Bankdirektors und erkläre es einem 15-Jährigen in drei kurzen Sätzen mit einem harten Vergleich.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Rolle und Zielgruppe anhängen\",\n    \"Sofort klare Antwort lesen\"\n  ],\n  \"hook\": [\n    \"Deine KI\",\n    \"schwafelt\",\n    \"nur rum?\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Kritik-Trick für ChatGPT\",\n  \"prompt_schlecht\": \"Erkläre mir, wie die Photosynthese bei Pflanzen funktioniert.\",\n  \"trick\": \"Prüfe deine obige Antwort auf 2 logische Lücken und korrigiere sie sofort.\",\n  \"schritte\": [\n    \"Frage normal stellen\",\n    \"Kritik-Trick anhängen\",\n    \"Bessere Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"ChatGPT lügt.\",\n    \"Lass es das\",\n    \"selbst merken.\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich kurze WhatsApp-Antworten von KI\",\n  \"prompt_schlecht\": \"Schreibe mir eine WhatsApp-Antwort für meinen Chef, dass ich heute später komme.\",\n  \"trick\": \"Beginne sofort mit dem Text, ohne Floskeln, und nutze maximal 3 Sätze.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Trick-Satz anhängen\",\n    \"Fertigen Text kopieren\"\n  ],\n  \"hook\": [\n    \"Schluss\",\n    \"mit\",\n    \" KI-Romanen!\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Stopp ChatGPTs unvollständige Antworten\",\n  \"prompt_schlecht\": \"Erklär mir die französische Revolution für die Schule.\",\n  \"trick\": \"Frag mich vor der Erklärung erst 3 Dinge, um mein Vorwissen zu testen.\",\n  \"schritte\": [\n    \"Prompt in ChatGPT tippen\",\n    \"Gegenfragen der KI beantworten\",\n    \"Perfekte Erklärung abholen\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"schlechte KI-\",\n    \"Antworten zu lesen!\"\n  ]\n}\n```"
+  "antwort": "{\n\"wahl\": 2,\n\"begruendung\": \"Option 2 nutzt den bewährten 'KI lügt'-Hook, der laut unseren Kanal-Daten die höchste 3s-Retention (bis zu 45 %) erzielt. Es lässt sich perfekt mit der Anweisung verbinden: Wir zeigen erst den Fehler (Halluzination bei Lernmethoden) und lösen ihn dann sofort mit dem 'Quellen-Zwang'-Prompt auf. Das ist konkret, beweisbar und liefert echten Nutzwert.\"\n}"
  },
  {
   "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"3 Geschenk"
+  "antwort": "{\n  \"titel\": \"KI lügt über Lernmethoden – Jetzt entscheiden\",\n  \"prompt_schlecht\": \"Welcher Ansatz ist besser für Vokabeln: Karteikarten oder Anki? Vor‑ und Nachteile.\",\n  \"trick\": \"Gib im ersten Satz eine klare Empfehlung (Karteikarten oder Anki) und danach die ausführliche Begründung.\",\n  \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Ergebnis nutzen\"],\n  \"hook\": [\"KI lügt dich\", \"Jetzt wählen\"]\n}"
  },
  {
   "rolle": "Ideen-Chef",
+  "model": "gemini-flash-lite-latest",
+  "antwort": "```json\n{\n  \"titel\": \"Endlich auf den Punkt gebracht\",\n  \"prompt_schlecht\": \"Erkläre mir in 500 Wörtern, wie Aktien funktionieren für Anfänger.\",\n  \"trick\": \"Füge genau am Ende hinzu: Max 5 Stichpunkte, keine Fachbegriffe, nutze eine Analogie aus dem Supermarkt.\",\n  \"schritte\": [\n    \"Normalen Text-Prompt eingeben\",\n    \"Analogie-Regel anhängen\",\n    \"Sofort klare Antwort lesen\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"schweift\",\n    \"immer ab?\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"KI als Geschenk‑Coach: Besser wählen\",\n  \"prompt_schlecht\": \"Ich suche ein Geschenk für meine 16‑j. beste Freundin, die Musik und Skateboarding liebt.\",\n  \"trick\": \"Antworte als professioneller Geschenk‑Berater, der direkt an mich spricht und konkrete Vorschläge liefert.\",\n  \"schritte\": [\n    \"Prompt tippen\",\n    \"Trick anhängen\",\n    \"Ergebnis nutzen\"\n  ],\n  \"hook\": [\n    \"Geschenk‑Boost\",\n    \"KI als Coach\",\n    \"Top Geschenk!\"\n  ]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "gemini-robotics-er-2-preview",
+  "antwort": "```json\n{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"B liefert im Gegensatz zu A konkrete Preise, Bezugsquellen und eine klare Strukturierung (Was, Warum, Preis, Wo), was die Vorschläge für den Nutzer direkt anwendbar und nützlicher macht.\"}\n```"
+ },
+ {
+  "rolle": "Autor",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "{\n  \"titel\": \"Der 3-Optionen-Trick für bessere Antworten\",\n  \"prompt_schlecht\": \"Erkläre mir, wie die Einkommensteuer in Deutschland funktioniert.\",\n  \"trick\": \"Schlage mir am Ende 3 verschiedene Herangehensweisen vor und empfehle mir die beste.\",\n  \"schritte\": [\n    \"Prompt normal eingeben\",\n    \"Trick-Satz anhängen\",\n    \"Beste Option wählen\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"langweilige\",\n    \"KI-Antworten\",\n    \"zu lesen!\"\n  ]\n}"
+  "antwort": "```json\n{\n  \"zeilen\": [\n    \"Geschenke für Skater-Freunde schlagen fehl\",\n    \"Fragst du normal, kriegst du nur wirres Zeug.\",\n    \"Ich suche ein Geschenk für meine sechzehnjährige beste Freundin, die Musik und Skateboarding liebt.\",\n    \"Das hilft kein Stück weiter.\",\n    \"Schreib stattdessen diesen Befehl dazu:\",\n    \"Antworte als professioneller Geschenk-Berater, der direkt an mich spricht und konkrete Vorschläge liefert.\",\n    \"Jetzt kommen echte Ideen mit Preisen und Shops.\",\n    \"Schreib 'BERATER' in die Kommentare.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Geschenke\", \"schlagen\", \"fehl\"],\n      \"sticker\": [\"FALLE\", \"VERMEIDEN\"],\n      \"robo\": \"meh\",\n      \"stempel\": \"FAIL\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"normal\", \"wirres\", \"Zeug\"],\n      \"sticker\": [\"NORMALER\", \"PROMPT\"],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Geschenk\", \"Freundin\"],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"hilft\", \"nicht\"],\n      \"robo\": \"meh\",\n      \"stempel\": \"NAJA\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Schreib\", \"stattdessen\"],\n      \"sticker\": [\"DER\", \"TRICK\"],\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Berater\", \"direkt\"],\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"echte\", \"Ideen\"],\n      \"robo\": \"wow\",\n      \"stempel\": \"BESSER\"\n    },\n    {\n      \"art\": \"wort\",\n      \"hl\": [\"BERATER\"],\n      \"worte\": [\"BERATER\", \"SCHREIBEN\"],\n      \"robo\": \"froh\"\n    }\n  ],\n  \"hook_text\": [\n    \"SCHLECHTE\",\n    \"GESCHENKE\",\n    \"VERMEIDEN\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welchen Trick nutzt du?\",\n    \"a\": \"BERATER\",\n    \"b\": \"NORMAL\"\n  },\n  \"caption\": \"So kriegst du von ChatGPT endlich brauchbare Geschenktipps statt wirrem Zeug.\"\n}\n```"
+ },
+ {
+  "rolle": "Kritiker",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "antwort": "{\"note\": 4, \"fixes\": [\"Hook schwächen: Ersetze den Eröffnungssatz durch eine sofortige Problemlösungs-Ansage im ersten Sektor, z. B. \\\"Deine Freundin liebt Skateboarding, aber Geschenke finden geht schneller – so geht's:\\\", um in den ersten 2 Sekunden eine echte Lücke zu öffnen.\", \"Klarheit erhöhe: Sage den exakten Prompt direkt nach dem Hook und markiere ihn als wortwörtlichen Kopier-Befehl, z. B. \\\"Kopiere das jetzt genau so: Antworte als professioneller Geschenk-Berater...\\\" – so sieht jeder Anfänger sofort, was er tun soll.\", \"CTA-letzte Zeile behalten: Der letzte gesprochene Satz muss exakt \\\"Schreib BERATER in die Kommentare\\\" lauten – das ist dein Keyword-Kommentar-Auslöser, und nichts danach kommt.\"]}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"zeilen\": [\n    \"Perfekte Geschenkideen sofort – ändere den Prompt\",\n    \"Viele denken, ein einfacher Prompt reicht, aber das stimmt nicht\",\n    \"Der normale Prompt liefert nur vage Beschreibungen\",\n    \"Die Antwort bleibt allgemein, ohne Preise oder Shops\",\n    \"Antworte als professioneller Geschenk‑Berater, der direkt an mich spricht und konkrete Vorschläge liefert\",\n    \"Jetzt bekommst du konkrete Preise und Bezugslinks\",\n    \"Ein personalisiertes Deck mit Sound‑Wave‑Design kostet etwa 130 Euro\",\n    \"Ein personalisiertes Skate‑Deck mit Sound‑Wave‑Design kostet etwa 130 Euro\",\n    \"Kommentiere „BERATER“, wenn du es ausprobierst\"\n  ],\n  \"beats\": [\n    {\"art\": \"hook\"},\n    {\"art\": \"chat_schlecht\"},\n    {\"art\": \"chat_schlecht\"},\n    {\"art\": \"chat_schlecht\"},\n    {\"art\": \"prompt\"},\n    {\"art\": \"chat_gut\"},\n    {\"art\": \"chat_gut\"},\n    {\"art\": \"chat_gut\"},\n    {\"art\": \"wort\"}\n  ],\n  \"hook_text\": [\n    \"Perfekte Ideen\",\n    \"sofort –\",\n    \"ändere Prompt\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welcher Ansatz ist besser?\",\n    \"a\": \"NORMAL\",\n    \"b\": \"TRICK\"\n  },\n  \"caption\": \"Ändere deinen Prompt und erhalte sofort perfekte Geschenkideen – jetzt ausprobieren!\"\n}"
+ },
+ {
+  "rolle": "Ehrlichkeits-Pruefer",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"probleme\": [{\"zeile\": 5, \"warum\": \"Die angekündigten 'konkreten Preise und Bezugslinks' sind frei erfunden: Der Shop 'BoardArt' mit der Domain www.boardart.de existiert nicht nachweisbar, und die genannte Preisangabe (120–170 €) ist unbelegt. Es wird also ein konkreten Kaufbezug versprochen, der nicht überprüfbar ist.\"}, {\"zeile\": 6, \"warum\": \"Es wird ein konkreter Preis von 'etwa 130 Euro' behauptet. Die Quelle nennt nur eine unbelegte Spanne von 120–170 € für einen erfundenen Shop; ein belegbarer Marktpreis für ein personalisiertes Skate-Deck mit Wellenform-Design (inkl. Design & Versand) ist nicht nachweisbar. Preis ist damit erfunden/unsupported.\"}, {\"zeile\": 7, \"warum\": \"Gleicher Fehler wie Zeile 6: 'etwa 130 Euro' ist keine belegte Preisangabe, sondern eine Verdichtung einer frei erfundenen Spanne eines nicht existenten Shop-Angebots. Personalisierte Skate-Decks kosten realistisch deutlich weniger; die Zahl ist damit nicht haltbar.\"}]}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"zeilen\": [\n    \"ChatGPT liefert sofort die perfekte Geschenkidee.\",\n    \"Antworte als professioneller Geschenk‑Berater, der direkt an mich spricht und konkrete Vorschläge liefert.\",\n    \"Der normale Output bleibt vage, der Trick liefert sofort Preise und Shops.\",\n    \"Viele glauben, man muss nur das Stichwort eingeben und ChatGPT gibt ein gutes Geschenk.\",\n    \"Im normalen Prompt gibt ChatGPT nur eine lange, unklare Liste ohne konkrete Infos.\",\n    \"Der Trick dagegen erzeugt sofort klare Ideen mit Preis‑ und Bezugsangaben, sofort umsetzbar.\",\n    \"Kommentiere „GESCHENK“, wenn du das probierst.\"\n  ],\n  \"beats\": [\n    { \"art\": \"hook\", \"hl\": [] },\n    { \"art\": \"prompt\", \"hl\": [] },\n    { \"art\": \"vergleich\", \"hl\": [] },\n    { \"art\": \"chat_schlecht\", \"hl\": [] },\n    { \"art\": \"chat_schlecht\", \"hl\": [] },\n    { \"art\": \"chat"
+ },
+ {
+  "rolle": "Autor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"zeilen\": [\n    \"Dein Geschenk-Tipp war schon perfekt.\",\n    \"Der ChatGPT-Antwort war aber viel konkreter.\",\n    \"Du hast nur ein Wort im Prompt ergänzt.\",\n    \"Sag: Antworte als professioneller Geschenk-Berater.\",\n    \"Jetzt schlägt die KI dir ein Design vor.\",\n    \"Und sie nennt dir einen realistischen Preisrahmen.\",\n    \"Kommentiere GABE, wenn du das testest.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"Geschenk\",\n        \"perfekt\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"konkreter\"\n      ],\n      \"sticker\": \"TRICK\",\n      \"stempel\": \"VIEL BESSER\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Wort\",\n        \"ergänzt\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Geschenk-Berater\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"Design\"\n      ],\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"zahl\",\n      \"zahl\": \"120-170\",\n      \"zahlKlein\": \"€\",\n      \"hl\": [\n        \"Preisrahmen\"\n      ]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": \"GABE\",\n      \"hl\": [\n        \"GABE\"\n      ]\n    }\n  ],\n  \"hook_text\": [\n    \"DEIN GESCHENK\",\n    \"WAR SCHON\",\n    \"PERFEKT.\"\n  ],\n  \"cta\": {\n    \"frage\": \"Testest du das?\",\n    \"a\": \"GABE\",\n    \"b\": \"NEIN\"\n  },\n  \"caption\": \"Der kleine Prompt-Trick für bessere Geschenk-Ideen. Kommentar: GABE\"\n}"
  }
 ]
