@@ -740,12 +740,6 @@
  },
  "ai-tricks": {
   "offen": [
-   "Prompt, um automatisch ein Anschreiben für eine Praktikumsbewerbung zu generieren",
-   "Hör auf, ChatGPT nach deinem perfekte Outfit für das Konzert zu fragen.",
-   "KI lügt dich bei den Zutaten deiner Pasta-Soße an.",
-   "So zwingst du ChatGPT zum ultimativen Anti-Plagiarismus-Check für deine E-Mail.",
-   "Hör auf, ChatGPT nach deiner perfekten Trinkmenge für den Marathon zu fragen.",
-   "KI lügt dich bei den besten Zeitpunkten für TikTok-Posts an.",
    "So zwingst du ChatGPT zur direkten Übersetzung deiner Fachbegriffe ins Englische.",
    "Hör auf, ChatGPT nach deiner idealen Matratze für Rückenschmerzen zu fragen.",
    "KI lügt dich bei den besten Apps für deine Studentenzeit an.",
@@ -757,7 +751,11 @@
    "KI lügt dich bei den besten Lernmethoden für Fremdsprachen an.",
    "So zwingst du ChatGPT zum perfekten Script für dein erstes YouTube-Video.",
    "Prompt für ein kreatives 30‑Wort‑Story‑Prompt für deine Schreibblockade",
-   "Erhalte per Prompt eine übersichtliche Übersicht über deine monatlichen Abos und Kosten"
+   "Erhalte per Prompt eine übersichtliche Übersicht über deine monatlichen Abos und Kosten",
+   "Hör auf, ChatGPT nach deinem perfekte Outfit für das Konzert zu fragen.",
+   "KI lügt dich bei den Zutaten deiner Pasta-Soße an.",
+   "Hör auf, ChatGPT nach deiner perfekten Trinkmenge für den Marathon zu fragen.",
+   "KI lügt dich bei den besten Zeitpunkten für TikTok-Posts an."
   ],
   "erledigt": [
    "Stop using 'Act as' - this 3-part structure gets 10x better results",
@@ -938,7 +936,9 @@
    "Prompt für eine sofortige SEO‑Keyword‑Liste zu deinem Blog‑Post‑Thema",
    "Wie du mit einem Prompt sofort ein 5‑Punkte‑Checklisten‑Template für deine Steuererklärung bekommst",
    "Wie du ChatGPT eine Gliederung für ein 5‑Minuten‑YouTube‑Video zum Thema Nachhaltigkeit schreiben lässt",
-   "Wie du ChatGPT dir einen 7‑Tage‑Mahlzeiten‑Plan mit Einkaufsliste gibt"
+   "Wie du ChatGPT dir einen 7‑Tage‑Mahlzeiten‑Plan mit Einkaufsliste gibt",
+   "Prompt, um automatisch ein Anschreiben für eine Praktikumsbewerbung zu generieren",
+   "So zwingst du ChatGPT zum ultimativen Anti-Plagiarismus-Check für deine E-Mail."
   ]
  }
 }
