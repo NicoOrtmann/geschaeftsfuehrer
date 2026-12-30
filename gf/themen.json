@@ -1,13 +1,7 @@
 {
  "geschichte": {
   "offen": [
-   "Smuttynose Island murders: Two women slaughtered inside a dark island cottage.",
-   "Greenbrier Ghost: One dead bride exposed her killer from beyond.",
-   "Red Barn Murder: One woman buried beneath a red barn floor.",
    "Mad Gasser of Mattoon: Twenty victims paralyzed by sweet sickly gas.",
-   "Spring-heeled Jack: One clawed figure leaped over twenty foot walls.",
-   "Black Donnellys: Five family members slaughtered inside a burning farmhouse.",
-   "Who put Bella in the Wych Elm?: One skeleton stuffed inside a hollow elm tree.",
    "Monster of Glamis: One hidden heir locked inside a secret chamber.",
    "Kyiv vampire: Six victims drained inside a dark railway station.",
    "Wendigo Man: One victim's face carved with ritualistic knife marks.",
@@ -17,8 +11,9 @@
    "Burger Chef murders: Four employees stabbed in a shallow woods.",
    "Point Pleasant: Four girls killed by a shadow that left no prints.",
    "The Somerton Man: One poisoned label ripped from a trouser pocket.",
-   "Sodder children disappearance: Five children vanished from a burning home.",
-   "Voynich manuscript: One hundred parchment pages written in an unreadable cipher."
+   "Smuttynose Island murders: Two women slaughtered inside a dark island cottage.",
+   "Greenbrier Ghost: One dead bride exposed her killer from beyond.",
+   "Red Barn Murder: One woman buried beneath a red barn floor."
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -735,7 +730,12 @@
    "Disappearance of Percy Fawcett: Three explorers vanished inside an uncharted jungle.",
    "Beast of Gévaudan: 113 victims torn apart by a shadowy beast.",
    "Ourang Medan: 20 sailors frozen dead with eyes wide open.",
-   "Cock Lane ghost: One knocking spirit terrorized a dark London room."
+   "Cock Lane ghost: One knocking spirit terrorized a dark London room.",
+   "Who put Bella in the Wych Elm?: One skeleton stuffed inside a hollow elm tree.",
+   "Sodder children disappearance: Five children vanished from a burning home.",
+   "Voynich manuscript: One hundred parchment pages written in an unreadable cipher.",
+   "Spring-heeled Jack: One clawed figure leaped over twenty foot walls.",
+   "Black Donnellys: Five family members slaughtered inside a burning farmhouse."
   ]
  },
  "ai-tricks": {

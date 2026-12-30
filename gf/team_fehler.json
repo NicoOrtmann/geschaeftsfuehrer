@@ -1,37 +1,132 @@
 [
  {
-  "rolle": "Themen-Kritiker",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "{\n  \"wahl\": 2,\n  \"begruendung\": \"Der gewählte Prompt zum 7-Tage-Mahlzeiten-Plan mit Einkaufsliste trifft perfekt den Nerv der Zielgruppe (Alltagsproblem, sofortiger Nutzen) und schlägt die Vorgabe des Geschäftsführers (Quellen-Prompt) sowie die Alternativen in Scroll-Stopping-Power und klarer Faktenlage. Die Alternativen 0 und 1 sind zu nischenhaft oder unspannend für virales TikTok-Potenzial.\"\n}"
- },
- {
-  "rolle": "Ideen-Chef",
+  "rolle": "Beleg-Pruefer",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"ChatGPT macht dir 7‑Tage‑Mahlzeiten‑Plan + Einkaufsliste\",\n  \"prompt_schlecht\": \"Erstelle einen 7‑Tage‑Mahlzeiten‑Plan (vegetarisch, keine Nüsse, Budget 30 €) mit Einkaufsliste.\",\n  \"trick\": \"Gib zusätzlich die Mengen in Gramm, sortiert nach Lebensmittelgruppen und markiere günstige Alternativen.\",\n  \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Ergebnis nutzen\"],\n  \"hook\": [\"7‑Tage‑Plan\", \"Einkaufsliste\", \"jetzt gratis\"]\n}"
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Der 3-Optionen-Trick für ChatGPT\",\n  \"prompt_schlecht\": \"Erklär mir die Inflation für eine Präsentation in der Schule.\",\n  \"trick\": \"Gib mir 3 Optionen aus und begründe deine Empfehlung.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Trick-Satz anhängen\",\n    \"Beste Option wählen\"\n  ],\n  \"hook\": [\n    \"Schlechtes\",\n    \"Ergebnis?\",\n    \"Trick nutzen!\"\n  ]\n}\n```"
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Leaping character jumped over 9 ft wall, cackling\"}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Lass ChatGPT seinen eigenen Mist finden\",\n  \"prompt_schlecht\": \"Erklär mir die Photosynthese so, dass ich es im Bio-Test raushaue.\",\n  \"trick\": \"Füge am Ende an: 'Suche jetzt nach 3 versteckten Fehlern oder unlogischen Sprüngen in deiner Antwort und korrigiere sie.'\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Kritik-Zusatz anhängen\",\n    \"Perfekte Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"lügt\",\n    \"dich an!\"\n  ]\n}\n```"
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"belegt\": true, \"nummern\": [2]}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich kurze ChatGPT-Antworten\",\n  \"prompt_schlecht\": \"Erklär mir die Fotosynthese.\",\n  \"trick\": \"Antworte in genau 3 Sätzen mit maximal 30 Wörtern.\",\n  \"schritte\": [\n    \"Prompt kopieren\",\n    \"Trick anhängen\",\n    \"Ergebnis lesen\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"schwafelt\",\n    \"nur?\"\n  ]\n}\n```"
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash",
+  "antwort": "```json\n{\n  \"fakten\": [15, 16, 17, 18, 19, 20, 21, 22],\n  \"offen\": []\n}\n```"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Frag mich erst aus\",\n  \"prompt_schlecht\": \"Erklär mir Quantenphysik für Anfänger.\",\n  \"trick\": \"Stelle mir zuerst 3 Fragen, um mein Vorwissen zu prüfen, bevor du antwortest.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Trick-Satz anhängen\",\n    \"Gezielt Fragen beantworten\"\n  ],\n  \"hook\": [\n    \"Schluss mit\",\n    \"schlechten\",\n    \"KI-Antworten!\"\n  ]\n}\n```"
+  "rolle": "Autor",
+  "model": "gemini-3.5-flash",
+  "antwort": "```json\n{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"beleg\",\n      \"titel\": \"Witnesses Recorded Cold Corpse Claws\",\n      \"zeilen\": [\n        \"Witness depositions described an attacker with cold corpse claws.\",\n        \"A servant girl walked home through a dark London common.\",\n        \"A clawed monster pinned her down and tore her clothes.\",\n        \"Her loud screams forced the strange creature into the shadows.\",\n        \"The next evening, he leapt in front of a moving carriage.\",\n        \"The coachman crashed, suffering severe injuries on the road.\",\n        \"But the attacker escaped by jumping over a towering wall.\",\n        \"Witnesses heard him cackle with a terrifying high-pitched laugh.\",\n        \"Comment CLAW if you think he was human or demonic.\"\n      ],\n      \"caption\": \"The bizarre 1837 attack that terrified London witnesses.\"\n    },\n    {\n      \"mechanismus\": \"geheimnis\",\n      \"titel\": \"The Leaping Phantom of London\",\n      \"zeilen\": [\n        \"A mysterious clawed phantom terrorized victims and vanished without trace.\",\n        \"A servant girl walked through Clapham Common late at night.\",\n        \"A shadowy figure pinned her with icy corpse-like hands.\",\n        \"Her desperate screams forced the strange monster to run away.\",\n        \"The next evening, he jumped right into a moving carriage.\",\n        \"The coachman crashed violently, suffering severe injuries in the dark.\",\n        \"But bystanders watched the monster clear a high stone wall.\",\n        \"Ringing laughter filled the air as he vanished into shadows.\",\n        \"Comment LEAP if you think a human pulled this off.\"\n      ],\n      \"caption\": \"Did a leaping phantom really terrorize Victorian London?\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"Over the Wall\",\n      \"zeilen\": [\n        \"How could a human jump over a towering stone wall?\",\n        \"A servant walking in London faced a horrific nightmare figure.\",\n        \"Claws cold as a corpse tore into her clothes violently.\",\n        \"Her screaming brought neighbors, but the creature had already vanished.\",\n        \"The next day, he leaped right in front of a carriage.\",\n        \"The severe crash left the helpless coachman injured on impact.\",\n        \"But the attacker escaped by vaulting a huge wall easily.\",\n        \"High-pitched cackling rang out as he disappeared into the night.\",\n        \"Comment WALL if you believe high boots made this possible.\"\n      ],\n      \"caption\": \"Witnesses reported a clawed monster jumping towering walls.\"\n    }\n  ]\n}\n```"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich verständliche Erklärungen\",\n  \"prompt_schlecht\": \"Erkläre mir die Photosynthese einfach für die Schule.\",\n  \"trick\": \"Schreibe aus Sicht eines genervten Physiklehrers und nutze nur Vergleiche mit Fast Food.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Rolle und Zielgruppe anhängen\",\n    \"Sofort perfektes Ergebnis lesen\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"redet nur\",\n    \"Müll?\"\n  ]\n}\n```"
+  "rolle": "Hook-Kritiker",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"scores\": [7, 5, 8],\n  \"kritik\": [\n    \"Start with the astonishing wall‑jump instead of a generic claw description to boost the curiosity gap.\",\n    \"Replace the vague \\\"mysterious phantom\\\" with a concrete detail (e.g., the 9‑ft wall) to make the hook more specific and punchy.\",\n    \"Swap \\\"human\\\" for a more evocative subject (e.g., \\\"anyone\\\") to avoid sounding like a generic question and heighten intrigue.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Retention-Kritiker",
+  "model": "openai/gpt-oss-20b",
+  "antwort": "{\"scores\":[4,6,8],\"kritik\":[\"Variant 0: Replace the opening fact with a curiosity‑driven question, e.g. ‘Did you see the attacker’s claws as cold as a corpse?’ to promise a payoff.\",\"Variant 1: Add a specific payoff promise that shows the method’s shock, e.g. ‘He could vault a towering wall in one leap—watch how.’\",\"Variant 2: Strengthen the loop by ending with a question CTA that invites debate, e.g. ‘Comment WALL if you think he was a ghost or a human trickster.’\"]}"
+ },
+ {
+  "rolle": "Fakten-Kritiker",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\n  \"scores\": [9, 8, 8],\n  \"kritik\": [\n    \"Variant 0 is strong, but ensure the hook follows the 'no proper names' rule; change 'London common' to 'a dark common'.\",\n    \"Variant 1 needs to replace 'Clapham Common' with 'a dark common' to adhere to the rule against proper names in the opening.\",\n    \"Variant 2 needs to remove 'London' from the second line to maintain the 'no proper names' rule across the first few lines.\"\n  ]\n}"
+ },
+ {
+  "rolle": "Stil-Kritiker",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\"scores\": [7, 5, 4], \"kritik\": [\"Remove the second line; start immediately with the corpse claws to hook the viewer.\", \"Remove words like 'mysterious phantom' and 'dark'; stick to the physical evidence of the attack.\", \"The opening question is blocked by channel rules; replace it with a direct statement about the impossibility of the wall jump.\"]}"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\"titel\": \"The Nine Foot Leap\", \"zeilen\": [\"How can any creature vault a towering stone wall?\", \"Claws cold as a corpse tore into her flesh violently.\", \"The attacker vanished before neighbors could even reach her.\", \"Next, he leaped directly into the path of a carriage.\", \"The coachman crashed, leaving him severely injured on impact.\", \"The assailant escaped by clearing a massive wall effortlessly.\", \"High-pitched cackling laughter echoed as he fled the scene.\", \"Comment WALL if you believe this was humanly possible.\"], \"caption\": \"Witnesses claimed the attacker leaped over a nine foot wall while cackling like a madman.\"}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 1,\n      \"art\": \"falsch\",\n      \"warum\": \"Der Quelltext beschreibt, dass die Angreiferin ihre Kleider riss und die Hände des Angreifers \\\"kalt und klamm wie die eines Leichnams\\\" waren. Es wird nicht von einem gewaltsamen Zerreißen des Fleisches durch die Klauen gesprochen. Die Formulierung \\\"Claws cold as a corpse tore into her flesh violently\\\" fügt ein nicht im Quelltext genanntes, aggressives Detail hinzu.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\"neu\": {\"1\": \"His claws felt cold as a corpse against her skin.\"}}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\"probleme\": [{\"zeile\": 2, \"art\": \"ungenau\", \"warum\": \"The source states residents 'immediately launched a search', not that they failed to reach her before he vanished; the time delay is not specified.\"}]}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\"belegt\": true, \"zitate\": [\"Several witnesses claimed that he escaped by jumping over a 9 ft (2.7 m) high wall while cackling with a high-pitched, ringing laughter.\"]}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\"zeile\": \"How could the leaping attacker vault a stone wall?\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\"belegt\": true, \"zitate\": [\"Several witnesses claimed that he escaped by jumping over a 9 ft (2.7 m) high wall while cackling with a high-pitched, ringing laughter.\"]}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Why did he jump before a carriage, then over nine‑foot wall?\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"belegt\": false,\n  \"zitate\": []\n}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 2,\n      \"art\": \"ungenau\",\n      \"warum\": \"Der Quelltext berichtet, dass die Angreiferin nach ihrem Schrei flüchtete und Nachbarn später nach ihm suchten, ihn jedoch nicht fanden. Das Wort „vanished before neighbors could even reach her“ suggeriert ein sofortiges Verschwinden, das im Original nicht ausdrücklich erwähnt wird.\"\n    },\n    {\n      \"zeile\": 5,\n      \"art\": \"ungenau\",\n      \"warum\": \"Die Quelle gibt an, dass der Angreifer über eine 9 ft (2,7 m) hohe Mauer sprang. Die Formulierung „clearing a massive wall effortlessly“ fügt die Bewertung „effortlessly“ hinzu, die nicht im Quelltext steht und die Aussage leicht übertreibt.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Hook-Kritiker",
+  "model": "openai/gpt-oss-20b",
+  "antwort": "{\"scores\":[6,6,7,7,5,7,5,1],\"kritik\":[\"Add a victim detail to spark curiosity, e.g. 'Witnesses described an attacker with cold corpse claws, ripping a woman's skirt.'\",\"Add a specific victim to ground the claim: 'His claws felt cold as a corpse against Mary's skin.'\",\"Specify the victim to heighten urgency: 'The attacker vanished before neighbors could even reach Mary.'\",\"Add a dramatic consequence: 'Next, he leaped directly into the path of a carriage, sending it careening.'\",\"Add an unexpected detail for intrigue: 'The coachman crashed, leaving him severely injured and the carriage smashed.'\",\"Specify the wall height: 'The assailant escaped by clearing a massive 9‑ft wall effortlessly.'\",\"Add a setting detail to amplify the shock: 'High‑pitched cackling laughter echoed as he fled the scene, echoing through Clapham Common.'\",\"Replace the CTA with a hook that opens a curiosity gap, e.g. 'Could a human leap over a 9‑ft wall in the night?']\"}"
+ },
+ {
+  "rolle": "Hook-Kritiker",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\"scores\": [4], \"kritik\": [\"The hook violates the rule against proper names and vague descriptions; start directly with the physical evidence of the 'cold corpse-like claws' to maximize retention.\"]}"
+ },
+ {
+  "rolle": "Retention-Kritiker",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\"scores\": [4], \"kritik\": [\"The opening sentence is too long and lacks a high-stakes verb; start directly with 'Claws cold as a corpse ripped through her clothes' to immediately anchor the visual of the 'corpse-like' attacker and stop the scroll.\"]}"
+ },
+ {
+  "rolle": "Fakten-Kritiker",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\"scores\": [8], \"kritik\": [\"The hook is strong, but to maximize retention based on your rules, ensure the first sentence focuses on the 'cold corpse-like claws' physical evidence immediately without any lead-in, and remove the meta-commentary in the CTA line (change to a question about the event itself or a mystery-related keyword).\"]}"
+ },
+ {
+  "rolle": "Stil-Kritiker",
+  "model": "gemini-3.1-flash-lite-preview",
+  "antwort": "{\"scores\": [6], \"kritik\": [\"Avoid the passive structure in the opening; start with the physical sensation of the claws to ground the viewer instantly in the horror.\"]}"
  }
 ]
