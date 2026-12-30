@@ -2,56 +2,151 @@
  {
   "rolle": "Themen-Kritiker",
   "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"wahl\": 2,\n  \"begruendung\": \"Steuererklärung betrifft extrem viele Menschen, hat eine hohe Relevanz im Alltag und bietet ein klares, sofort kopierbares Ergebnis (5-Punkte-Checkliste), was ideal für eine hohe Retention und Speichern-Raten ist.\"\n}\n```"
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Jim Sullivan's disappearance scores highest on scroll-stopping power (9/10) due to the classic locked-room mystery element of an abandoned car with his guitar and wallet inside, while maintaining absolute factual safety (9/10) from verified historical accounts and police records.\"\n}"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Steuer‑Checkliste in 1 Prompt\",\n  \"prompt_schlecht\": \"Erstelle eine 5‑Punkte‑Checkliste für meine Steuererklärung.\",\n  \"trick\": \"Füge gleich ein Beispiel für Einnahmen und Ausgaben in die erste Zeile ein.\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Antwort kopieren\",\n    \"Checkliste anwenden\"\n  ],\n  \"hook\": [\n    \"Steuerstress?\",\n    \"5 Punkte fix\",\n    \"Checkliste fix!\"\n  ]\n}"
+  "rolle": "Rechercheur",
+  "model": "gemini-3-flash-preview",
+  "antwort": "{\"titel\": \"Jim Sullivan (singer-songwriter)\"}"
  },
  {
-  "rolle": "Experiment-Richter",
-  "model": "gemini-3.7-flash",
-  "antwort": "```json\n{\n  \"beide_erledigt\": false,\n  \"b_klar_besser\": false,\n  \"grund\": \"Beide Antworten brechen vorzeitig ab und liefern nicht die geforderten 5 Punkte der Checkliste (A bricht bei Punkt 2 ab, B bei Punkt 4).\"\n}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"Welches Sommer‑Hobby? 3 Optionen + Tipp\",\n  \"prompt_schlecht\": \"Ich möchte ein neues Sommer‑Hobby starten. Nenne mir 3 Optionen und empfehle das beste.\",\n  \"trick\": \"Fasse jedes Hobby in 2 Sätzen zusammen, nummeriere und markiere die Empfehlung mit ★\",\n  \"schritte\": [\n    \"Prompt eingeben\",\n    \"Trick anhängen\",\n    \"Antwort nutzen\"\n  ],\n  \"hook\": [\n    \"3 Hobbys\",\n    \"Wähle das Top\"\n  ]\n}"
- },
- {
-  "rolle": "Experiment-Richter",
+  "rolle": "Beleg-Pruefer",
   "model": "qwen/qwen3.8-27b",
-  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"Antwort B hält sich strikt an die im Trick-Prompt definierten Formatierungsregeln (2 Sätze pro Punkt, Nummerierung, ★ bei der Empfehlung), während Antwort A diese ignoriert und eine längere, unformatierte Aufzählung mit Vor- und Nachteilen liefert, die nicht gefordert war.\"}"
+  "antwort": "{\n\"belegt\": false,\n\"zitate\": []\n}"
  },
  {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"ChatGPT labert nur noch Müll.\",\n    \"„Ich möchte ein neues Sommer-Hobby starten. Nenne mir 3 Optionen und empfehle das beste.“\",\n    \"Das Ergebnis: Zeilenlang, unübersichtlich und voller Labertext.\",\n    \"Füge diesen einen Befehl hinzu.\",\n    \"„Fasse jedes Hobby in 2 Sätzen zusammen, nummeriere und markiere die Empfehlung mit ★“\",\n    \"Jetzt sitzt jeder Punkt und der Sieger steht sofort fest.\",\n    \"Kopiere einfach diesen Befehl.\",\n    \"Welches Sommer-Hobby probierst du?\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Müll\"],\n      \"sticker\": [\"STOPP\", \"CHATGPT\"],\n      \"stempel\": \"FAIL\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Sommer-Hobby\"],\n      \"sticker\": [\"NORMAL\", \"PROMPT\"]\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"Labertext\"],\n      \"stempel\": \"LANG\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Befehl\"],\n      \"sticker\": [\"DER TRICK\", \"NEU\"]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"★\"],\n      \"stempel\": \"KURZ\"\n    },\n    {\n      \"art\": \"schritte\",\n      \"hl\": [\"Sieger\"],\n      \"stempel\": \"KLAR\"\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": [\"Kopiere\", \"den\", \"Befehl\"]\n    },\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Sommer-Hobby\"],\n      \"stempel\": \"START\"\n    }\n  ],\n  \"hook_text\": [\n    \"SCHLUSS\",\n    \"MIT\",\n    \"MÜLL\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welches Sommer-Hobby startest du?\",\n    \"a\": \"SUP\",\n    \"b\": \"RADELN\"\n  },\n  \"caption\": \"Schluss mit langweiligen KI-Texten. So zwingst du ChatGPT zu kurzen Antworten.\"\n}\n```"
+  "rolle": "Themenhook-Korrektor",
+  "model": "gpt-oss-120b",
+  "antwort": "{\"zeile\": \"His abandoned car was later found nearby\"}"
  },
  {
-  "rolle": "Kritiker",
-  "model": "gemini-3.1-flash-lite",
-  "antwort": "{\n  \"note\": 4,\n  \"fixes\": [\n    \"Der Hook ist zu passiv; starte mit dem konkreten Befehl („Schreib das nicht mehr so...“) statt mit der bloßen Feststellung, dass ChatGPT schlecht ist.\",\n    \"Die 'Lösung' wird zu spät gezeigt; der Vorher-Nachher-Vergleich muss in den ersten 3 Sekunden visuell und akustisch direkt aufeinanderprallen.\",\n    \"Der CTA ist zu schwach; frage nicht nach dem Hobby, sondern fordere einen Kommentar (z.B. 'CODE') für den gesamten Prompt, um die Engagement-Rate zu pushen.\"\n  ]\n}"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"Schreib das nie wieder so zu ChatGPT!\",\n    \"Wenn du einfach nur fragst, bekommst du viel zu viel Text.\",\n    \"Ich möchte ein neues Sommer-Hobby starten. Nenne mir 3 Optionen.\",\n    \"Das ist die langweilige Antwort mit Romanen.\",\n    \"Füg stattdessen diesen einen Befehl hinzu.\",\n    \"Fasse jedes Hobby in 2 Sätzen zusammen und markiere den Sieger mit Sternchen.\",\n    \"Jetzt kriegst du sofort den perfekten, kurzen Überblick.\",\n    \"Kommentiere SOMMER, wenn du den Trick nutzt.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Schreib\", \"das\"],\n      \"sticker\": [\"STOPP\", \"JETZT\"],\n      \"stempel\": \"FALSCH\",\n      \"robo\": \"meh\",\n      \"worte\": [\"Schreib\", \"das\", \"nicht\"]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"zuviel\", \"Text\"],\n      \"sticker\": [\"NORMAL\", \"PROMPT\"],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Sommer\", \"Hobby\"],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"langweilige\", \"Antwort\"],\n      \"stempel\": \"SCHLECHT\",\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"einen\", \"Befehl\"],\n      \"sticker\": [\"TRICK\", \"PROMPT\"],\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"2 Sätzen\", \"Sternchen\"],\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"perfekten\", \"Überblick\"],\n      \"stempel\": \"VIEL BESSER\",\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"wort\",\n      \"hl\": [\"SOMMER\"],\n      \"sticker\": [\"KOMMENTAR\", \"JETZT\"],\n      \"robo\": \"wow\",\n      \"worte\": [\"Kommentiere\", \"SOMMER\"]\n    }\n  ],\n  \"hook_text\": [\n    \"SCHREIB DAS\",\n    \"NIEMALS SO\",\n    \"ZU CHATGPT\"\n  ],\n  \"cta\": {\n    \"frage\": \"Kommentiere SOMMER für den Prompt\",\n    \"a\": \"SOMMER\",\n    \"b\": \"JETZT\"\n  },\n  \"caption\": \"Schreib diesen Zusatz in ChatGPT und du bekommst sofort saubere, kurze Antworten statt Romanen.\"\n}\n```"
- },
- {
-  "rolle": "Ehrlichkeits-Pruefer",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "{\n  \"probleme\": [\n    {\n      \"zeile\": 2,\n      \"warum\": \"Kein konkreter Schmerzpunkt oder klares Ergebnis für die ersten Sekunden (verletzt die Regel zur 1s- und 3s-Retention).\"\n    },\n    {\n      \"zeile\": 7,\n      \"warum\": \"Nutzt ein generelles CTA-Wort statt des geforderten konkreten Schlagwort-Kommentars oder einer Vorhersage-Frage.\"\n    }\n  ]\n}"
- },
- {
-  "rolle": "Autor",
+  "rolle": "Beleg-Pruefer",
   "model": "gemini-3-flash-preview",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"ChatGPT hört endlich auf zu labern.\",\n    \"Wenn du nach Sommerhobbys fragst, schreibt die KI ganze Romane.\",\n    \"Diesen unnötigen Text am Anfang liest doch sowieso niemand.\",\n    \"Aber mit einem kleinen Zusatz wird die Antwort perfekt.\",\n    \"Schreib dazu: Fasse jedes Hobby in zwei Sätzen zusammen.\",\n    \"Jetzt kriegst du kurze Fakten und klare Markierungen.\",\n    \"Kein Smalltalk mehr, sondern sofort die beste Empfehlung.\",\n    \"So sparst du Zeit und kriegst direkt Ergebnisse.\",\n    \"Schreib mal STERN in die Kommentare.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"ChatGPT\",\n        \"stoppt\"\n      ]\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"sticker\": [\n        \"VORHER:\",\n        \"VIEL TEXT\"\n      ],\n      \"stempel\": \"ZU VIEL\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\n        \"unnötig\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Zusatz\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Zwei Sätze\"\n      ],\n      \"stempel\": \"DER TRICK\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"sticker\": [\n        \"NACHHER:\",\n        \"PERFEKT\"\n      ],\n      \"stempel\": \"BESSER\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\n        \"kein\",\n        \"Smalltalk\"\n      ]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": \"SPART ZEIT\"\n    },\n    {\n      \"art\": \"robo\",\n      \"robo\": \"froh\"\n    }\n  ],\n  \"hook_text\": [\n    \"ChatGPT hört\",\n    \"endlich auf\",\n    \"zu labern\"\n  ],\n  \"cta\": {\n    \"frage\": \"Schreib STERN in die Kommentare\",\n    \"a\": \"STERN\",\n    \"b\": \"...\"\n  },\n  \"caption\": \"So zwingst du ChatGPT zu kurzen Antworten ohne Smalltalk. ⏱️\"\n}\n```"
+  "antwort": "{\"belegt\": true, \"nummern\": [1, 2]}"
  },
  {
-  "rolle": "Ehrlichkeits-Pruefer",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\"probleme\": [{\"zeile\": 4, \"warum\": \"Redundante Wiederholung der Anweisung aus Zeile 3; verstößt gegen die Kanal-Regel 'Keine redundanten Wiederholungen' und verschwendet Zeit im Kurzvideo.\"}, {\"zeile\": 6, \"warum\": \"Die Behauptung 'sofort die beste Empfehlung' ist faktisch falsch (misrepresented result), da die markierte Empfehlung (★) in der 'Trick Answer' erst an dritter Stelle steht und nicht am Anfang.\"}]}"
+  "rolle": "Rechercheur",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"fakten\": [10, 11, 12, 13, 14, 15, 16],\n  \"offen\": []\n}\n```"
+ },
+ {
+  "rolle": "Themen-Kritiker",
+  "model": "Qwen3.5-397B-A17B",
+  "antwort": "\n\n{\n  \"wahl\": 1,\n  \"begruendung\": \"Topic 1 is the only option aligning with the Director's 'ship disasters' directive. It enables a hook with a specific victim count ('20 sailors'), which channel data shows increases 3s retention above 45%. The 'frozen dead in tropics' paradox drives watch time. Factual safety is maintained by reporting the recorded distress message and discovery logs documented in archives, avoiding confirmation of supernatural causes.\"\n}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"titel\": \"Ourang Medan\"}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Crew dead with eyes open faces frozen in shock\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"belegt\": false,\n  \"nummern\": []\n}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"belegt\": true,\n  \"zitate\": [\n    \"The location was a lodging in Cock Lane, a short road adjacent to London's Smithfield market and a few minutes' walk from St Paul's Cathedral.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"fakten\": [\n    \"In 1762, a purported haunting at a lodging in Cock Lane, near London's Smithfield market, attracted mass public attention.\",\n    \"William Kent could not legally marry his deceased wife's sister Fanny under canon law, so they moved to London to live together secretly as man and wife.\",\n    \"Kent loaned his parish clerk landlord, Richard Parsons, 12 guineas to be repaid at a rate of one guinea per month.\",\n    \"The first reports of strange scratching and rapping noises began while Kent was away at a country wedding.\",\n    \"Fanny fell ill and died from smallpox on 2 February 1760 after ensuring her will left her estate to Kent.\",\n    \"Regular séances were held for 'Scratching Fanny', making Cock Lane impassable due to throngs of interested bystanders.\",\n    \"The ghost claimed Fanny was poisoned with arsenic, causing Kent to be publicly suspected of her murder.\",\n    \"A investigative commission that included Samuel Johnson concluded the supposed haunting was a fraud.\",\n    \"Further investigations proved the scam was perpetrated by 11-year-old Elizabeth Parsons under duress from her father.\",\n    \"Richard Parsons was prosecuted, found guilty, pilloried, and sentenced to two years in prison.\"\n  ],\n  \"offen\": [\n    \"Whether Fanny was poisoned with arsenic as the ghost claimed, or died solely of smallpox as diagnosed by her doctor.\",\n    \"Whether the Mansion House landlord refused to repay Kent's £20 loan because Fanny's family informed him of their relationship.\",\n    \"The exact explanation for the ghostly white figure reported by publican James Franzen.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Autor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"beleg\",\n      \"titel\": \"Parish Diary Ghost Scratch Mystery\",\n      \"zeilen\": [\n        \"Parish clerk’s diary records a ghost scratching the walls nightly.\",\n        \"It happened in a modest lodging on Cock Lane, near Smithfield.\",\n        \"William Kent and his lover Fanny lived there despite canon law.\",\n        \"Kent loaned landlord Richard Parsons twelve guineas, to be repaid monthly.\",\n        \"While Kent was away at a wedding, strange knocking began.\",\n        \"Crowds gathered for nightly séances, blocking Cock Lane with onlookers.\",\n        \"But a commission including Samuel Johnson declared the haunt a fraud.\",\n        \"Comment GHOST if you think the spirit was"
+ },
+ {
+  "rolle": "Autor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"beleg\",\n      \"titel\": \"The Fraud Commission\",\n      \"zeilen\": [\n        \"The official report calls it a fraud.\",\n        \"A man lived secretly with his sister-in-law.\",\n        \"Scratching sounds echoed from the walls every night.\",\n        \"Crowds blocked the street to hear the ghost.\",\n        \"It claimed his lover was poisoned with arsenic.\",\n        \"A commission including Samuel Johnson investigated.\",\n        \"They found an eleven-year-old girl in the room.\",\n        \"Her father forced her to mimic the sounds.\",\n        \"The father was pilloried and imprisoned for two years.\",\n        \"Comment FRAUD if you trust the commission's verdict.\"\n      ],\n      \"caption\": \"The Cock Lane ghost exposed. Was it just a scam?\"\n    },\n    {\n      \"mechanismus\": \"geheimnis\",\n      \"titel\": \"The Secret Keeper\",\n      \"zeilen\": [\n        \"A child held the secret of a famous ghost.\",\n        \"Locals heard scratching near Smithfield market.\",\n        \"A couple lived together in secret lodgings.\",\n        \"Noises began when the man traveled away.\",\n        \"The ghost accused him of poisoning his lover.\",\n        \"Massive crowds gathered for nightly séances.\",\n        \"Investigators broke into the room in the dark.\",\n        \"They found a girl forcing the sounds herself.\",\n        \"Her father threatened her to keep the fraud going.\",\n        \"Comment CHILD if you find this darker than ghosts.\"\n      ],\n      \"caption\": \"Who really made the Cock Lane ghost appear?\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"Why the Scratching\",\n      \"zeilen\": [\n        \"Why would an eleven-year-old fake a haunting?\",\n        \"Strange scratching started in a London lodging.\",\n        \"A man and his sister-in-law lived there.\",\n        \"Canon law banned their marriage, so they hid.\",\n        \"The ghost claimed the woman was murdered.\",\n        \"Suspects gathered to listen for the spirit.\",\n        \"Authors like Dickens later referenced the event.\",\n        \"An investigation revealed the source of the noise.\",\n        \"A father coerced his daughter to perform the scam.\",\n        \"Comment COERCED if you feel the child was a victim.\"\n      ],\n      \"caption\": \"The dark truth behind the Cock Lane ghost story.\"\n    }\n  ]\n}"
+ },
+ {
+  "rolle": "Hook-Kritiker",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"scores\": [4, 6, 3], \"kritik\": [\"Replace vague 'it' with the impossible paradox: the scratching continued while investigators watched the girl's hands stay still. Lead with 'Scratching persisted while they watched the eleven-year-old\\u2019s hands stay motionless.'\", \"Replace 'A child' with the specific count 'One eleven-year-old' and passive 'held the secret' with active high-stakes verb 'faked'. Lead with 'One eleven-year-old faked ghost scratching while investigators watched her hands.'\", \"Convert the banned direct question into an impossible paradox statement. Lead with 'An eleven-year-old scratched walls while investigators watched her hands \\u2014 the ghost stopped only when they blindfolded her.'\"]}"
+ },
+ {
+  "rolle": "Retention-Kritiker",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"scores\": [2, 4, 2], \"kritik\": [\"Opening uses blocked 'ergebnis' type and passive verb; rewrite hook as impossible paradox with specific count and active verb: 'Eleven-year-old scratched walls inside locked room nightly.'\", \"Hook lacks specific count in first five words and uses weak verb 'held'; open with paradox + count + high-stakes verb: 'Father forced eleven-year-old to fake ghost scratching nightly.'\", \"Hook is a banned direct question; replace with concrete paradox statement using active verb and specific count: 'Eleven-year-old dragged to mimic scratching in sealed room.'\"]}"
+ },
+ {
+  "rolle": "Fakten-Kritiker",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"scores\": [8, 5, 4], \"kritik\": [\"Change line 3 to 'Strange scratching and rapping noises began while Kent was away.' to match the source exactly.\", \"Replace line 7 with 'A commission including Samuel Johnson concluded the haunting was a fraud.' and change line 8 to 'They found the girl producing the sounds under her father\\u2019s duress.'\", \"Delete line 7 (Dickens reference not in fact sheet) and change line 6 to 'Throngs of bystanders made Cock Lane impassable during nightly s\\u00e9ances.'\"]}"
+ },
+ {
+  "rolle": "Stil-Kritiker",
+  "model": "gemini-3.5-flash",
+  "antwort": "```json\n{\n  \"scores\": [6, 8, 4],\n  \"kritik\": [\n    \"Variant 0 spoils the resolution ('fraud') in the opening line and sounds like a dry official record; lead with a physical scene detail instead of the verdict.\",\n    \"Variant 1 has strong natural pacing, but 'famous ghost' is slightly generic; anchor line 1 with the immediate physical sound (violent wall-scratching) to hook viewers faster.\",\n    \"Variant 2 breaks strictly enforced channel rules by opening with a direct question and a number ('eleven-year-old'); replace line 1 with a high-stakes direct statement.\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"The Hidden Hand of Cock Lane\",\n  \"zeilen\": [\n    \"Eleven-year-old scratched walls while investigators watched her hands stay still.\",\n    \"The lodging stood on Cock Lane near Smithfield market.\",\n    \"Kent and his lover Fanny lived there, defying canon law.\",\n    \"Scratching noises began while Kent was away at a wedding.\",\n    \"The ghost accused Kent of poisoning Fanny, sparking scandal.\",\n    \"Nightly séances packed Cock Lane, blocking the street.\",\n    \"A commission with Samuel Johnson declared fraud, finding a girl making the sounds.\",\n    \"Comment CHILD if this hidden trick scares you more than ghosts.\"\n  ],\n  \"caption\": \"A secret child faked the Cock Lane ghost – discover the real scandal.\"\n}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "{\"zeile\": \"The police report states the walls scratched while hands stayed still.\"}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"probleme\": [{\"zeile\": 0, \"art\": \"falsch\", \"warum\": \"Der Quelltext erwähnt keinen Polizeibericht. Es gab eine Untersuchungskommission und weitere Ermittlungen, aber kein 'police report'.\"}, {\"zeile\": 5, \"art\": \"ungenau\", \"warum\": \"Der Quelltext spricht von 'regular séances' (regelmäßigen Séancen), nicht explizit von 'nightly' (nächtlichen). Die Blockade der Straße durch Menschenmengen ist korrekt wiedergegeben.\"}, {\"zeile\": 6, \"art\": \"ungenau\", \"warum\": \"Die Kommission (mit Samuel Johnson) stellte Betrug fest, aber dass das Mädchen die Geräusche machte, wurde laut Quelle durch 'weitere Untersuchungen' (further investigations) bewiesen, nicht direkt von der Kommission.\"}]}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"neu\": {\"0\": \"The ghost scratched and rapped.\"}}\n```"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "gemini-3.5-flash",
+  "antwort": "```json\n{\n  \"probleme\": [\n    {\n      \"zeile\": 5,\n      \"art\": \"ungenau\",\n      \"warum\": \"Laut Quelle wurden 'regelmäßige' (regular) Séancen abgehalten, nicht ausdrücklich nächtliche ('nightly').\"\n    },\n    {\n      \"zeile\": 6,\n      \"art\": \"ungenau\",\n      \"warum\": \"Die Kommission um Samuel Johnson stellte zunächst nur fest, dass es sich um Betrug handelte. Erst weitere Ermittlungen bewiesen, dass das 11-jährige Mädchen Elizabeth Parsons dahintersteckte.\"\n    }\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Autor",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"zeile\": \"Court records exposed the ghost as an eleven-year-old girl.\"}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"zeile\": \"The haunting was a fraud, but who pulled the strings?\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "z-ai/glm-5.3-flash",
+  "antwort": "{\"belegt\": true, \"zitate\": [\"But a commission whose members included Samuel Johnson concluded that the supposed haunting was a fraud.\", \"Further investigations proved the scam was perpetrated by Elizabeth Parsons, under duress from her father.\", \"Those responsible were prosecuted and found guilty; Richard Parsons was pilloried and sentenced to two years in prison.\"]}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash",
+  "antwort": "```json\n{\"belegt\": false, \"zitate\": []}\n```"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\n\"belegt\": true,\n\"zitate\": [\n\"But a commission whose members included Samuel Johnson concluded that the supposed haunting was a fraud.\",\n\"Further investigations proved the scam was perpetrated by Elizabeth Parsons, under duress from her father.\"\n]\n}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.6-flash",
+  "antwort": "```json\n{\n  \"belegt\": false,\n  \"zitate\": []\n}\n```"
  }
 ]
