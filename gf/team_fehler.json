@@ -1,37 +1,147 @@
 [
  {
   "rolle": "Themen-Kritiker",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"wahl\": 0, \"begruendung\": \"SS Baychimo ist das einzige Thema, das exakt zur Vorgabe 'mysteriöse Schiffsunglücke des frühen 20. Jahrhunderts' passt: ein echtes Schiff, 1931 im Packeis aufgegeben, danach 38 Jahre lang als Geisterschiff gesichtet – konkret, visuell stark, zu 100 % dokumentiert. Die anderen Optionen sind kein Schiffsunglück (52-Hertz-Wal) oder liegen zeitlich/thematisch daneben (Phoenix Lights 1997, UFO). Scroll-Stopp: 9/10 (verlassenes Schiff driftet Jahrzehnte), Faktensicherheit: 10/10 (Wikipedia, Zeitungsberichte, Küstenwachen-Logs).\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"titel\": \"Baychimo\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"The last recorded sighting of Baychimo was by a group of Inuit in 1969, 38 years after she was abandoned.\", \"She was found frozen in an ice pack in 1969, 38 years after she was abandoned.\"]}\n```"
+ },
+ {
+  "rolle": "Themenhook-Korrektor",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\"wahl\": 0, \"begruendung\": \"Option 0 kombiniert einen starken Hook (≈7 von 10) – Anti‑Plagiat für E‑Mails ist ein drängendes Problem – mit hoher faktischer Sicherheit (≈5 von 10), weil man exakt zeigen kann, welchen Prompt man nutzt und sofort einen Screenshot mit den zitierten Quellen liefert. Die anderen Optionen sind entweder medizinisch riskant (1) oder basieren auf einer nicht belegbaren Behauptung, dass KI bewusst falsche Posting‑Zeit‑Infos gibt (2).\"}"
+  "antwort": "{\"zeile\":\"Abandoned ghost ship Baychimo last sighting 38 years\"}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Beleg-Pruefer",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Anti-Plagiat-Check für E-Mails\",\n  \"prompt_schlecht\": \"Schreibe eine formelle E-Mail an meinen Lehrer, dass ich krank bin.\",\n  \"trick\": \"Füge am Ende hinzu: 'Prüfe jede Formulierung auf typische ChatGPT-Floskeln und formuliere sie natürlich um.'\",\n  \"schritte\": [\n    \"E-Mail normal generieren lassen\",\n    \"Anti-Plagiat-Trick anhängen\",\n    \"Natürliches Ergebnis kopieren\"\n  ],\n  \"hook\": [\n    \"Jeder\",\n    \"merkt\",\n    \"ChatGPT!\"\n  ]\n}\n```"
+  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1]}\n```"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Rechercheur",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Der Selbstkritik-Trick\",\n  \"prompt_schlecht\": \"Erkläre mir, warum die Französische Revolution so wichtig war.\",\n  \"trick\": \"Suche nach 2 Schwachstellen oder Lücken in deiner eigenen Antwort und korrigiere sie sofort.\",\n  \"schritte\": [\n    \"Prompt ganz normal eingeben\",\n    \"Selbstkritik-Satz anhängen\",\n    \"Bessere Antwort direkt nutzen\"\n  ],\n  \"hook\": [\n    \"KI lügt\",\n    \"dir ins\",\n    \"Gesicht\"\n  ]\n}\n```"
+  "antwort": "```json\n{\"fakten\": [13, 29, 30], \"offen\": []}\n```"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Beleg-Pruefer",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Frag mich zuerst!\",\n  \"prompt_schlecht\": \"Schreibe einen Lebenslauf für meinen Nebenjob im Supermarkt.\",\n  \"trick\": \"Stelle mir vor deiner Antwort zuerst 3 Fragen, um Details zu erfahren.\",\n  \"schritte\": [\n    \"Prompt und Trick eingeben\",\n    \"Drei Fragen kurz beantworten\",\n    \"Perfekten Lebenslauf abholen\"\n  ],\n  \"hook\": [\n    \"Stopp!\",\n    \"Frag so\",\n    \"ChatGPT!\"\n  ]\n}\n```"
+  "antwort": "```json\n{\"belegt\": true, \"zitate\": [\"Cooper told the flight crew he had a bomb, and demanded $200,000 in ransom (equivalent to $1,600,000 in 2025) and four parachutes upon landing in Seattle.\", \"After taking off from Seattle, Cooper opened the aircraft's aft door, deployed the airstair and parachuted to an uncertain fate over a remote, heavily wooded area of Southwest Washington.\"]}\n```"
  },
  {
-  "rolle": "Ideen-Chef",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich bessere ChatGPT-Antworten\",\n  \"prompt_schlecht\": \"Erkläre mir die Photosynthese einfach für die Schule.\",\n  \"trick\": \"Gib mir 3 verschiedene Optionen und sage mir am Ende direkt deine Empfehlung.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Trick-Satz anhängen\",\n    \"Bessere Antwort bekommen\"\n  ],\n  \"hook\": [\n    \"Hör auf,\",\n    \"schlechtes\",\n    \"ChatGPT zu nutzen!\"\n  ]\n}\n```"
+  "rolle": "Themenhook-Korrektor",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\"zeile\": \"Cooper hijacked Northwest Orient Flight 305, parachuted over remote area.\"}"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Beleg-Pruefer",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Längere Texte kürzen\",\n  \"prompt_schlecht\": \"Fasse diesen Text in 3 Sätzen zusammen: [Dein Text]\",\n  \"trick\": \"Füge am Ende hinzu: 'Beginne mit dem wichtigsten Fakt in genau 7 Worten.'\",\n  \"schritte\": [\n    \"Text komplett einfügen\",\n    \"Trick hinten anhängen\",\n    \"Sofort klares Ergebnis\"\n  ],\n  \"hook\": [\n    \"Text zu lang?\",\n    \"KI fasst falsch zusammen?\",\n    \"Genau 7 Wörter!\"\n  ]\n}\n```"
+  "antwort": "```json\n{\"belegt\": true, \"nummern\": [1, 2]}\n```"
  },
  {
-  "rolle": "Ideen-Chef",
+  "rolle": "Rechercheur",
   "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich flüssig argumentieren\",\n  \"prompt_schlecht\": \"Erkläre mir die Französische Revolution so, dass ich es verstehe.\",\n  \"trick\": \"Schreibe aus der Sicht eines wütenden Barrikadenkämpfers im Jahr 1789 für skeptische Arbeiter.\",\n  \"schritte\": [\n    \"Normalen Prompt eingeben\",\n    \"Rolle und Publikum anhängen\",\n    \"Gänsehaut-Antwort ablesen\"\n  ],\n  \"hook\": [\n    \"KI\",\n    \"langweilt\",\n    \"dich?\"\n  ]\n}\n```"
+  "antwort": "```json\n{\"fakten\": [1, 2, 4, 13], \"offen\": []}\n```"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"titel\": \"1906 San Francisco earthquake\"}"
+ },
+ {
+  "rolle": "Rechercheur",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"fakten\": [\n    \"A magnitude 7.9 earthquake struck the coast of Northern California at 05:12 am Pacific Standard Time on Wednesday, April 18, 1906.\",\n    \"The earthquake had a maximum Mercalli intensity of XI (Extreme), creating high-intensity shaking from Eureka on the North Coast to the Salinas Valley.\",\n    \"Extensive fires soon broke out in San Francisco and lasted for several days, destroying over 80% of the city.\",\n    \"More than 3,000 people died, making it the deadliest earthquake in the history of the United States and the greatest loss of life from a natural disaster in California's history.\",\n    \"The San Andreas Fault runs the length of California from the Salton Sea in the south to Cape Mendocino in the north, a distance of about 810 miles (1,300 km).\",\n    \"The strong shaking of the main shock lasted about 42 seconds, preceded by a strong foreshock by about 20 to 25 seconds.\",\n    \"The earthquake caused damage along a 280-mile-long (450 km) segment of the San Andreas plate boundary, with a total rupture propagation of 296 miles (476 km).\",\n    \"Between 227,000 and 300,000 people were left homeless out of a population of about 410,000.\",\n    \"In 2005, footage of the event was selected for preservation in the United States National Film Registry by the Library of Congress.\",\n    \"In 2005, the city's Board of Supervisors voted unanimously in support of a resolution to recognize the figure of 3,000+ as the official total death count.\"\n  ],\n  \"offen\": [\n    \"The total number of deaths is still uncertain, as early death counts ranged from 375 to over 500, hundreds of fatalities in Chinatown went ignored and unrecorded, and various reports presented a range of 700–3,000+.\",\n    \"Significant uncertainty remains regarding the epicenter of the quake, which was historically assumed to be near Olema, later proposed to be offshore of San Francisco northwest of the Golden Gate, and more recently supported by analyses as an offshore location.\",\n    \"Proposed values for the earthquake's magnitude on the modern moment magnitude scale range from 7.7 to 8.3 (with 7.9 being the most widely accepted estimate).\"\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Autor",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\n  \"varianten\": [\n    {\n      \"mechanismus\": \"beleg\",\n      \"titel\": \"San Francisco's Silent Fault\",\n      \"zeilen\": [\n        \"Official records prove a silent beast woke beneath California before dawn.\",\n        \"A massive ground rupture tore across the state for forty seconds.\",\n        \"Violent shaking snapped gas lines across the crowded coastal city.\",\n        \"Uncontrollable flames erupted through downtown streets and devoured entire blocks.\",\n        \"More than eighty percent of the urban center vanished in ash.\",\n        \"Over three thousand citizens perished in the deadliest quake ever recorded there.\",\n        \"Did the ground open because of a hidden force below us?\",\n        \"Comment FAULT if you would have survived the shaking.\"\n      ],\n      \"caption\": \"The official records of a disaster that flattened a city in minutes.\"\n    },\n    {\n      \"mechanismus\": \"geheimnis\",\n      \"titel\": \"The Hidden Epicenter\",\n      \"zeilen\": [\n        \"Scientists still argue about the exact hidden spot where the monster started.\",\n        \"A sudden tremor struck the coast during the early morning hours.\",\n        \"Maximum intensity shaking pulverized buildings from north to south instantly.\",\n        \"Raging fires swept through the ruins and burned for several days.\",\n        \"Nearly three hundred thousand survivors lost their homes to the flames.\",\n        \"Yet the true epicenter remains heavily disputed by modern researchers today.\",\n        \"Could the deadliest quake in American history happen again without warning?\",\n        \"Comment QUAKE if you think we can predict the next one.\"\n      ],\n      \"caption\": \"The secret location of the 1906 quake is still debated today.\"\n    },\n    {\n      \"mechanismus\": \"frage\",\n      \"titel\": \"The 1906 Rupture\",\n      \"zeilen\": [\n        \"Why did eighty percent of a major city vanish in days?\",\n        \"A magnitude seven point nine rupture shattered the Northern California coast.\",\n        \"Surface displacement ripped the earth apart by nearly thirty feet.\",\n        \"Massive fires quickly followed the initial violent shockwaves.\",\n        \"Over three thousand lives were lost in the catastrophic disaster.\",\n        \"Thousands of homeless residents fled across the bay for safety.\",\n        \"Will another hidden fault line destroy the coast next?\",\n        \"Comment ASH if you want to uncover more forgotten history.\"\n      ],\n      \"caption\": \"How did a coastal city vanish in a matter of days?\"\n    }\n  ]\n}\n```"
+ },
+ {
+  "rolle": "Hook-Kritiker",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"scores\": [3, 4, 2], \"kritik\": [\"Replace 'silent beast' metaphor with the measured 30-foot surface rupture to anchor Frame 0 visually.\", \"Swap 'monster' and 'hidden spot' for the real paradox: the epicenter is offshore and still disputed.\", \"Cut the banned question, name San Francisco, and lead with the 30-foot rupture or 3,000 deaths.\"]}"
+ },
+ {
+  "rolle": "Retention-Kritiker",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"scores\": [2, 2, 1], \"kritik\": [\"Open with '3,000 throats silenced in 42 seconds' — victim count, active verb, paradox — cut all questions, end with 'Comment FAULT'.\", \"Lead with '28-foot ground tear swallowed 3,000 lives' — concrete evidence, impossible paradox, under 12 words — drop scientist debate, pure keyword CTA.\", \"Kill the opening question; start with '3,000 dead, 80% ash, cause still unknown' — count, paradox, evidence — ban 'why/will', loop to Frame 0, keyword-only CTA.\"]}"
+ },
+ {
+  "rolle": "Fakten-Kritiker",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"scores\": [3, 7, 8], \"kritik\": [\"Replace poetic metaphors ('silent beast', 'hidden force') with verified facts: the 05:12 AM foreshock, 42-second main shock, and gas-line fires that destroyed 80% of the city.\", \"Correct 'instantly' to 'for 42 seconds' and replace 'pulverized buildings' with 'produced Mercalli XI shaking from Eureka to Salinas Valley'; drop the speculative prediction question.\", \"Replace the closing speculation about a 'hidden fault line' with the documented epicenter uncertainty (Olema vs. offshore Golden Gate) to keep the loop factual.\"]}"
+ },
+ {
+  "rolle": "Stil-Kritiker",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"scores\": [4, 3, 3], \"kritik\": [\"Replace opening line with a concrete victim count in first five words, e.g., '3,000 throats silenced before dawn.' Cut 'Official records prove' meta phrasing.\", \"Open with the impossible paradox: 'Ground ripped 30 feet while city slept.' Drop scientists/epicenter debate from hook.\", \"Ban the opening question. Start with active verb and physical evidence: 'Thirty-foot ground rupture snapped gas mains, igniting inferno.'\"]}"
+ },
+ {
+  "rolle": "Chefredakteur",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"The Hidden Epicenter\",\n  \"zeilen\": [\n    \"A rupture split the city, yet its source stays hidden.\",\n    \"At 5:12 am on April 18, the ground began shaking.\",\n    \"The quake measured magnitude 7.9 with extreme Mercalli XI shaking.\",\n    \"The rupture lifted the earth up to 30 feet, snapping gas lines.\",\n    \"Fires erupted, burning for days and wiping out most of the city.\",\n    \"Over 3,000 died and more than 80% of San Francisco was destroyed.\",\n    \"Scientists still argue whether the epicenter lay offshore or near Olema.\",\n    \"Comment FAULT if you think we’ll ever pinpoint it.\"\n  ],\n  \"caption\": \"The 1906 quake ripped the earth, but the epicenter remains a mystery.\"\n}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"zeile\": \"The seismograph records shattered glass.\"}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"zeile\": \"The city burned, but the true epicenter stays hidden.\"}"
+ },
+ {
+  "rolle": "Autor",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"zeile\": \"Why does the epicenter still puzzle scientists?\"}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "gemini-3.5-flash-lite",
+  "antwort": "```json\n{\"probleme\": [\n  {\"zeile\": 3, \"art\": \"falsch\", \"warum\": \"The source states that the maximum observed surface displacement was about 20 feet (6 m) and geodetic measurements show displacements of up to 28 feet (8.5 m), which is lateral/strike-slip motion, not the earth being 'lifted up' by 30 feet. Additionally, snapping of gas lines is not mentioned in the source.\"},\n  {\"zeile\": 7, \"art\": \"ungenau\", \"warum\": \"The source lists 'near Olema' and 'offshore of San Francisco northwest of the Golden Gate' under the unknown/disputed section, but does not explicitly mention scientists 'still arguing' in those exact words, making it slightly dramatic, though factually close to the text's note on uncertainty.\"}\n]}\n```"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"neu\": {\"3\": \"The fault slipped sideways up to 28 feet.\"}}"
+ },
+ {
+  "rolle": "Faktenpruefer",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"probleme\": [{\"zeile\": 6, \"art\": \"ungenau\", \"warum\": \"The source states that more recent analyses support an offshore epicenter, while historically it was assumed near Olema; 'still argue whether' implies a current binary debate, which oversimplifies the scientific evolution and current uncertainty.\"}]}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"zeile\": \"Why did San Francisco burn for several days?\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
+ },
+ {
+  "rolle": "Korrektor",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b",
+  "antwort": "{\"zeile\": \"Why did fires devastate most of San Francisco?\"}"
+ },
+ {
+  "rolle": "Beleg-Pruefer",
+  "model": "qwen/qwen3.8-27b",
+  "antwort": "{\"belegt\": false, \"zitate\": []}"
  }
 ]

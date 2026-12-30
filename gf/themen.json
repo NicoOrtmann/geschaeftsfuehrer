@@ -1,19 +1,26 @@
 {
  "geschichte": {
   "offen": [
-   "Mad Gasser of Mattoon: Twenty victims paralyzed by sweet sickly gas.",
-   "Monster of Glamis: One hidden heir locked inside a secret chamber.",
-   "Kyiv vampire: Six victims drained inside a dark railway station.",
-   "Wendigo Man: One victim's face carved with ritualistic knife marks.",
-   "Villisca axe murders: Eight skulls smashed inside locked rooms.",
+   "Somerton Man: One poisoned label ripped from a trouser pocket.",
+   "Red Barn Murder: One woman buried beneath a red barn floor.",
    "Axeman of New Orleans: Six victims hacked inside their own beds.",
    "Gatton murders: Three siblings beaten beside a stalled cart.",
    "Burger Chef murders: Four employees stabbed in a shallow woods.",
-   "Point Pleasant: Four girls killed by a shadow that left no prints.",
    "The Somerton Man: One poisoned label ripped from a trouser pocket.",
+   "Rendlesham Forest incident: 80 soldiers touched a glowing triangular craft",
+   "52-hertz whale: One lonely whale sings at a frequency unheard",
+   "Phoenix Lights: 10000 witnesses filmed a mile-wide V formation",
    "Smuttynose Island murders: Two women slaughtered inside a dark island cottage.",
    "Greenbrier Ghost: One dead bride exposed her killer from beyond.",
-   "Red Barn Murder: One woman buried beneath a red barn floor."
+   "Mad Gasser of Mattoon: Twenty victims paralyzed by sweet sickly gas.",
+   "Wendigo Man: One victim's face carved with ritualistic knife marks.",
+   "Jack the Ripper: Five throats ripped open in a single autumn",
+   "Flatwoods monster: Seven witnesses faced a ten-foot mechanical monster",
+   "Green children of Woolpit: Two green children crawled from a wolf pit",
+   "Disappearance of Maura Murray: One abandoned car locked on a dark hairpin turn.",
+   "Dancing Plague of 1518: 400 people danced until feet bled",
+   "USS Cyclops: 306 crew vanished without a single distress call",
+   "Carroll A. Deering: One ghost ship found with dinner steaming"
   ],
   "erledigt": [
    "The Dancing Plague of 1518: How 400 people in Strasbourg danced uncontrollably for weeks until collapsing.",
@@ -735,7 +742,20 @@
    "Sodder children disappearance: Five children vanished from a burning home.",
    "Voynich manuscript: One hundred parchment pages written in an unreadable cipher.",
    "Spring-heeled Jack: One clawed figure leaped over twenty foot walls.",
-   "Black Donnellys: Five family members slaughtered inside a burning farmhouse."
+   "Black Donnellys: Five family members slaughtered inside a burning farmhouse.",
+   "Monster of Glamis: One hidden heir locked inside a secret chamber.",
+   "Kyiv vampire: Six victims drained inside a dark railway station.",
+   "Villisca axe murders: Eight skulls smashed inside locked rooms.",
+   "Point Pleasant: Four girls killed by a shadow that left no prints.",
+   "Dyatlov Pass incident: Nine skulls fractured inside a slashed tent.",
+   "Black Dahlia: One severed body posed in an empty street.",
+   "The Isdal Woman: One burned body dragged across a freezing stone slope.",
+   "Devil's Footprints: 100 miles of hoofprints crossed rooftops and rivers",
+   "Mary Celeste: Ten people vanished leaving breakfast untouched on table",
+   "Roanoke Colony: 115 colonists disappeared leaving one carved word",
+   "Zodiac Killer: Five victims taunted police with unsolved cipher letters",
+   "SS Baychimo: One abandoned ship drifted 38 years unmanned",
+   "D. B. Cooper: One hijacker parachuted into a storm with cash"
   ]
  },
  "ai-tricks": {
