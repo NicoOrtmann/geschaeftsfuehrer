@@ -532,6 +532,18 @@ class Freigabe(Ablage):
         self.assertIn("Hook-Rotation", grund)
 
 
+class EinstiegsRotation(unittest.TestCase):
+    def test_gleicher_einstiegstyp_sperrt_nur_ohne_karte(self):
+        import serie
+        jetzt = datetime.datetime.now().isoformat(timespec="seconds")
+        frueher = [{"mechanismus": "ergebnis", "hook": "Ganz anderer Einstieg", "thema": "Anderes Thema", "quelle": "", "zeit": jetzt}]
+        k = {"hook": "Metas neue KI Muse hat eine Abmahnung kassiert.", "thema": "Abmahnung", "mechanismus": "ergebnis"}
+        self.assertTrue(any("Hook-Mechanismus" in g for g in serie.sperren("ai-tricks", k, frueher)))
+        self.assertEqual(serie.sperren("ai-tricks", dict(k, karte="muse-abmahnung"), frueher), [])
+        doppelt = dict(k, karte="x", hook="Ganz anderer Einstieg", thema="Anderes Thema")
+        self.assertTrue(serie.sperren("ai-tricks", doppelt, frueher), "Doppelter Hook sperrt weiter")
+
+
 class Freigegebene24(unittest.TestCase):
     def test_alle_freigegeben_und_schluss_tor_gruen(self):
         import looks

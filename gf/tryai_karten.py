@@ -478,7 +478,7 @@ def bauen(nische, cfg):
     import team
     konto = kritiker_check.konto_von(nische)
     frueher = serie.gedaechtnis(konto)
-    karte, grund = themenkarten.waehlen(konto, gesperrte_mechanismen=tuple(team.HOOK_PLAN[1] or ()))
+    karte, grund = themenkarten.waehlen(konto)
     if not karte:
         raise kritiker_check.HarteSperre(grund)
     print(f"  Themenkarte {karte['id']} ({karte['kategorie']})")
@@ -493,7 +493,7 @@ def bauen(nische, cfg):
     note = None   # fester Text: kein Skript-Kritiker
     tryai_tricks.demopruefung.pruefen(zeilen, themenkarten.beleg_text(karte))
     mech = serie.mechanismus(zeilen[0])
-    gruende = serie.sperren(nische, {"hook": zeilen[0], "thema": karte["kern"], "mechanismus": mech, "domaene": None}, frueher)
+    gruende = serie.sperren(nische, {"hook": zeilen[0], "thema": karte["kern"], "mechanismus": mech, "domaene": None, "karte": karte["id"]}, frueher)
     if gruende:
         raise kritiker_check.HarteSperre(f"vor dem Rendern: {'; '.join(gruende)}")
     stimmen.freigabe(cfg, note)

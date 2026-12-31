@@ -211,7 +211,9 @@ def sperren(nische, kandidat, frueher):
         if not wert or wert not in {e.get(feld) for e in frueher[-n:]}:
             continue
         grund = f"{name} '{wert}' wie in den letzten {n} Posts"
-        if wert in gesperrte(frueher, feld, n):
+        if feld == "mechanismus" and kandidat.get("karte"):   # Karten rotieren nach Kategorie, der Wortlaut steht fest
+            print(f"  Warnung: {grund}, Themenkarte -> keine Sperre")
+        elif wert in gesperrte(frueher, feld, n):
             gruende.append(grund)
         else:
             print(f"  Warnung: {grund}, aber aelter als {FRIST_H} h -> keine Sperre")

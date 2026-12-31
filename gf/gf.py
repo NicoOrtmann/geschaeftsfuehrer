@@ -318,7 +318,7 @@ def serie_sperre(nische, name, ordner, s):
     sperre, f0 = kritiker_check.harte_sperren(ordner / "video.mp4", hook, s.get("thema", ""), frueher[-8:])
     if sperre or not s.get("mechanismus"):   # nur S2-gebaute Videos tragen Mechanismus/Domaene/Familie (Altbestand: S1-Tore)
         return sperre, f0
-    g = serie.sperren(nische, dict(serie_felder(s), hook=hook, thema=s.get("thema", ""), quelle=s.get("quelle", "")), frueher)
+    g = serie.sperren(nische, dict(serie_felder(s), hook=hook, thema=s.get("thema", ""), quelle=s.get("quelle", ""), karte=s.get("karte")), frueher)
     return ("; ".join(g) if g else None), f0
 
 
