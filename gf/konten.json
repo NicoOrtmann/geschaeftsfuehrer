@@ -5,12 +5,12 @@
   "nischen": [
    "ai-tricks"
   ],
-  "max_pro_tag": 4,
+  "max_pro_tag": 2,
   "privacy": "PUBLIC_TO_EVERYONE",
   "name": "@tryai.nico"
  },
  "neu": {
-  "aktiv": true,
+  "aktiv": false,
   "accountId": "6b16dae57554bf5c8de12d87",
   "nischen": [
    "geschichte"
