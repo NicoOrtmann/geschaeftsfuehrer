@@ -2,7 +2,7 @@
 benennt Schnitte, die nicht passen (falsche Epoche, modernes Zeug, Text/Wasserzeichen, Bild passt nicht zum Satz),
 und gibt eine Gesamtnote. team.py ersetzt die schlechten Bilder und rendert einmal neu."""
 import base64, json, os, subprocess, urllib.request, pathlib
-import auto, gehirn
+import auto, gehirn, noten
 
 
 def raster(ordner, schnitte):
@@ -109,23 +109,37 @@ LETZTES_MODELL = [None]   # welches Modell zuletzt als Video-Kritiker geantworte
 
 def _rang(u):
     """Beste Fassung: erst ohne harte Sperre, dann weniger Verstoesse, dann hoehere Note."""
-    return (-len(u.get("harte_sperren") or []), float(u["note"]))
+    note = u.get("note")   # ohne Note (Kritiker weg) zählt nur die Messung
+    return (-len(u.get("harte_sperren") or []), -1.0 if note is None else float(note))
 
 
-def umbau_schleife(ordner, krit, neu_bauen, zielnote, runden=4, minuten=45, sperren=None):
+def umbau_schleife(ordner, krit, neu_bauen, zielnote, runden=4, minuten=45, sperren=None, note_pflicht=True):
     """S1: Autor <-> Kritiker, bis die Note >= zielnote ist. Hoechstens `runden` Kritiker-Runden (Runde 1 = erster Schnitt)
     oder `minuten` Minuten. krit() -> Urteil-dict oder None; neu_bauen(probleme) baut ordner/video.mp4 neu (Autor bekommt die Kritik).
     Die beste Fassung bleibt als video.mp4 liegen. Liefert (bestes Urteil, Protokoll je Runde).
-    Kritiker beim ERSTEN Schnitt nicht erreichbar -> RuntimeError (Slot-Fehler, nie still auslassen).
+    Kritiker beim ERSTEN Schnitt nicht erreichbar -> RuntimeError (Slot-Fehler, nie still auslassen), aber nur mit
+    note_pflicht. Ohne (31.12.) gibt es Note None und die Messung per Code, damit die harten Sperren weiter greifen.
     Nico 12.12.: sperren(urteil) -> [{code, text}] = harte Code-Sperren. Solange eine greift, wird umgebaut - mit GENAU diesen
     Fehlern als Auftrag, auch wenn die Note reicht. Bleibt nach `runden` eine Sperre: urteil["harte_sperren"] (Slot auslassen).
     Code 'laenge' ist per Bild-Umbau nicht behebbar -> sofort Ende."""
     import shutil, time
     start = time.time()
-    urteil = krit()
-    if not urteil or urteil.get("note") is None:
+
+    def bewerten():
+        u = krit()
+        if u and u.get("note") is not None:
+            return u
+        if note_pflicht:
+            return None
+        import kritiker_check
+        print("  Video-Kritiker ohne Note, Noten-Sperre aus -> nur Code-Messung")
+        return {"note": None, "probleme": [], "messung": kritiker_check.messen(ordner / "video.mp4")}
+
+    zahl = lambda n: None if n is None else float(n)
+    urteil = bewerten()
+    if not urteil:
         raise RuntimeError("Video-Kritiker nicht erreichbar oder ohne Note -> Slot-Fehler")
-    note = float(urteil["note"])
+    note = zahl(urteil["note"])
     pruef = (lambda u: (sperren(u) if sperren else []))
     urteil["harte_sperren"] = pruef(urteil)
     protokoll = [{"runde": 1, "note": note, "kritiker": LETZTES_MODELL[0], "sek": round(time.time() - start),
@@ -136,7 +150,7 @@ def umbau_schleife(ordner, krit, neu_bauen, zielnote, runden=4, minuten=45, sper
     sichern()
     for runde in range(2, runden + 1):
         harte = bestes.get("harte_sperren") or []
-        if not harte and float(bestes["note"]) >= zielnote:
+        if not harte and (bestes["note"] is None or float(bestes["note"]) >= zielnote):
             break
         if any(v["code"] == "laenge" for v in harte):
             print("  Harte Sperre Laenge: per Bild-Umbau nicht behebbar -> keine weiteren Runden")
@@ -156,21 +170,21 @@ def umbau_schleife(ordner, krit, neu_bauen, zielnote, runden=4, minuten=45, sper
             protokoll.append({"runde": runde, "note": None, "fehler": str(e)[:150], "sek": round(time.time() - start)})
             continue
         try:
-            u2 = krit()
+            u2 = bewerten()
         except Exception as e:   # Review 12.12.: ffmpeg/ffprobe-Fehler duerfen die beste Fassung nicht verlieren
             print(f"  Kritiker Runde {runde} fehlgeschlagen: {str(e)[:120]}")
             u2 = None
         n2 = u2.get("note") if u2 else None
-        if n2 is not None:
+        if u2:
             u2["harte_sperren"] = pruef(u2)
-        protokoll.append({"runde": runde, "note": float(n2) if n2 is not None else None, "kritiker": LETZTES_MODELL[0],
+        protokoll.append({"runde": runde, "note": zahl(n2), "kritiker": LETZTES_MODELL[0],
                           "sek": round(time.time() - start), "sperren": [v["code"] for v in (u2 or {}).get("harte_sperren") or []]})
-        if n2 is not None and _rang(u2) > _rang(bestes):
+        if u2 and _rang(u2) > _rang(bestes):
             bestes, beste_runde = u2, runde
             shutil.copy(ordner / "video.mp4", ordner / "video_best.mp4")
             sichern()
-        elif n2 is None:
-            print("  Kritiker im Umbau nicht erreichbar -> beste bewertete Fassung bleibt, Schleife endet")
+        if n2 is None and (not u2 or not bestes.get("harte_sperren")):
+            print("  Kritiker im Umbau nicht erreichbar -> beste Fassung bleibt, Schleife endet")
             break
     shutil.copy(ordner / "video_best.mp4", ordner / "video.mp4")
     if (ordner / "video_kritik_best.json").exists():   # Kritik-Datei passt zur gewaehlten Fassung
@@ -193,10 +207,7 @@ def sperre_pruefen(ordner, note, mindestnote, aktiv=False, harte=None):
         print(f"  SPERREN: {grund}" if os.environ.get("GITHUB_ACTIONS") != "true" else "  SPERREN: harte Sperre")
         (ordner / "SPERREN").write_text(grund + "\n", encoding="utf-8")
         return True
-    try:
-        ok = note is not None and float(note) >= float(mindestnote)
-    except (TypeError, ValueError):
-        ok = False
+    ok = noten.genuegt(note, {"mindestnote": mindestnote})
     if not ok and not aktiv:
         if os.environ.get("GITHUB_ACTIONS") != "true":   # oeffentliche Logs: keine Noten
             print(f"  Note {note} < {mindestnote}, Noten-Sperre AUS (Kalibrierung trennt noch nicht) -> nur harte Sperren entscheiden")

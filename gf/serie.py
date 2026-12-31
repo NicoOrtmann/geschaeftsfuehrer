@@ -8,7 +8,7 @@ Harte Sperren als Code (Nico 11.12.): Hook/Thema Jaccard >= 0,5 (letzte 8, kriti
 gleiche Aufgaben-Domaene wie einer der letzten 5, gleicher Hook-Mechanismus wie einer der letzten 3.
 Hook-Bibliothek: 8 Typen (SYNTHESE 11.12. Abschnitt 3), Rotation = am laengsten nicht benutzter erlaubter Typ;
 Echoes 'zahl' (Zahl + Grauen) hoechstens 25 % der letzten 8."""
-import json, os, pathlib, re
+import datetime, json, os, pathlib, re
 
 ROOT = pathlib.Path(__file__).parent
 ENTWUERFE = ROOT / "out" / "_entwuerfe.json"   # Review 13.12.: nicht unter gf/*.json (Workflow-git-add-Schleife)
@@ -16,6 +16,7 @@ N_GEDAECHTNIS = 15
 SPERRE_MECHANISMUS = 3
 SPERRE_DOMAENE = 5
 SPERRE_FAMILIE = 2
+FRIST_H = 72   # 31.12.: ohne Zeitgrenze sperrten dieselben letzten Posts nach einer Pause für immer
 ZAHL_QUOTE_ECHOES = 0.25
 
 # Hook-Bibliothek: Typ -> (Beschreibung fuers Modell, Muster fuer beide Sprachen). Reihenfolge = Prioritaet der Erkennung.
@@ -149,13 +150,29 @@ def gedaechtnis(konto, n=N_GEDAECHTNIS, posted=None):
     return [eintrag(v) for v in sorted(liste, key=lambda v: str(v.get("zeit", "")))[-n:]]
 
 
+def frisch(e):
+    """Jünger als FRIST_H? Ohne lesbaren Zeitstempel ja: unbekanntes Alter lockert keine Sperre."""
+    try:
+        t = datetime.datetime.fromisoformat(str(e.get("zeit") or ""))
+    except ValueError:
+        return True
+    if t.tzinfo:
+        t = t.astimezone().replace(tzinfo=None)
+    return datetime.datetime.now() - t <= datetime.timedelta(hours=FRIST_H)
+
+
+def gesperrte(frueher, feld, n):
+    """Werte von `feld` aus den letzten n Posts, die noch sperren."""
+    return {e[feld] for e in frueher[-n:] if e.get(feld) and frisch(e)}
+
+
 def mechanismus_plan(nische, frueher, sprache="en"):
     """Rotation: erlaubte Typen (nicht in den letzten 3; Echoes zahl <= 25 % der letzten 8), der am laengsten
     nicht benutzte zuerst. -> (geordnete Liste erlaubter Typen, gesperrte Typen)."""
     typen = TYP_KANAL.get(nische, list(HOOKS))
-    gesperrt = {e["mechanismus"] for e in frueher[-SPERRE_MECHANISMUS:]}
+    gesperrt = gesperrte(frueher, "mechanismus", SPERRE_MECHANISMUS)
     if nische == "geschichte":
-        letzte8 = [e["mechanismus"] for e in frueher[-8:]]
+        letzte8 = [e["mechanismus"] for e in frueher[-8:] if frisch(e)]
         if letzte8 and (letzte8.count("zahl") + 1) / (len(letzte8) + 1) > ZAHL_QUOTE_ECHOES:
             gesperrt.add("zahl")
     zuletzt = {t: max([i for i, e in enumerate(frueher) if e["mechanismus"] == t], default=-1) for t in typen}
@@ -187,12 +204,17 @@ def sperren(nische, kandidat, frueher):
     if q and any(_norm(e["quelle"]).lower() == q for e in frueher):
         gruende.append(f"Quelle schon benutzt: {kandidat.get('quelle')}")
     m = kandidat.get("mechanismus") or mechanismus(kandidat.get("hook", ""))
-    if m in {e["mechanismus"] for e in frueher[-SPERRE_MECHANISMUS:]}:
-        gruende.append(f"Hook-Mechanismus '{m}' wie in den letzten {SPERRE_MECHANISMUS} Posts")
+    rotation = [("mechanismus", m, SPERRE_MECHANISMUS, "Hook-Mechanismus")]
     if nische == "ai-tricks":
-        d = kandidat.get("domaene")
-        if d and d in {e["domaene"] for e in frueher[-SPERRE_DOMAENE:]}:
-            gruende.append(f"Aufgaben-Domaene '{d}' wie in den letzten {SPERRE_DOMAENE} Posts")
+        rotation.append(("domaene", kandidat.get("domaene"), SPERRE_DOMAENE, "Aufgaben-Domaene"))
+    for feld, wert, n, name in rotation:
+        if not wert or wert not in {e.get(feld) for e in frueher[-n:]}:
+            continue
+        grund = f"{name} '{wert}' wie in den letzten {n} Posts"
+        if wert in gesperrte(frueher, feld, n):
+            gruende.append(grund)
+        else:
+            print(f"  Warnung: {grund}, aber aelter als {FRIST_H} h -> keine Sperre")
     # Themenfamilie rotiert bei der Themenwahl (billig, mit Ausweg), nicht als Sperre nach dem teuren Bau (Review 13.12.)
     return gruende
 

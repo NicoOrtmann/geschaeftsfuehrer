@@ -197,8 +197,6 @@ def hoer_kritiker(kandidaten, thema):
 
 LETZTE_INFO = {}   # S1: el_zeichen + ausweichstimme des letzten Aufrufs -> script.json -> Tagesbericht
 
-STIMMEN_MINDESTNOTE = 8   # S1: ElevenLabs erst, wenn das SKRIPT schon >= 8 hat
-
 
 def skriptnote(wert):
     if isinstance(wert, bool) or not isinstance(wert, (float, int, str)):
@@ -212,14 +210,14 @@ def skriptnote(wert):
 
 def sperre_vor_dienst(cfg, skript_note):
     """(Kürzel, Meldung), wenn schon vor dem ersten Dienstaufruf feststeht, dass ElevenLabs nicht spricht. Sonst None."""
-    import tonabnahme
+    import noten, tonabnahme
     if cfg.get("nur_elevenlabs") and not tonabnahme.profil("elevenlabs", cfg):
         return "stimmprofil_fehlt", "Stimmprofil fehlt"
     note = skriptnote(skript_note)
-    if cfg.get("elevenlabs") and note is None:
-        return "skript_note_fehlt", "Skript-Note fehlt"
-    if cfg.get("elevenlabs") and note < STIMMEN_MINDESTNOTE:
-        return "skript_note_unter_8", f"Skript-Note {note} < {STIMMEN_MINDESTNOTE} -> kein ElevenLabs (Stimmen-Budget)"
+    if cfg.get("elevenlabs") and noten.sperrt(note, cfg):
+        if note is None:
+            return "skript_note_fehlt", "Skript-Note fehlt"
+        return "skript_note_unter_8", f"Skript-Note {note} < {noten.mindest(cfg)} -> kein ElevenLabs (Stimmen-Budget)"
 
 
 def freigabe(cfg, skript_note):
@@ -231,14 +229,16 @@ def freigabe(cfg, skript_note):
 
 def stimme(zeilen, cfg, ordner, thema, skript_note=None):
     """Erzeugt alle verfuegbaren Fassungen, Kritiker waehlt, schreibt voice.mp3. Liefert (woerter, art, kritik).
-    Mit cfg["elevenlabs"] spricht ElevenLabs (Nicos Abo, echte Wortzeiten), aber nur bei Skript-Note >= 8 und im Tageslimit (S1);
+    Mit cfg["elevenlabs"] spricht ElevenLabs (Nicos Abo, echte Wortzeiten) im Tageslimit (S1); die Skript-Note sperrt nur laut noten.sperrt;
     sonst Ausweichstimme (Gemini-TTS, sonst bisheriger Fallback), in LETZTE_INFO["ausweichstimme"] markiert."""
-    import tonabnahme
+    import noten, tonabnahme
     soll_motor = "elevenlabs" if cfg.get("elevenlabs") or cfg.get("nur_elevenlabs") else "gemini"
     skript_note = skriptnote(skript_note)
     LETZTE_INFO.clear()
     LETZTE_INFO.update(soll_motor=soll_motor, soll_profil=tonabnahme.profil(soll_motor, cfg))
     LETZTE_INFO.update(el_zeichen=0, ausweichstimme=None, skript_note=skript_note)
+    if cfg.get("elevenlabs") and not noten.pflicht(cfg) and not noten.genuegt(skript_note, cfg):
+        print("  Skript-Note fehlt oder unter Mindestnote, Noten-Sperre aus -> nur protokolliert")
     grund, meldung = sperre_vor_dienst(cfg, skript_note) or (None, None)
     if grund and cfg.get("nur_elevenlabs"):
         LETZTE_INFO["sperrgrund"] = grund

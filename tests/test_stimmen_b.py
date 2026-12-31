@@ -21,7 +21,7 @@ class Profile(unittest.TestCase):
         channels = json.loads((root / "nischen.json").read_text(encoding="utf-8"))
         for channel, expected in (("ai-tricks", ("Ben", .30, .62, 1.01)),
                                   ("geschichte", ("David", .32, .56, .97))):
-            cfg = channels[channel]
+            cfg = dict(channels[channel], noten_sperre_aktiv=True)
             el = cfg["elevenlabs"]
             self.assertEqual(tuple(el[k] for k in ("name", "stability", "style", "speed")), expected)
             self.assertEqual((el["modell"], el["similarity"]), ("eleven_v4", .8))

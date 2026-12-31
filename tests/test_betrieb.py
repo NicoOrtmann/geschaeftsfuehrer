@@ -29,7 +29,7 @@ class Betrieb(unittest.TestCase):
     def test_regulaer(self):
         self.assertTrue(getattr(sys, "offline_guard", False))
         o = ROOT / "gf/out/fixture/spanisch-lernplan-synthetisch"
-        cfg = {"elevenlabs":{"voice_id":"Probe"}}
+        cfg = {"elevenlabs":{"voice_id":"Probe"}, "noten_sperre_aktiv": True}
         profil = tonabnahme.profil("elevenlabs", cfg)
         s = dict(stimme="elevenlabs", soll_motor="elevenlabs", stimmprofil=profil,
                  soll_profil=profil, zeilen=["Probe"], video_note=9, skript_note=8)

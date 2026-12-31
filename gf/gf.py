@@ -11,7 +11,7 @@ import datetime, json, os, pathlib, sys, traceback
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).parent
 sys.path.insert(0, str(ROOT))
-import auto, gehirn, post, termine, wochenbrief  # noqa: E402
+import auto, gehirn, noten, post, termine, wochenbrief  # noqa: E402
 
 VAULT = pathlib.Path(os.environ.get("VAULT_DIR", ROOT.parent / "vault"))
 GF_VAULT = VAULT / "02 Projekte" / "00 Aktiv" / "Geschaeftsfuehrer"
@@ -140,6 +140,10 @@ def _produziere(nische, daten):
         # Keine weitere Videozeile, die den vorigen Ausgang überschreiben würde.
         log("duplikat", **daten, nische=nische, grund="Termin gemeldet oder Ausgang offen, kein Neubau")
         return
+    if pausiert(nische):
+        log("video", **daten, nische=nische, post="ausgelassen (Kanal pausiert, nicht gebaut)", sperrt=True)
+        print(f"{nische}: Kanal pausiert -> nicht gebaut")
+        return
     try:                      # Zahlen vor jedem Video frisch holen -> alle Rollen sehen den aktuellen Stand (Nico 08.12.)
         import lernen
         lernen.main()
@@ -194,6 +198,7 @@ def _produziere(nische, daten):
                **({} if CI else {"skript_note": d.get("skript_note"), "el_zeichen": d.get("el_zeichen")}),   # Review 12.12.: Kontodetails nicht ins oeffentliche Repo-Log
                "ausweichstimme": d.get("ausweichstimme"),
                "note_unter_mindest": (ordner / "NOTE_UNTER_MINDEST").exists(),
+               "skript_note_unter_mindest": "skript_note" in d and not noten.genuegt(d["skript_note"], auto.NICHEN[nische]),
                "stimme": d.get("stimme"), "experiment_geplant": auftrag.get("experiment"), "ordner": ordner.name, "sperrt": sperrt}
     if sperrt or (ordner / "SPERREN").exists():
         grund = (ordner / "SPERREN").read_text(encoding="utf-8").strip() if (ordner / "SPERREN").exists() else ""
@@ -229,6 +234,33 @@ def _archivieren(ordner, nische, gepostet):
     except Exception as e:
         print(f"  Archiv nicht geschrieben: {str(e)[:150]}")
         return None
+
+
+def pausiert(nische):
+    """Die Abteilung hat ein Konto, aber kein aktives (konten.json) -> nichts bauen, keine Stimm-Zeichen verbrauchen."""
+    datei = ROOT / "konten.json"
+    konten = json.loads(datei.read_text(encoding="utf-8")) if datei.exists() else {}
+    eigene = [k for k in konten.values() if nische in k["nischen"]]
+    return bool(eigene) and not any(k.get("aktiv") for k in eigene)
+
+
+AUSFALL_H = 24
+
+
+def ausfall_pruefen():
+    """31.12.: Alarm, wenn seit AUSFALL_H kein Post belegt ist (Annahme durch Zernio). Nur bei eingeschaltetem Posten und
+    einmal je Ausfall: gemerkt wird der letzte belegte Post, nach dem gemeldet wurde."""
+    if os.environ.get("GF_POSTEN", "1") != "1":
+        return
+    letzter = max((str(v.get("zeit", "")) for v in _marker().values() if v.get("status_s1") == "gepostet"), default="")
+    if letzter and datetime.datetime.now() - datetime.datetime.fromisoformat(letzter) <= datetime.timedelta(hours=AUSFALL_H):
+        return
+    datei = ROOT / "ausfall_alarm.json"   # gf/*.json sichert der Workflow mit dem Zustand
+    if datei.exists() and json.loads(datei.read_text(encoding="utf-8")).get("nach") == letzter:
+        return
+    if _push(f"Seit {AUSFALL_H} h kein belegter Post", f"Letzter belegter Post: {letzter or 'keiner'}. Logs und Sperren pruefen."):
+        datei.write_text(json.dumps({"nach": letzter}), encoding="utf-8")
+        log("alarm", grund=f"seit {AUSFALL_H} h kein belegter Post")
 
 
 def tageslimit_erreicht(nische):
@@ -544,6 +576,7 @@ def ueberwachung(datum=None, pushen=True):
     vorher = _noten(_tag((tag - datetime.timedelta(days=1)).isoformat())) + _noten(_tag((tag - datetime.timedelta(days=2)).isoformat()))
     med, med_vorher = (statistics.median(noten) if noten else None), (statistics.median(vorher) if vorher else None)
     ausweich = [v for v in videos if v.get("ausweichstimme")]
+    schwach = [v for v in videos if v.get("note_unter_mindest") or v.get("skript_note_unter_mindest")]
     luecke = bilanz["ausfallquote"] is None
     prozent = f"{round(anteil * 100)} %" if anzahl else "keine Laufdaten"
     text = (f"S1-Ueberwachung {tag}. {termine.bericht(bilanz)}\n"
@@ -551,6 +584,7 @@ def ueberwachung(datum=None, pushen=True):
             f"{len(gesperrt)} gesperrt/Duplikat/Limit, {len(fehler)} Fehler). Noten {sorted(noten)}"
             + (f", Median {med} (2 Vortage: {med_vorher})" if med is not None else "") + "."
             + (f" Ausweichstimme {len(ausweich)}x." if ausweich else "")
+            + (f" Skript- oder Videonote fehlt oder liegt unter Mindestnote {len(schwach)}x." if schwach else "")
             + "".join(f"\n- FEHLER {z.get('nische')}: {str(z.get('fehler'))[:160]}" for z in fehler)
             + "".join(f"\n- HARTE SPERRE {v.get('nische')}: {str(v.get('post'))[:200]}" for v in videos if "harte Sperre" in str(v.get("post"))))
     if luecke:
@@ -613,3 +647,9 @@ if __name__ == "__main__":
         log("fehler", nische=a[1] if len(a) > 1 else a[0], fehler=f"unerwartet: {str(e)[:300]}")
         traceback.print_exc()
         raise SystemExit(1)
+    finally:   # auch nach einem Slot-Fehler
+        if a[0] in ("produziere", "bericht"):
+            try:
+                ausfall_pruefen()
+            except Exception as e:
+                print(f"  Ausfall-Alarm nicht geprueft: {str(e)[:100]}")

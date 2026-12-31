@@ -101,6 +101,7 @@ class Gedaechtnis(unittest.TestCase):
         self.assertEqual(g, sorted(g, key=lambda e: e["zeit"]))
 
     def test_rotation_sperrt_letzte_drei_und_echoes_zahlquote(self):
+        self.enterContext(patch.object(serie, "FRIST_H", 10**6))   # feste Daten: hier zählt nur die Anzahl
         self.schreibe(posted_aus(TRYAI_ALT, "tryai") | posted_aus(ECHOES_ALT, "neu"))
         erlaubt, gesperrt = serie.mechanismus_plan("ai-tricks", serie.gedaechtnis("tryai"))
         self.assertEqual(set(gesperrt), {"warnung", "zahl"})
@@ -110,6 +111,7 @@ class Gedaechtnis(unittest.TestCase):
         self.assertEqual(len(erlaubt) + len(gesperrt), 8)
 
     def test_konstruierter_doppel_hook_wird_gesperrt(self):
+        self.enterContext(patch.object(serie, "FRIST_H", 10**6))   # feste Daten: hier zählt nur die Anzahl
         self.schreibe(posted_aus(TRYAI_ALT, "tryai"))
         frueher = serie.gedaechtnis("tryai")
         g = serie.sperren("ai-tricks", {"hook": "Hör auf, ChatGPT so zu fragen!", "thema": "neu", "domaene": "kreativ"}, frueher)
@@ -130,6 +132,7 @@ class Gedaechtnis(unittest.TestCase):
         self.assertTrue(any("Jaccard" in x for x in g), g)
 
     def test_domaene_letzte_fuenf_und_familie_letzte_zwei(self):
+        self.enterContext(patch.object(serie, "FRIST_H", 10**6))   # feste Daten: hier zählt nur die Anzahl
         self.schreibe(posted_aus(TRYAI_ALT, "tryai", ["lernplan"] * 8) | posted_aus(ECHOES_ALT, "neu"))
         g = serie.sperren("ai-tricks", {"hook": "POV: x", "thema": "y", "domaene": "lernen"}, serie.gedaechtnis("tryai"))
         self.assertTrue(any("Domaene 'lernen'" in x for x in g), g)

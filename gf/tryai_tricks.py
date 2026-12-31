@@ -2,7 +2,7 @@
 Ideen-Chef -> beide Prompts laufen wirklich ueber FreeLLM -> Autor (sieht die echten Antworten) -> Kritiker (+1 Ueberarbeitung, Neubewertung)
 -> Ehrlichkeits-Pruefer -> ElevenLabs (Noah) -> Remotion-Vorlage TryTricks -> Video-Kritiker auf Bildraster."""
 import datetime, json, pathlib, re, shutil, subprocess
-import auto, gehirn, kritiker_check, kritiker_video, stimmen, demopruefung
+import auto, gehirn, kritiker_check, kritiker_video, noten, stimmen, demopruefung
 
 STUDIO = pathlib.Path(__file__).parent.parent / "studio"
 STARK = "gpt-oss-120b"
@@ -256,7 +256,7 @@ def skript(k, a, b, nische, cfg, erz="klassisch"):
     autor_modell = team.ROLLEN_LOG[-1].get("model") if team.ROLLEN_LOG else None
     bewertet = tuple(d["zeilen"])
     note, r = _skript_note(d, autor_modell, nische, cfg)
-    if note is not None and note < stimmen.STIMMEN_MINDESTNOTE and r.get("fixes"):
+    if note is not None and not noten.genuegt(note, cfg) and r.get("fixes"):
         try:
             neu = _autor(k, a, b, nische, cfg, kritik="; ".join(map(str, r["fixes"]))[:600], erzaehlung=erz)
             if _gueltig(neu) and tuple(neu["zeilen"]) != bewertet:
@@ -582,7 +582,7 @@ def bauen(nische, cfg, thema):
     random.shuffle(ersatz)
     if not thema or len(str(thema)) < 8 or kritiker_check.aehnlich("", thema, frueher):
         thema = None
-    dom_gesperrt = sorted({e["domaene"] for e in frueher[-serie.SPERRE_DOMAENE:] if e.get("domaene")})
+    dom_gesperrt = sorted(serie.gesperrte(frueher, "domaene", serie.SPERRE_DOMAENE))
     # Waechter 21.12.: gesperrte Domaene/Anhang-Konzepte verbrauchten 2 von 3 Versuchen -> nur echte Experimente zaehlen (max. 3),
     # insgesamt hoechstens 6 Konzepte
     experimente = set()
@@ -706,7 +706,8 @@ def bauen(nische, cfg, thema):
 
     mindestnote = cfg.get("mindestnote", 8)
     urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema, hook=d["zeilen"][0]), neu_bauen, mindestnote,
-                                                      sperren=kritiker_check.sperren_fuer(ordner, d, cfg, woerter=woerter))
+                                                      sperren=kritiker_check.sperren_fuer(ordner, d, cfg, woerter=woerter),
+                                                      note_pflicht=noten.pflicht(cfg))
     note = urteil.get("note")
     stil = stile.get(next(r["runde"] for r in protokoll if r.get("beste")), stil)
     sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote, cfg.get("noten_sperre_aktiv", False), harte=urteil.get("harte_sperren"))
@@ -761,7 +762,8 @@ def _studio_bauen(fmt, k, a, b, d, nische, cfg, thema, wahl=None):
 
     mindestnote = cfg.get("mindestnote", 8)
     urteil, protokoll = kritiker_video.umbau_schleife(ordner, lambda: video_kritik(ordner, thema, nische=nische, hook=d["zeilen"][0]), neu_bauen, mindestnote,
-                                                      sperren=kritiker_check.sperren_fuer(ordner, d, cfg, woerter=woerter))
+                                                      sperren=kritiker_check.sperren_fuer(ordner, d, cfg, woerter=woerter),
+                                                      note_pflicht=noten.pflicht(cfg))
     note = urteil.get("note")
     plan = plaene.get(next(r["runde"] for r in protokoll if r.get("beste")), plan)
     sperrt = kritiker_video.sperre_pruefen(ordner, note, mindestnote, cfg.get("noten_sperre_aktiv", False), harte=urteil.get("harte_sperren"))

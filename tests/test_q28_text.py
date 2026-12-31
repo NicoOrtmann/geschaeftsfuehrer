@@ -28,6 +28,7 @@ class Text(unittest.TestCase):
                               (tricks, "konzept", idee()), (tricks, "ausfuehren", (A, B)),
                               (tricks, "richter", True), (tryai_studio, "format_waehlen", "studio")]:
             self.enterContext(patch.object(obj, key, return_value=val))
+        self.enterContext(patch.dict(auto.NICHEN["ai-tricks"], noten_sperre_aktiv=True))
         self.texte = [TEXT]
         self.noten = [9]
         self.kritik, self.belege = [], []

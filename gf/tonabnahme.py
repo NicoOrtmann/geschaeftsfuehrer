@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import subprocess
 
+import noten
+
 REGISTER = Path(__file__).resolve().parents[1] / "tonabnahmen.lokal.json"
 MOTOREN = {"elevenlabs", "gemini", "kokoro", "edge"}
 
@@ -69,8 +71,7 @@ def automatisch(ordner, nische, cfg):
         if (not erwartet or s.get("ausweichstimme") or motor != s.get("soll_motor")
                 or motor != s.get("stimme") or erwartet != s.get("soll_profil")
                 or erwartet != s.get("stimmprofil") or not s.get("zeilen")
-                or not cfg.get("mindestnote", 8) <= float(s["video_note"]) <= 10
-                or not 8 <= float(s["skript_note"]) <= 10
+                or noten.sperrt(s.get("video_note"), cfg) or noten.sperrt(s.get("skript_note"), cfg)
                 or (ordner / "SPERREN").exists()):
             return None
         if nische == "geschichte":

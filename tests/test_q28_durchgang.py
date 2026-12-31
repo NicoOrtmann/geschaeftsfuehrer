@@ -208,21 +208,25 @@ class Durchgang(unittest.TestCase):
         self.zulaessig("ai-tricks")
 
     def test_echoes_knapp_gesperrt(self):
+        self.enterContext(patch.dict(auto.NICHEN["geschichte"], noten_sperre_aktiv=True))
         self.antworten["Stil-Kritiker"] = lambda p: {"scores": [7.9] * p.count('"nr"')}
         self.lauf("geschichte", "Notenschnitt 7,975", "skript_note_unter_8", "Fehler")
         self.assertEqual(self.zahl["Bilder"], 0)
 
     def test_tryai_knapp_gesperrt(self):
+        self.enterContext(patch.dict(auto.NICHEN["ai-tricks"], noten_sperre_aktiv=True))
         self.antworten["Kritiker"] = {"note": 7.99, "fixes": []}
         self.lauf("ai-tricks", "Note 7,99", "skript_note_unter_8", "Fehler")
 
     def test_echoes_ohne_kritiker(self):
+        self.enterContext(patch.dict(auto.NICHEN["geschichte"], noten_sperre_aktiv=True))
         for name in team.KRITIKER:
             self.antworten[name] = lambda p: ("autor-modell", {"scores": [10] * p.count('"nr"')})
         self.lauf("geschichte", "nur Autorenmodell als Kritiker", "skript_note_fehlt", "Fehler")
         self.assertEqual(self.zahl["Bilder"], 0)
 
     def test_tryai_ohne_kritiker(self):
+        self.enterContext(patch.dict(auto.NICHEN["ai-tricks"], noten_sperre_aktiv=True))
         self.antworten["Kritiker"] = ("autor-modell", {"note": 10})
         self.lauf("ai-tricks", "nur Autorenmodell als Kritiker", "skript_note_fehlt", "Fehler")
 
@@ -251,6 +255,7 @@ class Durchgang(unittest.TestCase):
         self.lauf("geschichte", "Faktenprüfung antwortet {}", "Faktenprüfung ohne gültige Antwort", "Fehler")
 
     def test_echoes_neuer_schluss_wird_mitgeprueft(self):
+        self.enterContext(patch.dict(auto.NICHEN["geschichte"], noten_sperre_aktiv=True))
         self.antworten["Chefredakteur"] = {"titel": "Eldham", "zeilen": [*ECHOES[:-1], "What do you think happened there?"]}
         self.antworten["Autor"] = lambda p: {"zeile": ECHOES[-1]} if "HARD RULE" in p else self.standard("Autor", p, {})
         self.antworten["Stil-Kritiker"] = lambda p: {"scores": [7] * p.count('"nr"')}

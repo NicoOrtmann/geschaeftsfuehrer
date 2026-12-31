@@ -209,7 +209,7 @@ try:
     elevenlabs.tts = lambda *a: aufrufe.append(1) or (_ for _ in ()).throw(AssertionError("ElevenLabs aufgerufen!"))
     stimmen.sprechfassung = lambda z, motor, s, o, stil="": (TMP / f"{motor}.wav", [(0, 1, "a")])
     stimmen.subprocess = types.SimpleNamespace(run=lambda *a, **k: None)
-    cfg = {"elevenlabs": {"voice_id": "x", "name": "Ben"}, "gemini_stimme": "Puck"}
+    cfg = {"elevenlabs": {"voice_id": "x", "name": "Ben"}, "gemini_stimme": "Puck", "noten_sperre_aktiv": True}
     w, art, krit = stimmen.stimme(["a"], cfg, TMP, "t", skript_note=7)
     print("  Skript-Note 7 ->", art, "|", stimmen.LETZTE_INFO)
     pruef(not aufrufe and art == "gemini" and stimmen.LETZTE_INFO["ausweichstimme"] == "skript_note_unter_8"

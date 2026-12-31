@@ -114,7 +114,7 @@ class Ton(unittest.TestCase):
 
     def test_ausweichmerkmal(self):
         with patch.object(stimmen, "sprechfassung", return_value=(self.ton, [])), patch.object(stimmen.subprocess, "run"):
-            _, motor, _ = stimmen.stimme(["Test"], {"elevenlabs":{"voice_id":"Probe"}}, self.o, "Test", skript_note=7)
+            _, motor, _ = stimmen.stimme(["Test"], {"elevenlabs":{"voice_id":"Probe"}, "noten_sperre_aktiv": True}, self.o, "Test", skript_note=7)
             self.assertEqual(stimmen.LETZTE_INFO["soll_motor"], "elevenlabs")
             self.assertEqual(stimmen.LETZTE_INFO["ausweichstimme"], "skript_note_unter_8")
             self.assertEqual(motor, "gemini")

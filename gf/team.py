@@ -634,6 +634,7 @@ def einstiegsrahmen(zusatz=""):
 
 def kritiker_runde(varianten, quelle, nische, cfg):
     from decimal import Decimal
+    import noten as regel
     urteile, unbrauchbar = {}, set()
     schreiber = autoren()
     summen = [Decimal(0)] * len(varianten)
@@ -677,9 +678,9 @@ def kritiker_runde(varianten, quelle, nische, cfg):
     if urteile and not unbrauchbar:
         mittel = summen[best] / len(urteile)
         note = float(mittel)
-        if mittel < 8 <= note:
+        if mittel < regel.mindest(cfg) <= note:
             import math
-            note = math.nextafter(8, 0)
+            note = math.nextafter(regel.mindest(cfg), 0)
     print(f"  Kritiker ({len(urteile)}): Variante {best}" +
           (f", Skript-Note {note}" if os.environ.get("GITHUB_ACTIONS") != "true" else ""))
     return best, urteile, note
@@ -1162,7 +1163,7 @@ def _einstieg_binden(d, quelle, nische, cfg, urteile):
 
 
 def _bauen(nische, bisher, *, vorcheck_versuche=3):
-    import kritiker_check
+    import kritiker_check, noten
 
     ROLLEN_LOG.clear()
     TORE.clear()
@@ -1315,10 +1316,11 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
             schnitte[:] = m["schnitte"]
 
         urteil, protokoll = kritiker_video.umbau_schleife(ordner, krit, neu_bauen, mindestnote,
-                                                          sperren=kritiker_check.sperren_fuer(ordner, d, cfg, woerter=woerter))
+                                                          sperren=kritiker_check.sperren_fuer(ordner, d, cfg, woerter=woerter),
+                                                          note_pflicht=noten.pflicht(cfg))
     else:
         urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema)
-        if urteil is None:
+        if urteil is None and noten.pflicht(cfg):
             raise RuntimeError("Video-Kritiker nicht erreichbar (Note fehlt) -> Slot-Fehler")
     note_vorher = urteil.get("note") if urteil else None
     if urteil and urteil.get("schlecht") and ki_bilder_erlaubt(cfg):

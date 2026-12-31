@@ -93,7 +93,7 @@ class Noten(unittest.TestCase):
                     (_, _, note), _ = self.runde([[wert]]*4, kurz, texte=["A"])
                     with patch.object(elevenlabs, "tts", side_effect=RuntimeError("Dienstfehler")) as tts:
                         with self.assertRaises(RuntimeError):
-                            stimmen.stimme(["A"], auto.NICHEN["geschichte"], Path.cwd(), "Test", note)
+                            stimmen.stimme(["A"], dict(auto.NICHEN["geschichte"], noten_sperre_aktiv=True), Path.cwd(), "Test", note)
                         self.assertEqual(tts.call_count, int(frei))
         (_, _, note), _ = self.runde([[8], [8], [8], [7.9]], texte=["A"])
         self.assertLess(note, 8)

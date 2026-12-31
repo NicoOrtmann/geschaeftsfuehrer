@@ -210,7 +210,7 @@ class Endfassung(unittest.TestCase):
 
 class Fruehsperre(unittest.TestCase):
     def test_grund_steht_vor_jeder_bildarbeit_fest(self):
-        cfg = auto.NICHEN["geschichte"]
+        cfg = dict(auto.NICHEN["geschichte"], noten_sperre_aktiv=True)
         for note, grund in ((None, "skript_note_fehlt"), (7.99, "skript_note_unter_8"), (float("nan"), "skript_note_fehlt")):
             with self.subTest(note=note), self.assertRaisesRegex(RuntimeError, grund):
                 stimmen.freigabe(cfg, note)
@@ -237,6 +237,6 @@ class Diagnosegrund(unittest.TestCase):
             self.assertEqual(diagnose.grund({"ereignis": "video", "post": sperre, **extra}), soll)
         for note, soll in ((None, "Skriptnote fehlt"), (7.99, "Skriptnote unter 8")):   # Meldungen seit 28.12.
             try:
-                stimmen.freigabe(auto.NICHEN["geschichte"], note)
+                stimmen.freigabe(dict(auto.NICHEN["geschichte"], noten_sperre_aktiv=True), note)
             except RuntimeError as e:
                 self.assertEqual(diagnose.grund({"ereignis": "fehler", "fehler": str(e)}), soll)
