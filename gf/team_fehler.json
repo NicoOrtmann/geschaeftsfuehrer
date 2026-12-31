@@ -1,57 +1,37 @@
 [
  {
   "rolle": "Themen-Kritiker",
-  "model": "gemini-3-flash-preview",
-  "antwort": "{\n\"wahl\": 2,\n\"begruendung\": \"Option 2 nutzt den bewährten 'KI lügt'-Hook, der laut unseren Kanal-Daten die höchste 3s-Retention (bis zu 45 %) erzielt. Es lässt sich perfekt mit der Anweisung verbinden: Wir zeigen erst den Fehler (Halluzination bei Lernmethoden) und lösen ihn dann sofort mit dem 'Quellen-Zwang'-Prompt auf. Das ist konkret, beweisbar und liefert echten Nutzwert.\"\n}"
- },
- {
-  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"KI lügt über Lernmethoden – Jetzt entscheiden\",\n  \"prompt_schlecht\": \"Welcher Ansatz ist besser für Vokabeln: Karteikarten oder Anki? Vor‑ und Nachteile.\",\n  \"trick\": \"Gib im ersten Satz eine klare Empfehlung (Karteikarten oder Anki) und danach die ausführliche Begründung.\",\n  \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Ergebnis nutzen\"],\n  \"hook\": [\"KI lügt dich\", \"Jetzt wählen\"]\n}"
+  "antwort": "{\n  \"wahl\": 0,\n  \"begruendung\": \"Der Hook \\\"So zwingst du ChatGPT zum perfekten Script für dein erstes YouTube‑Video\\\" hat das höchste Scroll‑Stopping‑Potential (ca. 8/10), weil er ein starkes, sofortiges Ergebnis verspricht, das bei vielen angehenden Creatorn den Wunsch weckt, sofort zu handeln. Die Fakten‑Sicherheit ist mit etwa 6/10 noch akzeptabel: Der Prompt kann tatsächlich ein brauchbares Skript erzeugen, jedoch lässt sich „perfekt“ nicht objektiv messen und hängt vom Nutzer‑Input ab – das ist jedoch klar kommunizierbar und erfordert keine unprüfbaren Behauptungen.\"\n}"
  },
  {
   "rolle": "Ideen-Chef",
-  "model": "gemini-flash-lite-latest",
-  "antwort": "```json\n{\n  \"titel\": \"Endlich auf den Punkt gebracht\",\n  \"prompt_schlecht\": \"Erkläre mir in 500 Wörtern, wie Aktien funktionieren für Anfänger.\",\n  \"trick\": \"Füge genau am Ende hinzu: Max 5 Stichpunkte, keine Fachbegriffe, nutze eine Analogie aus dem Supermarkt.\",\n  \"schritte\": [\n    \"Normalen Text-Prompt eingeben\",\n    \"Analogie-Regel anhängen\",\n    \"Sofort klare Antwort lesen\"\n  ],\n  \"hook\": [\n    \"ChatGPT\",\n    \"schweift\",\n    \"immer ab?\"\n  ]\n}\n```"
- },
- {
-  "rolle": "Ideen-Chef",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"titel\": \"KI als Geschenk‑Coach: Besser wählen\",\n  \"prompt_schlecht\": \"Ich suche ein Geschenk für meine 16‑j. beste Freundin, die Musik und Skateboarding liebt.\",\n  \"trick\": \"Antworte als professioneller Geschenk‑Berater, der direkt an mich spricht und konkrete Vorschläge liefert.\",\n  \"schritte\": [\n    \"Prompt tippen\",\n    \"Trick anhängen\",\n    \"Ergebnis nutzen\"\n  ],\n  \"hook\": [\n    \"Geschenk‑Boost\",\n    \"KI als Coach\",\n    \"Top Geschenk!\"\n  ]\n}"
+  "model": "gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"Perfektes YouTube‑Skript in 1 Prompt\",\n  \"prompt_schlecht\": \"Schreibe ein Skript für mein erstes YouTube‑Video: einfaches Pasta‑Rezept, 5 Minuten.\",\n  \"trick\": \"Gib jedem Abschnitt eine Sekunden‑Zeitangabe und ein Bild‑Keyword.\",\n  \"schritte\": [\"Prompt eingeben\", \"Trick anhängen\", \"Antwort copy‑pasten\"],\n  \"hook\": [\"Kein Chaos\", \"Jetzt\", \"Video rockt!\"]\n}"
  },
  {
   "rolle": "Experiment-Richter",
-  "model": "gemini-robotics-er-2-preview",
-  "antwort": "```json\n{\"beide_erledigt\": true, \"b_klar_besser\": true, \"grund\": \"B liefert im Gegensatz zu A konkrete Preise, Bezugsquellen und eine klare Strukturierung (Was, Warum, Preis, Wo), was die Vorschläge für den Nutzer direkt anwendbar und nützlicher macht.\"}\n```"
- },
- {
-  "rolle": "Autor",
-  "model": "gemini-3.5-flash-lite",
-  "antwort": "```json\n{\n  \"zeilen\": [\n    \"Geschenke für Skater-Freunde schlagen fehl\",\n    \"Fragst du normal, kriegst du nur wirres Zeug.\",\n    \"Ich suche ein Geschenk für meine sechzehnjährige beste Freundin, die Musik und Skateboarding liebt.\",\n    \"Das hilft kein Stück weiter.\",\n    \"Schreib stattdessen diesen Befehl dazu:\",\n    \"Antworte als professioneller Geschenk-Berater, der direkt an mich spricht und konkrete Vorschläge liefert.\",\n    \"Jetzt kommen echte Ideen mit Preisen und Shops.\",\n    \"Schreib 'BERATER' in die Kommentare.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\"Geschenke\", \"schlagen\", \"fehl\"],\n      \"sticker\": [\"FALLE\", \"VERMEIDEN\"],\n      \"robo\": \"meh\",\n      \"stempel\": \"FAIL\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"normal\", \"wirres\", \"Zeug\"],\n      \"sticker\": [\"NORMALER\", \"PROMPT\"],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"Geschenk\", \"Freundin\"],\n      \"robo\": \"meh\"\n    },\n    {\n      \"art\": \"chat_schlecht\",\n      \"hl\": [\"hilft\", \"nicht\"],\n      \"robo\": \"meh\",\n      \"stempel\": \"NAJA\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\"Schreib\", \"stattdessen\"],\n      \"sticker\": [\"DER\", \"TRICK\"],\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\"Berater\", \"direkt\"],\n      \"robo\": \"wow\"\n    },\n    {\n      \"art\": \"vergleich\",\n      \"hl\": [\"echte\", \"Ideen\"],\n      \"robo\": \"wow\",\n      \"stempel\": \"BESSER\"\n    },\n    {\n      \"art\": \"wort\",\n      \"hl\": [\"BERATER\"],\n      \"worte\": [\"BERATER\", \"SCHREIBEN\"],\n      \"robo\": \"froh\"\n    }\n  ],\n  \"hook_text\": [\n    \"SCHLECHTE\",\n    \"GESCHENKE\",\n    \"VERMEIDEN\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welchen Trick nutzt du?\",\n    \"a\": \"BERATER\",\n    \"b\": \"NORMAL\"\n  },\n  \"caption\": \"So kriegst du von ChatGPT endlich brauchbare Geschenktipps statt wirrem Zeug.\"\n}\n```"
- },
- {
-  "rolle": "Kritiker",
-  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
-  "antwort": "{\"note\": 4, \"fixes\": [\"Hook schwächen: Ersetze den Eröffnungssatz durch eine sofortige Problemlösungs-Ansage im ersten Sektor, z. B. \\\"Deine Freundin liebt Skateboarding, aber Geschenke finden geht schneller – so geht's:\\\", um in den ersten 2 Sekunden eine echte Lücke zu öffnen.\", \"Klarheit erhöhe: Sage den exakten Prompt direkt nach dem Hook und markiere ihn als wortwörtlichen Kopier-Befehl, z. B. \\\"Kopiere das jetzt genau so: Antworte als professioneller Geschenk-Berater...\\\" – so sieht jeder Anfänger sofort, was er tun soll.\", \"CTA-letzte Zeile behalten: Der letzte gesprochene Satz muss exakt \\\"Schreib BERATER in die Kommentare\\\" lauten – das ist dein Keyword-Kommentar-Auslöser, und nichts danach kommt.\"]}"
- },
- {
-  "rolle": "Autor",
-  "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"zeilen\": [\n    \"Perfekte Geschenkideen sofort – ändere den Prompt\",\n    \"Viele denken, ein einfacher Prompt reicht, aber das stimmt nicht\",\n    \"Der normale Prompt liefert nur vage Beschreibungen\",\n    \"Die Antwort bleibt allgemein, ohne Preise oder Shops\",\n    \"Antworte als professioneller Geschenk‑Berater, der direkt an mich spricht und konkrete Vorschläge liefert\",\n    \"Jetzt bekommst du konkrete Preise und Bezugslinks\",\n    \"Ein personalisiertes Deck mit Sound‑Wave‑Design kostet etwa 130 Euro\",\n    \"Ein personalisiertes Skate‑Deck mit Sound‑Wave‑Design kostet etwa 130 Euro\",\n    \"Kommentiere „BERATER“, wenn du es ausprobierst\"\n  ],\n  \"beats\": [\n    {\"art\": \"hook\"},\n    {\"art\": \"chat_schlecht\"},\n    {\"art\": \"chat_schlecht\"},\n    {\"art\": \"chat_schlecht\"},\n    {\"art\": \"prompt\"},\n    {\"art\": \"chat_gut\"},\n    {\"art\": \"chat_gut\"},\n    {\"art\": \"chat_gut\"},\n    {\"art\": \"wort\"}\n  ],\n  \"hook_text\": [\n    \"Perfekte Ideen\",\n    \"sofort –\",\n    \"ändere Prompt\"\n  ],\n  \"cta\": {\n    \"frage\": \"Welcher Ansatz ist besser?\",\n    \"a\": \"NORMAL\",\n    \"b\": \"TRICK\"\n  },\n  \"caption\": \"Ändere deinen Prompt und erhalte sofort perfekte Geschenkideen – jetzt ausprobieren!\"\n}"
- },
- {
-  "rolle": "Ehrlichkeits-Pruefer",
   "model": "qwen/qwen4-35b-a3b",
-  "antwort": "{\"probleme\": [{\"zeile\": 5, \"warum\": \"Die angekündigten 'konkreten Preise und Bezugslinks' sind frei erfunden: Der Shop 'BoardArt' mit der Domain www.boardart.de existiert nicht nachweisbar, und die genannte Preisangabe (120–170 €) ist unbelegt. Es wird also ein konkreten Kaufbezug versprochen, der nicht überprüfbar ist.\"}, {\"zeile\": 6, \"warum\": \"Es wird ein konkreter Preis von 'etwa 130 Euro' behauptet. Die Quelle nennt nur eine unbelegte Spanne von 120–170 € für einen erfundenen Shop; ein belegbarer Marktpreis für ein personalisiertes Skate-Deck mit Wellenform-Design (inkl. Design & Versand) ist nicht nachweisbar. Preis ist damit erfunden/unsupported.\"}, {\"zeile\": 7, \"warum\": \"Gleicher Fehler wie Zeile 6: 'etwa 130 Euro' ist keine belegte Preisangabe, sondern eine Verdichtung einer frei erfundenen Spanne eines nicht existenten Shop-Angebots. Personalisierte Skate-Decks kosten realistisch deutlich weniger; die Zahl ist damit nicht haltbar.\"}]}"
+  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": false, \"grund\": \"Beide haben die Aufgabe angenommen (kein Refusal, keine Rückfrage, keine erfundenen Zusatz-Fakten) und liefern ein 5-Minuten-Konzept, beide aber auch abgeschnitten. Der sichtbare Unterschied geht nicht zu Gunsten von B: A hat echte, sprechbare Voice-Over-Sätze plus Bild-Anweisungen pro Einstellung (Intro-Text, Zutatenmenge, Sprechzeilen), B liefert nur eine Tabellematik mit Abschnittstiteln und Bild-Keywords (z. B. 'Schritt 1: Wasser aufsetzen' / 'Boiling-Water') – also eine Shot-Liste, aber kein Sprechtext. Für einen Laien, der ein Video drehen will, ist A damit inhaltlich weiter; B erfüllt zwar wörtlich den Trick (Sekundenangabe + Bild-Keyword je Abschnitt), tauscht aber den Kern des Skripts aus. Keine klare, sichtbare Verbesserung durch B.\"}"
  },
  {
-  "rolle": "Autor",
+  "rolle": "Ideen-Chef",
   "model": "openai/gpt-oss-120b",
-  "antwort": "{\n  \"zeilen\": [\n    \"ChatGPT liefert sofort die perfekte Geschenkidee.\",\n    \"Antworte als professioneller Geschenk‑Berater, der direkt an mich spricht und konkrete Vorschläge liefert.\",\n    \"Der normale Output bleibt vage, der Trick liefert sofort Preise und Shops.\",\n    \"Viele glauben, man muss nur das Stichwort eingeben und ChatGPT gibt ein gutes Geschenk.\",\n    \"Im normalen Prompt gibt ChatGPT nur eine lange, unklare Liste ohne konkrete Infos.\",\n    \"Der Trick dagegen erzeugt sofort klare Ideen mit Preis‑ und Bezugsangaben, sofort umsetzbar.\",\n    \"Kommentiere „GESCHENK“, wenn du das probierst.\"\n  ],\n  \"beats\": [\n    { \"art\": \"hook\", \"hl\": [] },\n    { \"art\": \"prompt\", \"hl\": [] },\n    { \"art\": \"vergleich\", \"hl\": [] },\n    { \"art\": \"chat_schlecht\", \"hl\": [] },\n    { \"art\": \"chat_schlecht\", \"hl\": [] },\n    { \"art\": \"chat"
+  "antwort": "{\n  \"titel\": \"Wortlimit + Aufzählung Hack\",\n  \"prompt_schlecht\": \"Schreibe einen Blogpost über gesunde Snacks für die Schule mit 3 Tipps und Fazit.\",\n  \"trick\": \"Begrenze die Antwort auf 150 Wörter und formatiere sie als nummerierte Aufzählung.\",\n  \"schritte\": [\"Prompt schreiben\", \"Trick anhängen\", \"Antwort nutzen\"],\n  \"hook\": [\"150 Wörter\", \"Jetzt testen!\"]\n}"
  },
  {
-  "rolle": "Autor",
-  "model": "qwen/qwen3.8-27b",
-  "antwort": "{\n  \"zeilen\": [\n    \"Dein Geschenk-Tipp war schon perfekt.\",\n    \"Der ChatGPT-Antwort war aber viel konkreter.\",\n    \"Du hast nur ein Wort im Prompt ergänzt.\",\n    \"Sag: Antworte als professioneller Geschenk-Berater.\",\n    \"Jetzt schlägt die KI dir ein Design vor.\",\n    \"Und sie nennt dir einen realistischen Preisrahmen.\",\n    \"Kommentiere GABE, wenn du das testest.\"\n  ],\n  \"beats\": [\n    {\n      \"art\": \"hook\",\n      \"hl\": [\n        \"Geschenk\",\n        \"perfekt\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"konkreter\"\n      ],\n      \"sticker\": \"TRICK\",\n      \"stempel\": \"VIEL BESSER\"\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Wort\",\n        \"ergänzt\"\n      ]\n    },\n    {\n      \"art\": \"prompt\",\n      \"hl\": [\n        \"Geschenk-Berater\"\n      ]\n    },\n    {\n      \"art\": \"chat_gut\",\n      \"hl\": [\n        \"Design\"\n      ],\n      \"robo\": \"froh\"\n    },\n    {\n      \"art\": \"zahl\",\n      \"zahl\": \"120-170\",\n      \"zahlKlein\": \"€\",\n      \"hl\": [\n        \"Preisrahmen\"\n      ]\n    },\n    {\n      \"art\": \"wort\",\n      \"worte\": \"GABE\",\n      \"hl\": [\n        \"GABE\"\n      ]\n    }\n  ],\n  \"hook_text\": [\n    \"DEIN GESCHENK\",\n    \"WAR SCHON\",\n    \"PERFEKT.\"\n  ],\n  \"cta\": {\n    \"frage\": \"Testest du das?\",\n    \"a\": \"GABE\",\n    \"b\": \"NEIN\"\n  },\n  \"caption\": \"Der kleine Prompt-Trick für bessere Geschenk-Ideen. Kommentar: GABE\"\n}"
+  "rolle": "Experiment-Richter",
+  "model": "qwen/qwen4-35b-a3b",
+  "antwort": "{\"beide_erledigt\": true, \"b_klar_besser\": false, \"grund\": \"Beide erledigen die Aufgabe ohne Ausflüchte. A liefert einen echten Blogpost (Titel, Einleitung, Tipp-Sektionen mit Tabelle), ist aber lang und nutzt Emoji-Überschriften statt der geforderten nummerierten Liste; im Auszug ist der Text mitten im Wort abgeschnitten, das Fazit ist daher nicht sichtbar. B hält sich sichtbar an die Trick-Regeln (kurz, nummeriert) und zeigt 3 Tipps plus Fazit. Der Vorsprung ist aber nicht eindeutig: B hat keinen Titel und keinen Einleitungstext, liest sich daher weniger wie ein Blogpost, und nummeriert das Fazit als Punkt 4 – dadurch wirkt es wie ein vierter Tipp statt als Fazit. Das ist ein sichtbarer Strukturfehler, nicht ein Qualitätsgewinn. Nur Länge/Formatierung unterscheiden sich, Typografie und Kürze allein machen B nicht klar besser.\"}"
+ },
+ {
+  "rolle": "Ideen-Chef",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"titel\": \"ChatGPT fragt dich zuerst – so sparst du Zeit\",\n  \"prompt_schlecht\": \"Erstelle einen Lernplan für Geschichte, 4 Wochen bis zur Prüfung, 3 Stunden täglich.\",\n  \"trick\": \"Frage mich zuerst nach meinen genauen Zielen und verfügbaren Zeiten, bevor du den Plan erstellst.\",\n  \"schritte\": [\n    \"Prompt schreiben\",\n    \"Trick anhängen\",\n    \"Plan erhalten\"\n  ],\n  \"hook\": [\n    \"Frag mich\",\n    \"Spare Zeit!\"\n  ]\n}"
+ },
+ {
+  "rolle": "Experiment-Richter",
+  "model": "openai/gpt-oss-120b",
+  "antwort": "{\n  \"beide_erledigt\": false,\n  \"b_klar_besser\": false,\n  \"grund\": \"Antwort A liefert einen konkreten Lernplan, während Antwort B nur nach weiteren Informationen fragt und keinen fertigen Plan präsentiert. Damit hat nicht beide die geforderte Aufgabe erledigt; B erfüllt die Aufgabe nicht, sodass es nicht als besser bewertet werden kann.\"\n}"
  }
 ]

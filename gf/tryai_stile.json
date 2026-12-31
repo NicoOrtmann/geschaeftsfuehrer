@@ -1,13 +1,5 @@
 [
  {
-  "palette": "neon",
-  "hook": "split",
-  "uebergang": "flip",
-  "chat": "terminal",
-  "muster": "gitter",
-  "erzaehlung": "klassisch"
- },
- {
   "palette": "ocean",
   "hook": "stapel",
   "uebergang": "wischer",
@@ -157,6 +149,14 @@
   "uebergang": "pixel",
   "chat": "dunkel",
   "muster": "streifen",
+  "erzaehlung": "mythos"
+ },
+ {
+  "palette": "neon",
+  "hook": "split",
+  "uebergang": "flip",
+  "chat": "terminal",
+  "muster": "gitter",
   "erzaehlung": "mythos"
  }
 ]
