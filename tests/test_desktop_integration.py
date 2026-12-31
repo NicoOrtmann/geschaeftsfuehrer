@@ -48,7 +48,8 @@ class Desktop(unittest.TestCase):
             tzinfo=gf.termine.BERLIN).isoformat()
         self.enterContext(patch.dict(sys.modules, {"lernen": types.SimpleNamespace(main=lambda: None)}))
         self.enterContext(patch.dict(auto.NICHEN[KANAL], {"noten_sperre_aktiv": True, "nur_elevenlabs": True,
-                                                         "elevenlabs": {"voice_id": "nur-test"}}))
+                                                         "elevenlabs": {"voice_id": "nur-test"},
+                                                         "themenkarten": False}))   # prueft das alte A/B-Format
         # Einzig die isolierte Kopie enthält Testdaten. Eigene Versuchsreihe je Variante.
         self.assertEqual(post.POSTED.parent, ROOT / "gf")
         post.POSTED.write_text("{}")

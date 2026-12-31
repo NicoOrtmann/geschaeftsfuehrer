@@ -6,7 +6,7 @@ bilder[{art: chat|liste|zahl|vergleich|wort|preis|telefon, inhalt}], geprueft_am
 
 Verbraucht ist eine Karte erst durch einen Eintrag in posted.json (auch mit offenem Ausgang; eine Ablehnung entfernt ihn).
 Die Kategorie rotiert zusaetzlich ueber Entwuerfe und gf/karten_verlauf.json (gebaut, auch ohne Post)."""
-import datetime, json, pathlib, re
+import datetime, json, os, pathlib, re
 
 ROOT = pathlib.Path(__file__).parent
 DATEI = ROOT / "themenkarten.json"
@@ -14,6 +14,8 @@ VERLAUF = ROOT / "karten_verlauf.json"
 PFLICHT = ("id", "kategorie", "zielgruppe", "hook", "kern", "wendung", "nutzen", "schluss", "geprueft_am", "gueltig_bis")
 ARTEN = ("chat", "liste", "zahl", "vergleich", "wort", "preis", "telefon")
 SPERRE_KATEGORIE = 3
+START = ("ram-preis-ki", "heisse-quellen-erfunden", "ki-stimme-codewort")   # Auftraggeber 31.12.: die ersten drei Videos
+AKTUELL = "neu_diese_woche"   # laeuft ab: bevorzugen, aber nie zweimal hintereinander
 WARNUNG_UNTER = 6
 
 
@@ -57,21 +59,30 @@ def freie(heute=None):
     return [k for k in laden() if gueltig(k, heute) and k["id"] not in weg]
 
 
-def videos(konto=None):
+def videos(konto=None, ohne_entwurf=None):
     """Alle bekannten Karten-Videos (Posts, Entwuerfe, gebaut), aelteste zuerst, je Karte nur das juengste."""
     import serie
     alle = [v for v in _posted() + list(serie._entwuerfe().values()) if konto is None or v.get("konto") == konto]
-    alle += _json(VERLAUF, [])
+    alle += [v for v in _json(VERLAUF, []) if isinstance(v, dict) and not v.get("fehler")]
+    if ohne_entwurf:
+        alle = [v for v in alle if not (v.get("entwurf") and v.get("karte") == ohne_entwurf)]
     neu = {}
     for i, v in enumerate(sorted((v for v in alle if isinstance(v, dict)), key=lambda v: str(v.get("zeit", "")))):
         neu[v.get("karte") or f"ohne-{i}"] = v
     return sorted(neu.values(), key=lambda v: str(v.get("zeit", "")))
 
 
-def gesperrte_kategorien(konto=None):
+def gesperrte_kategorien(konto=None, ohne_entwurf=None):
     """Kategorien der letzten 3 Videos. Wie jede Sperre aus frueheren Erfolgen verfaellt sie (serie.FRIST_H)."""
     import serie
-    return {str(v["kategorie"]).casefold() for v in videos(konto)[-SPERRE_KATEGORIE:] if v.get("kategorie") and serie.frisch(v)}
+    return {str(v["kategorie"]).casefold() for v in videos(konto, ohne_entwurf)[-SPERRE_KATEGORIE:]
+            if v.get("kategorie") and serie.frisch(v)}
+
+
+def gescheitert():
+    """Karten, die kuerzlich an einem Tor haengen blieben. Sie kommen zuletzt, sonst blockiert eine Karte jeden Termin."""
+    import serie
+    return {v.get("karte") for v in _json(VERLAUF, []) if isinstance(v, dict) and v.get("fehler") and serie.frisch(v)}
 
 
 def waehlen(konto=None, heute=None, gesperrte_mechanismen=()):
@@ -80,22 +91,33 @@ def waehlen(konto=None, heute=None, gesperrte_mechanismen=()):
     frei = freie(heute)
     if not frei:
         return None, "Themenkarten aufgebraucht oder abgelaufen - neue Karten in gf/themenkarten.json noetig"
-    zu = gesperrte_kategorien(konto)
+    zu, kaputt = gesperrte_kategorien(konto), gescheitert()
+    # Beim echten Posten behaelt die naechste vorgegebene Startkarte ihren Platz, auch wenn es von ihr schon einen Entwurf gibt.
+    erste = next((k for i in START for k in frei if k["id"] == i), None)
+    if (os.environ.get("GF_POSTEN", "1") == "1" and erste and erste["id"] not in kaputt
+            and erste["kategorie"].casefold() not in gesperrte_kategorien(konto, erste["id"])):
+        return erste, None
     kand = [k for k in frei if k["kategorie"].casefold() not in zu]
     if not kand:
         return None, f"{len(frei)} Themenkarten frei, aber alle in Kategorien der letzten {SPERRE_KATEGORIE} Videos"
     gebaut = {v.get("karte") for v in videos(konto)}
+    letzte = videos(konto)[-1:]
+    if letzte and str(letzte[0].get("kategorie")).casefold() == AKTUELL:
+        kand = [k for k in kand if k["kategorie"] != AKTUELL] or kand
     kand.sort(key=lambda k: k["id"])
     kand.sort(key=lambda k: k["gueltig_bis"])
     kand.sort(key=lambda k: k["geprueft_am"], reverse=True)   # Frische zuerst
-    kand.sort(key=lambda k: (k["id"] in gebaut, serie.mechanismus(k["hook"]) in gesperrte_mechanismen))
+    kand.sort(key=lambda k: (k["id"] in gebaut, k["kategorie"] != AKTUELL, serie.mechanismus(k["hook"]) in gesperrte_mechanismen))
+    kand.sort(key=lambda k: START.index(k["id"]) if k["id"] in START else len(START))
+    kand.sort(key=lambda k: k["id"] in kaputt)
     return kand[0], None
 
 
 def merken(karte, **mehr):
     v = _json(VERLAUF, [])
     v.append({"karte": karte["id"], "kategorie": karte["kategorie"],
-              "zeit": datetime.datetime.now().isoformat(timespec="seconds"), **mehr})
+              "zeit": datetime.datetime.now().isoformat(timespec="seconds"),
+              "entwurf": os.environ.get("GF_POSTEN", "1") != "1", **mehr})
     VERLAUF.write_text(json.dumps(v[-40:], indent=1, ensure_ascii=False), encoding="utf-8")
 
 
@@ -115,19 +137,32 @@ _ARTIKEL = {"der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "e
 _WORT = re.compile(r"[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9\-]*")
 
 
+def texte(x):
+    """Alle Zeichenketten in einem verschachtelten Kartenfeld."""
+    if isinstance(x, dict):
+        return [t for v in x.values() for t in texte(v)]
+    if isinstance(x, (list, tuple)):
+        return [t for v in x for t in texte(v)]
+    return [str(x)] if isinstance(x, (str, int, float)) and not isinstance(x, bool) else []
+
+
 def beleg_text(karte):
-    """Nur die Fakten zaehlen als Beleg, nicht Hook oder Wendung."""
-    return "\n".join(" ".join(str(f.get(x) or "") for x in ("text", "zitat_kurz", "quelle")) for f in karte.get("fakten") or [])
+    """Freigegebene Aussagen der Karte: Fakten, Wendung, Nutzen, Schluss, Bildinhalte. Hook und Kern belegen nichts."""
+    fakten = [" ".join(str(f.get(x) or "") for x in ("text", "zitat_kurz", "quelle")) for f in karte.get("fakten") or []]
+    mehr = [str(karte.get(x) or "") for x in ("wendung", "nutzen", "schluss")]
+    return "\n".join(fakten + mehr + [t for b in karte.get("bilder") or [] for t in texte(b.get("inhalt"))])
 
 
 def zahlen(text):
     t = re.sub(r"(?<![\d.,])(\d{1,3}(?:\.\d{3})+)(?![\d])", lambda m: m.group(1).replace(".", ""), str(text))
-    out = {z.replace(",", ".") for z in re.findall(r"\d+(?:[.,]\d+)?", t)}
-    return out | {ZAHLWOERTER[w] for w in re.findall(r"[a-zäöüß]+", t.lower()) if w in ZAHLWOERTER}
+    out = {re.sub(r"\.0+$", "", z.replace(",", ".")) for z in re.findall(r"\d+(?:[.,]\d+)?", t)}
+    worte = re.findall(r"[a-zäöüß]+", t.lower())
+    worte += [w[:-3] for w in worte if w.endswith("mal") and w[:-3] in ZAHLWOERTER]   # 'sechsmal'
+    return out | {ZAHLWOERTER[w] for w in worte if w in ZAHLWOERTER}
 
 
 def _einheiten(text):
-    t = str(text).lower()
+    t = re.sub(r"(\d+) von 100\b", r"\1 prozent", str(text).lower())   # '97 von 100' = '97 Prozent'
     return {(z.replace(",", "."), "%" if e in ("%", "prozent") else "€") for z, e in
             re.findall(r"(\d+(?:[.,]\d+)?)\s*(%|prozent|€|euro)", t)}
 
@@ -139,11 +174,10 @@ def namen(text):
     alles_gross = text == text.upper()
     out = []
     for w in worte:
-        teile = w.split("-")
-        if w.lower() in MARKEN or any(t.lower() in MARKEN for t in teile):
-            out.append(w)
-        elif not alles_gross and any(re.search(r"[a-zäöüß][A-ZÄÖÜ]|^[A-ZÄÖÜ]{2,}$", t) and t.lower() not in ALLGEMEIN for t in teile):
-            out.append(w)
+        for t in w.split("-"):   # 'ChatGPT-Abo': zu belegen ist der Name, nicht das zusammengesetzte Wort
+            if t.lower() in MARKEN or (not alles_gross and t.lower() not in ALLGEMEIN
+                                       and re.search(r"[a-zäöüß][A-ZÄÖÜ]|^[A-ZÄÖÜ]{2,}$", t)):
+                out.append(t)
     out += re.findall(r"\b[Ll]aut\s+(?:der |dem |den )?([A-ZÄÖÜ][\wÄÖÜäöüß\-]+)", text)
     if not alles_gross:   # zwei grosse Woerter hintereinander: Personen- und Ortsnamen
         for a, b in re.findall(r"\b([A-ZÄÖÜ][a-zäöüß]+) (?=([A-ZÄÖÜ][a-zäöüß]+)\b)", text):
@@ -156,7 +190,8 @@ def unbelegt(text, karte, erlaubt=()):
     """-> Liste von Gruenden: Zahlen und Namen, die in keinem Fakt der Karte stehen."""
     beleg = beleg_text(karte)
     klein, frei = beleg.lower(), {e.lower() for e in erlaubt}
-    gruende = [f"Zahl {z} steht in keinem Fakt" for z in sorted(zahlen(text) - zahlen(beleg))]
+    ganz = re.sub(r"\b(\d+) von 100\b", r"\1 Prozent", str(text))
+    gruende = [f"Zahl {z} steht in keinem Fakt" for z in sorted(zahlen(ganz) - zahlen(beleg))]
     gruende += [f"{z} {e} steht so in keinem Fakt" for z, e in sorted(_einheiten(text) - _einheiten(beleg))
                 if z in zahlen(beleg)]
     for n in namen(text):
@@ -189,3 +224,70 @@ def vergleich_ehrlich(zeilen, vorher, nachher=None):
             if stamm in alt:
                 befunde.append((i, f"'{w}' wird als neu behauptet, steht aber schon im Vorher"))
     return befunde
+
+
+# ---------------------------------------------------------------- Einschraenkungen duerfen nicht wegfallen
+_FUELL = {"diese", "dieser", "dieses", "einen", "einem", "einer", "anderen", "darin", "waren", "wurde", "wurden", "haben", "hatte",
+          "nicht", "schon", "immer", "etwa", "rund", "dazu", "damit", "dafür", "dabei", "werden", "können", "kommt", "deine", "deinen"}
+
+
+def _saetze(text):
+    return [s for s in re.split(r"(?<=[.!?])\s+", str(text)) if s]
+
+
+def einschraenkungen(karte):
+    """-> [(Aussagen, Pflichtmuster, Name, woertlicher Satz mit der Einschraenkung)]"""
+    fakten = [str(f.get("text") or "") for f in karte.get("fakten") or []]
+    quellen = fakten + [str(karte.get(x) or "") for x in ("wendung", "nutzen")]
+    kurz = [str(karte.get(x) or "") for x in ("hook", "kern")]
+    out = []
+    for voll in quellen:
+        for satz in _saetze(voll):
+            namen_ = re.findall(r"\b[Ll]aut (?:dem |der |den )?(?:Sender )?([A-Z0-9][\w\-]*)", satz)
+            namen_ += re.findall(r"^([A-Z][\w\-]+) (?:sagt|nennt)\b", satz)
+            for x in namen_:
+                n = re.escape(x)
+                muster = rf"(?i)\blaut (?:dem |der |den )?(?:sender )?{n}|\b{n}\b[^.!?]{{0,20}}\b(?:sagt|nennt|meldet|zufolge|schätzt)|\b(?:sagt|nennt|meldet) {n}"
+                aussage = re.sub(rf"(?i)\b[Ll]aut (?:dem |der |den )?(?:Sender )?{n}|^{n} (?:sagt|nennt)", " ", satz)
+                out.append(([aussage], muster, f"laut {x}", voll))
+            m = re.search(r"\bDas war (\d{4})", satz)
+            if m:
+                out.append(([voll.replace(satz, "")], m.group(1), f"Stand {m.group(1)}", voll))
+            m = re.search(r"\bDer Test kam von (\w+) selbst", satz)
+            if m:
+                out.append((fakten[:2] + kurz, rf"(?i){m.group(1)}[^.!?]{{0,12}}selbst|test[^.!?]{{0,30}}von {m.group(1)}|{m.group(1)}[- ]test",
+                            f"Test von {m.group(1)} selbst", satz))
+            if re.search(r"rechtskräftig|Rechtskraft", satz) and "nicht bekannt" in satz:
+                out.append(([f for f in fakten if re.search(r"entschied|Urteil|Gericht", f) and f != voll] + kurz, r"(?i)rechtskr",
+                            "Rechtskraft nicht bekannt", voll))
+            m = re.search(r"\bDer Fall ist aus (\w+)", satz)
+            if m:
+                out.append((fakten + kurz, r"(?i)kanad" if m.group(1) == "Kanada" else m.group(1), f"Fall aus {m.group(1)}", satz))
+    return out
+
+
+def _betrifft(zeile, aussagen):
+    z = zeile.lower()
+    for a in aussagen:
+        for satz in _saetze(a):
+            if any(re.search(rf"(?<![\d.,]){re.escape(n)}(?![\d])", z) for n in re.findall(r"\b\d{2,}\b", satz)
+                   if not 1900 <= int(n) <= 2100):
+                return True
+            staemme = {w[:5].lower() for w in _WORT.findall(satz) if len(w) >= 5 and w.lower() not in _FUELL}
+            if staemme and sum(s in z for s in staemme) >= min(2, len(staemme)):
+                return True
+    return False
+
+
+def fehlende_einschraenkungen(zeilen, karte):
+    """Kommt eine eingeschraenkte Aussage vor, muss die Einschraenkung irgendwo mitgesprochen werden.
+    -> [(Zeilenindex, Name, woertlicher Kartensatz)]"""
+    alles = " ".join(zeilen)
+    out = []
+    for aussagen, muster, name, satz in einschraenkungen(karte):
+        if re.search(muster, alles):
+            continue
+        i = next((i for i, z in enumerate(zeilen) if _betrifft(z, aussagen)), None)
+        if i is not None:
+            out.append((i, name, satz))
+    return out

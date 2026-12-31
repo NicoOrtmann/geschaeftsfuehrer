@@ -316,6 +316,153 @@ class Bild(unittest.TestCase):
         self.assertAlmostEqual(props["kw"]["s"], schluss[0], places=2)
 
 
+def echte():
+    return {k["id"]: k for k in json.loads((ROOT / "gf" / "themenkarten.json").read_text(encoding="utf-8"))}
+
+
+class EchteKarten(unittest.TestCase):
+    def test_alle_gueltig_belegt_und_darstellbar(self):
+        karten = echte()
+        self.assertEqual(len(karten), 24)
+        for k in karten.values():
+            with self.subTest(karte=k["id"]):
+                self.assertTrue(themenkarten.gueltig(k, datetime.date(2026, 12, 31)))
+                for text in [k["wendung"], k["nutzen"], k["schluss"], *[f["text"] for f in k["fakten"]]]:
+                    self.assertEqual(themenkarten.unbelegt(text, k), [], text)
+                self.assertTrue(any(not themenkarten.unbelegt(k[f], k) for f in ("hook", "kern")))
+                for b in k["bilder"]:
+                    self.assertIsNotNone(tryai_karten.szene(b), b)
+
+    def test_freigegebene_felder_belegen_hook_und_kern_nicht(self):
+        k = dict(KARTEN[0], wendung="Das sind 77 Euro.", nutzen="Frag bei PayPal.", schluss="", hook="88 Euro.", kern="99 Euro.",
+                 bilder=[{"art": "zahl", "inhalt": "55 Tage"}])
+        self.assertEqual(themenkarten.unbelegt("77 Euro, PayPal, 55 Tage.", k), [])
+        for satz in ("88 Euro.", "99 Euro."):
+            self.assertTrue(themenkarten.unbelegt(satz, k))
+
+    def test_einschraenkungen_duerfen_nicht_wegfallen(self):
+        faelle = [("videocall-alle-fake", "Alle anderen im Videocall waren Fälschungen.", "Laut Polizei waren alle anderen im Videocall Fälschungen."),
+                  ("chatgpt-go-werbung", "Werbefrei ist erst Plus für 23 Euro.", "Werbefrei ist laut OpenAI erst Plus für 23 Euro."),
+                  ("ki-lieblingszahl", "Claude nahm die 42, Gemini die 72.", "2024 nahm Claude die 42, Gemini die 72."),
+                  ("ki-musik-blindtest", "97 Prozent lagen daneben.", "97 Prozent lagen daneben, im Test von Deezer selbst."),
+                  ("ki-logo-kein-schutz", "Das Amtsgericht München sagt: Diese Logos sind nicht geschützt.",
+                   "Das Amtsgericht München sagt: nicht geschützt. Ob das rechtskräftig ist, weiß man nicht.")]
+        for kid, ohne, mit in faelle:
+            with self.subTest(kid):
+                k = echte()[kid]
+                self.assertTrue(themenkarten.fehlende_einschraenkungen([ohne], k))
+                self.assertEqual(themenkarten.fehlende_einschraenkungen([mit], k), [])
+                self.assertIn(0, tryai_karten.zeilen_probleme(k, [ohne]))
+
+    def test_fehlende_einschraenkung_wird_woertlich_nachgezogen(self):
+        for kid, k in echte().items():
+            zeilen = [k["hook"], k["kern"], "Und was heißt das?", k["schluss"]]
+            d = tryai_karten.einschraenken(k, {"zeilen": zeilen, "bilder": []})
+            with self.subTest(kid):
+                self.assertEqual(themenkarten.fehlende_einschraenkungen(d["zeilen"], k), [])
+                self.assertEqual((d["zeilen"][0], d["zeilen"][-1]), (k["hook"], k["schluss"]))
+
+
+class Reihenfolge(Ablage):
+    def setUp(self):
+        super().setUp()
+        self.schreibe(list(echte().values()))
+
+    def naechste(self):
+        k, grund = themenkarten.waehlen("t", heute=datetime.date(2026, 12, 31))
+        self.assertIsNone(grund)
+        return k
+
+    def test_erst_die_drei_vorgegebenen_dann_aktuelles_nie_doppelt(self):
+        posts, folge = [], []
+        for i in range(8):
+            k = self.naechste()
+            folge.append(k)
+            posts.append({"konto": "t", "karte": k["id"], "kategorie": k["kategorie"], "zeit": vor(40 - i)})
+            self.posted(*posts)
+        self.assertEqual([k["id"] for k in folge[:3]], list(themenkarten.START))
+        kategorien = [k["kategorie"] for k in folge]
+        self.assertEqual(kategorien[3], themenkarten.AKTUELL)
+        for i in range(1, len(kategorien)):
+            self.assertNotIn(kategorien[i], kategorien[max(0, i - 3):i])
+
+    def test_aktuelles_auch_nach_langer_pause_nie_zweimal(self):
+        self.posted(*[{"konto": "t", "karte": x, "kategorie": themenkarten.AKTUELL if x == "muse-abmahnung" else "alt", "zeit": vor(500 - i)}
+                      for i, x in enumerate([*themenkarten.START, "muse-abmahnung"])])
+        self.assertNotEqual(self.naechste()["kategorie"], themenkarten.AKTUELL)
+
+
+class Selbstsperre(Ablage):
+    def test_gescheiterte_karte_blockiert_keinen_termin(self):
+        self.schreibe(list(echte().values()))
+        with patch.dict(os.environ, {"GF_POSTEN": "1"}):
+            with patch.object(tryai_karten, "schreiben", side_effect=kritiker_check.HarteSperre("x")), \
+                    self.assertRaises(kritiker_check.HarteSperre):
+                tryai_karten.bauen("ai-tricks", {})
+            self.assertNotEqual(themenkarten.waehlen("t")[0]["id"], themenkarten.START[0])
+
+    def test_entwurf_verschiebt_die_startfolge_nicht(self):
+        self.schreibe(list(echte().values()))
+        erste = echte()[themenkarten.START[0]]
+        with patch.dict(os.environ, {"GF_POSTEN": "0"}):
+            themenkarten.merken(erste, konto="t")
+            self.assertEqual(themenkarten.waehlen("t")[0]["id"], themenkarten.START[1])
+        with patch.dict(os.environ, {"GF_POSTEN": "1"}):
+            self.assertEqual(themenkarten.waehlen("t")[0]["id"], themenkarten.START[0])
+            themenkarten.merken(erste, konto="t")   # gebaut, aber am Upload-Tor haengen geblieben
+            self.assertEqual(themenkarten.waehlen("t")[0]["id"], themenkarten.START[1])
+
+
+class Durchgang(Ablage):
+    """Ganzer Kartenbau: Modelle, Stimme und Remotion simuliert, Mischung und Tore echt."""
+
+    def test_bau_mischung_tore_und_entwurf(self):
+        import subprocess
+        import auto, elevenlabs, post, tonabnahme, tryai_tricks
+        cfg = dict(auto.NICHEN["ai-tricks"], _nische="ai-tricks")
+        self.assertTrue(cfg["themenkarten"])
+        musik = ton_datei(self.tmp / "musik.wav", [(30.0, True)], freq=330, amp=0.5)
+
+        def stimme(zeilen, el, ordner):
+            worte = " ".join(zeilen).split()
+            d = len(worte) / 160 * 60
+            wav = ton_datei(ordner / "probe.wav", [(d, True)])
+            return wav, [(i * d / len(worte), (i + 1) * d / len(worte), w) for i, w in enumerate(worte)]
+
+        def remotion(args, **kw):
+            props = json.loads(pathlib.Path(args[6].split("=", 1)[1]).read_text(encoding="utf-8"))
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"testsrc2=size=1080x1920:rate=5:duration={props['dauer']}",
+                            "-vf", "negate=enable='lt(mod(t,3),1.5)'", "-threads", "2", "-preset", "ultrafast", args[5]], check=True)
+            return types.SimpleNamespace(returncode=0, stdout="", stderr="")
+
+        def ruf(rolle, prompt, nische, c, key, model="auto"):
+            team.ROLLEN_LOG.append({"rolle": rolle, "model": "autor-1" if rolle == "Autor" else "pruefer-1"})
+            return {"zeilen": ZEILEN, "bilder": [], "caption": "Gratis wird teuer."} if rolle == "Autor" else {"probleme": [], "note": 9}
+
+        def kritik(ordner, thema, **kw):
+            return {"note": 9, "probleme": [], "messung": kritiker_check.messen(ordner / "video.mp4")}
+
+        team.ROLLEN_LOG.clear()
+        with patch.object(team, "HOOK_PLAN", [[], []]), patch.object(tryai_karten, "_ruf", ruf), \
+                patch.object(elevenlabs, "tts", side_effect=stimme), patch.object(auto, "OUT", self.tmp / "out"), \
+                patch.object(tryai_karten, "STUDIO", self.tmp / "studio"), patch.object(tryai_karten, "musik_fuer", return_value=str(musik)), \
+                patch.object(tryai_karten, "effekte", return_value=[]), patch.object(tryai_karten.looks, "musik_sicherstellen"), \
+                patch.object(tryai_karten, "subprocess", types.SimpleNamespace(run=remotion)), \
+                patch.object(tryai_tricks, "video_kritik", kritik), patch.dict(os.environ, {"GF_POSTEN": "0"}):
+            titel, q, sperrt = tryai_karten.bauen("ai-tricks", cfg)
+        ordner = next((self.tmp / "out" / "ai-tricks").iterdir())
+        s = json.loads((ordner / "script.json").read_text(encoding="utf-8"))
+        self.assertFalse(sperrt, (ordner / "SPERREN").read_text(encoding="utf-8") if (ordner / "SPERREN").exists() else "")
+        self.assertEqual((s["karte"], s["kategorie"], s["thema"], s["domaene"], s["stimme"]),
+                         ("test-abo", "Geld und Abos", KARTEN[0]["kern"], None, "elevenlabs"))
+        self.assertGreaterEqual(s["ton"]["abstand"], 20)
+        self.assertTrue(q["ok"], q)
+        self.assertIsNotNone(tonabnahme.automatisch(ordner, "ai-tricks", cfg))   # Upload-Tor nimmt die neue Mischung an
+        self.assertIn("Quelle: Testquelle", (ordner / "caption.txt").read_text(encoding="utf-8"))
+        self.assertEqual(themenkarten.videos()[-1]["karte"], "test-abo")
+        self.assertEqual(len(themenkarten.freie()), 3)   # ohne belegten Post nicht verbraucht
+
+
 def ton_datei(pfad, abschnitte, freq=220, amp=0.3):
     """abschnitte = [(sekunden, laut?)]"""
     teile = [np.sin(2 * np.pi * freq * np.arange(int(s * ton.SR)) / ton.SR) * (amp if laut else 0) for s, laut in abschnitte]

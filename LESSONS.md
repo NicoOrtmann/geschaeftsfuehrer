@@ -2,6 +2,15 @@
 
 Format: **Fehler → Ursache → neue Regel → wo umgesetzt**. Neueste oben. Vor Code-Änderungen die neuesten 15 Einträge lesen.
 
+## 31.12.2026 · Themenkarten statt freier Themenwahl
+
+| Fehler | Ursache | Neue Regel | Umsetzung |
+|---|---|---|---|
+| Probevideo verkaufte „Guanciale, Pecorino, genaue Mengen“ als neu, die normale Antwort nannte alles schon. | Kein Tor verglich Vorher und Nachher. | Was als neu verkauft wird, darf im Vorher nicht stehen. | `themenkarten.vergleich_ehrlich`, Test mit dem Originalfall |
+| „Immer die gleichen Kategorien“. | Freie Themenwahl durch das Modell, Gedächtnis nur über Posts. | Kuratierte, belegte Karten. Kategorie rotiert auch über Entwürfe. Kein Rückfall auf das alte Format. | `gf/themenkarten.py`, `gf/tryai_karten.py` |
+| Stimme 122 Wörter/Min, Musik wirkte übermächtig, obwohl rechnerisch rund 30 dB darunter. | Lange Pausen und langsames Tempo; die Mischung wurde nie gemessen. | Tempo und Abstand messen. Getrennte Spuren, Abstand in LUFS während der Sprache. Ein Zahlenwert ersetzt kein Hörurteil. | `gf/ton.py` |
+| Eigener Fehler im Entwurf: eine an einem Tor gescheiterte Startkarte wäre bei jedem Termin erneut gewählt worden. | Auswahl kannte nur Posts. | Jede feste Reihenfolge braucht einen Ausweg nach Fehlschlag. | `themenkarten.gescheitert` |
+
 ## 31.12.2026 · Die Automatik sperrte sich selbst aus
 
 | Fehler | Ursache | Neue Regel | Umsetzung |

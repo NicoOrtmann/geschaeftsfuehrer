@@ -1,3 +1,12 @@
+# Auto-Shorts · Übergabe vom 31.12.2026 (Themenkarten)
+Weiter · Auf `claude/tore-3112`: Probevideo aus Themenkarte in der Cloud bauen (posten=0), Ton und Bild von Nico abnehmen lassen. Nicht gepusht.
+Ziel · Try AI aus 24 belegten Themenkarten (`gf/themenkarten.json`) mit Faktentor, gemessener Tonmischung und eigenen Szenen.
+Stand · Auswahl `gf/themenkarten.py`, Bau `gf/tryai_karten.py`, Ton `gf/ton.py`. Der alte A/B-Weg (`tryai_tricks.bauen`) wird nicht mehr aufgerufen.
+Test · `py -3.12 -B tools/gf_offline.py betrieb themenkarten`; lokale Muster ohne Modelle `py -3.12 -B tools/karten_probe.py <ziel> [skripte.json] [karte-id ...]`.
+Offen · ElevenLabs bei speed 1,2 und das Autorenmodell sind nicht live gemessen. `hook_bild` der Karten wird noch nicht gezeigt. Muse-Karten laufen am 14.01. ab.
+
+---
+
 # Auto-Shorts · Übergabe vom 29.12.2026
 Weiter · [Abschlussbericht](QUALITAET-2812.md) lesen und die unten getrennten lokalen Stände abgleichen. Keine automatische Übernahme.
 Ziel · Alle acht Pakete der [Spec](specs/CODEX-QUALITAET-2812.md) isoliert untersuchen, reparieren und prüfen.

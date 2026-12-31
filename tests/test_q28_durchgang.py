@@ -52,6 +52,7 @@ class Durchgang(unittest.TestCase):
         self.kritik, self.belege, self.gesprochen, self.rolle = [], [], [], [None]
         self.antworten = {}
         self.enterContext(patch.dict(os.environ, {"GF_POSTEN": "1", "GITHUB_RUN_ID": "probe", "GITHUB_RUN_ATTEMPT": "1"}))
+        self.enterContext(patch.dict(auto.NICHEN["ai-tricks"], themenkarten=False))   # prueft das alte A/B-Format
         nichts = lambda *a, **k: None
         out = self.root / "out"
         for obj, felder in [

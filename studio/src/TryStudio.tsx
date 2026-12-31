@@ -113,7 +113,7 @@ const Titel: React.FC<{z: Szene; lt: number}> = ({z, lt}) => {
       {(() => {const [g, txt] = setzen(z1, 900, z1.length <= 12 ? 140 : z1.length <= 20 ? 116 : 96, 64, KOPF === KOPF_STANDARD ? 0.74 : 0.62, 3);
         return <div style={{fontFamily: KOPF, fontSize: g, lineHeight: 1.04, color: T.ink, letterSpacing: -1, wordBreak: 'keep-all', overflowWrap: 'normal', hyphens: 'manual'}}>{txt}</div>;})()}
       {z2 ? <div style={{marginTop: 22, display: 'inline-block', position: 'relative', fontFamily: SANS, fontWeight: 800, fontSize: z2.length <= 22 ? 70 : 58, color: T.ink, lineHeight: 1.25}}>
-        <span style={{position: 'absolute', left: -8, right: -8, bottom: 6, height: '44%', background: T.a2, opacity: T.dunkel ? 0.85 : 1, clipPath: `inset(0 ${100 - m}% 0 0)`, zIndex: 0}} />
+        <span style={{position: 'absolute', left: -8, right: -8, bottom: T.dunkel ? 0 : 6, height: T.dunkel ? '100%' : '44%', background: T.a2, opacity: T.dunkel ? 0.85 : 1, clipPath: `inset(0 ${100 - m}% 0 0)`, zIndex: 0}} />
         <span style={{position: 'relative', color: T.dunkel ? '#111' : T.ink, mixBlendMode: T.dunkel ? 'normal' : 'multiply'}}>{z2}</span></div> : null}
     </div>
   );
@@ -147,7 +147,7 @@ const VorherNachher: React.FC<{z: Szene; lt: number}> = ({z, lt}) => {
   const box = (lab: string, txt: string, gut: boolean, k: number) => (
     <Karte style={{padding: '30px 34px', marginBottom: 30, transform: `translateY(${(1 - k) * 90}px)`, opacity: k, border: `3px solid ${gut ? T.ok : T.rand}`}}>
       <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 2, color: gut ? T.ok : durch ? T.bad : T.mute, marginBottom: 14}}>{lab}</div>
-      <div style={{fontFamily: SANS, fontWeight: gut ? 700 : 500, fontSize: 38, lineHeight: 1.36, color: T.ink, position: 'relative', opacity: gut ? 1 : 0.7}}>
+      <div style={{fontFamily: SANS, fontWeight: gut ? 700 : 500, fontSize: txt.length <= 28 ? 60 : 38, lineHeight: 1.36, color: T.ink, position: 'relative', opacity: gut ? 1 : 0.7}}>
         {kurz(txt, gut ? 120 : 110)}
         {!gut && durch ? <div style={{position: 'absolute', left: 0, top: '50%', height: 4, width: `${strich}%`, background: T.bad}} /> : null}
       </div>
@@ -163,9 +163,10 @@ const Zahl: React.FC<{z: Szene; lt: number}> = ({z, lt}) => {
   const ganz = /^\d+$/.test(String(z.wert));   // '2,5' oder '1.000' nicht hochzaehlen, sondern wie auf der Karte zeigen
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center'}}>
-      <div style={{fontFamily: KOPF, fontSize: fit(String(z.wert), 300, 900, 0.62), color: T.a1, lineHeight: 1, textShadow: T.dunkel ? `0 0 60px ${T.glow}` : undefined}}>{ganz ? (Number(z.wert) >= 1900 && Number(z.wert) <= 2100 ? String(w) : w.toLocaleString('de-DE')) : String(z.wert)}</div>
+      {z.ueber ? <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 56, color: T.ink, margin: '0 90px 14px'}}>{z.ueber}</div> : null}
+      <div style={{fontFamily: KOPF, fontSize: fit(String(z.wert), 300, 860, 0.66), color: T.a1, lineHeight: 1, textShadow: T.dunkel ? `0 0 60px ${T.glow}` : undefined}}>{ganz ? (Number(z.wert) >= 1900 && Number(z.wert) <= 2100 ? String(w) : w.toLocaleString('de-DE')) : String(z.wert)}</div>
       <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 56, color: T.ink, marginTop: 10}}>{z.einheit || ''}</div>
-      {z.unter ? <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 38, color: T.mute, marginTop: 14}}>{z.unter}</div> : null}
+      {z.unter ? <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 38, color: T.mute, margin: '18px 110px 0', lineHeight: 1.25}}>{z.unter}</div> : null}
     </div>
   );
 };
@@ -315,7 +316,7 @@ const Telefon: React.FC<{z: Szene; lt: number; d: number}> = ({z, lt, d}) => {
   const ns: string[] = (z.nachrichten || []).slice(0, 4);
   const lang = ns.join('').length > 150;
   return (
-    <div style={{position: 'absolute', left: 190, width: 700, top: 270, height: 880, borderRadius: 70, background: '#111318', padding: 18, boxShadow: '0 30px 70px rgba(0,0,0,0.35)',
+    <div style={{position: 'absolute', left: 190, width: 700, top: 290, height: 820, borderRadius: 70, background: '#111318', padding: 18, boxShadow: '0 30px 70px rgba(0,0,0,0.35)',
       transform: `translateY(${(1 - k) * 120}px)`, opacity: k}}>
       <div style={{position: 'relative', width: '100%', height: '100%', borderRadius: 54, background: T.bg2, overflow: 'hidden'}}>
         <div style={{margin: '18px auto 0', width: 180, height: 34, borderRadius: 17, background: '#111318'}} />
