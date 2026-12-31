@@ -510,5 +510,32 @@
    "_id": "6b239ec54a39c290c7aef08f",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-31_arbeitsspeicher-75-euro-im-sommer-2025-h": {
+  "konto": "tryai",
+  "zeit": "2026-12-31T12:42",
+  "titel": "Arbeitsspeicher: 75 Euro im Sommer 2025. Heute 500.",
+  "hook": "Arbeitsspeicher: 75 Euro im Sommer 2025. Heute 500.",
+  "stil": {
+   "format": "karte",
+   "look": "bloecke"
+  },
+  "thema": "Arbeitsspeicher kostet ein Vielfaches von 2025, unter anderem weil KI-Rechenzentren riesige Mengen kaufen.",
+  "quelle": "",
+  "frame0_hash": "00001800c028c216d491ccb92246000000000000000000000000000000000000",
+  "mechanismus": "zahl",
+  "familie": null,
+  "domaene": null,
+  "lizenzen": [],
+  "format": "karte",
+  "look": "bloecke",
+  "cover": "sticker",
+  "cta_wort": "SPEICHER",
+  "musik": "musik_s3/tryai_4_minimal_tech.mp3",
+  "stimme": "elevenlabs",
+  "karte": "ram-preis-ki",
+  "kategorie": "zahlen_schock",
+  "status_s1": "upload_laeuft",
+  "termin_id": "2026-12-31T12:37+00:00|ai-tricks"
  }
 }
