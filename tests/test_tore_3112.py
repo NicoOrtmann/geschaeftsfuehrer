@@ -66,12 +66,13 @@ class SkriptNote(unittest.TestCase):
 
 class Tonabnahme(unittest.TestCase):
     def setUp(self):
-        quelle = GF / "out/fixture/spanisch-lernplan-synthetisch"
-        if not quelle.exists():
-            self.skipTest("nur im Offline-Runner mit Testvideo")
-        self.o = tmp(self)
-        for name in ("video.mp4", "voice.mp3"):
-            shutil.copy(quelle / name, self.o / name)
+        if not shutil.which("ffmpeg"):
+            self.skipTest("ffmpeg fehlt")
+        self.o = tmp(self)   # eigenes Video: test_betrieb ueberschreibt das gemeinsame im selben Lauf
+        ton = ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=frequency=450"]
+        subprocess.run([*ton, "-t", "5", str(self.o / "voice.mp3")], check=True)
+        subprocess.run([*ton, "-f", "lavfi", "-i", "color=black:size=180x320:rate=10", "-t", "5",
+                        str(self.o / "video.mp4")], check=True)
         profil = tonabnahme.profil("elevenlabs", AUS)
         self.s = dict(stimme="elevenlabs", soll_motor="elevenlabs", stimmprofil=profil, soll_profil=profil,
                       zeilen=["Probe"], quelle="https://example.org", hook_beleg=["Beleg"])
