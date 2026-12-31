@@ -2,6 +2,14 @@
 
 Format: **Fehler → Ursache → neue Regel → wo umgesetzt**. Neueste oben. Vor Code-Änderungen die neuesten 15 Einträge lesen.
 
+## 31.12.2026 · Die Automatik sperrte sich selbst aus
+
+| Fehler | Ursache | Neue Regel | Umsetzung |
+|---|---|---|---|
+| Kein Post mehr seit dem 17.12., Slots fielen an der Skript-Note aus. | Entscheidung „Note sperrt nicht“ (12.12.) war nur beim Video umgesetzt, Stimme und Tonabnahme hatten eigene Achten. | Eine Entscheidung steht an genau einer Stelle. | `gf/noten.py`, `tests/test_tore_3112.py` |
+| Dieselben Hook-Typen und Domänen blieben dauerhaft gesperrt, Try AI fand kein Konzept mehr. | Rotation zählte die letzten n Posts ohne Zeitgrenze. Ohne neue Posts ändert sich das Fenster nie. | Jede Sperre, die aus früheren Erfolgen entsteht, verfällt mit der Zeit. Bei neuen Sperren fragen: Was löst sie, wenn nichts mehr erscheint? | `serie.gesperrte`, `FRIST_H` |
+| Wochenlanger Ausfall ohne passenden Alarm. | Alarme maßen Quoten je Tag, nicht den letzten belegten Post. | Das Ergebnis selbst überwachen. | `gf.ausfall_pruefen` |
+
 ## 29.12.2026 · Freie Prüfungen vor knappen Modellaufrufen
 
 | Fehler | Ursache | Neue Regel | Umsetzung |
