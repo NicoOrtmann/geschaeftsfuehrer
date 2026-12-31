@@ -541,5 +541,32 @@
    "_id": "6b364dbd253d519a3540dd96",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2026-12-31_die-ki-erfand-einen-ausflugsort-touriste": {
+  "konto": "tryai",
+  "zeit": "2026-12-31T15:40",
+  "titel": "Die KI erfand einen Ausflugsort. Touristen fuhren hin.",
+  "hook": "Die KI erfand einen Ausflugsort. Touristen fuhren hin.",
+  "stil": {
+   "format": "karte",
+   "look": "papier"
+  },
+  "thema": "Ein KI-Text auf einer Reiseseite empfahl heiße Quellen in Tasmanien, die nie existiert haben.",
+  "quelle": "",
+  "frame0_hash": "015f192fc6cfc1b7cba7c2c7d8cfee2fe31709832203d8039803200300030003",
+  "mechanismus": "ergebnis",
+  "familie": null,
+  "domaene": null,
+  "lizenzen": [],
+  "format": "karte",
+  "look": "papier",
+  "cover": "sticker",
+  "cta_wort": "QUATSCH",
+  "musik": "musik_s3/tryai_3_pluck_pop.mp3",
+  "stimme": "elevenlabs",
+  "karte": "heisse-quellen-erfunden",
+  "kategorie": "ki_fails",
+  "status_s1": "upload_laeuft",
+  "termin_id": "2026-12-31T15:37+00:00|ai-tricks"
  }
 }
