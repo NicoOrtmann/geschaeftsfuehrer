@@ -407,7 +407,8 @@ class Selbstsperre(Ablage):
     def test_gescheiterte_karte_blockiert_keinen_termin(self):
         self.schreibe(list(echte().values()))
         with patch.dict(os.environ, {"GF_POSTEN": "1"}):
-            with patch.object(tryai_karten, "schreiben", side_effect=kritiker_check.HarteSperre("x")), \
+            with patch.object(tryai_karten.stimmen, "stimme", side_effect=kritiker_check.HarteSperre("x")), \
+                    patch.object(tryai_karten.auto, "OUT", self.tmp / "out"), \
                     self.assertRaises(kritiker_check.HarteSperre):
                 tryai_karten.bauen("ai-tricks", {})
             self.assertNotEqual(themenkarten.waehlen("t")[0]["id"], themenkarten.START[0])
