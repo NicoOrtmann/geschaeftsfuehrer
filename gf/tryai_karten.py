@@ -504,7 +504,12 @@ def bauen(nische, cfg):
         ordner = ordner.with_name(ordner.name + datetime.datetime.now().strftime("-%H%M%S"))
     ordner.mkdir(parents=True)
     endfassung = tuple(zeilen)
-    woerter, art, stimm_kritik = stimmen.stimme(zeilen, cfg, ordner, karte["kern"], skript_note=note)
+    try:
+        woerter, art, stimm_kritik = stimmen.stimme(zeilen, cfg, ordner, karte["kern"], skript_note=note)
+    except RuntimeError as e:
+        if "Tageslimit" in str(e) or "Reserve" in str(e):   # 31.12.: das Limit schob die drei Startkarten nach hinten
+            themenkarten.zuruecknehmen(karte)
+        raise
     woerter, dauer = tryai_tricks.sprechzeit(woerter, cfg, ordner)
     auto.ass(woerter, dauer, cfg["kanal"], cfg["akzent"], ordner / "sub.ass")
     if tuple(d["zeilen"]) != endfassung:

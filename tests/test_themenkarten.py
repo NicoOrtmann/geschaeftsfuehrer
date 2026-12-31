@@ -494,10 +494,18 @@ class Durchgang(Ablage):
             self.bau()
         self.assertEqual(self.gesprochen, [])
 
+    def test_zeichenlimit_laesst_die_karte_vorn(self):
+        erste = themenkarten.waehlen(None)[0]["id"]
+        for grund in ("ElevenLabs-Tageslimit erreicht (984 + 514 > 1441 Zeichen)", "ElevenLabs-Kontingent knapp (1900 frei) -> Reserve bleibt"):
+            with self.subTest(grund), self.assertRaises(RuntimeError):
+                self.bau(stimme=RuntimeError(grund))
+            self.assertEqual(themenkarten.gescheitert(), set())
+            self.assertEqual(themenkarten.waehlen(None)[0]["id"], erste)
+
     def test_jeder_fehler_ruecken_die_karte_nach_hinten(self):
         erste = themenkarten.waehlen(None)[0]["id"]
-        with self.assertRaisesRegex(RuntimeError, "Tageslimit"):
-            self.bau(stimme=RuntimeError("Tageslimit"))
+        with self.assertRaisesRegex(RuntimeError, "Dienstfehler"):
+            self.bau(stimme=RuntimeError("Dienst defekt"))
         with patch.dict(os.environ, {"GF_POSTEN": "0"}):
             self.assertNotEqual(themenkarten.waehlen(None)[0]["id"], erste)
 

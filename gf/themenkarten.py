@@ -170,6 +170,11 @@ def beginnen(karte, **mehr):
     merken(karte, fehler=True, offen=True, **mehr)
 
 
+def zuruecknehmen(karte):
+    """Vormerker loeschen, wenn der Abbruch nichts mit der Karte zu tun hat (Zeichenlimit der Stimme)."""
+    _schreiben([e for e in _json(VERLAUF, []) if not (e.get("karte") == karte["id"] and e.get("offen"))])
+
+
 # ---------------------------------------------------------------- Faktentor
 ZAHLWOERTER = {"zwei": "2", "drei": "3", "vier": "4", "fünf": "5", "sechs": "6", "sieben": "7", "acht": "8", "neun": "9",
                "zehn": "10", "elf": "11", "zwölf": "12", "zwanzig": "20", "dreißig": "30", "vierzig": "40", "fünfzig": "50",
