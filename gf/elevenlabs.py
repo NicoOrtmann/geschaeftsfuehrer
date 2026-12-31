@@ -5,6 +5,7 @@ import base64, hashlib, json, pathlib, subprocess, time, urllib.request
 ROOT = pathlib.Path(__file__).parent
 CACHE = ROOT / "work" / "el-cache"
 API = "https://api.elevenlabs.io"
+SPIELRAUM = 2           # ein Tag darf bis zum Doppelten ausgeben; das Budget der Folgetage sinkt dadurch von selbst
 RESERVE = 1500          # so viele Zeichen bleiben immer uebrig (Nicos eigene Try-AI-Folgen)
 
 
@@ -80,7 +81,7 @@ def tts(zeilen, stimme, ordner):
         heute, budget = tagesbudget(frei, sub)
         if frei - len(text) < RESERVE:
             raise RuntimeError(f"ElevenLabs-Kontingent knapp ({frei} frei) -> Reserve bleibt")
-        if heute + len(text) > budget:
+        if heute + len(text) > SPIELRAUM * budget:   # 31.12.: 57 Zeichen fehlten, obwohl 38.000 frei waren
             raise RuntimeError(f"ElevenLabs-Tageslimit erreicht ({heute} + {len(text)} > {budget} Zeichen) -> Ausweichstimme")
         j = _req(f"/v1/text-to-speech/{stimme['voice_id']}/with-timestamps?output_format=mp3_44100_128", body)
         c.write_text(json.dumps(j), encoding="utf-8")

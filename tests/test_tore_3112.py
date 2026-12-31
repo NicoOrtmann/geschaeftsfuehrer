@@ -347,5 +347,31 @@ class LimitNachAbgleich(unittest.TestCase):
         h.api.assert_called_once()
 
 
+class Zeichenbudget(unittest.TestCase):
+    """31.12.: heute 984 verbraucht, Budget 1441, Text 514. Zu wenig fuer den Termin, obwohl 38605 frei waren."""
+    def sprich(self, verbraucht, frei, laenge):
+        import elevenlabs as el
+        ordner = tmp(self)
+        reset = {"next_character_count_reset_unix": __import__("time").time() + 26.4 * 86400}
+        with patch.object(el, "VERBRAUCH", ordner / "el.json"), patch.object(el, "CACHE", ordner / "cache"), \
+                patch.object(el, "kontingent", return_value=(frei, reset)), \
+                patch.object(el, "_req", side_effect=ConnectionError("bis zum Dienst gekommen")) as dienst:
+            el.VERBRAUCH.write_text(json.dumps({datetime.date.today().isoformat(): verbraucht}))
+            try:
+                el.tts(["x" * laenge], {"voice_id": "Probe"}, ordner)
+            except (RuntimeError, ConnectionError) as e:
+                return str(e), dienst.called
+
+    def test_ein_tag_darf_mehr_verbrauchen(self):
+        self.assertEqual(self.sprich(984, 38605, 514), ("bis zum Dienst gekommen", True))
+
+    def test_grenze_und_reserve_bleiben(self):
+        for verbraucht, frei, grund in ((2700, 38605, "Tageslimit"), (0, 1900, "Reserve bleibt")):
+            with self.subTest(grund):
+                text, dienst = self.sprich(verbraucht, frei, 514)
+                self.assertIn(grund, text)
+                self.assertFalse(dienst)
+
+
 if __name__ == "__main__":
     unittest.main()
