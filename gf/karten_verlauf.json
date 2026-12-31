@@ -6,5 +6,13 @@
   "entwurf": true,
   "konto": "tryai",
   "musik": "musik_s3/tryai_4_minimal_tech.mp3"
+ },
+ {
+  "karte": "ram-preis-ki",
+  "kategorie": "zahlen_schock",
+  "zeit": "2026-12-31T12:42:33",
+  "entwurf": false,
+  "konto": "tryai",
+  "musik": "musik_s3/tryai_4_minimal_tech.mp3"
  }
 ]
