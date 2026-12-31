@@ -1,10 +1,10 @@
-- **Hook = Deutsch, ≤ 8 Wörter, sofortiger Schmerz‑/Befehls‑Trigger**  
-- **Hook startet bei 0,0 s – Bild + großer Overlay‑Text + gesprochener Satz gleichzeitig** – kein Intro, kein Logo.
-- **Video‑Länge 20‑30 Sekunden**; ab 35 s sinkt die 3‑Sekunden‑Retention stark.
-- **Ergebnis sofort zeigen, keine Lade‑ oder Warteanimationen** – das fertige Prompt‑Output ist ab Frame 1 sichtbar.
-- **Konkretes Nutzenversprechen im Hook (Zahl, Ergebnis, Trick)**  
-- **Keine “POV”‑ oder “Dieser Trick”‑Phrasen** – sie korrelieren mit ≤ 45 % 3‑Sekunden‑Retention.
-- **Thema = klarer Prompt‑Hack oder KI‑Fehlerbehebung** (Halluzinationen, Textwüste, Lernplan etc.). Allgemeine KI‑Erklärungen performen schlechter.
-- **Overlay‑Text im ersten Frame in einer Sekunde lesbar** → max. 8 Wörter, große Schrift, hoher Kontrast.
-- **Sprechtempo ≈ 2,5 Wörter / Sekunde** → ca. 70 Wörter für ein 30‑s‑Video; vermeide lange Einleitungen.
-- **Schließe die Story mit einer Loop‑CTA, die zum Hook zurückführt** (z. B. “Jetzt probier’s aus und spar Zeit!”), um Wiederholungen zu fördern.
+- **Hook = Deutsch, ≤ 8 Wörter, imperativ + Schmerz‑/Befehls‑Trigger** (z. B. „Hör auf, ChatGPT so zu fragen!“) – das ist bei den Top‑Videos mit 45 % 3‑Sekunden‑Retention der einzige Hook‑Typ, der gut funktioniert.  
+- **Hook startet bei 0,0 s – Bild + großer Overlay‑Text + gesprochener Satz gleichzeitig** – keine Intro, kein Logo; das gilt für alle erfolgreichen Clips.  
+- **Video‑Länge 20‑30 Sekunden** – ab 35 s sinkt die 3‑Sekunden‑Retention stark (siehe alle Videos mit >30 s, z. B. 2 %‑Retention).  
+- **Ergebnis sofort zeigen** – das fertige Prompt‑Output ist ab Frame 1 sichtbar; Videos, die erst laden oder erst später das Ergebnis zeigen, haben die schlechtesten Werte.  
+- **Konkretes Nutzenversprechen im Hook** (Zahl, Ergebnis, Trick) – Top‑Hooks nennen einen klaren Nutzen („So zwingst du ChatGPT zu echten Quellen!“).  
+- **Thema = klarer Prompt‑Hack oder KI‑Fehlerbehebung** (Halluzinationen, Textwüste, Lernplan etc.) – allgemeine KI‑Erklärungen (z. B. „Behind the scenes…“) erzielen die niedrigste 3‑Sekunden‑Retention (12 %).  
+- **Kein englischer oder „POV/Dieser Trick“-Flavour** – englische Hooks und Formulierungen wie „Dieser Trick…“ korrelieren mit ≤ 45 % 3‑Sekunden‑Retention und sollten vermieden werden.  
+- **Overlay‑Text im ersten Frame in ≤ 1 Sekunde lesbar** – max. 8 Wörter, große Schrift, hoher Kontrast; das ist bei den besten Videos immer gegeben.  
+- **Stetiges Bild‑zu‑Bild‑Tempo (alle 2‑3 s ein Cut)** – sorgt dafür, dass die durchschnitt Watch‑Time bei den Top‑Clips bei ≈ 5 s von 26 s liegt, während langsame Clips nur ≈ 2 s erreichen.  
+- **Loop‑CTA, der zum Hook zurückführt** (z. B. „Jetzt probier’s aus und spar Zeit!“) – schließt die Story und fördert Wiederholungen; fehlt das bei den schlechtesten Videos.  
