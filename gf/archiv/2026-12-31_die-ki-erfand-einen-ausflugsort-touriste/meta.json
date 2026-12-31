@@ -1,0 +1,32 @@
+{
+ "nische": "ai-tricks",
+ "ordner": "2026-12-31_die-ki-erfand-einen-ausflugsort-touriste",
+ "titel": "Die KI erfand einen Ausflugsort. Touristen fuhren hin.",
+ "thema": "Ein KI-Text auf einer Reiseseite empfahl heiße Quellen in Tasmanien, die nie existiert haben.",
+ "hook": "Die KI erfand einen Ausflugsort. Touristen fuhren hin.",
+ "frame0_hash": "015f192fc6cfc1b7cba7c2c7d8cfee2fe31709832203d8039803200300030003",
+ "messung": {
+  "bild0_streuung": 40.7,
+  "dauer": 29.0,
+  "schnitte": 12,
+  "erster": 1.6,
+  "abstand": 2.23,
+  "stand_max": 0.0,
+  "laengste": 3.6,
+  "wechsel": [
+   1.6,
+   3.2,
+   6.8,
+   7.8,
+   10.6,
+   11.4,
+   14.8,
+   17.4,
+   20.2,
+   20.8,
+   24.4,
+   26.4
+  ]
+ },
+ "gebaut": "2026-12-31 15:41"
+}

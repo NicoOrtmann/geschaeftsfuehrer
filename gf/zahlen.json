@@ -1,6 +1,36 @@
 {
- "stand": "2026-12-31 12:38",
+ "stand": "2026-12-31 15:38",
  "videos": [
+  {
+   "id": "6b36635a2cf6be4c29a6f19d",
+   "datum": "2026-12-31",
+   "konto": "tryai.nico",
+   "nische": "ai-tricks",
+   "titel": "Arbeitsspeicher: 75 Euro im Sommer 2025. Heute 500.",
+   "hook": "Arbeitsspeicher: 75 Euro im Sommer 2025. Heute 500.",
+   "stil": {
+    "format": "karte",
+    "look": "bloecke"
+   },
+   "eigen": true,
+   "views": 32,
+   "likes": 0,
+   "kommentare": 0,
+   "shares": 0,
+   "saves": 0,
+   "follows": 0,
+   "like_quote": 0.0,
+   "halt_1s": 0.54,
+   "halt_3s": 0.32,
+   "halt_ende": 0.0,
+   "abschluss": 0,
+   "post_id": "6b364dbd253d519a3540dd96",
+   "mechanismus": "zahl",
+   "sehdauer_s": 4.0,
+   "dauer_s": 36.5,
+   "anteil_de": null,
+   "url": "https://www.tiktok.com/@tryai.nico/video/7725447766306032935?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+  },
   {
    "id": "6b23a5a3dacb8f4ff1aeaa22",
    "datum": "2026-12-17",
@@ -834,7 +864,7 @@
    "halt_1s": 0.67,
    "halt_3s": 0.44,
    "halt_ende": 0.03669000000000001,
-   "abschluss": 0.0382,
+   "abschluss": 0.0381,
    "post_id": "6b1853331850be9a2a49bee1",
    "mechanismus": null,
    "sehdauer_s": 5.3,
