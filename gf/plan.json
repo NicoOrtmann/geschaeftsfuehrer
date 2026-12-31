@@ -1,17 +1,12 @@
 {
  "abteilungen": {
-  "geschichte": {
-   "videos": 2,
-   "experiment": "Hook‑Typ ändern: Statt allgemeiner Einleitung jetzt immer mit einer genauen Opfer‑Zahl im ersten Satz starten (z. B. \"150 Opfer\"), um die 3‑Sekunden‑Retention zu steigern.",
-   "themen": "Mysteriöse Schiffsunglücke der frühen 20. Jahrhunderts (z. B. das spanische Flu‑Schiff \"SS Morro\" mit 150 Opfern) – Fakten aus Wikipedia, keine Spekulation."
-  },
   "ai-tricks": {
    "videos": 2,
-   "experiment": "Video‑Länge reduzieren: Gesamtdauer von ~30 s auf maximal 22 s, dabei alle Inhalte komprimieren und sofort zum Ergebnis springen, um die 1‑Sekunden‑Retention zu erhöhen.",
-   "themen": "Prompt‑Trick: „So zwingst du ChatGPT, ausschließlich zitierte Quellen zu geben“ – demonstriere mit einem konkreten Prompt und sofortigem Ergebnis‑Screenshot."
+   "experiment": "Änderung des Hook‑Formats: Statt einer Frage‑Formulierung einen reinen Nutzen‑Claim mit einer Zahl (z. B. „Spare 60 % Prompt‑Zeit!“) verwenden, um die erste Sekunde stärker zu fesseln.",
+   "themen": "Prompt‑Hack: Schnellere Text‑Zusammenfassung mit einem einzigen System‑Prompt; KI‑Fehlerbehebung: Verhindern von Halluzinationen bei Fakten‑Abrufen"
   }
  },
- "fokus_des_tages": "Erhöhen der frühen Retention (erste 1‑3 Sekunden) durch gezielte Hook‑Optimierung bei Geschichte und durch Kürzung der Gesamtlänge bei AI‑Tricks.",
- "risiken": "• Mögliche Überschreitung des Stimm‑Budgets (ElevenLabs) bei fehlenden Ersatzstimmen. • LLM‑Zugriffs‑ und Bild‑Beschaffungs‑Fehler könnten die Produktion verzögern. • Kürzere Videos könnten wichtige Erklärungen verlieren und die Kritiker‑Note gefährden.",
- "datum": "2026-12-30"
+ "fokus_des_tages": "Erhöhung der 3‑Sekunden‑Retention auf >45 % durch optimierten Hook und kompakteren Skript‑Aufbau",
+ "risiken": "Mögliche Regelverstöße bei zu provokativen Claims, Gefahr, dass das Video 30‑Sekunden‑Limit überschreitet, sowie das Risiko, dass der Nutzen‑Claim nicht durch belegte Fakten gestützt wird.",
+ "datum": "2026-12-31"
 }
