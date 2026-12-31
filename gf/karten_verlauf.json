@@ -24,5 +24,23 @@
   "fehler": true,
   "offen": true,
   "konto": "tryai"
+ },
+ {
+  "karte": "ram-preis-ki",
+  "kategorie": "zahlen_schock",
+  "zeit": "2026-12-31T09:38:16",
+  "entwurf": false,
+  "fehler": true,
+  "offen": true,
+  "konto": "tryai"
+ },
+ {
+  "karte": "claude-geraetedaten",
+  "kategorie": "neu_diese_woche",
+  "zeit": "2026-12-31T09:39:41",
+  "entwurf": false,
+  "fehler": true,
+  "offen": true,
+  "konto": "tryai"
  }
 ]
