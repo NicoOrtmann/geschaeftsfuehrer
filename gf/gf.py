@@ -144,6 +144,8 @@ def _produziere(nische, daten):
         log("video", **daten, nische=nische, post="ausgelassen (Kanal pausiert, nicht gebaut)", sperrt=True)
         print(f"{nische}: Kanal pausiert -> nicht gebaut")
         return
+    if auto.NICHEN.get(nische, {}).get("themenkarten"):
+        karten_warnen()
     try:                      # Zahlen vor jedem Video frisch holen -> alle Rollen sehen den aktuellen Stand (Nico 08.12.)
         import lernen
         lernen.main()
@@ -263,6 +265,23 @@ def ausfall_pruefen():
         log("alarm", grund=f"seit {AUSFALL_H} h kein belegter Post")
 
 
+def karten_warnen():
+    """31.12.: Themenkarten gehen aus -> melden, bevor nichts mehr erscheint. Ein Push je neuem Stand."""
+    if os.environ.get("GF_POSTEN", "1") != "1":
+        return
+    import themenkarten
+    frei = len(themenkarten.freie())
+    if frei >= themenkarten.WARNUNG_UNTER:
+        return
+    datei = ROOT / "karten_alarm.json"
+    if datei.exists() and json.loads(datei.read_text(encoding="utf-8")).get("frei") == frei:
+        return
+    print(f"::warning::Themenkarten: nur noch {frei} frei")
+    log("alarm", grund=f"nur noch {frei} Themenkarten frei (gf/themenkarten.json)")
+    if _push(f"Nur noch {frei} Themenkarten", "Neue Karten in gf/themenkarten.json ergaenzen. Ohne Karten entsteht kein Try-AI-Video."):
+        datei.write_text(json.dumps({"frei": frei}), encoding="utf-8")
+
+
 def _heute_gepostet(posted, konto):
     return sum(1 for v in posted.values() if v["konto"] == konto and v["zeit"].startswith(HEUTE))
 
@@ -287,7 +306,8 @@ def serie_felder(s):
             "familie": s["familie"] if "familie" in s else serie.familie(s.get("thema", "")),
             "domaene": s["domaene"] if "domaene" in s else serie.domaene(s.get("thema", ""), s.get("titel", ""), hook),
             "lizenzen": s.get("lizenzen") or [], "format": stil.get("format"), "look": s.get("look") or stil.get("theme"),
-            "cover": s.get("cover"), "cta_wort": s.get("cta_wort"), "musik": s.get("musik"), "stimme": s.get("stimme")}
+            "cover": s.get("cover"), "cta_wort": s.get("cta_wort"), "musik": s.get("musik"), "stimme": s.get("stimme"),
+            **({"karte": s["karte"], "kategorie": s.get("kategorie")} if s.get("karte") else {})}
 
 
 def serie_sperre(nische, name, ordner, s):

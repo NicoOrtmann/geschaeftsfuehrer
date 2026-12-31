@@ -1177,10 +1177,10 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
     cfg = dict(auto.NICHEN[nische], _nische=nische)
     frueher = gedaechtnis_laden(nische)
     einstieg_planen(cfg)
+    if cfg.get("render") == "tryai":   # 31.12.: Themenkarten statt freier Themenwahl, kein Rueckfall auf das alte Format
+        import tryai_karten
+        return tryai_karten.bauen(nische, cfg)
     thema = themen_wahl(nische, cfg)
-    if cfg.get("render") == "tryai":
-        import tryai_tricks
-        return tryai_tricks.bauen(nische, cfg, thema)
     schon = quellen_benutzt(nische)
     versucht = set()
     for versuch in range(vorcheck_versuche):

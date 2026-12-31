@@ -21,7 +21,7 @@ env = {k: os.environ[k] for k in ("PATH", "SystemRoot", "WINDIR", "PATHEXT", "CO
 env.update(PYTHONPATH=os.pathsep.join((str(ziel), site.getusersitepackages())), PYTHONNOUSERSITE="1",
            PYTHONUTF8="1", TEMP=str(ziel), TMP=str(ziel), HOME=str(ziel),
            GF_POSTEN="0", VAULT_DIR=str(ziel / "testvault"), ZERNIO_API_KEY="test", GITHUB_ACTIONS="false")
-musterliste = ["gf/*.py", "gf/vorbilder/*.json", "gf/nischen.json", "gf/looks.json", "gf/musik_pool.json", "tests/*.py",
+musterliste = ["gf/*.py", "gf/vorbilder/*.json", "gf/nischen.json", "gf/looks.json", "gf/musik_pool.json", "gf/themenkarten.json", "tests/*.py",
                ".github/workflows/*.yml", "docs/*.diff", "studio/src/**/*.ts*", "gf/*.md"]
 if {"s3_looks", "s3_render_props"}.intersection(sys.argv[1:]):
     musterliste.extend(["studio/public/musik_el/*.mp3", "studio/public/sfx_el/*/*.mp3"])

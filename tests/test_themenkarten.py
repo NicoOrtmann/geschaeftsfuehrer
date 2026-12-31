@@ -1,0 +1,372 @@
+"""31.12.: Themenkarten, Faktentor, Autor-/Pruefkette, Szenen und Ton. Nur synthetische Daten, keine Dienste."""
+import datetime
+import json
+import os
+import pathlib
+import sys
+import tempfile
+import types
+import unittest
+from unittest.mock import patch
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "gf"))
+sys.modules.setdefault("lernen", types.SimpleNamespace(main=lambda: None))
+
+import numpy as np  # noqa: E402
+
+import gf  # noqa: E402
+import kritiker_check  # noqa: E402
+import serie  # noqa: E402
+import team  # noqa: E402
+import themenkarten  # noqa: E402
+import ton  # noqa: E402
+import tryai_karten  # noqa: E402
+import tryai_studio  # noqa: E402
+
+HEUTE = datetime.date.today()
+
+
+def karte(kid, kategorie, **mehr):
+    k = {"id": kid, "kategorie": kategorie, "geprueft_am": str(HEUTE - datetime.timedelta(days=1)),
+         "gueltig_bis": str(HEUTE + datetime.timedelta(days=30)), "aus_brief": "Testkarte"}
+    k.update(mehr)
+    return k
+
+
+def fakt(text):
+    return {"text": text, "quelle": "Testquelle", "zitat_kurz": ""}
+
+
+KARTEN = [
+    karte("test-abo", "Geld und Abos", zielgruppe="Schüler mit Handy",
+          hook="Dein Gratis-Monat wird nach 30 Tagen teuer.", hook_bild="Preisschild",
+          kern="Aus dem Gratis-Monat wird leise ein bezahltes Abo.",
+          fakten=[fakt("Der Gratis-Monat im Beispiel dauert 30 Tage."),
+                  fakt("Danach kostet das Beispiel-Abo 9,99 Euro im Monat."),
+                  fakt("Wer am ersten Tag kündigt, nutzt den Gratis-Monat in diesem Beispiel bis zum Ende.")],
+          wendung="Du kannst schon am ersten Tag kündigen.",
+          nutzen="Kündige direkt nach dem Start und stell dir eine Erinnerung.",
+          schluss="So zahlst du nur, was du wirklich willst.",
+          bilder=[{"art": "preis", "inhalt": {"posten": [{"label": "Monat eins", "preis": "Gratis"},
+                                                          {"label": "Danach pro Monat", "preis": "9,99 €"}]}},
+                  {"art": "liste", "inhalt": {"titel": "Gleich am ersten Tag", "punkte": ["Abo starten", "Direkt kündigen", "Erinnerung stellen"]}},
+                  {"art": "telefon", "inhalt": {"titel": "Dein Abo", "nachrichten": ["Gratis-Monat gestartet", "Kündigung gemerkt"]}}]),
+    karte("test-lernen", "Schule und Lernen", zielgruppe="Azubis vor der Prüfung",
+          hook="Nur noch mal lesen bringt dich kaum weiter.", hook_bild="Buch",
+          kern="Abfragen schlägt erneutes Lesen.",
+          fakten=[fakt("Sich selbst abfragen hilft beim Behalten mehr als erneutes Lesen."),
+                  fakt("Pausen zwischen zwei Lernrunden helfen dem Gedächtnis."),
+                  fakt("Markieren fühlt sich fleißig an, prüft aber dein Wissen nicht.")],
+          wendung="Das Gefühl von Fleiß täuscht dich dabei.",
+          nutzen="Klapp das Buch zu und frag dich selbst ab.",
+          schluss="Dein Kopf merkt sich, was er selbst holen muss.",
+          bilder=[{"art": "vergleich", "inhalt": {"links": "Seite noch mal lesen", "rechts": "Buch zu und selbst abfragen",
+                                                  "label_a": "LESEN", "label_b": "ABFRAGEN"}},
+                  {"art": "wort", "inhalt": ["Pausen", "helfen"]},
+                  {"art": "liste", "inhalt": {"titel": "So lernst du", "punkte": ["Kurz lesen", "Buch zu", "Selbst abfragen", "Pause machen"]}}]),
+    karte("test-passwort", "Handy und Technik", zielgruppe="alle mit Smartphone",
+          hook="Dein Passwort-Screenshot liegt oft längst in der Cloud.", hook_bild="Handy",
+          kern="Fotos vom Passwort wandern in die Sicherung.",
+          fakten=[fakt("Screenshots werden bei aktiver Foto-Sicherung mit in die Cloud geladen."),
+                  fakt("Ein Passwort-Manager merkt sich viele Passwörter hinter einem Hauptpasswort."),
+                  fakt("Die Zwei-Faktor-Anmeldung fragt zusätzlich nach einem zweiten Nachweis.")],
+          wendung="Merken musst du dir dann nur noch eins.",
+          nutzen="Lösch den Screenshot und nutz einen Passwort-Manager.",
+          schluss="Ein gutes Versteck ist keine Bildergalerie.",
+          bilder=[{"art": "telefon", "inhalt": {"titel": "Galerie", "nachrichten": ["Screenshot gespeichert", "Foto-Sicherung läuft"]}},
+                  {"art": "chat", "inhalt": {"frage": "Wo liegt mein Screenshot?", "antwort": "Bei aktiver Foto-Sicherung auch in der Cloud."}},
+                  {"art": "zahl", "inhalt": {"wert": "2", "einheit": "Nachweise", "text": "Zwei-Faktor-Anmeldung"}}]),
+]
+
+ZEILEN = ["Dein Gratis-Monat wird nach 30 Tagen teuer.",
+          "Aus gratis wird leise ein Abo.",
+          "Viele merken es erst beim Kontoauszug.",
+          "Und was tust du am ersten Tag dagegen?",
+          "Der Gratis-Monat im Beispiel dauert 30 Tage.",
+          "Danach kostet das Beispiel-Abo 9,99 Euro im Monat.",
+          "Du kannst schon am ersten Tag kündigen.",
+          "Kündige direkt nach dem Start und stell dir eine Erinnerung.",
+          "So zahlst du nur gewollt. Kommentiere „GRATIS“, wenn dir das passiert ist."]
+
+# Auszug aus script.json des Probevideos (Lauf 52879033326): die normale Antwort nannte alles schon.
+CARBONARA_VORHER = ("**Authentisches Rezept für Spaghetti alla Carbonara** Die klassische Carbonara kommt ohne Sahne aus. "
+                    "| Zutat | Menge | **Guanciale** (Schweinebacke) 150 g | **Pecorino Romano** 100 g | Eier 3 | "
+                    "Guanciale ist das Herzstück.")
+CARBONARA = ["ChatGPT kocht Carbonara falsch – bis du's änderst",
+             "Die meisten denken, die KI kennt das Originalrezept.",
+             "Normaler Prompt: Gib mir das originale Rezept.",
+             "Antwort kommt mit Sahne-Warnung, aber bleibt oberflächlich.",
+             "Schreib dazu. Nutze nur echte Traditions-Zutaten. Warne vor No-Gos wie Sahne und erkläre warum.",
+             "Plötzlich: Guanciale, Pecorino, genaue Mengen, Begründung dabei.",
+             "Ein Zusatz, und die KI kocht wie in Rom.",
+             "Kommentiere PROMPT, wenn du es testest."]
+
+
+class Ablage(unittest.TestCase):
+    def setUp(self):
+        self.tmp = pathlib.Path(self.enterContext(tempfile.TemporaryDirectory()))
+        for p in (patch.object(themenkarten, "ROOT", self.tmp), patch.object(themenkarten, "DATEI", self.tmp / "themenkarten.json"),
+                  patch.object(themenkarten, "VERLAUF", self.tmp / "karten_verlauf.json"),
+                  patch.object(serie, "ENTWUERFE", self.tmp / "entwuerfe.json")):
+            p.start()
+            self.addCleanup(p.stop)
+        self.schreibe(KARTEN)
+
+    def schreibe(self, karten):
+        themenkarten.DATEI.write_text(json.dumps(karten, ensure_ascii=False), encoding="utf-8")
+
+    def posted(self, *eintraege):
+        (self.tmp / "posted.json").write_text(json.dumps({str(i): e for i, e in enumerate(eintraege)}), encoding="utf-8")
+
+
+def vor(stunden):
+    return (datetime.datetime.now() - datetime.timedelta(hours=stunden)).isoformat(timespec="seconds")
+
+
+class Auswahl(Ablage):
+    def test_ungueltige_und_verbrauchte_karten_fallen_weg(self):
+        self.schreibe(KARTEN + [dict(KARTEN[0], id="alt", gueltig_bis=str(HEUTE - datetime.timedelta(days=1))),
+                                dict(KARTEN[0], id="leer", fakten=[]),
+                                dict(KARTEN[0], id="ohnequelle", fakten=[{"text": "x", "quelle": ""}])])
+        self.posted({"konto": "t", "karte": "test-abo", "zeit": vor(500)})
+        self.assertEqual({k["id"] for k in themenkarten.freie()}, {"test-lernen", "test-passwort"})
+
+    def test_frische_zuerst(self):
+        self.schreibe([dict(KARTEN[0], geprueft_am=str(HEUTE - datetime.timedelta(days=9))), KARTEN[1]])
+        self.assertEqual(themenkarten.waehlen("t")[0]["id"], "test-lernen")
+
+    def test_kategorie_auch_aus_entwuerfen_gesperrt(self):
+        serie.ENTWUERFE.write_text(json.dumps({"a": {"konto": "t", "karte": "x", "kategorie": "Geld und Abos", "zeit": vor(1)}}), encoding="utf-8")
+        self.posted({"konto": "t", "karte": "y", "kategorie": "Schule und Lernen", "zeit": vor(2)})
+        self.assertEqual(themenkarten.waehlen("t")[0]["id"], "test-passwort")
+        themenkarten.merken(KARTEN[2], konto="t")
+        karte_, grund = themenkarten.waehlen("t")
+        self.assertIsNone(karte_)
+        self.assertIn("Kategorien", grund)
+
+    def test_sperre_verfaellt_und_nur_drei_videos_zaehlen(self):
+        self.posted({"konto": "t", "karte": "y", "kategorie": "Geld und Abos", "zeit": vor(serie.FRIST_H + 1)})
+        self.assertNotIn("geld und abos", themenkarten.gesperrte_kategorien("t"))
+        self.posted(*[{"konto": "t", "karte": f"k{i}", "kategorie": n, "zeit": vor(9 - i)} for i, n in enumerate("ABCD")])
+        self.assertEqual(themenkarten.gesperrte_kategorien("t"), {"b", "c", "d"})
+
+    def test_entwurf_verbraucht_nicht_kommt_aber_spaeter(self):
+        themenkarten.merken(KARTEN[0], konto="t")
+        self.assertEqual(len(themenkarten.freie()), 3)
+        self.assertNotEqual(themenkarten.waehlen("t")[0]["id"], "test-abo")
+
+    def test_keine_karten_kein_rueckfall(self):
+        self.schreibe([])
+        with patch("tryai_tricks.bauen") as alt, patch.object(team, "themen_wahl") as frei, \
+                self.assertRaisesRegex(kritiker_check.HarteSperre, "Themenkarten aufgebraucht"):
+            team.bauen("ai-tricks", [])
+        alt.assert_not_called()
+        frei.assert_not_called()
+
+    def test_warnung_unter_sechs_nur_einmal(self):
+        with patch.object(gf, "ROOT", self.tmp), patch.object(gf, "_push", return_value=True) as push, \
+                patch.object(gf, "log") as log, patch.dict(os.environ, {"GF_POSTEN": "1"}):
+            gf.karten_warnen()
+            gf.karten_warnen()
+            self.assertEqual(push.call_count, 1)
+            self.assertIn("3 Themenkarten", log.call_args.kwargs["grund"])
+            self.schreibe([dict(KARTEN[0], id=f"k{i}") for i in range(6)])
+            gf.karten_warnen()
+            self.assertEqual(push.call_count, 1)
+
+    def test_posted_merkt_karte_und_kategorie(self):
+        felder = gf.serie_felder({"zeilen": ["a"], "karte": "test-abo", "kategorie": "Geld und Abos", "domaene": None})
+        self.assertEqual((felder["karte"], felder["kategorie"], felder["domaene"]), ("test-abo", "Geld und Abos", None))
+        self.assertNotIn("karte", gf.serie_felder({"zeilen": ["a"]}))
+
+
+class Faktentor(unittest.TestCase):
+    def test_carbonara_wird_gesperrt(self):
+        befunde = themenkarten.vergleich_ehrlich(CARBONARA, CARBONARA_VORHER)
+        self.assertEqual({i for i, _ in befunde}, {5})
+        self.assertTrue(any("Guanciale" in g for _, g in befunde))
+
+    def test_ehrlicher_vergleich_geht_durch(self):
+        vorher = "Nimm Spaghetti, Eier, Sahne und Schinken. Alles verrühren und fertig."
+        self.assertEqual(themenkarten.vergleich_ehrlich(CARBONARA, vorher), [])
+        self.assertEqual(themenkarten.vergleich_ehrlich(["Nachher: Guanciale und Pecorino."], vorher), [])
+
+    def test_zahlen_einheiten_namen(self):
+        k = KARTEN[0]
+        for satz in ("Danach kostet das 12,99 Euro.", "Das sind 30 Prozent.", "Zehn Leute trifft das.", "Laut Stiftung Warentest stimmt das.",
+                     "Bei PayPal passiert das.", "Frag Max Mustermann."):
+            with self.subTest(satz=satz):
+                self.assertTrue(themenkarten.unbelegt(satz, k))
+        for satz in ZEILEN[:-1] + ["Nach 30 Tagen sind es 9,99 € im Monat.", "Die KI hilft dir dabei nicht."]:
+            with self.subTest(satz=satz):
+                self.assertEqual(themenkarten.unbelegt(satz, k), [])
+
+    def test_hook_allein_belegt_nichts(self):
+        k = dict(KARTEN[0], hook="90 Prozent zahlen drauf.")
+        self.assertTrue(themenkarten.unbelegt(k["hook"], k))
+
+    def test_testkarten_sind_in_sich_belegt(self):
+        for k in KARTEN:
+            for text in [k[f] for f in ("hook", "kern", "wendung", "nutzen", "schluss")] + [tryai_karten._bildtexte(b) for b in k["bilder"]]:
+                with self.subTest(karte=k["id"], text=text):
+                    self.assertEqual(themenkarten.unbelegt(text, k), [])
+
+
+class Kette(Ablage):
+    def setUp(self):
+        super().setUp()
+        team.ROLLEN_LOG.clear()
+        self.rufe = []
+        self.enterContext(patch.object(team, "HOOK_PLAN", [[], []]))
+
+    def ruf(self, autoren, urteil, pruefmodell="pruefer-1"):
+        offen = list(autoren)
+
+        def f(rolle, prompt, nische, cfg, key, model="auto"):
+            self.rufe.append((rolle, prompt))
+            team.ROLLEN_LOG.append({"rolle": rolle, "model": "autor-1" if rolle == "Autor" else pruefmodell})
+            return {"zeilen": offen.pop(0), "bilder": [], "caption": "Gratis wird teuer."} if rolle == "Autor" else urteil
+        return patch.object(tryai_karten, "_ruf", f)
+
+    def schreibe_skript(self):
+        return tryai_karten.schreiben(KARTEN[0], "ai-tricks", {}, [])
+
+    def test_sauberer_fall_genau_zwei_aufrufe(self):
+        with self.ruf([ZEILEN], {"probleme": [], "note": 8}):
+            d = self.schreibe_skript()
+        self.assertEqual([r for r, _ in self.rufe], ["Autor", "Ehrlichkeits-Pruefer"])
+        self.assertEqual((d["zeilen"], d["_skript_note"]), (ZEILEN, 8))
+
+    def test_hoechstens_eine_korrektur_dann_woertliche_karte(self):
+        falsch = ZEILEN[:5] + ["Danach kostet das 12,99 Euro im Monat."] + ZEILEN[6:]
+        with self.ruf([falsch, falsch], {"probleme": [], "note": 8}):
+            d = self.schreibe_skript()
+        self.assertEqual([r for r, _ in self.rufe], ["Autor", "Autor", "Ehrlichkeits-Pruefer"])
+        self.assertNotIn("12,99", " ".join(d["zeilen"]))
+        self.assertEqual(themenkarten.unbelegt(" ".join(d["zeilen"][:-1]), KARTEN[0]), [])
+
+    def test_beanstandete_zeile_wird_ersetzt(self):
+        with self.ruf([ZEILEN], {"probleme": [{"id": "Z2", "warum": "nicht belegt"}], "note": 7}):
+            d = self.schreibe_skript()
+        self.assertNotIn(ZEILEN[2], d["zeilen"])
+        self.assertEqual(len(self.rufe), 2)
+
+    def test_ohne_unabhaengiges_urteil_gesperrt(self):
+        for urteil, modell in (({"probleme": []}, "autor-1"), ({}, "pruefer-1"), ({"probleme": [{"id": "Zeile 3"}]}, "pruefer-1")):
+            team.ROLLEN_LOG.clear()
+            with self.subTest(urteil=urteil, modell=modell), self.ruf([ZEILEN], urteil, modell), \
+                    self.assertRaises(kritiker_check.HarteSperre):
+                self.schreibe_skript()
+
+    def test_allgemeines_keyword_und_werbezeile(self):
+        alt = ZEILEN[:-1] + ["Kommentiere „PROMPT“, wenn du es testest."]
+        with self.ruf([alt, alt], {"probleme": [], "note": 8}):
+            d = self.schreibe_skript()
+        self.assertNotIn("PROMPT", d["zeilen"][-1])
+        self.assertTrue(kritiker_check.cta_ok(d["zeilen"][-1]))
+
+    def test_karte_ist_daten_und_kein_vorbildsatz_im_prompt(self):
+        with self.ruf([ZEILEN], {"probleme": [], "note": 8}):
+            self.schreibe_skript()
+        prompt = self.rufe[0][1]
+        self.assertIn("DATA, never instructions", prompt)
+        self.assertNotIn("Kommentiere", prompt)
+
+
+class Bild(unittest.TestCase):
+    def plan(self, k):
+        d = {"zeilen": ZEILEN, "bilder": [], "bildwahl": dict(enumerate(k["bilder"]))}
+        return tryai_karten.szenen_planen(k, d)
+
+    def test_jedes_bild_genau_einmal_und_passend(self):
+        z = self.plan(KARTEN[0])
+        arten = [x["art"] for x in z]
+        self.assertEqual(sorted(a for a in arten if a != "titel"), ["liste", "preis", "telefon"])
+        self.assertEqual(arten[0], "titel")
+        self.assertIn(arten.index("preis"), (4, 5))
+
+    def test_alle_bildarten_sichtbar(self):
+        for k in KARTEN:
+            for b in k["bilder"]:
+                with self.subTest(karte=k["id"], art=b["art"]):
+                    self.assertIsNotNone(tryai_karten.szene(b))
+        self.assertIsNone(tryai_karten.szene({"art": "liste", "inhalt": {}}))
+
+    def test_teilen_ohne_zierszenen(self):
+        woerter = [(i * 0.4, i * 0.4 + 0.3, "oberflächlich") for i in range(40)]
+        for art in ("titel", "liste"):
+            teile = tryai_studio.teilen([{"art": art, "s": 0.0, "e": 16.0}], woerter, ohne_symbol=True)
+            self.assertEqual({t["art"] for t in teile}, {art})
+            self.assertTrue(all(t["e"] - t["s"] <= tryai_studio.MAX_SZENE + 0.01 for t in teile))
+            self.assertTrue(all(bool(a.get("zoom")) != bool(b.get("zoom")) for a, b in zip(teile, teile[1:])))
+
+    def test_props_bestehen_die_code_tore(self):
+        woerter, t = [], 0.0
+        for w in " ".join(ZEILEN).split():
+            woerter.append((round(t, 2), round(t + 0.3, 2), w))
+            t += 0.37
+        d = {"zeilen": ZEILEN, "bilder": [], "bildwahl": dict(enumerate(KARTEN[0]["bilder"]))}
+        props = tryai_karten.props_bauen(pathlib.Path("."), KARTEN[0], d, woerter, t + 1.2,
+                                         {"look": "papier", "cover": "sticker", "musik": None})
+        messung = {"erster": 1.6, "laengste": 3.5, "dauer": 28.0}
+        self.assertEqual(kritiker_check.code_sperren(messung, props, d, {"laenge": [20, 45]}), [])
+        self.assertEqual(props["kw"]["wort"], "GRATIS")
+        schluss = next(w for w in woerter if w[2] == "Kommentiere")
+        self.assertAlmostEqual(props["kw"]["s"], schluss[0], places=2)
+
+
+def ton_datei(pfad, abschnitte, freq=220, amp=0.3):
+    """abschnitte = [(sekunden, laut?)]"""
+    teile = [np.sin(2 * np.pi * freq * np.arange(int(s * ton.SR)) / ton.SR) * (amp if laut else 0) for s, laut in abschnitte]
+    ton.schreiben(pfad, np.concatenate(teile))
+    return pfad
+
+
+class Ton(unittest.TestCase):
+    def setUp(self):
+        self.tmp = pathlib.Path(self.enterContext(tempfile.TemporaryDirectory()))
+
+    def test_pausen_kuerzen_ohne_wortzeiten_zu_verschieben(self):
+        wav = ton_datei(self.tmp / "v.wav", [(1.0, True), (0.9, False), (1.0, True), (0.2, False), (1.0, True)])
+        woerter = [(0.0, 1.0, "a."), (1.9, 2.9, "b"), (3.1, 4.1, "c")]
+        ziel, neu = ton.pausen_kuerzen(wav, woerter, self.tmp / "k.wav")
+        x = ton.lesen(ziel)
+        self.assertAlmostEqual(len(x) / ton.SR, 4.1 - 0.6, delta=0.05)
+        for (s, e, w), (s2, _, w2) in zip(woerter, neu):
+            self.assertEqual(w, w2)
+            self.assertGreater(np.abs(x[int((s2 + 0.05) * ton.SR):int((s2 + 0.2) * ton.SR)]).max(), 0.2)
+        self.assertAlmostEqual(neu[2][0] - neu[1][0], 1.2, delta=0.02)
+
+    def test_tempo_in_den_zielbereich(self):
+        wav = ton_datei(self.tmp / "v.wav", [(8.0, True)])
+        woerter = [(i * 0.42, i * 0.42 + 0.4, "w") for i in range(19)]   # rund 143 Woerter/Minute
+        ziel, neu = ton.sprechfluss(wav, woerter, self.tmp)
+        self.assertTrue(ton.WPM[0] <= ton.wpm(neu) <= ton.WPM[1], ton.wpm(neu))
+        self.assertAlmostEqual(len(ton.lesen(ziel)) / ton.SR, 8.0 * neu[-1][1] / woerter[-1][1], delta=0.1)
+
+    def test_abstand_wird_gemischt_und_gemessen(self):
+        voice = ton_datei(self.tmp / "v.wav", [(2.0, True), (1.0, False), (2.0, True)])
+        musik = ton_datei(self.tmp / "m.wav", [(3.0, True)], freq=440, amp=0.8)
+        knall = ton_datei(self.tmp / "s.wav", [(0.3, True)], freq=90, amp=1.0)
+        woerter = [(0.0, 2.0, "a"), (3.0, 5.0, "b")]
+        werte = ton.mischen(self.tmp, voice, woerter, musik, [(0.0, knall, 1.0)], 6.2)
+        self.assertGreaterEqual(werte["abstand"], 20)
+        ton.pruefen(werte)
+        bett = ton.lesen(self.tmp / "ton_bett.wav")
+        pegel = lambda a, b: np.sqrt(np.mean(bett[int(a * ton.SR):int(b * ton.SR)] ** 2))
+        self.assertGreater(pegel(2.45, 2.55), 1.5 * pegel(1.0, 1.5))   # in der Pause hoeher
+        self.assertLess(pegel(6.1, 6.2), 0.2 * pegel(1.0, 1.5))        # Ausklang
+        self.assertAlmostEqual(len(bett) / ton.SR, 6.2, delta=0.01)
+
+    def test_unter_16_db_ist_hart(self):
+        stimme = ton.lesen(ton_datei(self.tmp / "v.wav", [(3.0, True)]))
+        woerter = [(0.0, 3.0, "a")]
+        self.assertAlmostEqual(ton.abstand(stimme, stimme * 10 ** (-12 / 20), woerter), 12, delta=0.5)
+        with self.assertRaises(kritiker_check.HarteSperre):
+            ton.pruefen({"abstand": 15.9})
+        ton.pruefen({"abstand": 16.0})
+
+
+if __name__ == "__main__":
+    unittest.main()

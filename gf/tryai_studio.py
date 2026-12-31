@@ -237,13 +237,18 @@ def symbol_fuer(worte):
     return None
 
 
-def _folge(x, stueck, art_davor, zaehler, art_danach=None):
+def _folge(x, stueck, art_davor, zaehler, art_danach=None, ohne_symbol=False):
     art_davor = "zoom" if art_davor == "__zoom__" else art_davor
     """Art des Folgestuecks: Rotation zoom -> symbol -> wort ueber das ganze Video, mit Regeln (kein Wort nach Wort, kein Zoom
     in eine Textkarte, Symbol nur mit passendem Icon); bleibt nichts: Symbol ✨ + Stichwort."""
     sw = stichworte(stueck)
     sym = symbol_fuer(stueck)
     basis = {k: x[k] for k in ("tag", "schritt") if k in x}
+    if ohne_symbol:   # Themenkarten: das Motiv bleibt, nur die Einstellung wechselt (nah / ganz) - keine Zierszenen
+        z = {k: v for k, v in x.items() if k != "folge"}
+        if art_davor == "zoom":
+            return {**z, "folge": "ganz"}
+        return {**z, "zoom": {"k": 1.15, "x": 50, "y": ZOOM_ZIEL.get(x.get("art"), (50, 44))[1]}, "folge": "zoom"}
     if x.get("cta"):   # Schluss-CTA: Folgestuecke halten das Keyword im Bild, abwechselnd Sprechblase + WORT und CTA-Karte
         if art_davor == "symbol":
             return {**x, "folge": "wort"}
@@ -262,7 +267,7 @@ def _folge(x, stueck, art_davor, zaehler, art_danach=None):
     return {**basis, "art": "symbol", "icon": "✨", "wort": (sw or [w.upper() for w in stueck[:1]] or [""])[0], "folge": "symbol"}
 
 
-def teilen(eintraege, woerter, max_s=MAX_SZENE, min_s=1.2):
+def teilen(eintraege, woerter, max_s=MAX_SZENE, min_s=1.2, ohne_symbol=False):
     """Jede Einstellung laenger als max_s an Wortanfaengen in Stuecke <= max_s teilen. Stueck 1 behaelt die Szene; geteilte Szenen
     tragen basis_s/basis_e, damit ihre Animation ueber die Originaldauer laeuft (kein Neustart beim Punch-in).
     Folgestuecke: siehe _folge. Danach: nie zwei Wort-Karten hintereinander (auch nicht vor der CTA-Karte)."""
@@ -282,7 +287,7 @@ def teilen(eintraege, woerter, max_s=MAX_SZENE, min_s=1.2):
             else:
                 davor = ("__zoom__" if out[-1].get("zoom") else out[-1]["art"]) if out else None
                 danach = eintraege[idx + 1]["art"] if cut >= e and idx + 1 < len(eintraege) else None   # Vorausschau (z. B. CTA-Karte)
-                teil = _folge(x, stueck, davor, zaehler, danach)
+                teil = _folge(x, stueck, davor, zaehler, danach, ohne_symbol)
                 zaehler += 1
                 if teil.get("zoom"):
                     teil.update(basis_s=round(s, 3), basis_e=round(e, 3))
@@ -290,7 +295,7 @@ def teilen(eintraege, woerter, max_s=MAX_SZENE, min_s=1.2):
             if cut >= e:
                 break
             cur, nr = cut, nr + 1
-    for i in range(1, len(out)):   # Wort-Karte direkt neben Wort-Karte (z. B. vor dem CTA) -> das Folgestueck wird Symbol
+    for i in range(1, 0 if ohne_symbol else len(out)):   # Wort-Karte direkt neben Wort-Karte (z. B. vor dem CTA) -> das Folgestueck wird Symbol
         if out[i]["art"] == "wort" and out[i - 1]["art"] == "wort":
             j = i - 1 if out[i - 1].get("folge") else i if out[i].get("folge") else None
             if j is not None:

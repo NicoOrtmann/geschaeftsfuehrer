@@ -33,8 +33,10 @@
    "stability": 0.3,
    "similarity": 0.8,
    "style": 0.62,
-   "speed": 1.01
+   "speed": 1.2
   },
+  "sprechfluss": true,
+  "themenkarten": true,
   "render": "tryai",
   "nur_elevenlabs": true,
   "sprache": "de"

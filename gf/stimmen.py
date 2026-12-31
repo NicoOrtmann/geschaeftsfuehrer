@@ -250,6 +250,9 @@ def stimme(zeilen, cfg, ordner, thema, skript_note=None):
             import elevenlabs
             wav, w = elevenlabs.tts(zeilen, cfg["elevenlabs"], ordner)
             LETZTE_INFO["el_zeichen"] = elevenlabs.LETZTE_ZEICHEN[0]
+            if cfg.get("sprechfluss"):   # 31.12.: Pausen kuerzen und 155-170 Woerter/Minute, Wortzeiten gehen mit
+                import ton
+                wav, w = ton.sprechfluss(wav, w, ordner)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
                             "-ar", "44100", "-b:a", "192k", "voice.mp3"], cwd=ordner, check=True)
             print(f"  Stimme elevenlabs ({cfg['elevenlabs'].get('name', '')}): ok, {LETZTE_INFO['el_zeichen']} Zeichen")

@@ -143,12 +143,13 @@ const Chat: React.FC<{z: Szene; lt: number; d: number}> = ({z, lt, d}) => {
 
 const VorherNachher: React.FC<{z: Szene; lt: number}> = ({z, lt}) => {
   const k1 = useSpring(lt), k2 = useSpring(lt, 0.45), strich = interpolate(lt, [0.3, 0.9], [0, 100], clamp);
+  const durch = z.strich !== false;   // Themenkarten: A/B-Vergleiche ohne Durchstreichen
   const box = (lab: string, txt: string, gut: boolean, k: number) => (
     <Karte style={{padding: '30px 34px', marginBottom: 30, transform: `translateY(${(1 - k) * 90}px)`, opacity: k, border: `3px solid ${gut ? T.ok : T.rand}`}}>
-      <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 2, color: gut ? T.ok : T.bad, marginBottom: 14}}>{lab}</div>
+      <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 2, color: gut ? T.ok : durch ? T.bad : T.mute, marginBottom: 14}}>{lab}</div>
       <div style={{fontFamily: SANS, fontWeight: gut ? 700 : 500, fontSize: 38, lineHeight: 1.36, color: T.ink, position: 'relative', opacity: gut ? 1 : 0.7}}>
         {kurz(txt, gut ? 120 : 110)}
-        {!gut ? <div style={{position: 'absolute', left: 0, top: '50%', height: 4, width: `${strich}%`, background: T.bad}} /> : null}
+        {!gut && durch ? <div style={{position: 'absolute', left: 0, top: '50%', height: 4, width: `${strich}%`, background: T.bad}} /> : null}
       </div>
     </Karte>
   );
@@ -159,9 +160,10 @@ const Zahl: React.FC<{z: Szene; lt: number}> = ({z, lt}) => {
   const ziel = parseFloat(String(z.wert).replace(/[^\d.]/g, '')) || 0;
   const k = interpolate(lt, [0.05, 0.9], [0, 1], {...clamp, easing: outE});
   const w = Math.round(ziel * k);
+  const ganz = /^\d+$/.test(String(z.wert));   // '2,5' oder '1.000' nicht hochzaehlen, sondern wie auf der Karte zeigen
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: 560, textAlign: 'center'}}>
-      <div style={{fontFamily: KOPF, fontSize: fit(String(z.wert), 300, 900, 0.62), color: T.a1, lineHeight: 1, textShadow: T.dunkel ? `0 0 60px ${T.glow}` : undefined}}>{w.toLocaleString('de-DE')}</div>
+      <div style={{fontFamily: KOPF, fontSize: fit(String(z.wert), 300, 900, 0.62), color: T.a1, lineHeight: 1, textShadow: T.dunkel ? `0 0 60px ${T.glow}` : undefined}}>{ganz ? (Number(z.wert) >= 1900 && Number(z.wert) <= 2100 ? String(w) : w.toLocaleString('de-DE')) : String(z.wert)}</div>
       <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 56, color: T.ink, marginTop: 10}}>{z.einheit || ''}</div>
       {z.unter ? <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 38, color: T.mute, marginTop: 14}}>{z.unter}</div> : null}
     </div>
@@ -289,6 +291,49 @@ const Wort: React.FC<{z: Szene; lt: number}> = ({z, lt}) => {
   );
 };
 
+// Preisschilder (Themenkarten)
+const Preis: React.FC<{z: Szene; lt: number}> = ({z, lt}) => {
+  const ps: {label?: string; preis: string}[] = (z.posten || []).slice(0, 3);
+  return (
+    <div style={{position: 'absolute', left: 110, right: 110, top: 380, display: 'flex', flexDirection: 'column', gap: 30}}>
+      {ps.map((p, i) => {
+        const k = interpolate(lt, [i * 0.3, i * 0.3 + 0.25], [0, 1], {...clamp, easing: outE});
+        return (
+          <Karte key={i} style={{padding: '30px 40px 34px', textAlign: 'center', opacity: k, transform: `scale(${1.25 - 0.25 * k}) rotate(${i % 2 ? 2 : -2}deg)`}}>
+            {p.label ? <div style={{fontFamily: SANS, fontWeight: 700, fontSize: 40, color: T.mute, marginBottom: 8}}>{p.label}</div> : null}
+            <div style={{fontFamily: KOPF, fontSize: fit(p.preis, ps.length > 2 ? 110 : 160, 760, 0.66), lineHeight: 1.1, color: i ? T.a1 : T.ink}}>{p.preis}</div>
+          </Karte>
+        );
+      })}
+    </div>
+  );
+};
+
+// Handy mit Nachrichten (Themenkarten)
+const Telefon: React.FC<{z: Szene; lt: number; d: number}> = ({z, lt, d}) => {
+  const k = useSpring(lt);
+  const ns: string[] = (z.nachrichten || []).slice(0, 4);
+  const lang = ns.join('').length > 150;
+  return (
+    <div style={{position: 'absolute', left: 190, width: 700, top: 270, height: 880, borderRadius: 70, background: '#111318', padding: 18, boxShadow: '0 30px 70px rgba(0,0,0,0.35)',
+      transform: `translateY(${(1 - k) * 120}px)`, opacity: k}}>
+      <div style={{position: 'relative', width: '100%', height: '100%', borderRadius: 54, background: T.bg2, overflow: 'hidden'}}>
+        <div style={{margin: '18px auto 0', width: 180, height: 34, borderRadius: 17, background: '#111318'}} />
+        {z.titel ? <div style={{textAlign: 'center', fontFamily: SANS, fontWeight: 800, fontSize: 36, color: T.ink, padding: '20px 30px', borderBottom: `2px solid ${T.rand}`}}>{z.titel}</div> : null}
+        <div style={{padding: '30px 30px'}}>
+          {ns.map((n, i) => {
+            const takt = Math.min(0.8, Math.max(0.25, (d - 0.5) / Math.max(1, ns.length)));
+            const e = interpolate(lt, [0.15 + i * takt, 0.35 + i * takt], [0, 1], {...clamp, easing: outE});
+            return <div key={i} style={{display: 'flex', justifyContent: i % 2 ? 'flex-end' : 'flex-start', marginBottom: 22, opacity: e, transform: `translateY(${(1 - e) * 40}px)`}}>
+              <div style={{maxWidth: 540, background: i % 2 ? T.a1 : T.karte, color: i % 2 ? (T.dunkel ? '#000' : '#fff') : T.ink, border: `2px solid ${T.rand}`, borderRadius: 30,
+                padding: '20px 28px', fontFamily: SANS, fontWeight: 700, fontSize: lang ? 34 : 42, lineHeight: 1.3}}>{n}</div></div>;
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 // ---------------------------------------------------------------- Tracker (zieht sich durchs ganze Video)
 const Tracker: React.FC<{tr: StudioProps['tracker']; szenen: Szene[]; t: number; tag?: string}> = ({tr, szenen, t, tag}) => {
   if (!tr || tr.art === 'keiner') return null;
@@ -390,6 +435,8 @@ export const TryStudio: React.FC<StudioProps> = (p) => {
       case 'terminal': return <Terminal z={s} lt={lt} d={d} />;
       case 'dialog': return <Dialog z={s} lt={lt} d={d} t={t} />;
       case 'symbol': return <Symbol z={s} lt={lt0} />;
+      case 'preis': return <Preis z={s} lt={lt} />;
+      case 'telefon': return <Telefon z={s} lt={lt} d={d} />;
       default: return <Wort z={s} lt={lt} />;
     }
   };

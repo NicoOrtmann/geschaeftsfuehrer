@@ -19,7 +19,7 @@ class Profile(unittest.TestCase):
 
     def test_b(self):
         channels = json.loads((root / "nischen.json").read_text(encoding="utf-8"))
-        for channel, expected in (("ai-tricks", ("Ben", .30, .62, 1.01)),
+        for channel, expected in (("ai-tricks", ("Ben", .30, .62, 1.2)),
                                   ("geschichte", ("David", .32, .56, .97))):
             cfg = dict(channels[channel], noten_sperre_aktiv=True)
             el = cfg["elevenlabs"]
