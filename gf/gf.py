@@ -263,14 +263,17 @@ def ausfall_pruefen():
         log("alarm", grund=f"seit {AUSFALL_H} h kein belegter Post")
 
 
+def _heute_gepostet(posted, konto):
+    return sum(1 for v in posted.values() if v["konto"] == konto and v["zeit"].startswith(HEUTE))
+
+
 def tageslimit_erreicht(nische):
     """Review 12.12.: vor dem Bauen pruefen - sonst baut der ueberzaehlige Slot ein ganzes Video (Stimme, Kritiker) und verwirft es."""
     konten = json.loads((ROOT / "konten.json").read_text(encoding="utf-8"))
     name, konto = next(((n, k) for n, k in konten.items() if nische in k["nischen"] and k.get("aktiv")), (None, None))
     if not konto:
         return False
-    posted = _marker()
-    return sum(1 for v in posted.values() if v["konto"] == name and v["zeit"].startswith(HEUTE)) >= konto.get("max_pro_tag", 3)
+    return _heute_gepostet(_marker(), name) >= konto.get("max_pro_tag", 3)
 
 
 def serie_felder(s):
@@ -334,7 +337,7 @@ def poste(nische, ordner):
     posted = _marker()
     if _termin_belegt(tid, posted):
         return "Duplikat-Termin (bereits gemeldet oder Ausgang offen)"
-    if sum(1 for v in posted.values() if v["konto"] == name and v["zeit"].startswith(HEUTE)) >= konto.get("max_pro_tag", 3):
+    if _heute_gepostet(posted, name) >= konto.get("max_pro_tag", 3):
         return "Tageslimit erreicht"
     s = json.loads((ordner / "script.json").read_text(encoding="utf-8")) if (ordner / "script.json").exists() else {}
     dup = duplikat(posted, name, ordner, s)
@@ -375,6 +378,9 @@ def poste(nische, ordner):
         aktuell = _marker()
         if aktuell.pop(schluessel, None) != marker or _termin_belegt(tid, aktuell):
             raise RuntimeError("Termin nach Abgleich nicht eindeutig, kein Upload")
+        if _heute_gepostet(aktuell, name) >= konto.get("max_pro_tag", 3):
+            _posted_setzen(schluessel, None, erwartet=marker)
+            return "Tageslimit erreicht"
         url = post.hochladen(video)
         if not isinstance(url, str) or not url.strip():
             raise RuntimeError("Medienadresse fehlt")
@@ -569,7 +575,9 @@ def ueberwachung(datum=None, pushen=True):
     fehler = [z for z in zeilen if z.get("ereignis") == "fehler"]
     gesperrt = [v for v in videos if not str(v.get("post", "")).startswith(("gepostet", "Posten aus", "kein aktives Konto"))]   # gesperrt, Duplikat, Limit
     anzahl = len(videos) + len(fehler)
-    bilanz = termine.bilanz(termine.tagesplan(tag), zeilen)
+    pause = {n for n in ("geschichte", "ai-tricks") if pausiert(n)}   # pausierte Kanäle sind kein Ausfall
+    bilanz = termine.bilanz({t: r for t, r in termine.tagesplan(tag).items() if t.split("|")[1] not in pause},
+                            [z for z in zeilen if z.get("nische") not in pause])
     ausgelassen = len(gesperrt) + len(fehler)
     anteil = ausgelassen / anzahl if anzahl else 0
     noten = _noten(zeilen)
@@ -626,6 +634,14 @@ def lernen():
     log("lernen")
 
 
+def _ausfall_sicher():
+    """Die Alarmprüfung darf den Lauf nie zusätzlich abbrechen."""
+    try:
+        ausfall_pruefen()
+    except Exception as e:
+        print(f"  Ausfall-Alarm nicht geprueft: {str(e)[:100]}")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:] or ["plan"]
     sys.stdout.reconfigure(line_buffering=True)   # Log-Datei zeigt den Fortschritt sofort (12.12.: Lauf wirkte "haengend")
@@ -638,6 +654,8 @@ if __name__ == "__main__":
             log("fehler", nische=a[1], fehler=str(e)[:300], **laufdaten(a[1], 1))
         else:
             log("fehler", nische=a[0], fehler=str(e)[:300])
+        if a[0] == "produziere":
+            _ausfall_sicher()
         raise SystemExit(1)
     try:   # Review 12.12.: jede unerwartete Ausnahme -> Fehlerzeile im Tagesbericht + Exit 1 (nie still)
         {"plan": plan, "bericht": bericht, "lernen": lernen}.get(a[0], lambda: produziere(a[1]))()
@@ -649,7 +667,4 @@ if __name__ == "__main__":
         raise SystemExit(1)
     finally:   # auch nach einem Slot-Fehler
         if a[0] in ("produziere", "bericht"):
-            try:
-                ausfall_pruefen()
-            except Exception as e:
-                print(f"  Ausfall-Alarm nicht geprueft: {str(e)[:100]}")
+            _ausfall_sicher()

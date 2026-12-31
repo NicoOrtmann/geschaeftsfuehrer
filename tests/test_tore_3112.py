@@ -3,7 +3,9 @@ import datetime
 import json
 import os
 import pathlib
+import runpy
 import shutil
+import subprocess
 import sys
 import tempfile
 import types
@@ -218,6 +220,130 @@ class AusfallAlarm(unittest.TestCase):
         gf.ausfall_pruefen()
         gf.ausfall_pruefen()
         self.assertEqual(self.push.call_count, 2)
+
+
+class Ausfallquote(unittest.TestCase):
+    TAG = "2026-12-16"
+
+    def quote(self, ergebnis, echoes_aktiv=False):
+        """ergebnis(i, kanal) -> Post-Text oder None (Fehler) je Termin des Tages."""
+        d = tmp(self)
+        (d / "konten.json").write_text(json.dumps({"neu": dict(aktiv=echoes_aktiv, nischen=["geschichte"]),
+                                                   "tryai": dict(aktiv=True, nischen=["ai-tricks"])}))
+        zeilen = []
+        for i, (uhr, kanal) in enumerate(gf.termine.PLAN):
+            post_ = ergebnis(i, kanal)
+            zeilen.append(dict(nische=kanal, ereignis="video" if post_ else "fehler", post=post_,
+                               **gf.termine.dispatch(kanal, f"{self.TAG}T{uhr}:00+01:00", f"lauf{i}", 1)))
+        with patch.object(gf, "ROOT", d), patch.object(gf, "_tag", side_effect=lambda t: zeilen if t == self.TAG else []), \
+                patch.object(gf, "kalibrierung_stand", return_value="Probe"), patch.object(gf, "log") as log:
+            alarme = gf.ueberwachung(self.TAG, pushen=False)[1]
+        return log.call_args.kwargs["termine"]["ausfallquote"], [a[0] for a in alarme]
+
+    PAUSE = "ausgelassen (Kanal pausiert, nicht gebaut)"
+    LIMIT = "ausgelassen (Tageslimit erreicht, nicht gebaut)"
+
+    def test_pause_und_limit_sind_kein_ausfall(self):
+        tag = lambda i, k: self.PAUSE if k == "geschichte" else "gepostet" if i < 4 else self.LIMIT
+        self.assertEqual(self.quote(tag), (0, []))
+        # Auch ein Anbieterfehler im Slot des pausierten Kanals zählt nicht.
+        self.assertEqual(self.quote(lambda i, k: None if k == "geschichte" else "gepostet"), (0, []))
+
+    def test_echte_ausfaelle_alarmieren_weiter(self):
+        for defekt in (None, "gesperrt (QC)"):
+            with self.subTest(defekt=defekt):
+                quote, alarme = self.quote(lambda i, k: self.PAUSE if k == "geschichte" else defekt)
+                self.assertEqual((quote, len(alarme)), (1, 1))
+        quote, alarme = self.quote(lambda i, k: None, echoes_aktiv=True)
+        self.assertEqual((quote, len(alarme)), (1, 1))
+
+
+class AnbieterAusfall(unittest.TestCase):
+    """gf.py als Programm: freellm_bereit() scheitert vor dem eigentlichen Lauf."""
+
+    def lauf(self, befehl, posten="1"):
+        if not getattr(sys, "offline_guard", False):
+            self.skipTest("schreibt Zustand, nur in der Prüfkopie")
+        d = tmp(self)
+        (d / "posted.json").write_text("{}")
+        self.addCleanup((GF / "ausfall_alarm.json").unlink, missing_ok=True)
+        with patch.object(post, "POSTED", d / "posted.json"), patch.object(sys, "argv", ["gf.py", *befehl]), \
+                patch.dict(os.environ, {"GF_POSTEN": posten, "NTFY_TOPIC": "probe"}), \
+                patch.object(auto, "freellm_bereit", side_effect=RuntimeError("Anbieter aus")), \
+                patch("urllib.request.urlopen") as netz, self.assertRaises(SystemExit):
+            runpy.run_path(str(GF / "gf.py"), run_name="__main__")
+        return netz.call_count
+
+    def test_produziere_prueft_den_ausfall_trotzdem(self):
+        self.assertEqual(self.lauf(["produziere", "ai-tricks"]), 1)
+
+    def test_ohne_posten_oder_beim_planen_kein_alarm(self):
+        self.assertEqual(self.lauf(["produziere", "ai-tricks"], posten="0"), 0)
+        self.assertEqual(self.lauf(["plan"]), 0)
+
+
+class OhneRemotion(unittest.TestCase):
+    """Alter Render-Weg: ohne Urteil gibt es keine Code-Messung, also auch kein Video."""
+
+    def bauen(self, urteil):
+        if not getattr(sys, "offline_guard", False):
+            self.skipTest("nur in der Prüfkopie")
+        import team, medien, test_q28_durchgang as durchgang
+        h = durchgang.Durchgang("test_echoes_zulaessig")
+        self.addCleanup(h.doCleanups)
+        h.setUp()
+        h.enterContext(patch.dict(auto.NICHEN["geschichte"], render="ffmpeg", noten_sperre_aktiv=False))
+        os.environ["GF_GEPLANT"] = durchgang.TAG + "T09:07:00+01:00"
+
+        def render(ordner, *a):
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "color=s=108x192:d=2",
+                            str(ordner / "video.mp4")], check=True)
+
+        def regie(d, nische, cfg, ordner):
+            n = len(d["zeilen"])
+            return [[ordner / "bild.jpg"]] * n, team.MIN_ECHTE_BILDER, [{}] * n
+
+        with patch.object(medien, "render_v3", side_effect=render), patch.object(team, "bildregie", side_effect=regie), \
+                patch.object(kritiker_video, "pruefen", return_value=urteil):
+            return team.bauen("geschichte", [])
+
+    def test_ohne_urteil_harter_abbruch(self):
+        with self.assertRaisesRegex(RuntimeError, "Video-Kritiker nicht erreichbar"):
+            self.bauen(None)
+
+    def test_niedrige_note_baut_weiter(self):
+        self.assertFalse(self.bauen({"note": 4})[2])
+
+
+class LimitNachAbgleich(unittest.TestCase):
+    def poste(self, fremde):
+        if not getattr(sys, "offline_guard", False):
+            self.skipTest("nur in der Prüfkopie")
+        import test_q28_termine as termine_test
+        h = termine_test.Termin("test_anderer_ordner_andere_aufgabe_gleicher_termin")
+        self.addCleanup(h.doCleanups)
+        h.setUp()
+
+        def abgleich(*a):   # parallele Läufe kommen erst mit dem Git-Abgleich an
+            p = h.marker()
+            p.update({f"fremd{i}": dict(konto="test", zeit=termine_test.TAG + f"T0{i}:00", termin_id=f"x{i}")
+                      for i in range(fremde)})
+            post.POSTED.write_text(json.dumps(p))
+
+        h.sync.side_effect = abgleich
+        return gf.poste(termine_test.KANAL, h.a), h
+
+    def test_limit_nach_abgleich_erreicht(self):
+        ergebnis, h = self.poste(4)
+        self.assertEqual(ergebnis, "Tageslimit erreicht")
+        h.upload.assert_not_called()
+        h.api.assert_not_called()
+        self.assertEqual(sorted(h.marker()), [f"fremd{i}" for i in range(4)])
+
+    def test_unter_dem_limit_wird_gepostet(self):
+        ergebnis, h = self.poste(3)
+        self.assertTrue(ergebnis.startswith("gepostet"), ergebnis)
+        h.api.assert_called_once()
 
 
 if __name__ == "__main__":

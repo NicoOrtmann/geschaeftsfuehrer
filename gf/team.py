@@ -1320,7 +1320,7 @@ def _bauen(nische, bisher, *, vorcheck_versuche=3):
                                                           note_pflicht=noten.pflicht(cfg))
     else:
         urteil = kritiker_video.pruefen(ordner, schnitte, saetze, thema)
-        if urteil is None and noten.pflicht(cfg):
+        if urteil is None:   # dieser Weg hat keine Code-Messung, ohne Urteil bliebe das Video ungeprüft
             raise RuntimeError("Video-Kritiker nicht erreichbar (Note fehlt) -> Slot-Fehler")
     note_vorher = urteil.get("note") if urteil else None
     if urteil and urteil.get("schlecht") and ki_bilder_erlaubt(cfg):

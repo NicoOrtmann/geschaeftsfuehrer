@@ -91,7 +91,8 @@ def bilanz(plan, ereignisse):
     n = sum(regulaer.values())
     quote = None
     if n and not (unklar or konflikte or regulaer["unbekannt"] or reserve["unbekannt"]):
-        quote = (regulaer["Fehler"] + regulaer["gesperrt"] + regulaer["Limit"]) / n
+        faellig = n - regulaer["Limit"]   # erreichtes Tageslimit ist kein Ausfall
+        quote = (regulaer["Fehler"] + regulaer["gesperrt"]) / faellig if faellig else 0.0
     return dict(regulaer=regulaer, reserve=reserve, versuche=len(versuche), unzugeordnet=unklar,
                 konflikte=len(konflikte), ausfallquote=quote)
 
