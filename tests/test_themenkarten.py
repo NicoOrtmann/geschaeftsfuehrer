@@ -542,6 +542,7 @@ class Freigegebene24(unittest.TestCase):
                 self.assertIsNone(kritiker_check.cta_verspricht(letzte))
                 self.assertIsNone(looks.cta_wort_check(kritiker_check.cta_wort(letzte), []))
                 tryai_karten.tryai_tricks.demopruefung.pruefen(k["skript"], themenkarten.beleg_text(k))
+                self.assertLessEqual(tryai_karten.schaetzdauer(k["skript"]), tryai_karten.MAX_SEKUNDEN)
 
     def test_bildplan_nur_vorhandene_bilder_und_zeilen(self):
         for kid, k in echte().items():

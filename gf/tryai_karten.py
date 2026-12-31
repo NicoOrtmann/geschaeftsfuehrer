@@ -8,6 +8,7 @@ import auto, kritiker_check, kritiker_video, looks, noten, serie, stimmen, theme
 STUDIO = tryai_studio.STUDIO
 CI = os.environ.get("GITHUB_ACTIONS") == "true"
 MAX_SEKUNDEN = 34
+ZS_STIMME = 18.5
 ZEILEN, WOERTER = (7, 11), (55, 80)        # Soll: 20-32 s bei rund 162 Woertern/Minute
 ZEILEN_HART, WOERTER_HART = (5, 12), (45, 90)
 
@@ -468,8 +469,9 @@ def rendern(ordner, props, woerter, wahl):
 
 
 def schaetzdauer(zeilen):
-    """Sprechdauer vor dem bezahlten Stimmaufruf, etwas unter dem Zieltempo gerechnet. Zahlen ausgeschrieben."""
-    return len(" ".join(ton.ausschreiben(zeilen)[0])) / (ton.ZS[0] - 0.5) + 1.2
+    """Sprechdauer vor dem bezahlten Stimmaufruf. Zahlen ausgeschrieben; Ben sprach im Probelauf vom 31.12. rund 18,8
+    Zeichen je Sekunde (ein Video), gerechnet wird vorsichtiger mit ZS_STIMME."""
+    return len(" ".join(ton.ausschreiben(zeilen)[0])) / ZS_STIMME + 1.2
 
 
 def bauen(nische, cfg):
