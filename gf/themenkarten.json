@@ -602,7 +602,7 @@
     "id": "ki-hochzeit",
     "kategorie": "neu_diese_woche",
     "zielgruppe": "Alle, die sich fragen, ob KI ein Eigenleben hat",
-    "hook": "Zwei KIs planten ihre Hochzeit. Ein Mensch half nach.",
+    "hook": "KIs planten eine Hochzeit. Ein Mensch half nach.",
     "hook_bild": "KI-Hochzeit? Nicht ganz.",
     "kern": "Die Geschichte von KI-Agenten mit eigener Hochzeit entstand laut heise auch, weil ein OpenAI-Mitarbeiter sie bestärkte.",
     "fakten": [
@@ -1128,7 +1128,7 @@
     "id": "ram-preis-ki",
     "kategorie": "zahlen_schock",
     "zielgruppe": "Leute, die 2027 einen PC oder Laptop kaufen oder aufrüsten wollen",
-    "hook": "75 Euro im Sommer 2025. Heute 500.",
+    "hook": "Arbeitsspeicher: 75 Euro im Sommer 2025. Heute 500.",
     "hook_bild": "75 € → 500 €",
     "kern": "Arbeitsspeicher kostet ein Vielfaches von 2025, unter anderem weil KI-Rechenzentren riesige Mengen kaufen.",
     "fakten": [
