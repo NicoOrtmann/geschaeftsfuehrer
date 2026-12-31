@@ -42,5 +42,13 @@
   "fehler": true,
   "offen": true,
   "konto": "tryai"
+ },
+ {
+  "karte": "ki-hochzeit",
+  "kategorie": "neu_diese_woche",
+  "zeit": "2026-12-31T11:25:10",
+  "entwurf": true,
+  "konto": "tryai",
+  "musik": "musik_s3/tryai_5_marimba_denk.mp3"
  }
 ]
