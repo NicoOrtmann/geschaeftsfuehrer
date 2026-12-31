@@ -11,7 +11,7 @@ SR = 44100
 MAX_PAUSE, REST_PAUSE = 0.35, 0.30
 WPM = (155, 170)
 WPM_ZIEL = 162
-ABSTAND_ZIEL = 26.0    # dB Stimme ueber Musik+Effekten waehrend der Sprache (alt gemessen rund 30, Pflicht >= 20)
+ABSTAND_ZIEL = 30.0    # dB Stimme ueber Musik+Effekten waehrend der Sprache (alt gemessen rund 30: nicht lauter als damals; Pflicht >= 20)
 ABSTAND_HART = 16.0    # darunter wird nie veroeffentlicht
 ANHEBEN = 6.0          # in Sprechpausen ab LUECKE Sekunden so viel lauter
 LUECKE = 0.6
