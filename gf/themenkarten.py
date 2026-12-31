@@ -6,7 +6,7 @@ bilder[{art: chat|liste|zahl|vergleich|wort|preis|telefon, inhalt}], geprueft_am
 
 Verbraucht ist eine Karte erst durch einen Eintrag in posted.json (auch mit offenem Ausgang; eine Ablehnung entfernt ihn).
 Die Kategorie rotiert zusaetzlich ueber Entwuerfe und gf/karten_verlauf.json (gebaut, auch ohne Post)."""
-import datetime, json, os, pathlib, re
+import datetime, hashlib, json, os, pathlib, re
 
 ROOT = pathlib.Path(__file__).parent
 DATEI = ROOT / "themenkarten.json"
@@ -32,8 +32,30 @@ def laden():
     return [k for k in d if isinstance(k, dict)] if isinstance(d, list) else []
 
 
-def gueltig(k, heute=None):
-    heute = heute or datetime.date.today()
+def heute():
+    """Ablaufdaten gelten in Berlin, nicht in der Zeitzone des Rechners (Cloud: UTC)."""
+    import termine
+    return datetime.datetime.now(termine.BERLIN).date()
+
+
+def freigabe_hash(k):
+    """Bindet die Freigabe an genau diesen Wortlaut: Sprechtext, Caption, Fakten, Bilder und ihre Zuordnung."""
+    teile = [k.get(x) for x in ("skript", "caption", "fakten", "bilder", "bild_plan", "nachgestellt")]
+    return hashlib.sha256(json.dumps(teile, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def hat_skript(k):
+    z = k.get("skript")
+    return (isinstance(z, list) and len(z) >= 3 and all(isinstance(x, str) and x.strip() for x in z)
+            and isinstance(k.get("caption"), str) and bool(k["caption"].strip()))
+
+
+def freigegeben(k):
+    return hat_skript(k) and k.get("freigabe") == freigabe_hash(k)
+
+
+def gueltig(k, am=None):
+    am = am or heute()
     if not all(isinstance(k.get(f), str) and k[f].strip() for f in PFLICHT):
         return False
     fakten, bilder = k.get("fakten"), k.get("bilder")
@@ -46,17 +68,31 @@ def gueltig(k, heute=None):
         geprueft, bis = datetime.date.fromisoformat(k["geprueft_am"][:10]), datetime.date.fromisoformat(k["gueltig_bis"][:10])
     except ValueError:
         return False
-    return geprueft <= heute <= bis
+    return geprueft <= am <= bis
 
 
 def _posted():
     return [v for v in _json(ROOT / "posted.json", {}).values() if isinstance(v, dict)]
 
 
-def freie(heute=None):
-    """Gueltige, unbenutzte Karten."""
+def bereit(am=None):
+    """Gueltig, unbenutzt, mit Sprechtext. Stimmt die Freigabe nicht, sperrt der Bau hart."""
     weg = {v.get("karte") for v in _posted()}
-    return [k for k in laden() if gueltig(k, heute) and k["id"] not in weg]
+    return [k for k in laden() if gueltig(k, am) and hat_skript(k) and k["id"] not in weg]
+
+
+def freie(am=None):
+    """Was wirklich noch erscheinen kann - fuer die Vorratswarnung."""
+    return [k for k in bereit(am) if freigegeben(k)]
+
+
+def upload_sperre(script, caption_datei):
+    """Direkt vor dem Upload: Karte noch gueltig, Freigabe passt, gesprochen und beschriftet wird der freigegebene Wortlaut."""
+    k = next((k for k in laden() if k.get("id") == script.get("karte")), None)
+    if not k or not gueltig(k):
+        return "Themenkarte fehlt oder ist abgelaufen"
+    if not freigegeben(k) or script.get("zeilen") != k["skript"] or not str(caption_datei).startswith(k["caption"] + "\n"):
+        return "Themenkarte: Text weicht von der Freigabe ab"
 
 
 def videos(konto=None, ohne_entwurf=None):
@@ -85,12 +121,16 @@ def gescheitert():
     return {v.get("karte") for v in _json(VERLAUF, []) if isinstance(v, dict) and v.get("fehler") and serie.frisch(v)}
 
 
-def waehlen(konto=None, heute=None, gesperrte_mechanismen=()):
+def waehlen(konto=None, am=None, gesperrte_mechanismen=()):
     """-> (Karte, None) oder (None, Grund). Kein Rueckfall auf das alte Format."""
     import serie
-    frei = freie(heute)
-    if not frei:
+    alle = bereit(am)
+    if not alle:
         return None, "Themenkarten aufgebraucht oder abgelaufen - neue Karten in gf/themenkarten.json noetig"
+    # Der Wortlaut ist fest: ein gerade gesperrter Einstiegstyp wuerde erst am Tor scheitern.
+    frei = [k for k in alle if serie.mechanismus(k["skript"][0]) not in gesperrte_mechanismen]
+    if not frei:
+        return None, f"{len(alle)} Themenkarten bereit, aber jeder Einstiegstyp ist gerade gesperrt (Hook-Rotation)"
     zu, kaputt = gesperrte_kategorien(konto), gescheitert()
     # Beim echten Posten behaelt die naechste vorgegebene Startkarte ihren Platz, auch wenn es von ihr schon einen Entwurf gibt.
     erste = next((k for i in START for k in frei if k["id"] == i), None)
@@ -107,18 +147,27 @@ def waehlen(konto=None, heute=None, gesperrte_mechanismen=()):
     kand.sort(key=lambda k: k["id"])
     kand.sort(key=lambda k: k["gueltig_bis"])
     kand.sort(key=lambda k: k["geprueft_am"], reverse=True)   # Frische zuerst
-    kand.sort(key=lambda k: (k["id"] in gebaut, k["kategorie"] != AKTUELL, serie.mechanismus(k["hook"]) in gesperrte_mechanismen))
+    kand.sort(key=lambda k: (k["id"] in gebaut, k["kategorie"] != AKTUELL))
     kand.sort(key=lambda k: START.index(k["id"]) if k["id"] in START else len(START))
     kand.sort(key=lambda k: k["id"] in kaputt)
     return kand[0], None
 
 
+def _schreiben(eintraege):
+    VERLAUF.write_text(json.dumps(eintraege[-60:], indent=1, ensure_ascii=False), encoding="utf-8")
+
+
 def merken(karte, **mehr):
-    v = _json(VERLAUF, [])
-    v.append({"karte": karte["id"], "kategorie": karte["kategorie"],
-              "zeit": datetime.datetime.now().isoformat(timespec="seconds"),
-              "entwurf": os.environ.get("GF_POSTEN", "1") != "1", **mehr})
-    VERLAUF.write_text(json.dumps(v[-40:], indent=1, ensure_ascii=False), encoding="utf-8")
+    """Ein fertiger Bau ersetzt den Vormerker aus beginnen()."""
+    v = [e for e in _json(VERLAUF, []) if not (e.get("karte") == karte["id"] and e.get("offen"))]
+    _schreiben(v + [{"karte": karte["id"], "kategorie": karte["kategorie"],
+                     "zeit": datetime.datetime.now().isoformat(timespec="seconds"),
+                     "entwurf": os.environ.get("GF_POSTEN", "1") != "1", **mehr}])
+
+
+def beginnen(karte, **mehr):
+    """Vor dem Bau als gescheitert vormerken: jeder Abbruch (auch Zeitgrenze) laesst die Karte nach hinten ruecken."""
+    merken(karte, fehler=True, offen=True, **mehr)
 
 
 # ---------------------------------------------------------------- Faktentor

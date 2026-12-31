@@ -1,11 +1,12 @@
-# Auto-Shorts · Übergabe vom 31.12.2026 (Themenkarten)
-Weiter · Auf `claude/tore-3112`: Probevideo aus Themenkarte in der Cloud bauen (posten=0), Ton und Bild von Nico abnehmen lassen. Nicht gepusht.
-Ziel · Try AI aus 24 belegten Themenkarten (`gf/themenkarten.json`) mit Faktentor, gemessener Tonmischung und eigenen Szenen.
-Stand · Auswahl `gf/themenkarten.py`, Bau `gf/tryai_karten.py`, Ton `gf/ton.py`. Der alte A/B-Weg (`tryai_tricks.bauen`) wird nicht mehr aufgerufen.
-Test · `py -3.12 -B tools/gf_offline.py betrieb themenkarten`; lokale Muster ohne Modelle `py -3.12 -B tools/karten_probe.py <ziel> [skripte.json] [karte-id ...]`.
-Offen · ElevenLabs bei speed 1,2 und das Autorenmodell sind nicht live gemessen. `hook_bild` der Karten wird noch nicht gezeigt. Muse-Karten laufen am 14.01. ab.
+# Auto-Shorts · Übergabe vom 31.12.2026 (feste Sprechtexte)
+Weiter · Offene Entscheidungen klären (Längengrenze 34 s, Hook-Rotation), dann Cloud-Probelauf mit posten=0. Nicht gepusht.
+Ziel · Try AI aus 24 Karten mit fest freigegebenem Sprechtext und Caption. Kein Modell schreibt oder prüft Text.
+Stand · Auswahl `gf/themenkarten.py`, Bau `gf/tryai_karten.py`, Ton `gf/ton.py`. Freigabe-Hash nur über `tools/karte_freigeben.py`.
+Test · `py -3.12 -B tools/gf_offline.py betrieb themenkarten`; Muster `py -3.12 -B tools/karten_probe.py <ziel> [karte-id ...]`.
+Offen · ram-preis-ki und ki-lieblingszahl liegen geschätzt über 34 s und werden nicht gebaut. Die Hook-Rotation (21 von 24 Einstiegen "ergebnis") lässt rechnerisch nur rund 8 statt 28 Videos in 14 Tagen zu. ki-hochzeit und wasser-pro-ki-frage haben weniger als 3 Bildmotive.
 
 ---
+
 
 # Auto-Shorts · Übergabe vom 29.12.2026
 Weiter · [Abschlussbericht](QUALITAET-2812.md) lesen und die unten getrennten lokalen Stände abgleichen. Keine automatische Übernahme.

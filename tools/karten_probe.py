@@ -1,13 +1,12 @@
-"""Themenkarten lokal rendern, ohne Modelle, ohne ElevenLabs, ohne Netz: Skript woertlich aus der Karte,
+"""Themenkarten lokal rendern, ohne Modelle, ohne ElevenLabs, ohne Netz: freigegebener Text der Karte,
 Teststimme Windows Hedda. Zeigt Bild, Ton und Messwerte, nicht die Autorenqualitaet.
 
-    py -3.12 -B tools/karten_probe.py <ziel> [skripte.json] [karte-id ...]   (ohne IDs: zwei verschiedene Kategorien)
+    py -3.12 -B tools/karten_probe.py <ziel> [karte-id ...]   (ohne IDs: zwei verschiedene Kategorien)
 """
 import json, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "gf"))
-sys.path.insert(0, str(ROOT / "tests"))
 import auto, kritiker_check, themenkarten, ton, tryai_karten  # noqa: E402
 
 PS = r"""param($Text, $Wav)
@@ -45,37 +44,23 @@ def teststimme(zeilen, ordner):
     return ordner / "roh.wav", woerter
 
 
-def skript(k):
-    frage = "Und was heißt das für dich?"
-    zeilen = [k["hook"], k["kern"], frage, *[f["text"] for f in k["fakten"]], k["wendung"], k["nutzen"],
-              tryai_karten._schlusszeile(k, [])]
-    while len(" ".join(zeilen).split()) > tryai_karten.WOERTER[1] and len(zeilen) > 8:
-        del zeilen[-4]
-    return zeilen
-
-
 def main(ziel, ids):
-    hand = {}
-    if ids and ids[0].endswith(".json"):   # eigene Sprechtexte je Karte, sonst woertlich aus der Karte
-        hand = json.loads(pathlib.Path(ids.pop(0)).read_text(encoding="utf-8"))
     ziel = pathlib.Path(ziel).resolve()
     karten = themenkarten.laden()
-    if not karten:
-        from test_themenkarten import KARTEN
-        karten = KARTEN
-        print("gf/themenkarten.json fehlt -> synthetische Testkarten")
     wahl_karten = [k for k in karten if k["id"] in ids] if ids else list({k["kategorie"]: k for k in karten}.values())[:2]
     frueher = []
     for k in wahl_karten:
         ordner = ziel / k["id"]
         ordner.mkdir(parents=True, exist_ok=True)
-        d = {"zeilen": hand.get(k["id"]) or skript(k), "bilder": [],
-             "bildwahl": {i: b for i, b in enumerate(k["bilder"]) if not themenkarten.unbelegt(tryai_karten._bildtexte(b), k)}}
-        print(k["id"], "Faktentor:", tryai_karten.zeilen_probleme(k, d["zeilen"]) or "frei")
-        roh, woerter = teststimme(d["zeilen"], ordner)
+        d = {"zeilen": list(k["skript"]), "caption": k["caption"]}
+        print(k["id"], "Freigabe:", themenkarten.freigegeben(k), "geschaetzt", round(tryai_karten.schaetzdauer(d["zeilen"]), 1), "s")
+        sprechen, anzahl = ton.ausschreiben(d["zeilen"])
+        roh, woerter = teststimme(sprechen, ordner)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(roh), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100",
                         str(ordner / "norm.wav")], check=True)
         wav, woerter = ton.sprechfluss(ordner / "norm.wav", woerter, ordner)
+        tempo = round(ton.zeichen_je_sekunde(woerter), 1)
+        woerter = ton.zurueck(woerter, d["zeilen"], anzahl)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-b:a", "192k", str(ordner / "voice.mp3")], check=True)
         wahl = tryai_karten.look_waehlen(k, frueher, d["zeilen"][0])
         frueher.append(wahl)
@@ -84,7 +69,7 @@ def main(ziel, ids):
         messung = kritiker_check.messen(ordner / "video.mp4")
         sperren = kritiker_check.code_sperren(messung, props, d, auto.NICHEN["ai-tricks"])
         (ordner / "script.json").write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
-        print(k["id"], json.dumps({"wpm": round(ton.wpm(woerter)), "dauer": messung["dauer"], "erster": messung["erster"],
+        print(k["id"], json.dumps({"zeichen_je_s": tempo, "dauer": messung["dauer"], "erster": messung["erster"],
                                    "laengste": messung["laengste"], "ton": werte, "sperren": sperren}, ensure_ascii=False))
         # je Szene ein Standbild aus ihrer zweiten Haelfte
         bilder = []

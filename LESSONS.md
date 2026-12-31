@@ -2,6 +2,14 @@
 
 Format: **Fehler → Ursache → neue Regel → wo umgesetzt**. Neueste oben. Vor Code-Änderungen die neuesten 15 Einträge lesen.
 
+## 31.12.2026 · Freie Modelltexte durch freigegebene ersetzt
+
+| Fehler | Ursache | Neue Regel | Umsetzung |
+|---|---|---|---|
+| Das Faktentor ließ Vertauschungen, Übertreibungen und weggelassene Einschränkungen durch. | Code prüft nur Zahlen und Namen, den Rest trug ein Gratis-Modell. | Sprechtext und Caption je Karte fest freigeben und per Hash binden. | `themenkarten.freigabe_hash`, `tools/karte_freigeben.py` |
+| RuntimeError wählte dreimal dieselbe Karte. | Nur harte Sperren wurden gemerkt. | Vor dem Bau als gescheitert vormerken, erst der Erfolg hebt es auf. | `themenkarten.beginnen` |
+| Tempo in Wörtern je Minute täuschte bei Zahlen, Pausen blieben hörbar. | Falsches Maß, Pausen nur an Wortzeiten erkannt. | Zeichen je Sekunde ausgeschrieben, Pausen am Pegel. | `gf/ton.py` |
+
 ## 31.12.2026 · Themenkarten statt freier Themenwahl
 
 | Fehler | Ursache | Neue Regel | Umsetzung |

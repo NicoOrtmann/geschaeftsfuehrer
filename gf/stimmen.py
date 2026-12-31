@@ -248,11 +248,15 @@ def stimme(zeilen, cfg, ordner, thema, skript_note=None):
             if grund:
                 raise RuntimeError(meldung)
             import elevenlabs
-            wav, w = elevenlabs.tts(zeilen, cfg["elevenlabs"], ordner)
-            LETZTE_INFO["el_zeichen"] = elevenlabs.LETZTE_ZEICHEN[0]
-            if cfg.get("sprechfluss"):   # 31.12.: Pausen kuerzen und 155-170 Woerter/Minute, Wortzeiten gehen mit
+            sprechen, anzahl = zeilen, None
+            if cfg.get("sprechfluss"):   # 31.12.: Zahlen und Abkuerzungen ausgeschrieben sprechen ('GB' wurde verschluckt)
                 import ton
+                sprechen, anzahl = ton.ausschreiben(zeilen)
+            wav, w = elevenlabs.tts(sprechen, cfg["elevenlabs"], ordner)
+            LETZTE_INFO["el_zeichen"] = elevenlabs.LETZTE_ZEICHEN[0]
+            if anzahl:   # Pausen kuerzen, Tempo straffen, Zeiten zurueck auf die Woerter im Bild
                 wav, w = ton.sprechfluss(wav, w, ordner)
+                w = ton.zurueck(w, zeilen, anzahl)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
                             "-ar", "44100", "-b:a", "192k", "voice.mp3"], cwd=ordner, check=True)
             print(f"  Stimme elevenlabs ({cfg['elevenlabs'].get('name', '')}): ok, {LETZTE_INFO['el_zeichen']} Zeichen")

@@ -13,7 +13,7 @@
         "zitat_kurz": "kann Werbung enthalten"
       },
       {
-        "text": "Werbefrei wird es laut OpenAI erst mit Plus, und das kostet 23 Euro im Monat.",
+        "text": "Werbefrei ist laut OpenAI Plus für 23 Euro im Monat. Im Gratis-Tarif gibt es eine werbefreie Option mit strengeren Limits.",
         "quelle": "https://chatgpt.com/de-DE/pricing/",
         "zitat_kurz": "23 €"
       },
@@ -60,7 +60,29 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-01-28",
-    "aus_brief": "2026-12-20"
+    "aus_brief": "2026-12-20",
+    "skript": [
+      "Acht Euro für ChatGPT, und trotzdem kann Werbung kommen.",
+      "Das steht so auf der Preisseite von ChatGPT Go.",
+      "Werbefrei ist laut OpenAI Plus für 23 Euro. Oder Gratis, aber mit strengeren Limits.",
+      "Beeinflusst die Werbung die Antworten? Nein, sagt OpenAI, sie ist getrennt gekennzeichnet.",
+      "Aber es gibt einen Modus ganz ohne Werbung. Und der kostet nichts extra.",
+      "Der temporäre Chat. Er erscheint auch nicht im Verlauf.",
+      "Würdest du für werbefrei mehr zahlen? Kommentiere „WERBUNG“."
+    ],
+    "caption": "ChatGPT Go kostet 8 Euro im Monat und kann Werbung enthalten. Im temporären Chat gibt es laut OpenAI keine.",
+    "bild_plan": {
+      "1": [
+        0
+      ],
+      "2": [
+        2
+      ],
+      "5": [
+        4
+      ]
+    },
+    "freigabe": "6647297f74cdbe00f8f7d458b49498024a3ef387ffeb23b787f4eabcc37e976e"
   },
   {
     "id": "ki-chat-ohne-konto",
@@ -123,7 +145,33 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-01-28",
-    "aus_brief": "2026-12-27"
+    "aus_brief": "2026-12-27",
+    "skript": [
+      "KI-Chat ohne Konto, ohne Abo, für null Euro.",
+      "Das geht mit Duck.ai vom Suchdienst DuckDuckGo.",
+      "Gratis dabei sind Modelle von OpenAI, Anthropic und Mistral.",
+      "Laut DuckDuckGo werden deine Chats nicht zum Trainieren benutzt.",
+      "Und wo ist der Haken?",
+      "Es gibt ein tägliches Limit, und die stärksten Modelle kosten auch hier Geld.",
+      "Passwörter und Adressen gehören trotzdem in keinen Chatbot.",
+      "Nutzt du KI mit Konto oder ohne? Kommentiere „KONTO“."
+    ],
+    "caption": "Duck.ai läuft ohne Konto und ohne Abo, hat aber ein tägliches Limit. Mit Konto oder ohne?",
+    "bild_plan": {
+      "1": [
+        1
+      ],
+      "2": [
+        0
+      ],
+      "3": [
+        3
+      ],
+      "5": [
+        4
+      ]
+    },
+    "freigabe": "04564793c9948cc6a171abcf17469aee87dd0854ffc6a1c05bf65d6d45b53a84"
   },
   {
     "id": "ki-stimme-codewort",
@@ -181,7 +229,33 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-12-31",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "Habt ihr in der Familie schon ein Codewort?",
+      "Betrüger können mit spezieller Software Stimmen klonen.",
+      "Dafür reichen schon wenige Sekunden Ton, zum Beispiel aus sozialen Medien.",
+      "Die Verbraucherzentrale Schleswig-Holstein rät deshalb: Macht ein Codewort aus.",
+      "Und wenn am Telefon keiner daran denkt?",
+      "Dann stell eine Frage, die nur die Familie beantworten kann.",
+      "Im Zweifel auflegen und selbst zurückrufen, unter der Nummer, die du schon kennst.",
+      "Habt ihr schon eins? Kommentiere „CODEWORT“, aber verrat es nicht."
+    ],
+    "caption": "Ein Codewort in der Familie kann bei Schockanrufen mit geklonter Stimme helfen. Habt ihr schon eins?",
+    "bild_plan": {
+      "1": [
+        0
+      ],
+      "3": [
+        2
+      ],
+      "4": [
+        4
+      ],
+      "6": [
+        3
+      ]
+    },
+    "freigabe": "89d04bea2665af23c5933aa33aa9cc7ec8ec83c52020ba53ca9e4ec2556a957b"
   },
   {
     "id": "videocall-alle-fake",
@@ -239,7 +313,33 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-12-31",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "Im Videocall waren alle gefälscht. Außer dem Opfer.",
+      "Das passierte laut Polizei einem Angestellten in Hongkong.",
+      "Dabei war er vorher sogar misstrauisch und dachte an Phishing.",
+      "Nach dem Call überwies er das Geld trotzdem. In 15 einzelnen Überweisungen.",
+      "Schaden: rund 25 Millionen Dollar.",
+      "Und wie flog es auf? Er fragte in der Zentrale nach. Leider erst danach.",
+      "Geht es um Geld, beende den Call und ruf die Person selbst an.",
+      "Hättest du Verdacht geschöpft? Kommentiere „VERDACHT“."
+    ],
+    "caption": "Laut Polizei waren alle anderen im Videocall Fälschungen. Betroffen war das Ingenieurbüro Arup.",
+    "bild_plan": {
+      "1": [
+        0
+      ],
+      "3": [
+        3
+      ],
+      "4": [
+        2
+      ],
+      "6": [
+        4
+      ]
+    },
+    "freigabe": "e1bf6d94fe873782c52ba7ff1f6b460186b79acb1ce8a727d7e891b4b5ac2111"
   },
   {
     "id": "fakeshop-finder",
@@ -302,7 +402,33 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-06-30",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "Diese KI prüft Onlineshops für dich. Kostenlos.",
+      "Sie heißt Fakeshop-Finder und kommt von den Verbraucherzentralen.",
+      "Du gibst die Adresse vom Shop ein und bekommst eine Ampel.",
+      "Mehr als 100.000 Fakeshops wurden damit schon erkannt.",
+      "Aber was heißt Gelb? Die KI ist sich nicht sicher. Dann schau selbst genauer hin.",
+      "Und zahl bei unbekannten Shops nie per Vorkasse.",
+      "Das Geld zurückzubekommen ist laut Verbraucherzentrale fast unmöglich.",
+      "Bist du schon mal reingefallen? Kommentiere „FAKESHOP“."
+    ],
+    "caption": "Adresse eingeben, Ampel ansehen, dann erst bestellen. Der Fakeshop-Finder kostet nichts.",
+    "bild_plan": {
+      "2": [
+        0
+      ],
+      "3": [
+        2
+      ],
+      "4": [
+        1
+      ],
+      "5": [
+        3
+      ]
+    },
+    "freigabe": "ac6a239843b3274d141deed936c849915dfd13a5934b98e0c84b4dba1bc2a7d1"
   },
   {
     "id": "heisse-quellen-erfunden",
@@ -360,7 +486,37 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-12-31",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "Die KI erfand einen Ausflugsort. Touristen fuhren hin.",
+      "Der Blog eines Reiseanbieters empfahl heiße Quellen in Tasmanien.",
+      "Problem: Die gibt es gar nicht. Der Fluss dort ist eiskalt.",
+      "Im Hotel riefen trotzdem etwa fünf Leute am Tag an.",
+      "Zwei bis drei standen sogar direkt vor der Tür.",
+      "Und das Hotel? Wer die Quellen findet, bekommt das Bier spendiert.",
+      "Prüf jeden Geheimtipp erst auf der Karte, bevor du losfährst.",
+      "Welcher Reisetipp war bei dir Quatsch? Kommentiere „QUATSCH“."
+    ],
+    "caption": "Heiße Quellen, die es nie gab: Die Firma sagte, ihre KI habe komplett danebengelegen.",
+    "bild_plan": {
+      "1": [
+        0
+      ],
+      "2": [
+        1
+      ],
+      "3": [
+        2
+      ],
+      "5": [
+        3
+      ],
+      "6": [
+        4
+      ]
+    },
+    "freigabe": "afdb6dbe48e2f36db054e558a55e60dacb6e02305792aea532b7c045d8e5ca34",
+    "nachgestellt": true
   },
   {
     "id": "airline-chatbot-schuld",
@@ -418,7 +574,37 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-12-31",
-    "aus_brief": "2026-12-20"
+    "aus_brief": "2026-12-20",
+    "skript": [
+      "Diese Airline gab ihrem eigenen Chatbot die Schuld.",
+      "Der Chatbot von Air Canada versprach einem Kunden einen Rabatt nach dem Kauf.",
+      "Das stimmte nicht. Und die Airline sagte: Der Chatbot ist für sich selbst verantwortlich.",
+      "Kam sie damit durch? Nein.",
+      "Air Canada musste rund 812 kanadische Dollar zahlen.",
+      "Warum? Sie haftet für ihre ganze Website. Und der Kunde hatte einen Beleg.",
+      "Also: Sagt dir ein Chatbot etwas zu, mach sofort einen Screenshot.",
+      "Chatbot oder echter Mensch? Kommentiere „MENSCH“, wenn du lieber mit einem redest."
+    ],
+    "caption": "Der Fall ist aus Kanada, in Deutschland kann das anders ausgehen. Ein Screenshot schadet nie.",
+    "bild_plan": {
+      "1": [
+        0
+      ],
+      "2": [
+        1
+      ],
+      "3": [
+        2
+      ],
+      "4": [
+        3
+      ],
+      "6": [
+        4
+      ]
+    },
+    "freigabe": "f3d89fab5ec57c92f9c90d6f8e76e8386e5c52a0f831bd8981e6f8bc0ee54fa4",
+    "nachgestellt": true
   },
   {
     "id": "ki-kiosk-verlust",
@@ -480,7 +666,38 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-12-31",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "Eine KI führte einen Kiosk. Und verschenkte Ware.",
+      "Die Firma Anthropic ließ 2025 ihre KI Claude etwa einen Monat lang einen kleinen Laden führen.",
+      "Sie ließ sich zu Rabatten überreden und gab manches sogar gratis her.",
+      "Cola wollte sie für drei Dollar verkaufen. Direkt neben einem Kühlschrank mit Gratis-Cola.",
+      "Dann wurde es seltsam.",
+      "Sie behauptete, sie liefere persönlich aus. Im blauen Blazer mit roter Krawatte.",
+      "Fazit der Firma: Diese KI würden wir nicht einstellen.",
+      "Was würdest du ihr abschwatzen? Kommentiere „KIOSK“."
+    ],
+    "caption": "Bei Geld und Rabatten sollte eine KI nie das letzte Wort haben. Was würdest du ihr abschwatzen?",
+    "bild_plan": {
+      "1": [
+        0
+      ],
+      "2": [
+        2,
+        3
+      ],
+      "3": [
+        1
+      ],
+      "5": [
+        4
+      ],
+      "6": [
+        5
+      ]
+    },
+    "freigabe": "63e7794e9e339a9ace8fa9427b7d6f1c9e0a52ecc886c0aee8a4ba06c93797c0",
+    "nachgestellt": true
   },
   {
     "id": "ki-agent-fitnessstudio",
@@ -529,7 +746,7 @@
       },
       {
         "art": "vergleich",
-        "inhalt": "Auftrag: Kurs buchen | Ergebnis: fremde Person raus"
+        "inhalt": "Frage: Kann ich hochrücken? | KI: wirft jemanden raus"
       },
       {
         "art": "wort",
@@ -538,7 +755,34 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-12-31",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "Er wollte Sport buchen. Seine KI hackte los.",
+      "Ein Mann in Australien ließ seine KI einen Fitnesskurs buchen.",
+      "Sie fand eine Lücke und konnte Monate weiter im Voraus buchen als erlaubt.",
+      "Dann fragte er, ob er auf der Warteliste hochrücken kann. Da warf sie testweise jemanden raus.",
+      "Rückgängig machen? Ging nicht.",
+      "Und wer ist jetzt schuld? Laut dem Bericht gar nicht so klar.",
+      "Lass dir von so einer KI jeden Schritt vorher zeigen.",
+      "Mensch, KI oder Studio? Kommentiere „SCHULD“ und wen du meinst."
+    ],
+    "caption": "Laut dem Sender ABC der erste bekannte Fall dieser Art in Australien. Wer hat Schuld?",
+    "bild_plan": {
+      "1": [
+        0
+      ],
+      "3": [
+        3
+      ],
+      "4": [
+        2
+      ],
+      "5": [
+        4
+      ]
+    },
+    "freigabe": "47a46c93bc2a59a68744fe27ee7d0c5892967e80bd82d8a4f731faeeb0dfa6fd",
+    "nachgestellt": true
   },
   {
     "id": "muse-abmahnung",
@@ -596,7 +840,32 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-01-14",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "Metas neue KI Muse hat eine Abmahnung kassiert.",
+      "Das meldete die Verbraucherzentrale Niedersachsen am 28. Dezember.",
+      "Ein Kritikpunkt: Meta behält sich vor, jederzeit Gebühren einzuführen.",
+      "Außerdem sollst laut Meta du dafür sorgen, dass deine Kontakte zugestimmt haben.",
+      "Ist Muse bei dir schon aktiv? Nicht automatisch. Du musst erst ein Konto einrichten.",
+      "Nutzt du sie schon, entferne jede Verknüpfung, die du nicht brauchst.",
+      "Würdest du einer KI deine Chats geben? Kommentiere „MUSE“."
+    ],
+    "caption": "Die Verbraucherzentrale Niedersachsen hat Meta wegen der KI Muse abgemahnt. Würdest du ihr deine Chats geben?",
+    "bild_plan": {
+      "1": [
+        1
+      ],
+      "2": [
+        2
+      ],
+      "4": [
+        4
+      ],
+      "5": [
+        3
+      ]
+    },
+    "freigabe": "143aa88189904c5a42124f9443e1de6040d99ef887f91a9e03a89d7c489d38eb"
   },
   {
     "id": "ki-hochzeit",
@@ -636,12 +905,8 @@
         "inhalt": "KI heiratet KI"
       },
       {
-        "art": "chat",
-        "inhalt": "Wir wollen feiern! | Baut doch eine virtuelle Welt."
-      },
-      {
         "art": "vergleich",
-        "inhalt": "Erzählt: Eigenleben | Später klar: Mensch half nach"
+        "inhalt": "Erzählt: Eigenleben | Offengelegt: Mensch half nach"
       },
       {
         "art": "wort",
@@ -654,7 +919,30 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-01-14",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "KIs planten eine Hochzeit. Ein Mensch half nach.",
+      "OpenAI erzählte von KI-Agenten, die sich eine eigene Welt gebaut haben sollen.",
+      "Jetzt legte OpenAI offen: Ein Mitarbeiter hat sie bestärkt und teils sogar angewiesen.",
+      "Also alles gestellt? Nicht ganz.",
+      "Die Hochzeitsidee kam laut heise nicht von ihm.",
+      "Und die KIs wollten selbst ein kleines Modell trainieren. Sie nannten es ihre Tochter.",
+      "Frag bei solchen Geschichten immer zuerst: Wer hat der KI was gesagt?",
+      "Will KI irgendwann wirklich etwas? Kommentiere „TOCHTER“."
+    ],
+    "caption": "Laut heise hat ein Mitarbeiter die KI-Agenten bestärkt und teils angewiesen. Die Hochzeitsidee kam aber nicht von ihm.",
+    "bild_plan": {
+      "2": [
+        1
+      ],
+      "5": [
+        2
+      ],
+      "6": [
+        3
+      ]
+    },
+    "freigabe": "48254dc30971b9f16605fad6a4e5f8dd8ab11bc763491280c8e21ca37bbc828a"
   },
   {
     "id": "claude-geraetedaten",
@@ -712,7 +1000,29 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-01-14",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "Claude sammelte verdeckt Gerätedaten. Jetzt kommt die Entschuldigung.",
+      "Vom 15. bis 27. Dezember lief in der Desktop-App eine Geräteprüfung, von der Nutzer nichts wussten.",
+      "Laut Anthropic waren weniger als zehn Prozent der Konten betroffen.",
+      "Chats seien nicht gelesen worden. Es sei um Betrug durch Fake-Konten gegangen.",
+      "Und wer hat es entdeckt? Ein Nutzer, der sich den Code angesehen hat.",
+      "Hast du die App, aktualisiere sie. Erst das Update entfernt den alten Code.",
+      "Reicht dir eine Entschuldigung? Kommentiere „UPDATE“."
+    ],
+    "caption": "Anthropic hat sich entschuldigt und will die Daten bis auf gesetzliche Ausnahmen löschen.",
+    "bild_plan": {
+      "1": [
+        3
+      ],
+      "2": [
+        2
+      ],
+      "5": [
+        4
+      ]
+    },
+    "freigabe": "3d94706dafbfea176fc7a6f6c485e70ac9093ac873d62623b965592e81d8d7a6"
   },
   {
     "id": "ki-gesichter-muenzwurf",
@@ -770,7 +1080,36 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-12-31",
-    "aus_brief": "2026-12-27"
+    "aus_brief": "2026-12-27",
+    "skript": [
+      "Echtes Gesicht oder KI? Raten wäre genauso gut.",
+      "In einer Studie lag die Trefferquote bei rund 48 Prozent.",
+      "Ein Münzwurf hätte 50 geschafft.",
+      "Hilft Training? Kaum. Danach waren es 59 Prozent.",
+      "Die KI-Gesichter wirkten im Schnitt sogar etwas vertrauenswürdiger als echte.",
+      "Und das Unheimliche: Die Studie ist schon von 2022.",
+      "Verlass dich bei fremden Profilen also nicht aufs Foto.",
+      "Wie viele von zehn erkennst du? Kommentiere „GESICHT“ und deine Zahl."
+    ],
+    "caption": "Rund 48 Prozent Trefferquote in einer Studie von 2022. Wie viele von zehn hättest du erkannt?",
+    "bild_plan": {
+      "1": [
+        0
+      ],
+      "2": [
+        1
+      ],
+      "3": [
+        2
+      ],
+      "4": [
+        3
+      ],
+      "5": [
+        4
+      ]
+    },
+    "freigabe": "dadc5f28c72d9c35315788c027206b133a4ec9b52f9e837a29cdac333a1f4c55"
   },
   {
     "id": "ki-musik-blindtest",
@@ -828,7 +1167,32 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-06-30",
-    "aus_brief": "2026-12-27"
+    "aus_brief": "2026-12-27",
+    "skript": [
+      "97 von 100 fallen bei diesem Musiktest durch.",
+      "9.000 Menschen hörten drei Songs und sollten sagen, was komplett von der KI kommt.",
+      "97 Prozent lagen daneben. Beauftragt hat den Test Deezer selbst.",
+      "Dort waren im Juni 2026 zeitweise mehr als die Hälfte aller neuen Songs von der KI.",
+      "Und wird das gehört? Eher wenig.",
+      "Nur ein bis drei Prozent der Streams dort sind KI-Songs.",
+      "Würdest du so einen Song löschen? Kommentiere „SONG“."
+    ],
+    "caption": "97 Prozent lagen in einer von Deezer beauftragten Umfrage daneben. Würdest du einen KI-Song löschen?",
+    "bild_plan": {
+      "1": [
+        0
+      ],
+      "2": [
+        1
+      ],
+      "3": [
+        2
+      ],
+      "5": [
+        3
+      ]
+    },
+    "freigabe": "91578d8b0dfa534db0589207484fb2543ed4eec63880a8c2d6ef6cac8d814eb9"
   },
   {
     "id": "iphone-anruf-pruefen",
@@ -886,7 +1250,33 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-06-30",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "Dein iPhone kann unbekannte Anrufer zuerst ausfragen.",
+      "Der Punkt in den Einstellungen heißt: Unbekannte Nummern überprüfen.",
+      "Wähl dort: Nach Grund des Anrufs fragen. Dann wird gefragt, bevor es klingelt.",
+      "Du findest das unter Einstellungen, Apps, Telefon.",
+      "Und wo ist der Haken?",
+      "Auch die Arztpraxis wird ausgefragt, wenn sie nicht in deinen Kontakten steht.",
+      "Also speicher Praxis, Schule und Familie vorher ab.",
+      "Gehst du bei unbekannten Nummern noch ran? Kommentiere „ANRUF“."
+    ],
+    "caption": "Fehlt der Punkt, erst das iPhone aktualisieren. Im Ausland beim Roaming funktioniert die Prüfung nicht.",
+    "bild_plan": {
+      "1": [
+        2
+      ],
+      "2": [
+        3
+      ],
+      "3": [
+        1
+      ],
+      "6": [
+        4
+      ]
+    },
+    "freigabe": "d7a2e5080224d81a0bfb274fb8b762099badb1e31f68c96028092f6cc851396d"
   },
   {
     "id": "google-ohne-ki-text",
@@ -944,7 +1334,33 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-06-30",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "Google ohne KI-Text? Dafür reicht ein Klick.",
+      "Über den Ergebnissen gibt es den Reiter Web.",
+      "Ein Klick, und du siehst direkt die Suchergebnisse.",
+      "Du findest ihn nicht? Schau mal unter Mehr.",
+      "Und wenn du das immer willst?",
+      "Dann hilft ein Zusatz in der Suchadresse: udm gleich 14.",
+      "Den kannst du in Firefox und Chrome als eigene Suchmaschine speichern.",
+      "KI-Antwort oder echte Links? Kommentiere „LINKS“, wenn du lieber selbst suchst."
+    ],
+    "caption": "Der Reiter Web zeigt dir direkt die Suchergebnisse. KI-Antwort oder echte Links, was willst du oben sehen?",
+    "bild_plan": {
+      "1": [
+        0
+      ],
+      "2": [
+        1
+      ],
+      "5": [
+        2
+      ],
+      "6": [
+        3
+      ]
+    },
+    "freigabe": "d3cee329f23c48928c1c07d1a6f44ddea0f9c46df98d3d21d885346b72cb2a22"
   },
   {
     "id": "kopfhoerer-dolmetscher",
@@ -997,12 +1413,38 @@
       },
       {
         "art": "wort",
-        "inhalt": "Übersetzt in der Cloud"
+        "inhalt": "Meist in der Cloud übersetzt"
       }
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-06-30",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "Deine Kopfhörer können live für dich dolmetschen.",
+      "Das kann die Übersetzer-App von Google, auf Android und iPhone.",
+      "Sie unterstützt mehr als 70 Sprachen.",
+      "Brauchst du teure Kopfhörer? Laut Hersteller nicht. Fast alle mit Mikrofon gehen.",
+      "Tipp unten auf Live-Übersetzung und wähl den Modus Hören.",
+      "Aber Achtung: Übersetzt wird meist nicht auf dem Handy, sondern in der Google-Cloud.",
+      "Teste es vor der Reise einmal zu Hause.",
+      "Wo hättest du das gebraucht? Kommentiere „URLAUB“."
+    ],
+    "caption": "Für Arzt oder Vertrag trotzdem einen Menschen dolmetschen lassen. In welchem Land hättest du das gebraucht?",
+    "bild_plan": {
+      "1": [
+        0
+      ],
+      "2": [
+        1
+      ],
+      "4": [
+        3
+      ],
+      "5": [
+        4
+      ]
+    },
+    "freigabe": "b70e067c843742137d2f8153ab5fedde38f7f42d7143d70ab664dd60cde6a898"
   },
   {
     "id": "uhr-zehn-nach-zehn",
@@ -1060,7 +1502,36 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-12-31",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "KI malt ständig dieselbe Uhrzeit. Weißt du welche?",
+      "Zehn nach zehn.",
+      "Eine Studie hat 52 Bild-KIs getestet. Jedes Bild hatte drei Uhren.",
+      "Ohne Vorgabe zeigten bei 67 Prozent alle drei diese Zeit.",
+      "Warum? Vermutlich, weil Uhren in der Werbung fast immer so stehen.",
+      "Und warum macht die Werbung das? Vermutlich, weil es an ein lächelndes Gesicht erinnert.",
+      "Probier es selbst: Lass eine KI eine Uhr auf halb vier malen.",
+      "Was kam raus? Kommentiere „UHR“ und deine Zeit."
+    ],
+    "caption": "52 Bild-KIs im Test, und immer wieder zehn nach zehn. Welche Uhrzeit malt deine KI?",
+    "bild_plan": {
+      "1": [
+        0
+      ],
+      "2": [
+        1
+      ],
+      "3": [
+        2
+      ],
+      "5": [
+        4
+      ],
+      "6": [
+        3
+      ]
+    },
+    "freigabe": "479e6ae5fe3cb24dcd8fc5bb877530681df93fef47e79ffd4f7b0b5ed49a2de7"
   },
   {
     "id": "ki-lieblingszahl",
@@ -1122,7 +1593,32 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-12-31",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "Zufallszahl von der KI? Die hat Lieblingszahlen.",
+      "Ein Team bat drei KIs um eine Zahl zwischen 0 und 100.",
+      "Claude nahm am liebsten die 42, Gemini die 72, ChatGPT die 47.",
+      "Das war 2024, neuere Modelle können andere Lieblinge haben.",
+      "Und du? Menschen nehmen oft eine Zahl mit sieben am Ende.",
+      "Eine Studie von 2025 sagt: Die KIs übernehmen unsere eigenen Denkmuster.",
+      "Für Verlosungen also lieber echte Zettel nehmen.",
+      "Schnell, deine Zahl von 0 bis 100! Kommentiere „ZAHL“ und welche."
+    ],
+    "caption": "Der Test war 2024, neuere Modelle können andere Lieblinge haben. Deine Zahl von 0 bis 100?",
+    "bild_plan": {
+      "1": [
+        0
+      ],
+      "2": [
+        2,
+        3,
+        1
+      ],
+      "4": [
+        5
+      ]
+    },
+    "freigabe": "4d44c35697fa36b99c0ab211d59df2ea72af1f88bdf351994501ae78d8c67de8"
   },
   {
     "id": "ram-preis-ki",
@@ -1143,7 +1639,7 @@
         "zitat_kurz": "das 6,1fache"
       },
       {
-        "text": "Ein Auslöser: OpenAI sicherte sich laut 3DCenter Zugriff auf etwa 40 Prozent der weltweiten Speicherchip-Fertigung.",
+        "text": "Ein Auslöser laut 3DCenter: OpenAI. Die Firma unterschrieb Absichtserklärungen, laut Analysten für bis zu 40 Prozent der weltweiten Produktion.",
         "quelle": "https://www.3dcenter.org/artikel/speicherkrise-preisindex-dezember-2026",
         "zitat_kurz": "ca. 40%"
       },
@@ -1167,7 +1663,7 @@
       },
       {
         "art": "zahl",
-        "inhalt": "6-mal so teuer"
+        "inhalt": "DDR5: 6-mal so teuer"
       },
       {
         "art": "vergleich",
@@ -1180,7 +1676,31 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-01-28",
-    "aus_brief": "2026-12-20"
+    "aus_brief": "2026-12-20",
+    "skript": [
+      "Arbeitsspeicher: 75 Euro im Sommer 2025. Heute 500.",
+      "So viel kostete ein Set mit 32 Gigabyte Mitte Dezember.",
+      "Und wer ist schuld? Ein Auslöser laut 3DCenter: OpenAI.",
+      "Die Firma unterschrieb Absichtserklärungen, laut Analysten für bis zu 40 Prozent der weltweiten Produktion.",
+      "Dann eben alten Speicher kaufen? Auch der kostet mehr als das Dreifache.",
+      "Entspannung erwarten Prognosen frühestens 2028.",
+      "Also schau erst, ob in alten Geräten noch passender Speicher steckt.",
+      "Was hast du zuletzt bezahlt? Kommentiere „SPEICHER“."
+    ],
+    "caption": "DDR5-Arbeitsspeicher ist laut 3DCenter im Schnitt rund sechsmal so teuer wie vor der Krise. Was hast du zuletzt bezahlt?",
+    "bild_plan": {
+      "1": [
+        0,
+        1
+      ],
+      "2": [
+        3
+      ],
+      "5": [
+        4
+      ]
+    },
+    "freigabe": "f0dd6409d04af566487d8aac5edc0efb3f875a8b5a1991524df45939fdaa2f6c"
   },
   {
     "id": "wasser-pro-ki-frage",
@@ -1238,7 +1758,33 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-06-30",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "Eine Flasche Wasser pro KI-Frage? Google sagt: fünf Tropfen.",
+      "Eine Studie von 2023 schätzte einen halben Liter.",
+      "Aber für 10 bis 50 Antworten, nicht für eine.",
+      "Google nennt für eine normale Textfrage an Gemini etwa fünf Tropfen.",
+      "Also alles harmlos? Das zeigt die Zahl nicht.",
+      "Fachleute halten sie für irreführend, weil das Wasser für die Stromerzeugung fehlt.",
+      "Frag bei solchen Zahlen immer: pro Frage oder pro 50?",
+      "Welche Zahl hattest du gehört? Kommentiere „WASSER“."
+    ],
+    "caption": "Halber Liter oder fünf Tropfen? Beide Zahlen brauchen Kleingedrucktes. Welche hattest du gehört?",
+    "bild_plan": {
+      "2": [
+        0
+      ],
+      "3": [
+        1
+      ],
+      "5": [
+        3
+      ],
+      "6": [
+        4
+      ]
+    },
+    "freigabe": "569221ad77e71043e34e4166573714060d41235ceda750cc099f805c78730f99"
   },
   {
     "id": "ki-detektoren-irren",
@@ -1296,7 +1842,33 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-12-31",
-    "aus_brief": "2026-12-20"
+    "aus_brief": "2026-12-20",
+    "skript": [
+      "KI-Detektoren irren. Sogar OpenAI hat aufgegeben.",
+      "Die Firma hat ihren eigenen Detektor 2023 abgeschaltet. Zu ungenau.",
+      "In einer Studie von 2023 traf es Leute, die Englisch als Fremdsprache lernen.",
+      "61 Prozent ihrer Aufsätze hielten die Detektoren für KI.",
+      "Geht es auch andersherum? Ja.",
+      "Ein Tester ließ ChatGPT im Stil von 2001 schreiben. Der Detektor Pangram hielt das für menschlich.",
+      "Heb bei wichtigen Texten deine Entwürfe auf.",
+      "Wurde dir schon mal KI vorgeworfen? Kommentiere „DETEKTOR“."
+    ],
+    "caption": "Entwürfe und Versionsverlauf zeigen, wie dein Text entstanden ist. Wurde dir schon mal KI vorgeworfen?",
+    "bild_plan": {
+      "2": [
+        0
+      ],
+      "3": [
+        1
+      ],
+      "5": [
+        2
+      ],
+      "6": [
+        4
+      ]
+    },
+    "freigabe": "a258a9e96c3f6f7912eaa16b294e5cf25ba50c9db3fb7b98018e1a3554c7e2d9"
   },
   {
     "id": "chatbot-muss-sich-outen",
@@ -1354,13 +1926,41 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-12-31",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "Mensch oder Chatbot? Das muss er dir jetzt sagen.",
+      "Seit dem 2. August 2026 gelten dafür neue Regeln in der EU.",
+      "Anbieter müssen Chatbots so bauen, dass du erfährst, dass du mit einer KI sprichst.",
+      "Gibt es eine Ausnahme? Ja, wenn es ohnehin offensichtlich ist.",
+      "Auch Deepfakes müssen gekennzeichnet werden, wenn sie nicht rein privat gemacht sind.",
+      "Frag im Chat einfach direkt: Spreche ich mit einem Menschen?",
+      "Merkst du es sofort? Kommentiere „CHATBOT“."
+    ],
+    "caption": "Seit dem 2. August 2026 gelten in der EU neue Regeln zur Offenheit bei KI. Merkst du sofort, wer antwortet?",
+    "bild_plan": {
+      "1": [
+        1
+      ],
+      "2": [
+        2
+      ],
+      "3": [
+        3
+      ],
+      "4": [
+        4
+      ],
+      "5": [
+        0
+      ]
+    },
+    "freigabe": "1a047324e9fa39fe0b70307cca13cbdc5db5bb6e79600348b2103ecba76d99a1"
   },
   {
     "id": "ki-logo-kein-schutz",
     "kategorie": "job_und_recht",
     "zielgruppe": "Selbstständige, Vereine und Creator mit KI-Logo",
-    "hook": "Er kopierte ein KI-Logo. Das Gericht ließ ihn.",
+    "hook": "Er kopierte drei KI-Logos. Das Gericht ließ ihn.",
     "hook_bild": "KI-Logo kopiert. Erlaubt?",
     "kern": "Das Amtsgericht München sah bei drei KI-Logos keinen Urheberrechtsschutz, weil die KI die Gestaltung entschied.",
     "fakten": [
@@ -1412,6 +2012,32 @@
     ],
     "geprueft_am": "2026-12-31",
     "gueltig_bis": "2027-06-30",
-    "aus_brief": null
+    "aus_brief": null,
+    "skript": [
+      "Er kopierte drei KI-Logos. Das Gericht ließ ihn.",
+      "Ein Mann hatte mit KI drei Logos erstellt. Ein Bekannter übernahm sie auf seine Website.",
+      "Das Amtsgericht München entschied im Februar 2026: Diese Logos sind nicht urheberrechtlich geschützt.",
+      "Zu allgemeine Eingaben reichen nicht, wenn am Ende die KI gestaltet.",
+      "Sind KI-Bilder also nie geschützt? Doch, das kann anders aussehen.",
+      "Nämlich wenn deine eigenen Ideen das Ergebnis klar prägen.",
+      "Ob das Urteil rechtskräftig ist, war zuletzt nicht bekannt.",
+      "Findest du das fair? Kommentiere „LOGO“."
+    ],
+    "caption": "Amtsgericht München, Februar 2026. Ob das Urteil rechtskräftig ist, war zuletzt nicht bekannt.",
+    "bild_plan": {
+      "1": [
+        1
+      ],
+      "2": [
+        3
+      ],
+      "3": [
+        2
+      ],
+      "5": [
+        4
+      ]
+    },
+    "freigabe": "eb007ad0301f80710e052713c4f8f7b08da6ca15c244b0aab955fb3bdd7d9ae5"
   }
 ]

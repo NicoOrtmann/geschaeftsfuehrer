@@ -8,9 +8,12 @@ import json, pathlib, re, subprocess, wave
 import numpy as np
 
 SR = 44100
-MAX_PAUSE, REST_PAUSE = 0.35, 0.30
-WPM = (155, 170)
-WPM_ZIEL = 162
+# Tempo in Zeichen je Sekunde Sprechstrecke, Zahlen ausgeschrieben gezaehlt (Woerter/Minute taeuschen bei Zahlen).
+ZS = (16.5, 17.5)
+ZS_ZIEL = 17.0
+TEMPO_MAX = 1.15
+PAUSE_INNEN, PAUSE_SATZ, PAUSE_FRAGE = 0.14, (0.18, 0.22), 0.33   # Obergrenzen 0,15 / 0,25 / 0,35 s
+BLENDE = 0.012
 ABSTAND_ZIEL = 30.0    # dB Stimme ueber Musik+Effekten waehrend der Sprache (alt gemessen rund 30: nicht lauter als damals; Pflicht >= 20)
 ABSTAND_HART = 16.0    # darunter wird nie veroeffentlicht
 ANHEBEN = 6.0          # in Sprechpausen ab LUECKE Sekunden so viel lauter
@@ -29,64 +32,177 @@ def schreiben(pfad, x, sr=SR):
         w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
 
 
-def wpm(woerter):
-    spanne = woerter[-1][1] - woerter[0][0] if woerter else 0
-    return len(woerter) / spanne * 60 if spanne > 0 else 0.0
+# ---------------------------------------------------------------- Aussprache: fuer die Stimme ausgeschrieben, im Bild kurz
+_EINER = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf", "dreizehn",
+          "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"]
+_ZEHNER = ["", "", "zwanzig", "dreißig", "vierzig", "fünfzig", "sechzig", "siebzig", "achtzig", "neunzig"]
+_MONAT = ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember")
+_KURZ = {"GB": "Gigabyte", "MB": "Megabyte", "TB": "Terabyte", "€": "Euro", "$": "Dollar", "%": "Prozent", "ca.": "circa",
+         "z.B.": "zum Beispiel", "3DCenter": "drei D Center", "Duck.ai": "Dack Punkt ei ei", "udm": "u d m"}
 
 
-def stillen(x, sr=SR, schwelle_db=-42.0, mindest=MAX_PAUSE):
-    """[(start, ende)] leiser Abschnitte ab `mindest` Sekunden. Schwelle relativ zur Spitze."""
-    n = int(sr * 0.01)
-    teile = len(x) // n
-    if not teile:
-        return []
-    rms = np.sqrt(np.mean(x[:teile * n].reshape(teile, n) ** 2, axis=1))
-    leise = rms < max(rms.max() * 10 ** (schwelle_db / 20), 1e-5)
-    out, start = [], None
-    for i, l in enumerate([*leise, False]):
-        if l and start is None:
-            start = i
-        elif not l and start is not None:
-            if (i - start) * n / sr > mindest:
-                out.append((start * n / sr, i * n / sr))
-            start = None
+def zahlwort(n):
+    if n < 20:
+        return _EINER[n]
+    if n < 100:
+        e, z = n % 10, _ZEHNER[n // 10]
+        return (("ein" if e == 1 else _EINER[e]) + "und" + z) if e else z
+    if n < 1000000:
+        g, name = (1000, "tausend") if n >= 1000 else (100, "hundert")
+        v, r = divmod(n, g)
+        return ("ein" if v == 1 else zahlwort(v)) + name + (zahlwort(r) if r else "")
+    v, r = divmod(n, 1000000)
+    return ("eine Million" if v == 1 else zahlwort(v) + " Millionen") + (" " + zahlwort(r) if r else "")
+
+
+def _sprich(wort, danach):
+    """Ein Wort der Anzeige -> so wie es gesprochen wird (kann mehrere Woerter sein)."""
+    vor, kern, nach = re.match(r'^([„"(]*)(.*?)([.,!?:;“")]*)$', wort).groups()
+    if nach.startswith(".") and kern + "." in _KURZ:
+        kern, nach = kern + ".", nach[1:]
+    if kern in _KURZ:
+        return vor + _KURZ[kern] + nach
+    d = re.fullmatch(r"(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?([%€$]?)", kern)
+    if not d:
+        return vor + re.sub(r"\bGB\b", "Gigabyte", kern) + nach
+    n = int(d.group(1).replace(".", ""))
+    if nach.startswith(".") and (danach.startswith(_MONAT) or danach == "bis"):   # 'vom 15. bis 27. Dezember'
+        return vor + {1: "ersten", 3: "dritten", 7: "siebten", 8: "achten"}.get(n, zahlwort(n) + ("ten" if n < 20 else "sten")) + nach[1:]
+    if 1100 <= n <= 1999 and "." not in d.group(1):   # Jahreszahl
+        text = zahlwort(n // 100) + "hundert" + (zahlwort(n % 100) if n % 100 else "")
+    else:
+        text = zahlwort(n)
+    if d.group(2):
+        text += " Komma " + " ".join(_EINER[int(z)] for z in d.group(2))
+    if d.group(3):
+        text += " " + _KURZ[d.group(3)]
+    return vor + text + nach
+
+
+def ausschreiben(zeilen):
+    """-> (gesprochene Zeilen, je Anzeigewort die Zahl der gesprochenen Woerter)"""
+    out, anzahl = [], []
+    for z in zeilen:
+        worte = z.split()
+        gesprochen = [_sprich(w, worte[i + 1] if i + 1 < len(worte) else "") for i, w in enumerate(worte)]
+        anzahl += [len(g.split()) for g in gesprochen]
+        out.append(" ".join(gesprochen))
+    return out, anzahl
+
+
+def zurueck(woerter, zeilen, anzahl):
+    """Wortzeiten der gesprochenen Fassung auf die Woerter der Anzeige legen."""
+    if len(woerter) != sum(anzahl):
+        raise RuntimeError(f"Wortzeiten passen nicht zum Sprechtext ({len(woerter)} statt {sum(anzahl)})")
+    i, out = 0, []
+    for wort, n in zip(" ".join(zeilen).split(), anzahl):
+        out.append((woerter[i][0], woerter[i + n - 1][1], wort))
+        i += n
     return out
 
 
+# ---------------------------------------------------------------- Pausen und Tempo
+def zeichen_je_sekunde(woerter):
+    spanne = woerter[-1][1] - woerter[0][0] if woerter else 0
+    return len(" ".join(w[2] for w in woerter)) / spanne if spanne > 0 else 0.0
+
+
+def ruhe(x, sr=SR, mindest=0.08):
+    """[(start, ende)] ohne Sprache, am tatsaechlichen Pegel: leise Abschnitte samt Atmern und Ausklang."""
+    n = int(sr * 0.005)
+    teile = len(x) // n
+    if not teile:
+        return []
+    rms = np.sqrt(np.mean(x[:teile * n].reshape(teile, n) ** 2, axis=1)) + 1e-9
+    db = 20 * np.log10(rms / max(np.percentile(rms, 95), 1e-6))
+    leise = db < -30
+
+    def laeufe(maske):
+        rand = np.flatnonzero(np.diff(np.r_[0, maske.astype(int), 0]))
+        return list(zip(rand[::2], rand[1::2]))
+    for a, b in laeufe(~leise):   # Atmer: kurz, deutlich unter Sprachpegel, rundum still
+        if 0 < a and b < teile and (b - a) * n / sr <= 0.45 and db[a:b].max() < -18:
+            leise[a:b] = True
+    return [(a * n / sr, b * n / sr) for a, b in laeufe(leise) if (b - a) * n / sr >= mindest]
+
+
+def _anfuegen(links, rechts, davor):
+    """Anhaengen mit kurzer Ueberblendung; `davor` sind die Samples vor `rechts` im Original."""
+    k = int(BLENDE * SR)
+    if len(links) >= k and len(davor) == k:
+        f = np.linspace(0, 1, k)
+        links = links.copy()
+        links[-k:] = links[-k:] * (1 - f) + davor * f
+    return np.concatenate([links, rechts])
+
+
 def pausen_kuerzen(wav, woerter, ziel):
-    """Pausen ueber MAX_PAUSE auf REST_PAUSE. Geschnitten wird nur Stille, die Wortzeiten ruecken um genau das Geschnittene mit."""
+    """Im Satz hoechstens 0,15 s, am Satzende 0,18-0,25 s, nach einer Frage bis 0,35 s. Wortzeiten gehen mit."""
     x = lesen(wav)
     dauer = len(x) / SR
-    schnitte = []
-    for a, b in stillen(x):
-        if a <= 0.02:                        # Vorlauf
-            schnitte.append((0.0, b - 0.05))
-        elif b >= dauer - 0.02:              # Nachlauf
-            schnitte.append((a + REST_PAUSE, b))
+    still = ruhe(x)
+    schnitte, einschub = [], []   # (von, bis) entfernt, (stelle, laenge) eingefuegt
+    for a, b in still:
+        if a <= 0.01:
+            schnitte.append((0.0, max(0.0, b - 0.03)))
+            continue
+        if b >= dauer - 0.01:
+            schnitte.append((min(dauer, a + 0.15), dauer))
+            continue
+        vorher = next((t for s, _, t in reversed(woerter) if s < a + 0.02), "").rstrip('“")')
+        lang = b - a
+        if vorher.endswith("?"):
+            soll = min(lang, PAUSE_FRAGE)
+        elif vorher.endswith((".", "!", ":")):
+            soll = min(max(lang, PAUSE_SATZ[0]), PAUSE_SATZ[1])
         else:
-            schnitte.append((a + REST_PAUSE / 2, b - REST_PAUSE / 2))
-    schnitte = [(a, b) for a, b in schnitte if b - a > 0.01]
-    behalten = np.ones(len(x), bool)
-    for a, b in schnitte:
-        behalten[int(a * SR):int(b * SR)] = False
-    zeit = lambda t: t - sum(min(max(t - a, 0.0), b - a) for a, b in schnitte)
-    neu = [(round(zeit(s), 3), round(max(zeit(e), zeit(s) + 0.02), 3), w) for s, e, w in woerter]
-    schreiben(ziel, x[behalten])
+            soll = min(lang, PAUSE_INNEN)
+        if lang - soll > 0.005:
+            schnitte.append((a + soll / 2, b - soll / 2))
+        elif soll - lang > 0.005:
+            einschub.append(((a + b) / 2, soll - lang))
+    k = int(BLENDE * SR)
+    stellen = sorted([(int(a * SR), int(b * SR), 0) for a, b in schnitte if b > a]
+                     + [(int(t * SR), int(t * SR), int(l * SR)) for t, l in einschub])
+    out, pos = x[:0], 0
+    for a, b, extra in stellen:
+        out = _anfuegen(out, x[pos:a], x[max(0, pos - k):pos])
+        if extra:
+            out = np.concatenate([out, np.zeros(extra)])
+        pos = b
+    out = _anfuegen(out, x[pos:], x[max(0, pos - k):pos])
+
+    def zeit(t):
+        return t - sum(min(max(t - a, 0.0), b - a) for a, b in schnitte) + sum(l for s, l in einschub if s <= t)
+    neu = []
+    for s, e, w in woerter:   # gemeldete Zeiten an den hoerbaren Anfang und das hoerbare Ende setzen
+        for a, b in still:
+            if a - 0.01 <= s < b:
+                s = b
+        for a, b in still:
+            if s < a < e:
+                e = a
+                break
+        neu.append((round(zeit(s), 3), round(zeit(max(e, s + 0.04)), 3), w))
+    schreiben(ziel, out)
     return ziel, neu
 
 
 def sprechfluss(wav, woerter, ordner):
-    """Pausen kuerzen, dann nur wenn noetig das Tempo auf WPM bringen (atempo: gleiche Tonhoehe, Wortzeiten mitgeteilt)."""
+    """Erst Pausen kuerzen, dann den Rest tonhoehentreu straffen (hoechstens 1,15). Ziel verfehlt: melden, nicht sperren."""
     ordner = pathlib.Path(ordner)
     wav2, w = pausen_kuerzen(wav, woerter, ordner / "stimme_fluss.wav")
-    ist = wpm(w)
-    if ist and not WPM[0] <= ist <= WPM[1]:
-        f = min(1.2, max(0.92, WPM_ZIEL / ist))
+    ist = zeichen_je_sekunde(w)
+    f = min(TEMPO_MAX, ZS_ZIEL / ist) if ist else 1.0
+    if f > 1.01:
         ziel = ordner / "stimme_tempo.wav"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav2), "-af", f"atempo={f:.6f}", "-ar", str(SR), "-ac", "1",
                         str(ziel)], check=True)
         wav2, w = ziel, [(round(s / f, 3), round(e / f, 3), t) for s, e, t in w]
-    print(f"  Sprechfluss: {wpm(woerter):.0f} -> {wpm(w):.0f} Woerter/Min")
+    ende = zeichen_je_sekunde(w)
+    print(f"  Sprechfluss: {zeichen_je_sekunde(woerter):.1f} -> {ende:.1f} Zeichen/s")
+    if not ZS[0] <= ende <= ZS[1]:
+        print(f"  Sprechtempo ausserhalb {ZS[0]}-{ZS[1]} Zeichen/s ({ende:.1f}) - nur protokolliert")
     return wav2, w
 
 

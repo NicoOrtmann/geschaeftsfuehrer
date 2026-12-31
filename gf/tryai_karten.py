@@ -1,11 +1,13 @@
-"""Try AI aus Themenkarten (31.12.): ein Autor-Aufruf, hoechstens eine Korrektur, ein unabhaengiger Pruef-Aufruf.
-Faktentor per Code (themenkarten.py), Szenen aus den Bildern der Karte, Ton getrennt gemischt und gemessen (ton.py)."""
+"""Try AI aus Themenkarten (31.12.): Sprechtext und Caption sind je Karte fest freigegeben, kein Modell schreibt oder
+prueft sie (schreiben() mit Autor- und Pruefmodell bleibt ungenutzt liegen: ein Gratis-Modell trug das Faktentor nicht).
+Szenen aus den Bildern der Karte, Ton getrennt gemischt und gemessen (ton.py)."""
 import datetime, json, os, re, shutil, subprocess
 
 import auto, kritiker_check, kritiker_video, looks, noten, serie, stimmen, themenkarten, ton, tryai_studio, tryai_tricks
 
 STUDIO = tryai_studio.STUDIO
 CI = os.environ.get("GITHUB_ACTIONS") == "true"
+MAX_SEKUNDEN = 34
 ZEILEN, WOERTER = (7, 11), (55, 80)        # Soll: 20-32 s bei rund 162 Woertern/Minute
 ZEILEN_HART, WOERTER_HART = (5, 12), (45, 90)
 
@@ -322,12 +324,15 @@ def szene(bild):
         return {"art": "vorher_nachher", "vorher": v, "nachher": n, "label_v": lv.upper() or " ", "label_n": ln.upper() or " ",
                 "strich": lv.casefold() == "vorher"}
     if art == "zahl":
+        kopf, rest_x = _kopf(x)   # 'DDR5: 6-mal so teuer' - die Ziffer im Kopf ist keine zweite Zahl
+        kopf, x = (kopf, rest_x) if kopf[:1].isalpha() else ("", x)
         zahlen = list(re.finditer(r"\d+(?:[.,:]\d+)*(?:\s?%|\+|-mal)?(?:\s?[€$](?!\w))?", x))
         if len(zahlen) != 1 or x[zahlen[0].end():].startswith(". "):   # ohne oder mit mehreren Zahlen: ganzer Satz als Karte
-            return _karte_text(x)
+            return _karte_text(f"{kopf}: {x}" if kopf else x)
         z = zahlen[0]
         wert, ueber, rest = z.group(0), x[:z.start()].strip(), x[z.end():].strip(" :")
         kurz = len(rest) <= 16
+        ueber = " ".join(t for t in (kopf, ueber) if t)
         return {"art": "zahl", "wert": wert, "ueber": ueber, "einheit": rest if kurz else "", "unter": "" if kurz else rest}
     if art == "wort":
         worte = x.split()
@@ -350,34 +355,18 @@ def szene(bild):
     return None
 
 
-def _passung(bildtext, satz):
-    """Gemeinsame Zahlen zaehlen doppelt, dazu gemeinsame Wortstaemme. 0 = passt nicht."""
-    staemme = lambda x: {w[:5] for w in re.findall(r"[a-zäöüß]+", str(x).lower()) if len(w) >= 4}
-    return 2 * len(themenkarten.zahlen(bildtext) & themenkarten.zahlen(satz)) + len(staemme(bildtext) & staemme(satz))
-
-
 def szenen_planen(karte, d):
-    """Je Zeile eine Szene. Ein Bild erscheint nur bei Worten, zu denen es passt; sonst steht der gesprochene Satz."""
-    zeilen = d["zeilen"]
-    frei = {nr: (s, _bildtexte(b)) for nr, b in d["bildwahl"].items() if (s := szene(b))}
-    preise = [nr for nr, (s, _) in frei.items() if s["art"] == "preis"]
-    for nr in preise[1:]:   # mehrere Preisschilder sind ein Vergleich und stehen zusammen
-        s, text = frei.pop(nr)
-        frei[preise[0]] = ({"art": "preis", "posten": (frei[preise[0]][0]["posten"] + s["posten"])[:3]}, frei[preise[0]][1] + " " + text)
-    mitte = range(1, len(zeilen) - 1)
-    platz = {}
-    for i, nr in enumerate(d.get("bilder") or []):   # Zuordnung des Autors
-        if i in mitte and type(nr) is int and nr in frei:
-            platz[i] = frei.pop(nr)[0]
-    paare = sorted(((p, -i, -nr, i, nr) for nr, (_, text) in frei.items() for i in mitte if (p := _passung(text, zeilen[i]))),
-                   reverse=True)
-    for _, _, _, i, nr in paare:
-        if i not in platz and nr in frei:
-            platz[i] = frei.pop(nr)[0]
-    out = []
+    """Je Zeile eine Liste von Szenen. Bilder stehen nur dort, wo der freigegebene Bildplan sie hinlegt - nichts wird geraten."""
+    plan = karte.get("bild_plan") or {}
+    zeilen, out = d["zeilen"], []
     for i, satz in enumerate(zeilen):
-        z = platz.get(i) or {"art": "titel", **tryai_studio._titel(satz)}
-        out.append({**z, "tag": "", "schritt": 0})
+        nummern = plan.get(str(i)) or [] if 0 < i < len(zeilen) - 1 else []
+        motive = [s for n in nummern if 0 <= n < len(karte["bilder"]) and (s := szene(karte["bilder"][n]))]
+        if len(motive) > 1 and all(s["art"] == "preis" for s in motive):   # Preisschilder stehen nebeneinander
+            motive = [{"art": "preis", "posten": [p for s in motive for p in s["posten"]][:3]}]
+        if karte.get("nachgestellt"):   # nachgespielter Wortwechsel darf nicht wie ein Zitat wirken
+            motive = [{**s, "hinweis": "nachgestellt"} if s["art"] == "chat" else s for s in motive]
+        out.append([{**z, "tag": "", "schritt": 0} for z in motive or [{"art": "titel", **tryai_studio._titel(satz)}]])
     return out
 
 
@@ -408,7 +397,19 @@ def props_bauen(ordner, karte, d, woerter, dauer, wahl):
     if len(starts) > 1:
         starts[1] = min(starts[1], tryai_studio.HOOK_MAX)
     grenzen = starts + [dauer]
-    basis = [{**z, "s": round(grenzen[i], 3), "e": round(grenzen[i + 1], 3)} for i, z in enumerate(szenen_planen(karte, d))]
+    cover_e = grenzen[1]
+    # Die naechste Szene erst mit ihrem Satz (sonst verriet das Bild die Antwort, waehrend noch der Einstieg lief)
+    grenzen[1] = woerter[min(len(d["zeilen"][0].split()), len(woerter) - 1)][0]
+    basis = []
+    for i, teile in enumerate(szenen_planen(karte, d)):
+        s, e = grenzen[i], grenzen[i + 1]
+        anfaenge = [w[0] for w in woerter if s < w[0] < e]
+        marken = [s]
+        for j in range(1, len(teile)):   # mehrere Motive in einer Zeile: an Wortanfaengen teilen
+            ziel = s + (e - s) * j / len(teile)
+            marken.append(min((t for t in anfaenge if t > marken[-1]), key=lambda t: abs(t - ziel), default=ziel))
+        marken.append(e)
+        basis += [{**z, "s": round(marken[j], 3), "e": round(marken[j + 1], 3)} for j, z in enumerate(teile)]
     # Schlusssatz sichtbar, die Keyword-Karte erst ab dem Aufruf selbst
     letzte, anfang = d["zeilen"][-1], grenzen[-2]
     aufruf = list(re.finditer(r"(?i)\bkommentier\w*", letzte)) or list(re.finditer(r"(?i)\bschreib\w*", letzte))
@@ -425,7 +426,7 @@ def props_bauen(ordner, karte, d, woerter, dauer, wahl):
     return {"audio": "", "musik": None, "dauer": round(dauer, 2), "woerter": [{"s": s, "e": e, "t": w} for s, e, w in woerter],
             "szenen": szenen, "sfx": [], "cta": None, "theme": "creme", "tracker": {"art": "keiner", "labels": []}, "serie": "",
             "sprache": "de", "look": wahl["look"],
-            "cover": {"layout": wahl["cover"], "e": round(grenzen[1], 3), "hook": str(d["zeilen"][0])},
+            "cover": {"layout": wahl["cover"], "e": round(cover_e, 3), "hook": str(d["zeilen"][0])},
             "kw": {"s": basis[-1]["s"], "wort": _kw(letzte), "label": looks.texte("de")["kommentiere"]}}
 
 
@@ -466,6 +467,11 @@ def rendern(ordner, props, woerter, wahl):
     return werte
 
 
+def schaetzdauer(zeilen):
+    """Sprechdauer vor dem bezahlten Stimmaufruf, etwas unter dem Zieltempo gerechnet. Zahlen ausgeschrieben."""
+    return len(" ".join(ton.ausschreiben(zeilen)[0])) / (ton.ZS[0] - 0.5) + 1.2
+
+
 def bauen(nische, cfg):
     import team
     konto = kritiker_check.konto_von(nische)
@@ -474,18 +480,15 @@ def bauen(nische, cfg):
     if not karte:
         raise kritiker_check.HarteSperre(grund)
     print(f"  Themenkarte {karte['id']} ({karte['kategorie']})")
-    try:
-        return _bauen_mit(karte, konto, frueher, nische, cfg)
-    except kritiker_check.HarteSperre:
-        themenkarten.merken(karte, konto=konto, fehler=True)
-        raise
-
-
-def _bauen_mit(karte, konto, frueher, nische, cfg):
-    import team
-    d = schreiben(karte, nische, cfg, frueher)
-    note = d.pop("_skript_note")
-    zeilen = d["zeilen"]
+    themenkarten.beginnen(karte, konto=konto)
+    if not themenkarten.freigegeben(karte):
+        raise kritiker_check.HarteSperre(f"Themenkarte {karte['id']}: Freigabe fehlt oder Text wurde danach geaendert")
+    zeilen = list(karte["skript"])
+    dauer = schaetzdauer(zeilen)
+    if dauer > MAX_SEKUNDEN:
+        raise kritiker_check.HarteSperre(f"Themenkarte {karte['id']}: geschaetzt {dauer:.1f} s, hoechstens {MAX_SEKUNDEN} s")
+    d = {"zeilen": list(zeilen), "caption": karte["caption"]}
+    note = None   # fester Text: kein Skript-Kritiker
     tryai_tricks.demopruefung.pruefen(zeilen, themenkarten.beleg_text(karte))
     mech = serie.mechanismus(zeilen[0])
     gruende = serie.sperren(nische, {"hook": zeilen[0], "thema": karte["kern"], "mechanismus": mech, "domaene": None}, frueher)
@@ -513,9 +516,7 @@ def _bauen_mit(karte, konto, frueher, nische, cfg):
     video_note = urteil.get("note")
     sperrt = kritiker_video.sperre_pruefen(ordner, video_note, mindestnote, cfg.get("noten_sperre_aktiv", False),
                                            harte=urteil.get("harte_sperren"))
-    quellen = ", ".join(dict.fromkeys(re.sub(r"^https?://(www\.)?([^/]+).*", r"\2", str(f["quelle"]).strip()) for f in karte["fakten"]))
-    (ordner / "caption.txt").write_text(f"{d['caption']}\nQuelle: {quellen[:120]}\n" + " ".join(cfg["hashtags"]) + " #fyp\n", encoding="utf-8")
-    d.pop("bildwahl")
+    (ordner / "caption.txt").write_text(karte["caption"] + "\n" + " ".join(cfg["hashtags"]) + "\n", encoding="utf-8")
     d.update(titel=titel, thema=karte["kern"], karte=karte["id"], kategorie=karte["kategorie"], mechanismus=mech, domaene=None,
              stimme=art, stimm_kritik=stimm_kritik, video_note=video_note, noten_runden=protokoll, look=wahl["look"],
              cover=wahl["cover"], musik=wahl["musik"], cta_wort=_kw(zeilen[-1]), stil={"format": "karte", "look": wahl["look"]},

@@ -365,6 +365,13 @@ def poste(nische, ordner):
         log("duplikat", nische=nische, grund=dup, ordner=ordner.name)
         return dup
     # S1b: harte Code-Sperren (Nico 12.12.): Frame-0-Hash und Hook/Thema-Aehnlichkeit zu den letzten 8 Posts
+    if s.get("karte"):   # zwischen Bau und Upload kann die Karte ablaufen oder geaendert werden
+        import themenkarten
+        datei = ordner / "caption.txt"
+        grund = themenkarten.upload_sperre(s, datei.read_text(encoding="utf-8") if datei.exists() else "")
+        if grund:
+            log("duplikat", nische=nische, grund=grund, ordner=ordner.name)
+            return f"Gesperrt (hart): {grund}"
     import kritiker_check
     sperre, f0 = kritiker_check.harte_sperren(ordner / "video.mp4", (s.get("zeilen") or [""])[0], s.get("thema", ""),
                                               kritiker_check.letzte_posts(name))

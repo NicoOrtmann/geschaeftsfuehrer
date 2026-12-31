@@ -128,6 +128,7 @@ const Chat: React.FC<{z: Szene; lt: number; d: number}> = ({z, lt, d}) => {
   return (
     <div style={{position: 'absolute', left: 60, right: 60, top: 400, transform: `scale(${0.9 + 0.1 * k}) translateY(${(1 - k) * 80}px)`, opacity: k}}>
       <Fenster titel={z.fenster || 'ki-chat'} rand={gut ? T.ok : undefined}>
+        {z.hinweis ? <div style={{textAlign: 'right', marginTop: -10, marginBottom: 18, fontFamily: SANS, fontWeight: 700, fontSize: 32, color: T.ink, opacity: 0.75}}>{z.hinweis}</div> : null}
         <div style={{display: 'flex', justifyContent: 'flex-end'}}>
           <div style={{maxWidth: 760, background: T.dunkel ? 'rgba(255,255,255,0.10)' : '#F0EDE6', color: T.ink, fontFamily: SANS, fontWeight: 600, fontSize: 40, lineHeight: 1.3,
             padding: '20px 26px', borderRadius: '28px 28px 8px 28px'}}>{p.slice(0, n)}{n < p.length ? <span style={{opacity: Math.sin(lt * 14) > 0 ? 1 : 0}}>|</span> : null}</div>
@@ -316,7 +317,7 @@ const Telefon: React.FC<{z: Szene; lt: number; d: number}> = ({z, lt, d}) => {
   const ns: string[] = (z.nachrichten || []).slice(0, 4);
   const lang = ns.join('').length > 150;
   return (
-    <div style={{position: 'absolute', left: 190, width: 700, top: 290, height: 820, borderRadius: 70, background: '#111318', padding: 18, boxShadow: '0 30px 70px rgba(0,0,0,0.35)',
+    <div style={{position: 'absolute', left: 190, width: 700, top: 290, height: 700, borderRadius: 70, background: '#111318', padding: 18, boxShadow: '0 30px 70px rgba(0,0,0,0.35)',
       transform: `translateY(${(1 - k) * 120}px)`, opacity: k}}>
       <div style={{position: 'relative', width: '100%', height: '100%', borderRadius: 54, background: T.bg2, overflow: 'hidden'}}>
         <div style={{margin: '18px auto 0', width: 180, height: 34, borderRadius: 17, background: '#111318'}} />
@@ -457,7 +458,7 @@ export const TryStudio: React.FC<StudioProps> = (p) => {
       {coverAn && L ? <Cover L={L} c={p.cover!} t={t} sprache={p.sprache} /> : null}
       {blitz > 0 && szeneAn ? <AbsoluteFill style={{background: '#FFFFFF', opacity: blitz}} /> : null}
       {szeneAn && z && z.zoom ? <AbsoluteFill style={{pointerEvents: 'none', opacity: interpolate(lt0, [0, 0.1], [0, 1], clamp),
-        background: `radial-gradient(ellipse 62% 30% at ${z.zoom.x}% ${z.zoom.y}%, transparent 55%, ${T.dunkel ? 'rgba(0,0,0,0.7)' : 'rgba(20,20,20,0.62)'} 100%)`}} /> : null}
+        background: `radial-gradient(ellipse 62% 30% at ${z.zoom.x}% ${z.zoom.y}%, transparent 55%, ${T.dunkel ? 'rgba(0,0,0,0.7)' : 'rgba(20,20,20,0.14)'} 100%)`}} /> : null}
       {szeneAn && z && idx > 0 && !weiter ? <Wisch lt={lt0} i={idx} /> : null}
       {L ? <LookDeko L={L} t={t} dauer={p.dauer} spricht={sprichtAn} szenen={p.szenen} ctaAn={kwAn} idx={Math.max(0, idx)} /> : null}
       {ctaAn ? <Abstimmung c={p.cta!} t={t} sprache={p.sprache} /> : null}
