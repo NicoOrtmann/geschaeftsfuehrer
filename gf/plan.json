@@ -2,11 +2,11 @@
  "abteilungen": {
   "ai-tricks": {
    "videos": 2,
-   "experiment": "Änderung des Hook‑Formats: Statt einer Frage‑Formulierung einen reinen Nutzen‑Claim mit einer Zahl (z. B. „Spare 60 % Prompt‑Zeit!“) verwenden, um die erste Sekunde stärker zu fesseln.",
-   "themen": "Prompt‑Hack: Schnellere Text‑Zusammenfassung mit einem einzigen System‑Prompt; KI‑Fehlerbehebung: Verhindern von Halluzinationen bei Fakten‑Abrufen"
+   "experiment": "Ändere den Hook: verwende ein numerisches Nutzenversprechen (z. B. \"Spare 5 Minuten pro Tag mit diesem Prompt!\") innerhalb von 8 Wörtern, imperativ, mit Schmerz‑/Befehls‑Trigger.",
+   "themen": "Prompt‑Hack: So erzwingst du, dass ChatGPT immer aktuelle, überprüfbare Quellen liefert."
   }
  },
- "fokus_des_tages": "Erhöhung der 3‑Sekunden‑Retention auf >45 % durch optimierten Hook und kompakteren Skript‑Aufbau",
- "risiken": "Mögliche Regelverstöße bei zu provokativen Claims, Gefahr, dass das Video 30‑Sekunden‑Limit überschreitet, sowie das Risiko, dass der Nutzen‑Claim nicht durch belegte Fakten gestützt wird.",
- "datum": "2026-12-31"
+ "fokus_des_tages": "Steigerung der 3‑Sekunden‑Retention durch optimierten Hook mit klarem Zahlen‑Benefit.",
+ "risiken": "Mögliche Verwirrung, falls der Zahlen‑Benefit nicht exakt eingehalten wird; Gefahr von Fakten‑Fehlern bei Quellenangaben; Überschreitung des 3‑Video‑Limits; Hook‑Länge könnte die 8‑Wort‑Grenze überschreiten.",
+ "datum": "2027-01-01"
 }
