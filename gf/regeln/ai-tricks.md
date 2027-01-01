@@ -1,10 +1,10 @@
-- **Hook = Deutsch, ≤ 8 Wörter, imperativ + Schmerz‑/Befehls‑Trigger** (z. B. „Hör auf, ChatGPT so zu fragen!“) – das ist bei den Top‑Videos mit 45 % 3‑Sekunden‑Retention der einzige Hook‑Typ, der gut funktioniert.  
-- **Hook startet bei 0,0 s – Bild + großer Overlay‑Text + gesprochener Satz gleichzeitig** – keine Intro, kein Logo; das gilt für alle erfolgreichen Clips.  
-- **Video‑Länge 20‑30 Sekunden** – ab 35 s sinkt die 3‑Sekunden‑Retention stark (siehe alle Videos mit >30 s, z. B. 2 %‑Retention).  
-- **Ergebnis sofort zeigen** – das fertige Prompt‑Output ist ab Frame 1 sichtbar; Videos, die erst laden oder erst später das Ergebnis zeigen, haben die schlechtesten Werte.  
-- **Konkretes Nutzenversprechen im Hook** (Zahl, Ergebnis, Trick) – Top‑Hooks nennen einen klaren Nutzen („So zwingst du ChatGPT zu echten Quellen!“).  
-- **Thema = klarer Prompt‑Hack oder KI‑Fehlerbehebung** (Halluzinationen, Textwüste, Lernplan etc.) – allgemeine KI‑Erklärungen (z. B. „Behind the scenes…“) erzielen die niedrigste 3‑Sekunden‑Retention (12 %).  
-- **Kein englischer oder „POV/Dieser Trick“-Flavour** – englische Hooks und Formulierungen wie „Dieser Trick…“ korrelieren mit ≤ 45 % 3‑Sekunden‑Retention und sollten vermieden werden.  
-- **Overlay‑Text im ersten Frame in ≤ 1 Sekunde lesbar** – max. 8 Wörter, große Schrift, hoher Kontrast; das ist bei den besten Videos immer gegeben.  
-- **Stetiges Bild‑zu‑Bild‑Tempo (alle 2‑3 s ein Cut)** – sorgt dafür, dass die durchschnitt Watch‑Time bei den Top‑Clips bei ≈ 5 s von 26 s liegt, während langsame Clips nur ≈ 2 s erreichen.  
-- **Loop‑CTA, der zum Hook zurückführt** (z. B. „Jetzt probier’s aus und spar Zeit!“) – schließt die Story und fördert Wiederholungen; fehlt das bei den schlechtesten Videos.  
+- **Hook-Muster „Verbot & Zwang“ nutzen**: Formulierungen wie „Hör auf, ChatGPT so zu fragen!“ oder „So zwingst du ChatGPT…“ erzielen die beste 3-Sekunden-Retention (44–45 %).
+- **Kein Englisch**: Ausschließlich deutsche Sprache verwenden; englische Videos und Devlogs brechen bei Views (ab 202) und 3-Sekunden-Retention (12–20 %) massiv ein.
+- **Floskel-Verbot im Hook**: Wörter wie „Dieser Trick…“, „Dieser eine Zusatz…“ oder „POV:“ strikt vermeiden; sie führen zu den schwächsten 1-Sekunden-Werten (36–48 %) und unter 18 % bei 3 Sekunden.
+- **Hook-Länge maximal 7 Wörter**: Der Hook muss in Sekunde 1 vollständig lesbar sein (z. B. „KI lügt dich beim Berlin-Trip an“).
+- **Start bei Sekunde 0,0**: Gesprochener Satz und On-Screen-Text starten zeitgleich im allerersten Frame – keine Ladezeiten, kein Intro, keine Begrüßung.
+- **Thema auf KI-Fehlerbehebung und Prompt-Korrektur fokussieren**: Nur konkrete Use-Cases wie Quellenprüfung, Halluzinationen stoppen oder Textwüsten kürzen behandeln; keine Storys, Games oder „Behind the scenes“.
+- **Konkretes Schmerz- oder Nutzenversprechen im Hook**: Der Hook benennt das exakte Problem oder das greifbare Ziel („echte Quellen“, „Lernplan“, „lügt dich an“).
+- **Gesamtlänge 25 bis 28 Sekunden**: Videos in diesem Bereich halten die durchschnittliche Watch-Time stabil über 5,0 Sekunden; Videos über 35 Sekunden fallen auf unter 3,0 Sekunden ab.
+- **Schnitt-Takt alle 2–3 Sekunden**: Kein Standbild länger als 2 Sekunden zeigen, um die Watch-Time der Top-Performer (bis zu 6,0 Sekunden) zu erreichen.
+- **Loop-Ende ohne Abo-Bettelei**: Das Video endet mit einer kurzen Nutzanweisung, die direkt wieder in den Start-Hook übergehen kann.
