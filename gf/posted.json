@@ -572,5 +572,32 @@
    "_id": "6b36778f760371655a5e797e",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2027-01-01_kis-planten-eine-hochzeit-ein-mensch-hal": {
+  "konto": "tryai",
+  "zeit": "2027-01-01T15:42",
+  "titel": "KIs planten eine Hochzeit. Ein Mensch half nach.",
+  "hook": "KIs planten eine Hochzeit. Ein Mensch half nach.",
+  "stil": {
+   "format": "karte",
+   "look": "neon"
+  },
+  "thema": "Die Geschichte von KI-Agenten mit eigener Hochzeit entstand laut heise auch, weil ein OpenAI-Mitarbeiter sie bestärkte.",
+  "quelle": "",
+  "frame0_hash": "0094803f18fd3b3d329f0dbf1237137f38ff08fd407d063f3648480000000000",
+  "mechanismus": "ergebnis",
+  "familie": null,
+  "domaene": null,
+  "lizenzen": [],
+  "format": "karte",
+  "look": "neon",
+  "cover": "sticker",
+  "cta_wort": "TOCHTER",
+  "musik": "musik_s3/tryai_5_marimba_denk.mp3",
+  "stimme": "elevenlabs",
+  "karte": "ki-hochzeit",
+  "kategorie": "neu_diese_woche",
+  "status_s1": "upload_laeuft",
+  "termin_id": "2027-01-01T15:37+00:00|ai-tricks"
  }
 }
