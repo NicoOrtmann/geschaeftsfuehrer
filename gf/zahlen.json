@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01 09:38",
+ "stand": "2027-01-01 12:38",
  "videos": [
   {
    "id": "6b367b45dd684f9f8a4ef6ee",
@@ -43,20 +43,20 @@
     "look": "bloecke"
    },
    "eigen": true,
-   "views": 910,
-   "likes": 3,
+   "views": 961,
+   "likes": 4,
    "kommentare": 0,
    "shares": 0,
    "saves": 3,
    "follows": 0,
-   "like_quote": 0.0033,
-   "halt_1s": 0.76,
-   "halt_3s": 0.44,
+   "like_quote": 0.0042,
+   "halt_1s": 0.77,
+   "halt_3s": 0.45,
    "halt_ende": 0.04,
-   "abschluss": 0.0348,
+   "abschluss": 0.038,
    "post_id": "6b364dbd253d519a3540dd96",
    "mechanismus": "zahl",
-   "sehdauer_s": 8.1,
+   "sehdauer_s": 8.5,
    "dauer_s": 36.5,
    "anteil_de": null,
    "url": "https://www.tiktok.com/@tryai.nico/video/7725447766306032935?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"

@@ -31,5 +31,14 @@
   "konto": "tryai",
   "musik": "musik_s3/tryai_7_glas_ambient.mp3",
   "fehler": true
+ },
+ {
+  "karte": "claude-geraetedaten",
+  "kategorie": "neu_diese_woche",
+  "zeit": "2027-01-01T12:42:51",
+  "entwurf": false,
+  "konto": "tryai",
+  "musik": "musik_s3/tryai_5_marimba_denk.mp3",
+  "fehler": true
  }
 ]
