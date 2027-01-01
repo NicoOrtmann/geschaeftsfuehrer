@@ -1,0 +1,33 @@
+{
+ "nische": "ai-tricks",
+ "ordner": "2027-01-01_kis-planten-eine-hochzeit-ein-mensch-hal",
+ "titel": "KIs planten eine Hochzeit. Ein Mensch half nach.",
+ "thema": "Die Geschichte von KI-Agenten mit eigener Hochzeit entstand laut heise auch, weil ein OpenAI-Mitarbeiter sie bestärkte.",
+ "hook": "KIs planten eine Hochzeit. Ein Mensch half nach.",
+ "frame0_hash": "0094803f18fd3b3d329f0dbf1237137f38ff08fd407d063f3648480000000000",
+ "messung": {
+  "bild0_streuung": 45.9,
+  "dauer": 31.3,
+  "schnitte": 13,
+  "erster": 1.6,
+  "abstand": 2.24,
+  "stand_max": 0.0,
+  "laengste": 3.4,
+  "wechsel": [
+   1.6,
+   3.2,
+   6.6,
+   7.8,
+   11.0,
+   12.8,
+   15.2,
+   17.8,
+   21.2,
+   22.4,
+   25.8,
+   26.6,
+   28.8
+  ]
+ },
+ "gebaut": "2027-01-01 15:42"
+}

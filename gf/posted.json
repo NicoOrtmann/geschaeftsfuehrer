@@ -597,7 +597,11 @@
   "stimme": "elevenlabs",
   "karte": "ki-hochzeit",
   "kategorie": "neu_diese_woche",
-  "status_s1": "upload_laeuft",
-  "termin_id": "2027-01-01T15:37+00:00|ai-tricks"
+  "status_s1": "gepostet",
+  "termin_id": "2027-01-01T15:37+00:00|ai-tricks",
+  "antwort": {
+   "_id": "6b37c96349de7cf13407018c",
+   "status": "publishing"
+  }
  }
 }
