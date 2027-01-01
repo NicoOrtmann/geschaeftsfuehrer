@@ -628,7 +628,11 @@
   "stimme": "elevenlabs",
   "karte": "chatgpt-go-werbung",
   "kategorie": "geld_sparen",
-  "status_s1": "upload_laeuft",
-  "termin_id": "2027-01-01T18:37+00:00|ai-tricks"
+  "status_s1": "gepostet",
+  "termin_id": "2027-01-01T18:37+00:00|ai-tricks",
+  "antwort": {
+   "_id": "6b37f34530c55d11a63397a4",
+   "status": "publishing"
+  }
  }
 }

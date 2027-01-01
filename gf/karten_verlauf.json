@@ -48,5 +48,13 @@
   "entwurf": false,
   "konto": "tryai",
   "musik": "musik_s3/tryai_5_marimba_denk.mp3"
+ },
+ {
+  "karte": "chatgpt-go-werbung",
+  "kategorie": "geld_sparen",
+  "zeit": "2027-01-01T18:41:06",
+  "entwurf": false,
+  "konto": "tryai",
+  "musik": "musik_s3/tryai_4_minimal_tech.mp3"
  }
 ]
