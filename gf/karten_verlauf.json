@@ -22,5 +22,14 @@
   "entwurf": false,
   "konto": "tryai",
   "musik": "musik_s3/tryai_3_pluck_pop.mp3"
+ },
+ {
+  "karte": "ki-stimme-codewort",
+  "kategorie": "betrug_erkennen",
+  "zeit": "2027-01-01T09:42:10",
+  "entwurf": false,
+  "konto": "tryai",
+  "musik": "musik_s3/tryai_7_glas_ambient.mp3",
+  "fehler": true
  }
 ]
