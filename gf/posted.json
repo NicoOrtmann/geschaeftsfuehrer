@@ -603,5 +603,32 @@
    "_id": "6b37c96349de7cf13407018c",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2027-01-01_acht-euro-f-r-chatgpt-und-trotzdem-kann-": {
+  "konto": "tryai",
+  "zeit": "2027-01-01T18:41",
+  "titel": "Acht Euro für ChatGPT, und trotzdem kann Werbung kommen.",
+  "hook": "Acht Euro für ChatGPT, und trotzdem kann Werbung kommen.",
+  "stil": {
+   "format": "karte",
+   "look": "bloecke"
+  },
+  "thema": "Das günstigste ChatGPT-Abo kann Werbung enthalten, erst das deutlich teurere Plus ist werbefrei.",
+  "quelle": "",
+  "frame0_hash": "00001800c030c1c0cc4cd8e2d241ce58c4000100000000000000000000010000",
+  "mechanismus": "ergebnis",
+  "familie": null,
+  "domaene": null,
+  "lizenzen": [],
+  "format": "karte",
+  "look": "bloecke",
+  "cover": "sticker",
+  "cta_wort": "WERBUNG",
+  "musik": "musik_s3/tryai_4_minimal_tech.mp3",
+  "stimme": "elevenlabs",
+  "karte": "chatgpt-go-werbung",
+  "kategorie": "geld_sparen",
+  "status_s1": "upload_laeuft",
+  "termin_id": "2027-01-01T18:37+00:00|ai-tricks"
  }
 }
