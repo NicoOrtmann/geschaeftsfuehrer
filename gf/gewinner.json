@@ -12,19 +12,19 @@
    "I asked Claude to play my game like a total stranger. It did not hold  | hook: I asked Claude to play my game like a total stranger. It did not hold back 💀 Whi | 210 views, watched to the end: 0%, kept after 3 s: 19%"
   ],
   "reif": 23,
-  "zugeordnet": 18,
-  "median_views": 646,
-  "anzahl": 25,
+  "zugeordnet": 19,
+  "median_views": 644.5,
+  "anzahl": 26,
   "stil": {
    "format": {
-    "karte": 0.273,
+    "karte": 0.274,
     "tages_sprint": 0.198,
     "kinetic_canvas": 0.241,
     "split_explainer": 0.122,
     "ampel_countdown": 0.296
    },
    "look": {
-    "bloecke": 0.308,
+    "bloecke": 0.311,
     "neon": 0.209
    },
    "theme": {

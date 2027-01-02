@@ -690,7 +690,11 @@
   "stimme": "elevenlabs",
   "karte": "ki-logo-kein-schutz",
   "kategorie": "job_und_recht",
-  "status_s1": "upload_laeuft",
-  "termin_id": "2027-01-02T15:37+00:00|ai-tricks"
+  "status_s1": "gepostet",
+  "termin_id": "2027-01-02T15:37+00:00|ai-tricks",
+  "antwort": {
+   "_id": "6b391beda96185c66ee050e9",
+   "status": "publishing"
+  }
  }
 }

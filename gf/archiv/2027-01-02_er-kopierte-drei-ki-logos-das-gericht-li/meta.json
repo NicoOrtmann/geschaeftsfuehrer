@@ -1,0 +1,36 @@
+{
+ "nische": "ai-tricks",
+ "ordner": "2027-01-02_er-kopierte-drei-ki-logos-das-gericht-li",
+ "titel": "Er kopierte drei KI-Logos. Das Gericht ließ ihn.",
+ "thema": "Das Amtsgericht München sah bei drei KI-Logos keinen Urheberrechtsschutz, weil die KI die Gestaltung entschied.",
+ "hook": "Er kopierte drei KI-Logos. Das Gericht ließ ihn.",
+ "frame0_hash": "0094803f18b7236d24af29ff0e7731873cbf007d003d063e3648480000000000",
+ "messung": {
+  "bild0_streuung": 45.0,
+  "dauer": 34.0,
+  "schnitte": 16,
+  "erster": 1.6,
+  "abstand": 2.0,
+  "stand_max": 0.0,
+  "laengste": 3.4,
+  "wechsel": [
+   1.6,
+   3.0,
+   3.6,
+   7.0,
+   8.4,
+   10.6,
+   13.6,
+   15.2,
+   18.6,
+   19.4,
+   22.4,
+   23.6,
+   27.0,
+   30.2,
+   31.4,
+   33.8
+  ]
+ },
+ "gebaut": "2027-01-02 15:47"
+}

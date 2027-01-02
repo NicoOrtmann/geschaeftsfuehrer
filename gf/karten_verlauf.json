@@ -73,5 +73,13 @@
   "entwurf": false,
   "konto": "tryai",
   "musik": "musik_s3/tryai_6_bounce_klatsch.mp3"
+ },
+ {
+  "karte": "ki-logo-kein-schutz",
+  "kategorie": "job_und_recht",
+  "zeit": "2027-01-02T15:46:49",
+  "entwurf": false,
+  "konto": "tryai",
+  "musik": "musik_s3/tryai_7_glas_ambient.mp3"
  }
 ]
