@@ -1,0 +1,32 @@
+{
+ "nische": "ai-tricks",
+ "ordner": "2027-01-02_google-ohne-ki-text-daf-r-reicht-ein-kli",
+ "titel": "Google ohne KI-Text? Dafür reicht ein Klick.",
+ "thema": "Über den Reiter Web oder einen kleinen Zusatz in der Adresse zeigt Google wieder fast nur Links.",
+ "hook": "Google ohne KI-Text? Dafür reicht ein Klick.",
+ "frame0_hash": "015b011f02f30cd159257705f2c50559004f01232203d8039803200300030003",
+ "messung": {
+  "bild0_streuung": 31.5,
+  "dauer": 26.6,
+  "schnitte": 12,
+  "erster": 1.6,
+  "abstand": 2.05,
+  "stand_max": 0.0,
+  "laengste": 3.4,
+  "wechsel": [
+   1.6,
+   3.6,
+   5.8,
+   8.6,
+   11.0,
+   12.6,
+   16.0,
+   16.6,
+   20.0,
+   20.6,
+   23.0,
+   25.4
+  ]
+ },
+ "gebaut": "2027-01-02 12:41"
+}

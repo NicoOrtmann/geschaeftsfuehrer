@@ -659,7 +659,11 @@
   "stimme": "elevenlabs",
   "karte": "google-ohne-ki-text",
   "kategorie": "alltag_hack",
-  "status_s1": "upload_laeuft",
-  "termin_id": "2027-01-02T12:37+00:00|ai-tricks"
+  "status_s1": "gepostet",
+  "termin_id": "2027-01-02T12:37+00:00|ai-tricks",
+  "antwort": {
+   "_id": "6b38f0736de75f1a2dc8521b",
+   "status": "publishing"
+  }
  }
 }

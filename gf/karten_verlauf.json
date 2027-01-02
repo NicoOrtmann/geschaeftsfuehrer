@@ -65,5 +65,13 @@
   "konto": "tryai",
   "musik": "musik_s3/tryai_7_glas_ambient.mp3",
   "fehler": true
+ },
+ {
+  "karte": "google-ohne-ki-text",
+  "kategorie": "alltag_hack",
+  "zeit": "2027-01-02T12:41:20",
+  "entwurf": false,
+  "konto": "tryai",
+  "musik": "musik_s3/tryai_6_bounce_klatsch.mp3"
  }
 ]
