@@ -634,5 +634,32 @@
    "_id": "6b37f34530c55d11a63397a4",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2027-01-02_google-ohne-ki-text-daf-r-reicht-ein-kli": {
+  "konto": "tryai",
+  "zeit": "2027-01-02T12:41",
+  "titel": "Google ohne KI-Text? Dafür reicht ein Klick.",
+  "hook": "Google ohne KI-Text? Dafür reicht ein Klick.",
+  "stil": {
+   "format": "karte",
+   "look": "papier"
+  },
+  "thema": "Über den Reiter Web oder einen kleinen Zusatz in der Adresse zeigt Google wieder fast nur Links.",
+  "quelle": "",
+  "frame0_hash": "015b011f02f30cd159257705f2c50559004f01232203d8039803200300030003",
+  "mechanismus": "ergebnis",
+  "familie": null,
+  "domaene": null,
+  "lizenzen": [],
+  "format": "karte",
+  "look": "papier",
+  "cover": "frage",
+  "cta_wort": "LINKS",
+  "musik": "musik_s3/tryai_6_bounce_klatsch.mp3",
+  "stimme": "elevenlabs",
+  "karte": "google-ohne-ki-text",
+  "kategorie": "alltag_hack",
+  "status_s1": "upload_laeuft",
+  "termin_id": "2027-01-02T12:37+00:00|ai-tricks"
  }
 }
