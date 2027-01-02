@@ -665,5 +665,32 @@
    "_id": "6b38f0736de75f1a2dc8521b",
    "status": "publishing"
   }
+ },
+ "out/ai-tricks/2027-01-02_er-kopierte-drei-ki-logos-das-gericht-li": {
+  "konto": "tryai",
+  "zeit": "2027-01-02T15:46",
+  "titel": "Er kopierte drei KI-Logos. Das Gericht ließ ihn.",
+  "hook": "Er kopierte drei KI-Logos. Das Gericht ließ ihn.",
+  "stil": {
+   "format": "karte",
+   "look": "neon"
+  },
+  "thema": "Das Amtsgericht München sah bei drei KI-Logos keinen Urheberrechtsschutz, weil die KI die Gestaltung entschied.",
+  "quelle": "",
+  "frame0_hash": "0094803f18b7236d24af29ff0e7731873cbf007d003d063e3648480000000000",
+  "mechanismus": "ergebnis",
+  "familie": null,
+  "domaene": null,
+  "lizenzen": [],
+  "format": "karte",
+  "look": "neon",
+  "cover": "sticker",
+  "cta_wort": "LOGO",
+  "musik": "musik_s3/tryai_7_glas_ambient.mp3",
+  "stimme": "elevenlabs",
+  "karte": "ki-logo-kein-schutz",
+  "kategorie": "job_und_recht",
+  "status_s1": "upload_laeuft",
+  "termin_id": "2027-01-02T15:37+00:00|ai-tricks"
  }
 }
