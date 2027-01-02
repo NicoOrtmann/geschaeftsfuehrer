@@ -56,5 +56,14 @@
   "entwurf": false,
   "konto": "tryai",
   "musik": "musik_s3/tryai_4_minimal_tech.mp3"
+ },
+ {
+  "karte": "fakeshop-finder",
+  "kategorie": "betrug_erkennen",
+  "zeit": "2027-01-02T09:43:27",
+  "entwurf": false,
+  "konto": "tryai",
+  "musik": "musik_s3/tryai_7_glas_ambient.mp3",
+  "fehler": true
  }
 ]
